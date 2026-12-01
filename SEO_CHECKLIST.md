@@ -6,11 +6,12 @@
 - [ ] Run `npm run lint:site`.
 - [ ] Run `npm run validate:seo` after the build.
 - [ ] Run the Laravel test suite with a valid test `APP_KEY`.
-- [ ] Confirm no secrets, analytics IDs or SMTP credentials were committed.
+- [ ] Confirm the build uses the approved analytics IDs and contains no SMTP credentials or other secrets.
 - [ ] Confirm `VITE_SITE_URL` is `https://bizpath.org` in production.
 - [ ] Test a known English URL, its Arabic equivalent, and an unknown localized URL for HTTP 200/200/404.
 - [ ] Check canonical and reciprocal hreflang in the raw HTML response, not only the rendered DOM.
 - [ ] Confirm `robots.txt` and `sitemap.xml` return 200 and reference the production origin.
+- [ ] Verify that GTM and Clarity stay off before consent and after revocation.
 - [ ] Submit a real test enquiry and verify database storage, notification delivery and Reply-To behavior.
 
 ## P0 — every new or changed public page

@@ -88,6 +88,18 @@ export const NEWS_SLUGS = [
 
 export const LEGAL_DOCS = ['privacy', 'terms', 'disclaimer'];
 
+export const SITE_ALTERNATES = {
+    en: 'en',
+    ar: 'ar',
+    'en-SA': 'en',
+    'ar-SA': 'ar',
+    'en-GB': 'en',
+    'en-US': 'en',
+    'en-PK': 'en',
+    'en-VG': 'en',
+    'x-default': 'en'
+};
+
 /** Every indexable page path, without the language prefix. */
 export const SITE_PATHS = [
     '',

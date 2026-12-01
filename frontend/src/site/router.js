@@ -15,14 +15,14 @@ const routes = [
         path: `/${M}/${L}`,
         redirect: (to) => ({
             path: `/${to.params.lang}`,
-            query: to.query,
+            query: { ...to.query, market: to.params.market },
             hash: to.hash
         })
     },
     {
         path: `/${M}/${L}/:rest(.*)*`,
         redirect: (to) => ({
-            path: `/${to.params.lang}/${to.params.rest || ''}`.replace(/\/+$/, ''),
+            path: `/${to.params.lang}/${[to.params.rest].flat().filter(Boolean).join('/')}`.replace(/\/+$/, ''),
             query: to.query,
             hash: to.hash
         })
@@ -83,7 +83,7 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to) => {
-    syncRegionOnDocument(to.path);
+    syncRegionOnDocument(to.path, to.query.market ?? null);
     if (to.params.lang) await setLocale(to.params.lang);
     return true;
 });

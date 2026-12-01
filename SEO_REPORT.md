@@ -1,15 +1,18 @@
 # BizPath SEO implementation report
 
-**Audit and implementation date:** 1 December 2026  
-**Production origin:** `https://bizpath.org`  
-**Languages:** English (`/en`) and Arabic (`/ar`)  
+**Audit and implementation dates:** 1–2 December 2026
+
+**Production origin:** `https://bizpath.org`
+
+**Languages:** English (`/en`) and Arabic (`/ar`)
+
 **Official email:** `hello@bizpath.org`
 
 ## Executive summary
 
 BizPath already had unusually strong localized service, jurisdiction, guide, resource and news content, plus responsive imagery, local fonts, semantic headings, an accessible enquiry flow, client-side metadata and JSON-LD. The largest technical weakness was that public pages were still delivered as a generic Vue application shell: their unique copy, canonical URL and metadata appeared only after JavaScript ran.
 
-The production build now emits a static HTML response for every indexable route while retaining the existing Vue experience and design. It generates **140 localized HTML pages** (70 English and 70 Arabic), reciprocal hreflang references, canonical URLs, crawlable H1/introductory content, social metadata and JSON-LD. Portal URLs are excluded from crawling, localized unknown URLs can return a real HTTP 404 under the supplied Nginx configuration, and the build includes automated SEO validation.
+The production build generates **140 localized HTML pages** (70 English and 70 Arabic) with reciprocal hreflang, canonical URLs, visible headings, localized internal links, social metadata and JSON-LD. Key service copy, article sections and FAQs also appear in the initial HTML. Vue still provides full styled pages and interactions. The Hostinger configuration returns HTTP 404 for missing localized URLs and issues permanent redirects for legacy market aliases and duplicate paths.
 
 The implementation follows Google's preference for static rendering or server-side rendering over bot-specific dynamic rendering. Google also notes that pre-rendering helps both users and crawlers and avoids relying on every crawler to execute JavaScript: [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) and [dynamic rendering guidance](https://developers.google.com/search/docs/crawling-indexing/javascript/dynamic-rendering).
 
@@ -63,8 +66,9 @@ The implementation follows Google's preference for static rendering or server-si
 - Added a build-time static rendering step for every route in `SITE_PATHS` and both locales.
 - Each generated route contains a unique title, description, canonical URL, reciprocal `en`/`ar` hreflang, `x-default`, Open Graph tags, X/Twitter tags, JSON-LD, H1, introduction and official email before JavaScript runs.
 - Retained the existing Vue application; the static route content is replaced when Vue mounts, so design, animations and behavior remain unchanged.
-- Generated `404.html` and configured localized unknown paths to return HTTP 404 in Nginx.
-- Added `noindex, nofollow` to the authenticated portal surface.
+- Generated `404.html` and configured missing localized paths to return HTTP 404 on Hostinger.
+- Added a server-side `X-Robots-Tag: noindex, nofollow` on Hostinger portal routes.
+- Kept market-prefixed URLs out of the sitemap. A homepage alias passes its market choice to the corresponding language homepage, where the clean language URL remains canonical.
 
 ### Indexing controls
 
@@ -82,8 +86,8 @@ The implementation follows Google's preference for static rendering or server-si
 
 ### Analytics and conversions
 
-- Added optional environment variables for GTM and GA4. No fictional ID is hardcoded.
-- Implemented basic consent mode: Google scripts do not load and no data is sent before explicit acceptance. This matches Google's definition of basic consent mode: [Set up consent mode](https://support.google.com/analytics/answer/14009635).
+- Moved the existing GTM and Clarity IDs out of the page HTML and into the production build configuration. Direct GA4 is also supported when GTM is unset.
+- Google and Clarity scripts load only after opt-in. Advertising consent stays denied. On revocation, both vendor APIs receive the updated choice and the page reloads without their scripts. [Google consent mode](https://support.google.com/analytics/answer/14009635), [Microsoft Clarity Consent API](https://learn.microsoft.com/en-gb/clarity/setup-and-installation/clarity-consent-api-v2).
 - Added a bilingual privacy-choice banner and persistent settings control.
 - Added events for:
   - `page_view`
@@ -91,6 +95,7 @@ The implementation follows Google's preference for static rendering or server-si
   - `whatsapp_click`
   - `phone_click`
   - `email_click`
+  - `consultation_click`
 - Updated both privacy-policy versions to explain the optional analytics behavior and stored preference.
 
 ### Structured data
@@ -151,6 +156,7 @@ Every remaining service route targets its exact service name plus relevant juris
 - `frontend/scripts/validate-seo.mjs`
 - `frontend/src/site/analytics.js`
 - `frontend/src/site/components/BpAnalyticsConsent.vue`
+- `deploy/hostinger-web.htaccess`
 
 ## Principal files modified
 
@@ -169,6 +175,7 @@ Every remaining service route targets its exact service name plus relevant juris
 - `frontend/src/site/content/ar.js`
 - `backend/.env.example`
 - `backend/config/mail.php`
+- `deploy/package.sh`, `deploy/hostinger-release.sh` and `.github/workflows/deploy.yml`
 
 The production build also regenerates `frontend/dist`, including the localized route directories, `sitemap.xml`, `robots.txt` and `404.html`.
 
@@ -182,9 +189,9 @@ The production build also regenerates `frontend/dist`, including the localized r
 | Public-site/tooling lint | Passed with zero warnings/errors |
 | Laravel test suite | Passed; 10 tests, 42 assertions |
 | Inquiry-specific tests | Passed; 8 tests, 40 assertions |
-| Generated English homepage HTML | 21,539 bytes / 5,710 bytes gzip |
-| Generated English contact HTML | 21,263 bytes / 5,723 bytes gzip |
-| Sitemap | 58,209 bytes / 2,412 bytes gzip |
+| Local Apache release-layout smoke test | Passed. Canonical English and Arabic contact pages returned HTTP 200, a missing Arabic page returned 404, duplicate URLs and market aliases returned 301, and the portal returned its noindex header. |
+| Chrome mobile smoke test | Passed at 390 px. Verified Arabic RTL, official email links, viewport fit, analytics consent and US market selection. Analytics vendor requests were intercepted locally. |
+| Sitemap XML syntax | Passed with `xmllint` |
 
 The full legacy frontend lint still reports pre-existing portal/demo issues (duplicate translation/store keys, undefined variables and unused template variables). They are outside the public SEO surface and were not modified as part of this implementation.
 
@@ -200,17 +207,17 @@ The full legacy frontend lint still reports pre-existing portal/demo issues (dup
 
 ### Measurement limitations
 
-No valid before/after Lighthouse or field Core Web Vitals result is claimed. The sandbox could not bind a local preview port, and production field data requires a deployed origin with real traffic. The build reports large portal-only chunks (`exceljs`, PDF tooling and the portal entry); confirm through a production network trace that these do not load on `/en` or `/ar`.
+Before/after Lighthouse scores and production field Core Web Vitals remain unmeasured. The build reports large portal chunks including `exceljs` and the portal entry. Confirm public bundle isolation in a production network trace.
 
 After deployment, record mobile and desktop Lighthouse runs for the homepage, Saudi jurisdiction page, a service detail, an article and contact page. Then monitor CrUX/Search Console for LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 at the 75th percentile.
 
 ## Manual production configuration
 
-1. Deploy through the supplied Nginx config, or reproduce its static-route and 404 behavior on the actual host. Vite preview alone does not validate production HTTP status handling.
+1. Deploy through the Hostinger workflow. The release package bundles Apache rewrite rules, and the workflow checks the new public URLs before accepting the release.
 2. Set `VITE_SITE_URL=https://bizpath.org` and the production API URL in the build environment.
 3. Configure SMTP/provider secrets. Keep `MAIL_FROM_ADDRESS=hello@bizpath.org` and `INQUIRY_NOTIFY_EMAIL=hello@bizpath.org` unless operations requires a separate internal recipient.
 4. Configure SPF, DKIM and DMARC for `bizpath.org`; verify the From address with the mail provider.
-5. Add the real GTM container or GA4 measurement ID only after the account is created. Test the consent and events with Tag Assistant and DebugView.
+5. Check the configured GTM container and Clarity project. Remove duplicate tags from GTM if they load Clarity or fire extra page views. Verify the consent and events with Tag Assistant and DebugView.
 6. Obtain legal/privacy review for the consent language in the markets served. For stricter requirements, replace the lightweight banner with an approved CMP.
 7. Verify the domain in Google Search Console and Bing Webmaster Tools, submit `https://bizpath.org/sitemap.xml`, and inspect representative English/Arabic URLs.
 8. Connect GA4/Search Console and mark `generate_lead` as a key event if appropriate.
@@ -224,7 +231,7 @@ After deployment, record mobile and desktop Lighthouse runs for the homepage, Sa
 - Add named, verified author profiles and review dates to evergreen resources once actual authorship/review ownership is established.
 - Add genuine team profiles, credentials, client cases and testimonials only after approval and evidence are available.
 - Introduce CMS/editorial workflow if publication frequency grows; keep slugs, canonical URLs and update dates stable.
-- Add redirects when any existing path changes. The current implementation intentionally avoids speculative redirects.
+- Add redirects when established URLs change and check existing redirects for chains after each release.
 - Expand commercial pages only from Search Console demand and sales evidence, with substantial unique content.
 - `llms.txt` was not added: it is optional and is not an established ranking requirement. Re-evaluate if major AI search platforms publish a stable standard with measurable benefit.
 - Run a privacy/security review before enabling third-party analytics or advertising tags.
@@ -236,7 +243,7 @@ After deployment, record mobile and desktop Lighthouse runs for the homepage, Sa
 - Deploy, confirm real 200/404/redirect status codes, and inspect rendered/static HTML.
 - Submit sitemap to Google and Bing; verify indexing of representative English and Arabic pages.
 - Configure mail authentication and test real consultation delivery/reply behavior.
-- Configure consent-reviewed analytics and validate all five event types.
+- Validate all six analytics events and the consent behavior with the production containers.
 - Capture Lighthouse and PageSpeed baselines for the five page templates.
 - Fix any production-only broken links, mixed content, canonical or hreflang issues.
 

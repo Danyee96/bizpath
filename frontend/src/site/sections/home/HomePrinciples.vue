@@ -9,7 +9,8 @@
 //                  phones the tiles become one swipeable row.
 //
 // `icons` names one icon per item, in order (see ICONS); an item without one shows its number.
-import { useId } from 'vue';
+import { onBeforeUnmount, onMounted, ref, useId } from 'vue';
+import { gsap, reducedMotion } from '../../motion';
 import BpStatementHead from '../../components/BpStatementHead.vue';
 
 const props = defineProps({
@@ -28,6 +29,55 @@ const titleId = `${useId()}-title`;
 const bento = props.layout === 'bento';
 const isFeature = (i) => bento && i === 0;
 const isWide = (i) => bento && i === 3 && props.items.length === 4;
+const featureVisual = ref(null);
+const still = reducedMotion();
+
+let featureObserver;
+let featureContext;
+let featureTimeline;
+
+function prepareFeatureVisual() {
+    const visual = featureVisual.value;
+    if (!visual || featureContext) return;
+
+    featureContext = gsap.context(() => {
+        const center = visual.querySelectorAll('.hv-center');
+        const connectors = visual.querySelectorAll('.hv-connector');
+        const satellites = visual.querySelectorAll('.hv-satellite');
+        const satelliteStrokes = visual.querySelectorAll('.hv-satellite .bp-draw');
+
+        gsap.set([...center, ...connectors, ...satelliteStrokes], { strokeDasharray: 1, strokeDashoffset: 1 });
+        gsap.set(satellites, { opacity: 0, scale: 0.84, transformOrigin: '50% 50%' });
+
+        featureTimeline = gsap
+            .timeline({ paused: true })
+            .to(center, { strokeDashoffset: 0, duration: 0.72, stagger: 0.07, ease: 'power2.inOut' })
+            .to(connectors, { strokeDashoffset: 0, duration: 0.58, stagger: 0.055, ease: 'sine.inOut' }, 0.28)
+            .to(satellites, { opacity: 1, scale: 1, duration: 0.55, stagger: 0.065, ease: 'back.out(1.35)' }, 0.46)
+            .to(satelliteStrokes, { strokeDashoffset: 0, duration: 0.72, stagger: 0.035, ease: 'sine.inOut' }, 0.5)
+            .to('.hv-center-ring', { scale: 1.035, transformOrigin: '50% 50%', duration: 0.32, ease: 'sine.out' }, 1.12)
+            .to('.hv-center-ring', { scale: 1, duration: 0.55, ease: 'sine.inOut' });
+    }, visual);
+}
+
+onMounted(() => {
+    if (still || !featureVisual.value) return;
+    prepareFeatureVisual();
+    featureObserver = new IntersectionObserver(
+        ([entry]) => {
+            if (!entry?.isIntersecting) return;
+            featureObserver?.disconnect();
+            featureTimeline?.play(0);
+        },
+        { threshold: 0.35, rootMargin: '0px 0px -24px 0px' }
+    );
+    featureObserver.observe(featureVisual.value);
+});
+
+onBeforeUnmount(() => {
+    featureObserver?.disconnect();
+    featureContext?.revert();
+});
 
 // 32 × 32 line icons, drawn to sit with SF Symbols: 1.75 strokes, round caps and joins.
 const ICONS = {
@@ -51,26 +101,36 @@ const ICONS = {
                 <ul v-reveal.children="{ y: 28, stagger: 0.08 }" class="hpr-grid" role="list">
                     <li v-for="(item, i) in items" :key="item.title" class="hpr-tile" :class="{ 'is-feature': isFeature(i), 'is-wide': isWide(i) }">
                         <!-- Lead tile: you, one team, linked to every filing and authority around it -->
-                        <div v-if="isFeature(i)" class="hpr-visual" aria-hidden="true">
-                            <svg v-draw="{ duration: 1.6, stagger: 0.07 }" viewBox="0 0 400 240" fill="none">
-                                <path pathLength="1" class="bp-draw hv-gold" d="M153 89C120 70 100 50 74 45" />
-                                <path pathLength="1" class="bp-draw hv-gold" d="M151 129C118 140 90 162 56 166" />
-                                <path pathLength="1" class="bp-draw hv-gold" d="M247 89C280 70 300 50 326 45" />
-                                <path pathLength="1" class="bp-draw hv-gold" d="M249 129C282 140 310 162 344 166" />
-                                <path pathLength="1" class="bp-draw hv-gold" d="M200 164v32" />
-                                <circle pathLength="1" class="bp-draw hv-em" cx="200" cy="112" r="52" />
-                                <circle pathLength="1" class="bp-draw hv-line" cx="200" cy="100" r="13" />
-                                <path pathLength="1" class="bp-draw hv-line" d="M178 138c3.5-13 11.5-19.5 22-19.5s18.5 6.5 22 19.5" />
-                                <rect pathLength="1" class="bp-draw hv-line" x="40" y="28" width="34" height="34" rx="9" />
-                                <path pathLength="1" class="bp-draw hv-line" d="M49 40h16M49 47h10" />
-                                <rect pathLength="1" class="bp-draw hv-line" x="22" y="150" width="34" height="34" rx="9" />
-                                <circle pathLength="1" class="bp-draw hv-em" cx="39" cy="167" r="7" />
-                                <rect pathLength="1" class="bp-draw hv-line" x="326" y="28" width="34" height="34" rx="9" />
-                                <path pathLength="1" class="bp-draw hv-em" d="m335 45 5 5 9-10" />
-                                <rect pathLength="1" class="bp-draw hv-line" x="344" y="150" width="34" height="34" rx="9" />
-                                <path pathLength="1" class="bp-draw hv-line" d="M353 162h16M353 169h10" />
-                                <rect pathLength="1" class="bp-draw hv-line" x="183" y="196" width="34" height="34" rx="9" />
-                                <path pathLength="1" class="bp-draw hv-em" d="m192 213 5 5 9-10" />
+                        <div v-if="isFeature(i)" ref="featureVisual" class="hpr-visual" aria-hidden="true">
+                            <svg viewBox="0 0 400 240" fill="none">
+                                <path pathLength="1" class="bp-draw hv-connector hv-gold" d="M153 89C120 70 100 50 74 45" />
+                                <path pathLength="1" class="bp-draw hv-connector hv-gold" d="M151 129C118 140 90 162 56 166" />
+                                <path pathLength="1" class="bp-draw hv-connector hv-gold" d="M247 89C280 70 300 50 326 45" />
+                                <path pathLength="1" class="bp-draw hv-connector hv-gold" d="M249 129C282 140 310 162 344 166" />
+                                <path pathLength="1" class="bp-draw hv-connector hv-gold" d="M200 164v32" />
+                                <circle pathLength="1" class="bp-draw hv-center hv-center-ring hv-em" cx="200" cy="112" r="52" />
+                                <circle pathLength="1" class="bp-draw hv-center hv-line" cx="200" cy="100" r="13" />
+                                <path pathLength="1" class="bp-draw hv-center hv-line" d="M178 138c3.5-13 11.5-19.5 22-19.5s18.5 6.5 22 19.5" />
+                                <g class="hv-satellite">
+                                    <rect pathLength="1" class="bp-draw hv-line" x="40" y="28" width="34" height="34" rx="9" />
+                                    <path pathLength="1" class="bp-draw hv-line" d="M49 40h16M49 47h10" />
+                                </g>
+                                <g class="hv-satellite">
+                                    <rect pathLength="1" class="bp-draw hv-line" x="22" y="150" width="34" height="34" rx="9" />
+                                    <circle pathLength="1" class="bp-draw hv-em" cx="39" cy="167" r="7" />
+                                </g>
+                                <g class="hv-satellite">
+                                    <rect pathLength="1" class="bp-draw hv-line" x="326" y="28" width="34" height="34" rx="9" />
+                                    <path pathLength="1" class="bp-draw hv-em" d="m335 45 5 5 9-10" />
+                                </g>
+                                <g class="hv-satellite">
+                                    <rect pathLength="1" class="bp-draw hv-line" x="344" y="150" width="34" height="34" rx="9" />
+                                    <path pathLength="1" class="bp-draw hv-line" d="M353 162h16M353 169h10" />
+                                </g>
+                                <g class="hv-satellite">
+                                    <rect pathLength="1" class="bp-draw hv-line" x="183" y="196" width="34" height="34" rx="9" />
+                                    <path pathLength="1" class="bp-draw hv-em" d="m192 213 5 5 9-10" />
+                                </g>
                             </svg>
                         </div>
                         <span v-else class="hpr-chip" aria-hidden="true">

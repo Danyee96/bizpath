@@ -51,7 +51,9 @@ const parts = (card) => ({
     label: card.querySelector('.hp-card__label'),
     line: card.querySelector('.hp-card__line'),
     copy: card.querySelectorAll('.hp-card__title, .hp-card__text'),
-    strokes: card.querySelectorAll('.hp-card__art .bp-draw')
+    art: card.querySelector('.hp-card__art'),
+    neutralStrokes: card.querySelectorAll('.hp-card__art .g-line'),
+    accentStrokes: card.querySelectorAll('.hp-card__art :is(.g-em, .g-gold)')
 });
 
 function hide(card) {
@@ -60,39 +62,43 @@ function hide(card) {
     gsap.set(p.node, { scale: 0 });
     gsap.set([p.label, ...p.copy], { opacity: 0, y: 8 });
     if (p.line) gsap.set(p.line, { scaleX: 0 });
-    gsap.set(p.strokes, { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.set(p.art, { opacity: 0, scale: 0.94, y: 8, transformOrigin: '50% 70%' });
+    gsap.set([...p.neutralStrokes, ...p.accentStrokes], { strokeDasharray: 1, strokeDashoffset: 1 });
 }
 
 function play(card, delay) {
     const p = parts(card);
-    const tl = gsap.timeline({ delay });
-    tl.to(card, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', clearProps: 'opacity,transform' })
-        .to(p.node, { scale: 1, duration: 0.35, ease: 'power3.out' }, 0.1)
-        .to(p.label, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.12);
-    if (p.line) tl.to(p.line, { scaleX: 1, duration: 0.55, ease: 'power2.inOut' }, 0.16);
-    tl.to(p.copy, { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out' }, 0.16).to(
-        p.strokes,
-        { strokeDashoffset: 0, duration: 0.85, stagger: 0.04, ease: 'power2.inOut' },
-        0.25
-    );
+    const tl = gsap.timeline({ delay, defaults: { overwrite: 'auto' } });
+    tl.to(card, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', clearProps: 'opacity,transform' })
+        .to(p.node, { scale: 1, duration: 0.36, ease: 'back.out(1.8)' }, 0.08)
+        .to(p.label, { opacity: 1, y: 0, duration: 0.42, ease: 'power3.out' }, 0.1);
+    if (p.line) tl.to(p.line, { scaleX: 1, duration: 0.62, ease: 'sine.inOut' }, 0.14);
+    tl.to(p.copy, { opacity: 1, y: 0, duration: 0.48, stagger: 0.055, ease: 'power3.out' }, 0.14)
+        .to(p.art, { opacity: 1, scale: 1, y: 0, duration: 0.58, ease: 'power3.out' }, 0.22)
+        .to(p.neutralStrokes, { strokeDashoffset: 0, duration: 0.82, stagger: 0.045, ease: 'sine.inOut' }, 0.28)
+        .to(p.accentStrokes, { strokeDashoffset: 0, duration: 0.78, stagger: 0.055, ease: 'sine.inOut' }, 0.4);
 }
 
 function setupMotion() {
     if (still) return;
     const cards = Array.from(track.value.querySelectorAll('.hp-card'));
+    const played = new WeakSet();
     ctx = gsap.context(() => cards.forEach(hide), root.value);
     // The viewport observer accounts for both page scroll and clipping by the horizontal gallery.
     io = new IntersectionObserver(
         (entries) => {
-            const visible = new Set(entries.filter((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.12).map((entry) => entry.target));
+            const visible = new Set(
+                entries.filter((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.16 && !played.has(entry.target)).map((entry) => entry.target)
+            );
             ctx.add(() => {
                 cards.filter((card) => visible.has(card)).forEach((card, i) => {
+                    played.add(card);
                     io.unobserve(card);
-                    play(card, Math.min(i * 0.07, 0.16));
+                    play(card, Math.min(i * 0.06, 0.14));
                 });
             });
         },
-        { threshold: 0.12 }
+        { root: track.value, threshold: [0.16, 0.35] }
     );
     cards.forEach((card) => io.observe(card));
 }

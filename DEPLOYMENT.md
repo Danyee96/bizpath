@@ -2,7 +2,13 @@
 
 Every push to `main` runs the **Deploy BizPath** GitHub Actions workflow. It also supports manual runs from the Actions tab. Production is hosted on Hostinger at `https://bizpath.org`, and the frontend uses the same origin for `/api`.
 
-The workflow installs Laravel's locked dependencies under PHP 8.5 and runs the test suite. It packages the tracked `frontend/dist` bundle for the current checkout. When the frontend source and npm lockfile are restored, it runs `npm ci` and `npm run build` instead. Commit an updated bundle for frontend changes while the repository only contains the built site.
+The workflow installs Laravel's locked dependencies under PHP 8.5 and runs the test suite. It installs the locked frontend dependencies, builds the site, and validates the generated SEO files before packaging the release. Older checkouts without frontend source use the tracked `frontend/dist` bundle.
+
+The release package includes Hostinger's rewrite rules from `deploy/hostinger-web.htaccess`. The canonical `/en` and `/ar` routes serve generated HTML with HTTP 200. Legacy market aliases and duplicate public URLs redirect, and missing localized routes return HTTP 404. The release check verifies the English and Arabic contact pages and a sample 404.
+
+The production workflow carries forward the existing Google Tag Manager container and Microsoft Clarity project. Repository variables `VITE_GTM_CONTAINER_ID`, `VITE_GA_MEASUREMENT_ID`, and `VITE_CLARITY_PROJECT_ID` configure the build. Set a variable to `off` to disable that integration. GTM takes precedence when both Google IDs are present. Check the GTM container for duplicate Clarity and page-view tags, and verify it honors analytics consent. Local builds can leave all three variables empty.
+
+The Laravel production environment is shared across releases. Verify that its mail provider is authorized to send from `hello@bizpath.org` and that `INQUIRY_NOTIFY_EMAIL` points to the intended inbox before testing a real inquiry.
 
 ## Production data and migrations
 
