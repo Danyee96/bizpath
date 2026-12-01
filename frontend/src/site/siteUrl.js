@@ -30,7 +30,7 @@ const TIMEZONE_TO_JURISDICTION = [
 
 export function jurisdictionFromMarket(market) {
     const key = String(market || '').trim().toLowerCase();
-    return Object.hasOwn(MARKET_TO_JURISDICTION, key) ? MARKET_TO_JURISDICTION[key] : null;
+    return MARKET_TO_JURISDICTION[key] || null;
 }
 
 function jurisdictionFromTimeZone() {
@@ -57,18 +57,16 @@ export function marketFromPath(pathname = window.location.pathname) {
     return String(pathname || '').match(/^\/([a-z]{2,3})\/(en|ar)(?=\/|$)/i)?.[1]?.toLowerCase() || '';
 }
 
-export function jurisdictionFromPath(pathname = window.location.pathname, queryMarket = new URLSearchParams(window.location.search).get('market')) {
-    const home = /^\/(?:en|ar)\/?$/.test(pathname);
-    const market = marketFromPath(pathname) || (home && queryMarket);
-    return jurisdictionFromMarket(market) || preferredJurisdictionSlug();
+export function jurisdictionFromPath(pathname = window.location.pathname) {
+    return jurisdictionFromMarket(marketFromPath(pathname)) || preferredJurisdictionSlug();
 }
 
 export function marketFromJurisdiction(slug) {
     return JURISDICTION_TO_MARKET[slug] || 'ksa';
 }
 
-export function syncRegionOnDocument(pathname, queryMarket) {
-    const region = jurisdictionFromPath(pathname, queryMarket);
+export function syncRegionOnDocument(pathname = window.location.pathname) {
+    const region = jurisdictionFromPath(pathname);
     const market = marketFromJurisdiction(region);
     const html = document.documentElement;
     html.setAttribute('data-region', region);

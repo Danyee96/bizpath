@@ -10,7 +10,6 @@ if [[ -f frontend/package.json ]]; then
         cd frontend
         npm ci
         VITE_API_BASE_URL=/api VITE_SITE_URL=https://bizpath.org npm run build
-        VITE_SITE_URL=https://bizpath.org npm run validate:seo
     )
     cp -R frontend/dist "$stage/web"
 else
@@ -24,11 +23,6 @@ else
 fi
 
 test -s "$stage/web/index.html"
-cp deploy/hostinger-web.htaccess "$stage/web/.htaccess"
-if [[ -f "$stage/web/en/index.html" && -f "$stage/web/ar/index.html" ]]; then
-    mkdir "$stage/web/.localized"
-    mv "$stage/web/en" "$stage/web/ar" "$stage/web/.localized/"
-fi
 python3 - "$stage/web" <<'PY'
 from pathlib import Path
 import sys

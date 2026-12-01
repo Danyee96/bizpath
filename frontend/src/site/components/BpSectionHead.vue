@@ -13,10 +13,10 @@ defineProps({
 </script>
 
 <template>
-    <div v-reveal class="bp-head" :class="{ 'is-center': center }">
-        <p v-if="eyebrow" class="bp-eyebrow">{{ eyebrow }}</p>
-        <component :is="tag" :id="titleId" :class="`bp-${size}`" class="bp-head__title" v-html="accent(title)" />
-        <p v-if="lead" class="bp-lead bp-head__lead">{{ lead }}</p>
+    <div class="bp-head" :class="{ 'is-center': center }">
+        <p v-if="eyebrow" v-reveal class="bp-eyebrow">{{ eyebrow }}</p>
+        <component :is="tag" :id="titleId" v-lines :class="`bp-${size}`" class="bp-head__title" v-html="accent(title)" />
+        <p v-if="lead" v-reveal="0.15" class="bp-lead bp-head__lead">{{ lead }}</p>
         <slot />
     </div>
 </template>

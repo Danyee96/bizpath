@@ -12,6 +12,19 @@
     <link rel="icon" href="/brand/mark.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WP8CQ4RV"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+    </script>
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "zmakasyhp8");
+    </script>
     <script>
         /*
          * One index.html serves two surfaces: the public BizPath website (/en, /ar) and the
@@ -31,7 +44,7 @@
 
             if (site) {
                 var saved = get('app-language');
-                var lang = m ? m[1].toLowerCase() : (saved === 'ar' || saved === 'en') ? saved : (/^ar\b/i.test(navigator.language || '') ? 'ar' : 'en');
+                var lang = m ? m[1] : (saved === 'ar' || saved === 'en') ? saved : (/^ar\b/i.test(navigator.language || '') ? 'ar' : 'en');
                 h.lang = lang;
                 h.dir = lang === 'ar' ? 'rtl' : 'ltr';
                 var preload = function (href, as, attrs) {
@@ -81,10 +94,8 @@
     </script>
     <style>
         html[data-surface='site'],
-        html[data-surface='site'] body,
-        html[data-static-page] body { margin: 0; background: #021A14; }
-        html[data-surface='site'] .loader-container,
-        html[data-static-page] .loader-container { display: none; }
+        html[data-surface='site'] body { margin: 0; background: #021A14; }
+        html[data-surface='site'] .loader-container { display: none; }
         .bp-prerender {
             box-sizing: border-box;
             min-height: 100vh;
@@ -98,7 +109,6 @@
         .bp-prerender h1 { max-width: 16ch; margin: 20px 0; font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -.04em; }
         .bp-prerender h1 + p { max-width: 65ch; color: #c2d0cc; font-size: 1.1rem; line-height: 1.7; }
         .bp-prerender a { color: #e4c78c; }
-        .bp-prerender nav { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-block: 24px; }
         #bp-home-opening { display: none; }
         @media (prefers-reduced-motion: no-preference) {
             html[data-home-opening] #bp-home-opening {
@@ -266,7 +276,7 @@
             BizPath — international company formation, licensing, banking and corporate structuring in Saudi Arabia,
             the United States, the United Kingdom, Pakistan and the British Virgin Islands.
             Call or WhatsApp <a style="color: #C89B48;" href="https://wa.me/12295360928">+1 (229) 536-0928</a>.
-            Browse the site in <a href="/en" lang="en">English</a> or <a href="/ar" lang="ar">العربية</a>.
+            Please enable JavaScript to view this website.
         </p>
     </noscript>
     <script type="module" src="/src/main.js"></script>

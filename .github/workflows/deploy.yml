@@ -50,10 +50,6 @@ jobs:
           node-version: '22'
 
       - name: Prepare release
-        env:
-          VITE_GTM_CONTAINER_ID: ${{ vars.VITE_GTM_CONTAINER_ID || 'GTM-WP8CQ4RV' }}
-          VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
-          VITE_CLARITY_PROJECT_ID: ${{ vars.VITE_CLARITY_PROJECT_ID || 'zmakasyhp8' }}
         run: bash deploy/package.sh "$RUNNER_TEMP/bizpath.tar.gz"
 
       - name: Deploy to Hostinger

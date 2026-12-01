@@ -1,5 +1,5 @@
 // Business facts and structural data shared by both languages. Copy lives in ./content/*.js.
-import { JURISDICTION_SLUGS, SERVICE_SLUGS } from './slugs.js';
+import { JURISDICTION_SLUGS, SERVICE_SLUGS } from './slugs';
 
 export const BRAND = 'BizPath';
 export const LEGAL_ENTITY = 'RGV Technologies LLC';
@@ -42,8 +42,8 @@ export const SOCIAL_LINKS = Object.entries(CONTACT.social)
 export const LOCALES = ['en', 'ar'];
 
 /** Absolute production origin used for canonical/hreflang/OG URLs. */
-export const SITE_URL = (import.meta.env?.VITE_SITE_URL || 'https://bizpath.org').replace(/\/+$/, '');
-export const API_BASE = (import.meta.env?.VITE_API_BASE_URL || 'http://localhost:8000/api').replace(/\/+$/, '');
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://bizpath.org').replace(/\/+$/, '');
+export const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api').replace(/\/+$/, '');
 
 export const whatsappUrl = (text = '') => `https://wa.me/${CONTACT.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 

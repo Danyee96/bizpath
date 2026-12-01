@@ -16,7 +16,6 @@ test -f "$shared/.env"
 test -f "$shared/database/database.sqlite"
 test -d "$shared/storage"
 test -s "$incoming/web/index.html"
-test -s "$incoming/web/.htaccess"
 mkdir -p "$root/releases" "$root/backups"
 mkdir "$release_dir"
 mv "$incoming/backend" "$release_dir/app"
@@ -43,6 +42,20 @@ require dirname(__DIR__) . '/.codex-bizpath-production/releases/__RELEASE__/app/
 PHP
 sed -i "s/__RELEASE__/$release/g" "$web/gateway.php"
 
+cat > "$web/.htaccess" <<'APACHE'
+<Files "gateway.php">
+    SetHandler application/x-lsphp85
+</Files>
+
+DirectoryIndex index.html
+RewriteEngine On
+RewriteRule ^(?:api(?:/.*)?|up)$ gateway.php [END]
+RewriteRule "(^|/)\." - [F]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !\.[^/]+$
+RewriteRule ^ index.html [END]
+APACHE
 chmod -R a+rX "$web"
 
 # Back up the live SQLite database using its online backup API before migrating.
@@ -74,17 +87,6 @@ curl --fail --silent --show-error --retry 3 --max-time 15 -o /dev/null "$origin/
 http_status=$(curl --silent --show-error --max-time 15 -H 'Accept: application/json' \
     -o /dev/null -w '%{http_code}' "$origin/api/auth/me?release=$release")
 test "$http_status" = 401
-
-if [[ -f "$live/.localized/en/contact/index.html" ]]; then
-    for lang in en ar; do
-        page=$(curl --fail --silent --show-error --max-time 15 "$origin/$lang/contact?release=$release")
-        grep -Fq "rel=\"canonical\" href=\"$origin/$lang/contact\"" <<< "$page"
-        grep -Fq 'mailto:hello@bizpath.org' <<< "$page"
-    done
-    http_status=$(curl --silent --show-error --max-time 15 \
-        -o /dev/null -w '%{http_code}' "$origin/ar/bizpath-release-missing?release=$release")
-    test "$http_status" = 404
-fi
 
 needs_restore=0
 printf 'Deployed %s\n' "$release"

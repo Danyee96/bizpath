@@ -4,11 +4,11 @@ import { PrimeVueResolver } from '@primevue/auto-import-resolver';
 import vue from '@vitejs/plugin-vue';
 import Components from 'unplugin-vue-components/vite';
 import { defineConfig, loadEnv } from 'vite';
-import { SITE_ALTERNATES, SITE_PATHS } from './src/site/slugs.js';
+import { SITE_PATHS } from './src/site/slugs.js';
 
 /**
  * Emits robots.txt and a multilingual sitemap.xml (with hreflang alternates) for the public
- * website. VITE_SITE_URL can override the default production origin.
+ * website. The sitemap needs absolute URLs, so it is only generated when VITE_SITE_URL is set.
  */
 function siteSeoFiles(siteUrl) {
     const origin = (siteUrl || 'https://bizpath.org').replace(/\/+$/, '');
@@ -39,7 +39,9 @@ function siteSeoFiles(siteUrl) {
                     ['en', 'ar'].map(
                         (lang) => `  <url>
     <loc>${url(lang, path)}</loc>
-${Object.entries(SITE_ALTERNATES).map(([hreflang, language]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${url(language, path)}"/>`).join('\n')}
+    <xhtml:link rel="alternate" hreflang="en" href="${url('en', path)}"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="${url('ar', path)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', path)}"/>
   </url>`
                     )
                 );
