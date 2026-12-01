@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { setLocale } from './i18n';
 import { loadLazyContent } from './lazyContent';
-import { jurisdictionFromMarket, preferredSiteLocale, siteHomePath } from './siteUrl';
+import { preferredSiteLocale, siteHomePath, syncRegionOnDocument } from './siteUrl';
 import { SAUDI_ELIGIBILITY_SLUG } from './slugs';
 
 const L = ':lang(en|ar)';
@@ -11,10 +11,10 @@ const routes = [
     { path: '/', redirect: () => siteHomePath(preferredSiteLocale()) },
     { path: '/landing/:rest(.*)*', redirect: () => siteHomePath(preferredSiteLocale()) },
     {
-        // Legacy/market-prefixed entry points (e.g. /us/en, /sa/ar) canonicalize to /en or /ar paths.
+        // Market+language roots (e.g. /us/en, /uk/ar) canonicalize to language home.
         path: `/${M}/${L}`,
         redirect: (to) => ({
-            path: `/${to.params.lang}/jurisdictions/${jurisdictionFromMarket(to.params.market) || 'saudi-arabia'}`,
+            path: `/${to.params.lang}`,
             query: to.query,
             hash: to.hash
         })
@@ -83,6 +83,7 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to) => {
+    syncRegionOnDocument(to.path);
     if (to.params.lang) await setLocale(to.params.lang);
     return true;
 });

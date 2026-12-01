@@ -26,6 +26,15 @@ function meta(key, value, attr = 'name') {
 export const absoluteUrl = (path = '') => `${SITE_URL}${path}`;
 export const pageUrl = (path = '', lang = locale.value) => absoluteUrl(`/${lang}${path}`);
 
+const COUNTRY_LANGUAGE_ALTERNATES = [
+    { hreflang: 'en-SA', lang: 'en' },
+    { hreflang: 'ar-SA', lang: 'ar' },
+    { hreflang: 'en-GB', lang: 'en' },
+    { hreflang: 'en-US', lang: 'en' },
+    { hreflang: 'en-PK', lang: 'en' },
+    { hreflang: 'en-VG', lang: 'en' }
+];
+
 function organization() {
     const c = content.value;
     return {
@@ -92,6 +101,7 @@ export function useSeo(getter) {
         meta('robots', page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
         el('link', 'canonical', { rel: 'canonical', href: url });
         for (const l of LOCALES) el('link', `alt:${l}`, { rel: 'alternate', hreflang: l, href: pageUrl(page.path, l) });
+    for (const a of COUNTRY_LANGUAGE_ALTERNATES) el('link', `alt:${a.hreflang}`, { rel: 'alternate', hreflang: a.hreflang, href: pageUrl(page.path, a.lang) });
         el('link', 'alt:x-default', { rel: 'alternate', hreflang: 'x-default', href: pageUrl(page.path, 'en') });
 
         meta('og:site_name', BRAND, 'property');

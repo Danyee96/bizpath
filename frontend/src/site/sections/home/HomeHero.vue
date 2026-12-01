@@ -13,6 +13,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { accent, useSite } from '../../i18n';
 import { HERO_SCENES, JURISDICTIONS } from '../../config';
 import { heroJurisdiction } from '../../heroScene';
+import { jurisdictionFromMarket, preferredJurisdictionSlug } from '../../siteUrl';
 import { fontsReady, gsap, reducedMotion, SplitText } from '../../motion';
 import BpButton from '../../components/BpButton.vue';
 
@@ -29,7 +30,15 @@ const openingComplete = ref(!playsOpening);
 
 const scenes = JURISDICTIONS.map((j) => ({ slug: j.slug, ...HERO_SCENES[j.slug] }));
 const SCENE_INTERVAL = 6000;
-const scene = ref(0);
+
+function initialSceneIndex() {
+    const market = String(window.location.pathname.match(/^\/([a-z]{2,3})\/(en|ar)(?=\/|$)/i)?.[1] || '').toLowerCase();
+    const startSlug = jurisdictionFromMarket(market) || preferredJurisdictionSlug();
+    const idx = scenes.findIndex((s) => s.slug === startSlug);
+    return idx >= 0 ? idx : 0;
+}
+
+const scene = ref(initialSceneIndex());
 const pendingScene = ref(null);
 // Share the jurisdiction on screen with the sections that follow it (the agencies strip).
 watch(scene, (i) => (heroJurisdiction.value = scenes[i].slug), { immediate: true });

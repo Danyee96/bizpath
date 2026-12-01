@@ -12,6 +12,14 @@ const MARKET_TO_JURISDICTION = {
     vg: 'british-virgin-islands'
 };
 
+const JURISDICTION_TO_MARKET = {
+    'saudi-arabia': 'ksa',
+    'united-kingdom': 'uk',
+    'united-states': 'us',
+    pakistan: 'pk',
+    'british-virgin-islands': 'bvi'
+};
+
 const TIMEZONE_TO_JURISDICTION = [
     [/^Asia\/Riyadh$/i, 'saudi-arabia'],
     [/^Europe\/London$/i, 'united-kingdom'],
@@ -45,6 +53,27 @@ export function preferredJurisdictionSlug() {
     return jurisdictionFromTimeZone() || jurisdictionFromLanguage() || 'saudi-arabia';
 }
 
+export function marketFromPath(pathname = window.location.pathname) {
+    return String(pathname || '').match(/^\/([a-z]{2,3})\/(en|ar)(?=\/|$)/i)?.[1]?.toLowerCase() || '';
+}
+
+export function jurisdictionFromPath(pathname = window.location.pathname) {
+    return jurisdictionFromMarket(marketFromPath(pathname)) || preferredJurisdictionSlug();
+}
+
+export function marketFromJurisdiction(slug) {
+    return JURISDICTION_TO_MARKET[slug] || 'ksa';
+}
+
+export function syncRegionOnDocument(pathname = window.location.pathname) {
+    const region = jurisdictionFromPath(pathname);
+    const market = marketFromJurisdiction(region);
+    const html = document.documentElement;
+    html.setAttribute('data-region', region);
+    html.setAttribute('data-market', market);
+    return { region, market };
+}
+
 export function preferredSiteLocale() {
     try {
         const saved = localStorage.getItem('app-language');
@@ -56,7 +85,7 @@ export function preferredSiteLocale() {
 }
 
 export function siteHomePath(locale = preferredSiteLocale()) {
-    return `/${locale}/jurisdictions/${preferredJurisdictionSlug()}`;
+    return `/${locale}`;
 }
 
 export function goToSite(path = siteHomePath()) {
