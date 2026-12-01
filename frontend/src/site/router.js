@@ -1,14 +1,32 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { setLocale } from './i18n';
 import { loadLazyContent } from './lazyContent';
-import { preferredSiteLocale } from './siteUrl';
+import { jurisdictionFromMarket, preferredSiteLocale, siteHomePath } from './siteUrl';
 import { SAUDI_ELIGIBILITY_SLUG } from './slugs';
 
 const L = ':lang(en|ar)';
+const M = ':market(ksa|sa|uk|gb|us|pk|bvi|vg)';
 
 const routes = [
-    { path: '/', redirect: () => `/${preferredSiteLocale()}` },
-    { path: '/landing/:rest(.*)*', redirect: () => `/${preferredSiteLocale()}` },
+    { path: '/', redirect: () => siteHomePath(preferredSiteLocale()) },
+    { path: '/landing/:rest(.*)*', redirect: () => siteHomePath(preferredSiteLocale()) },
+    {
+        // Legacy/market-prefixed entry points (e.g. /us/en, /sa/ar) canonicalize to /en or /ar paths.
+        path: `/${M}/${L}`,
+        redirect: (to) => ({
+            path: `/${to.params.lang}/jurisdictions/${jurisdictionFromMarket(to.params.market) || 'saudi-arabia'}`,
+            query: to.query,
+            hash: to.hash
+        })
+    },
+    {
+        path: `/${M}/${L}/:rest(.*)*`,
+        redirect: (to) => ({
+            path: `/${to.params.lang}/${to.params.rest || ''}`.replace(/\/+$/, ''),
+            query: to.query,
+            hash: to.hash
+        })
+    },
     { path: `/${L}`, name: 'home', component: () => import('./views/HomeView.vue') },
     { path: `/${L}/services`, name: 'services', component: () => import('./views/ServicesView.vue') },
     { path: `/${L}/services/:slug`, name: 'service', component: () => import('./views/ServiceDetailView.vue') },

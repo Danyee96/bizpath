@@ -37,7 +37,7 @@
             var tokenKey = '%VITE_AUTH_TOKEN_KEY%', userKey = '%VITE_USER_DATA_KEY%';
             if (tokenKey.charAt(0) === '%') tokenKey = 'auth_token';
             if (userKey.charAt(0) === '%') userKey = 'user_data';
-            var m = p.match(/^\/(en|ar)(?=\/|$)/);
+            var m = p.match(/^\/(?:[a-z]{2,3}\/)?(en|ar)(?=\/|$)/i);
             var signedIn = !!(get(tokenKey) && get(userKey));
             var site = !!m || /^\/landing(\/|$)/.test(p) || (p === '/' && !signedIn);
             h.setAttribute('data-surface', site ? 'site' : 'app');
@@ -61,7 +61,7 @@
                 } else {
                     preload('/fonts/instrument-serif-latin-italic-400.woff2', 'font');
                 }
-                if (!m || /^\/(en|ar)\/?$/.test(p)) {
+                if (!m || /^\/(?:[a-z]{2,3}\/)?(en|ar)\/?$/i.test(p)) {
                     if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
                         h.setAttribute('data-home-opening', '');
                     }
