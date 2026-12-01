@@ -1,0 +1,58 @@
+name: Deploy BizPath
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bizpath-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@accd6127cb78bee3e8082180cb391013d204ef9f # 2.37.0
+        with:
+          php-version: '8.5'
+          extensions: mbstring, pdo_sqlite
+          coverage: none
+
+      - name: Test Laravel
+        working-directory: backend
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          cp .env.example .env
+          php artisan key:generate --no-interaction
+          php artisan test
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        if: ${{ hashFiles('frontend/package.json') != '' }}
+        with:
+          node-version: '22'
+
+      - name: Prepare release
+        run: bash deploy/package.sh "$RUNNER_TEMP/bizpath.tar.gz"
+
+      - name: Deploy to Hostinger
+        env:
+          HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+        run: |
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$HOSTINGER_SSH_KEY" > "$key"
+          test -s "$key"
+          ssh -i "$key" -p 65002 -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile=deploy/known_hosts \
+            -o ConnectTimeout=15 -o ServerAliveInterval=15 \
+            u729645683@92.112.196.2 "$GITHUB_SHA-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            < "$RUNNER_TEMP/bizpath.tar.gz"

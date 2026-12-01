@@ -1,80 +1,17 @@
-# Deployment Guide
+# BizPath production deployment
 
-CI/CD pipeline that builds Docker images for the Laravel backend and Vue
-frontend, pushes them to the DigitalOcean Container Registry (`saip-registry`),
-and deploys them to the droplet at `146.190.153.45` via SSH + Docker Compose.
+Every push to `main` runs the **Deploy BizPath** GitHub Actions workflow. It also supports manual runs from the Actions tab. Production is hosted on Hostinger at `https://bizpath.org`, and the frontend uses the same origin for `/api`.
 
-## What was added
+The workflow installs Laravel's locked dependencies under PHP 8.5 and runs the test suite. It packages the tracked `frontend/dist` bundle for the current checkout. When the frontend source and npm lockfile are restored, it runs `npm ci` and `npm run build` instead. Commit an updated bundle for frontend changes while the repository only contains the built site.
 
-- `backend/Dockerfile` — PHP 8.2-FPM + Nginx + Supervisor image for Laravel.
-- `backend/docker/*` — nginx config, supervisord config, entrypoint script
-  (runs `migrate --force`, caches config/routes/views on boot).
-- `frontend/Dockerfile` — multi-stage Node build → static Nginx image for the
-  Vite/Vue SPA.
-- `deploy/docker-compose.yml` — compose file that runs both images on the
-  droplet.
-- `.github/workflows/deploy.yml` — GitHub Actions pipeline:
-  1. Detects whether `backend/` and/or `frontend/` changed.
-  2. Builds & pushes the changed image(s) to
-     `registry.digitalocean.com/saip-registry`.
-  3. SSHes into the droplet, pulls the new image(s), and runs
-     `docker compose up -d`.
+## Production data and migrations
 
-## One-time setup
+The deployment stages the new release over SSH, installs its production dependencies, backs up the live SQLite database, and runs `php artisan migrate --force`. Add schema changes as Laravel migrations under `backend/database/migrations`. Keep migrations compatible with the preceding release because it continues serving requests while migrations run. Deploy destructive schema changes separately after the application no longer uses the old schema.
 
-### 1. GitHub repository secrets
+The server keeps the production environment, SQLite database, and storage under `~/domains/bizpath.org/.codex-bizpath-production/app`. Releases share those paths. The pipeline does not run seeders. SQLite snapshots are under `backups/` in the same production directory.
 
-Add these under **Settings → Secrets and variables → Actions**:
+If the post-deployment checks fail, the workflow restores the previous web root and reports the failed deployment. Applied migrations remain in place. Review the workflow log and database snapshot before manual database recovery. Restoring a snapshot can lose writes made after that backup.
 
-| Secret                      | Value                                                              |
-| --------------------------- | ------------------------------------------------------------------ |
-| `DIGITALOCEAN_ACCESS_TOKEN` | Your DO API token (rotate the one pasted in chat — see note below) |
-| `DEPLOY_HOST`               | `146.190.153.45`                                                   |
-| `DEPLOY_USER`               | SSH user on the droplet (e.g. `root` or a deploy user)             |
-| `DEPLOY_SSH_KEY`            | Private key that can SSH into the droplet                          |
+## SSH setup
 
-> ⚠️ **Rotate the DigitalOcean API token you pasted in chat.** It was exposed
-> in plaintext, so revoke it in the DO control panel and generate a new one
-> before using this pipeline, then store only the new one as a secret.
-
-### 2. Droplet prerequisites (run once via SSH)
-
-```bash
-# Install Docker + Compose plugin
-curl -fsSL https://get.docker.com | sh
-
-# Install doctl (DigitalOcean CLI, used for registry auth)
-curl -sL https://github.com/digitalocean/doctl/releases/download/v1.104.0/doctl-1.104.0-linux-amd64.tar.gz \
-  | tar -xzv && sudo mv doctl /usr/local/bin
-
-mkdir -p /opt/bizpath
-cd /opt/bizpath
-```
-
-Create `/opt/bizpath/.env.backend` on the droplet with your production Laravel
-env values (DB credentials, `APP_KEY`, etc.) — this file is referenced by
-`deploy/docker-compose.yml` via `env_file` and is **not** committed to git.
-
-### 3. Point your domains at the droplet
-
-Create A records for `bizpath.org` and `api.bizpath.org` pointing to
-`146.190.153.45`. Put a reverse proxy (Nginx or Caddy) or a DO Load Balancer in
-front of the two containers to handle TLS and route:
-
-- `bizpath.org` → `127.0.0.1:8081` (frontend container)
-- `api.bizpath.org` → `127.0.0.1:8080` (backend container)
-
-### 4. First deploy
-
-Push to `main`, or trigger manually via **Actions → Deploy BizPath → Run
-workflow**.
-
-## Notes
-
-- The backend `.env` `DB_HOST` you configured
-  (`matarat-db-do-user-21286479-0.d.db.ondigitalocean.com`) currently fails to
-  resolve via DNS. Double-check the exact hostname in the DO dashboard under
-  **Databases → matarat-db → Connection Details** before deploying, and update
-  `/opt/bizpath/.env.backend` on the droplet accordingly.
-- The pipeline only rebuilds an image when files under that app's folder
-  change (or when run manually), to keep deploys fast.
+The GitHub repository secret `HOSTINGER_SSH_KEY` contains a dedicated deploy key. The matching public key on Hostinger is restricted to `receive.sh`, installed at `~/domains/bizpath.org/.codex-bizpath-production/receive.sh`. This entry point serializes releases and receives the deployment package. If that script changes, update its installed copy over the administrative SSH connection. The workflow uses the host key pinned in `deploy/known_hosts`.
