@@ -1,0 +1,1 @@
+import{h as e,i as t,j as r}from"./bscStore-BH24fbUg.js";import{b as a}from"./BscService-Cepxs3v8.js";const K={createKpi:i=>r(i),updateKpi:(i,p)=>t(i,p),getKpi:i=>a.getById(i),submitForApproval:i=>e(i)};export{K as S};

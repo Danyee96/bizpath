@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>BizPath — International company formation &amp; corporate services</title>
+    <meta name="description" content="BizPath sets up, licenses, banks and structures companies in Saudi Arabia, the United States, the United Kingdom, Pakistan and the British Virgin Islands — with one dedicated team from first idea to fully operational." />
+    <meta name="theme-color" content="#021A14" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/brand/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+        /*
+         * One index.html serves two surfaces: the public BizPath website (/en, /ar) and the
+         * client portal (everything else). Decide which one this URL is before anything renders,
+         * so each surface only loads its own fonts, styles and code (src/main.js reads data-surface).
+         */
+        (function () {
+            var d = document, h = d.documentElement, p = location.pathname;
+            function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+            var tokenKey = '%VITE_AUTH_TOKEN_KEY%', userKey = '%VITE_USER_DATA_KEY%';
+            if (tokenKey.charAt(0) === '%') tokenKey = 'auth_token';
+            if (userKey.charAt(0) === '%') userKey = 'user_data';
+            var m = p.match(/^\/(en|ar)(?=\/|$)/);
+            var signedIn = !!(get(tokenKey) && get(userKey));
+            var site = !!m || /^\/landing(\/|$)/.test(p) || (p === '/' && !signedIn);
+            h.setAttribute('data-surface', site ? 'site' : 'app');
+
+            if (site) {
+                var saved = get('app-language');
+                var lang = m ? m[1] : (saved === 'ar' || saved === 'en') ? saved : (/^ar\b/i.test(navigator.language || '') ? 'ar' : 'en');
+                h.lang = lang;
+                h.dir = lang === 'ar' ? 'rtl' : 'ltr';
+                var preload = function (href, as, attrs) {
+                    var l = d.createElement('link');
+                    l.rel = 'preload'; l.href = href; l.as = as;
+                    if (as === 'font') { l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; }
+                    for (var k in attrs || {}) l.setAttribute(k, attrs[k]);
+                    d.head.appendChild(l);
+                };
+                preload('/fonts/inter-latin-normal-300-700.woff2', 'font');
+                if (lang === 'ar') {
+                    preload('/fonts/plex-arabic-arabic-normal-400.woff2', 'font');
+                    preload('/fonts/plex-arabic-arabic-normal-700.woff2', 'font');
+                } else {
+                    preload('/fonts/instrument-serif-latin-italic-400.woff2', 'font');
+                }
+                if (!m || /^\/(en|ar)\/?$/.test(p)) {
+                    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+                        h.setAttribute('data-home-opening', '');
+                    }
+                    // Keep in step with HERO_SCENES['saudi-arabia'] in src/site/config.js (wide crop / portrait crop).
+                    preload('/media/hero-kingdom-2560.webp', 'image', {
+                        imagesrcset: '/media/hero-kingdom-1280.webp 1280w, /media/hero-kingdom-1920.webp 1920w, /media/hero-kingdom-2560.webp 2560w, /media/hero-kingdom-3600.webp 3600w, /media/hero-kingdom-4800.webp 4800w',
+                        imagesizes: 'max(100vw, 255svh)',
+                        media: '(min-aspect-ratio: 1/1)',
+                        fetchpriority: 'high'
+                    });
+                    preload('/media/hero-kingdom-portrait-1280.webp', 'image', {
+                        imagesrcset: '/media/hero-kingdom-portrait-640.webp 640w, /media/hero-kingdom-portrait-960.webp 960w, /media/hero-kingdom-portrait-1280.webp 1280w, /media/hero-kingdom-portrait-1800.webp 1800w',
+                        imagesizes: 'max(100vw, 60svh)',
+                        media: '(max-aspect-ratio: 1/1)',
+                        fetchpriority: 'high'
+                    });
+                }
+            } else {
+                // Client portal: apply dark mode before mount to prevent a flash of light mode.
+                var dark = get('bizpath-dark-theme');
+                if (dark === null || dark === 'true') h.classList.add('app-dark');
+                d.write('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
+                d.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap">');
+                d.write('<link rel="stylesheet" href="/layout/styles/preloading/preloading.css">');
+            }
+        })();
+    </script>
+    <style>
+        html[data-surface='site'],
+        html[data-surface='site'] body { margin: 0; background: #021A14; }
+        html[data-surface='site'] .loader-container { display: none; }
+        #bp-home-opening { display: none; }
+        @media (prefers-reduced-motion: no-preference) {
+            html[data-home-opening] #bp-home-opening {
+                position: fixed;
+                inset: 0;
+                z-index: 100;
+                display: grid;
+                place-items: center;
+                pointer-events: none;
+                background: radial-gradient(ellipse at center, #0B352B 0%, #021A14 65%);
+                animation: bp-opening-fallback 5s step-end forwards;
+            }
+            @keyframes bp-opening-fallback {
+                to { visibility: hidden; }
+            }
+        }
+
+        /*
+         * BizPath loader, shared by the home opening cover and the client-portal preloader.
+         * A looping vector animation (crisp at any size, no image request) of the mark charting
+         * its own path; one 3.2s cycle:
+         *   2–40%   the emerald blade grows from its base to its tip behind a point of light
+         *   9–48%   the gold blade follows
+         *   50–70%  a glint travels up the finished mark
+         *   70–97%  both blades leave through their tips, and the cycle starts again
+         * Reduced motion shows the finished mark, still. Each copy of the SVG has its own id suffix
+         * (-c cover, -p portal); the site's page-transition curtain draws a third copy from
+         * src/site/components/BpLoader.vue, which keeps the same markup and relies on these styles.
+         */
+        .bp-loader {
+            --bpl-loop: 3.2s;
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            justify-items: center;
+        }
+        .bp-loader::before {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            left: 50%;
+            top: 40%;
+            width: clamp(220px, 26vw, 380px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: radial-gradient(closest-side, rgba(200, 155, 72, 0.16), rgba(0, 107, 79, 0.1) 55%, transparent);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        .bp-loader__mark {
+            display: block;
+            width: clamp(84px, 10vw, 148px);
+            height: auto;
+            aspect-ratio: 980 / 660;
+            overflow: visible;
+        }
+        .bpl-reveal { fill: none; stroke: #fff; stroke-width: 300; stroke-dasharray: 1 1; }
+        .bpl-comet { fill: none; stroke-linecap: round; stroke-dasharray: 0.002 2; opacity: 0; }
+        .bpl-comet.is-em { stroke: var(--bpl-comet-em, #D4F7EA); }
+        .bpl-comet.is-gold { stroke: var(--bpl-comet-gold, #FFF0CF); }
+        .bpl-comet path { stroke-width: 20; }
+        .bpl-comet .bpl-halo { stroke-width: 64; stroke-opacity: 0.65; }
+        .bpl-glint { opacity: 0; }
+        @media (prefers-reduced-motion: no-preference) {
+            .bp-loader { animation: bpl-enter 0.5s ease-out both; }
+            .bp-loader::before { animation: bpl-halo var(--bpl-loop) ease-in-out infinite; }
+            .bpl-reveal.is-em { animation: bpl-draw-em var(--bpl-loop) infinite both; }
+            .bpl-reveal.is-gold { animation: bpl-draw-gold var(--bpl-loop) infinite both; }
+            .bpl-comet.is-em { animation: bpl-fade-em var(--bpl-loop) infinite both; }
+            .bpl-comet.is-em path { animation: bpl-run-em var(--bpl-loop) infinite both; }
+            .bpl-comet.is-gold { animation: bpl-fade-gold var(--bpl-loop) infinite both; }
+            .bpl-comet.is-gold path { animation: bpl-run-gold var(--bpl-loop) infinite both; }
+            .bpl-glint { animation: bpl-glint var(--bpl-loop) infinite both; }
+        }
+        /* Each blade's reveal and its point of light share percentages and easing, so the light
+           stays on the growing edge. Offsets run on pathLength="1": 1 hidden, 0 drawn, -1 gone. */
+        @keyframes bpl-draw-em {
+            0%, 2% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+            40%, 70% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+            92%, 100% { stroke-dashoffset: -1; }
+        }
+        @keyframes bpl-run-em {
+            0%, 2% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+            40%, 100% { stroke-dashoffset: -0.985; }
+        }
+        @keyframes bpl-fade-em {
+            0%, 2% { opacity: 0; }
+            7%, 36% { opacity: 1; }
+            46%, 100% { opacity: 0; }
+        }
+        @keyframes bpl-draw-gold {
+            0%, 9% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+            48%, 76% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+            97%, 100% { stroke-dashoffset: -1; }
+        }
+        @keyframes bpl-run-gold {
+            0%, 9% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+            48%, 100% { stroke-dashoffset: -0.985; }
+        }
+        @keyframes bpl-fade-gold {
+            0%, 9% { opacity: 0; }
+            14%, 44% { opacity: 1; }
+            54%, 100% { opacity: 0; }
+        }
+        @keyframes bpl-glint {
+            0%, 50% { opacity: 0; transform: translateX(-640px); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+            54%, 64% { opacity: 1; }
+            70%, 100% { opacity: 0; transform: translateX(640px); }
+        }
+        @keyframes bpl-halo {
+            0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.88); }
+            56% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        @keyframes bpl-enter {
+            from { opacity: 0; transform: translateY(8px) scale(0.96); }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="bp-home-opening" aria-hidden="true">
+        <div class="bp-loader">
+            <svg class="bp-loader__mark" viewBox="150 290 980 660" aria-hidden="true" focusable="false">
+                <defs>
+                    <linearGradient id="bpl-em-c" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#006B4F"/><stop offset="1" stop-color="#13936F"/></linearGradient>
+                    <linearGradient id="bpl-gold-c" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C89B48"/><stop offset="1" stop-color="#E4C78C"/></linearGradient>
+                    <linearGradient id="bpl-shine-c"><stop offset="0" stop-color="#FFF7E6" stop-opacity="0"/><stop offset=".5" stop-color="#FFF7E6" stop-opacity=".55"/><stop offset="1" stop-color="#FFF7E6" stop-opacity="0"/></linearGradient>
+                    <filter id="bpl-soft-c" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="13"/></filter>
+                    <mask id="bpl-mask-em-c"><path class="bpl-reveal is-em" pathLength="1" d="M308 948L326 902C435 620 700 400 1003 346L1023 342"/></mask>
+                    <mask id="bpl-mask-gold-c"><path class="bpl-reveal is-gold" pathLength="1" d="M629 931L635 902C681 665 850 460 1071 348L1089 339"/></mask>
+                    <clipPath id="bpl-clip-c"><path d="M197 902C330 640 640 380 1003 346C760 420 540 600 455 902Z"/><path d="M524 902C610 650 820 450 1071 348C880 470 752 680 746 902Z"/></clipPath>
+                </defs>
+                <path fill="url(#bpl-em-c)" mask="url(#bpl-mask-em-c)" d="M197 902C330 640 640 380 1003 346C760 420 540 600 455 902Z"/>
+                <path fill="url(#bpl-gold-c)" mask="url(#bpl-mask-gold-c)" d="M524 902C610 650 820 450 1071 348C880 470 752 680 746 902Z"/>
+                <g clip-path="url(#bpl-clip-c)"><g transform="translate(634 624) rotate(-30)"><rect class="bpl-glint" x="-90" y="-700" width="180" height="1400" fill="url(#bpl-shine-c)"/></g></g>
+                <g class="bpl-comet is-em"><path class="bpl-halo" filter="url(#bpl-soft-c)" pathLength="1" d="M308 948L326 902C435 620 700 400 1003 346L1023 342"/><path pathLength="1" d="M308 948L326 902C435 620 700 400 1003 346L1023 342"/></g>
+                <g class="bpl-comet is-gold"><path class="bpl-halo" filter="url(#bpl-soft-c)" pathLength="1" d="M629 931L635 902C681 665 850 460 1071 348L1089 339"/><path pathLength="1" d="M629 931L635 902C681 665 850 460 1071 348L1089 339"/></g>
+            </svg>
+        </div>
+    </div>
+    <div id="app">
+        <div class="loader-container" role="status" aria-label="Loading BizPath">
+            <div class="bp-loader">
+                <svg class="bp-loader__mark" viewBox="150 290 980 660" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="bpl-em-p" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#006B4F"/><stop offset="1" stop-color="#13936F"/></linearGradient>
+                        <linearGradient id="bpl-gold-p" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C89B48"/><stop offset="1" stop-color="#E4C78C"/></linearGradient>
+                        <linearGradient id="bpl-shine-p"><stop offset="0" stop-color="#FFF7E6" stop-opacity="0"/><stop offset=".5" stop-color="#FFF7E6" stop-opacity=".55"/><stop offset="1" stop-color="#FFF7E6" stop-opacity="0"/></linearGradient>
+                        <filter id="bpl-soft-p" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="13"/></filter>
+                        <mask id="bpl-mask-em-p"><path class="bpl-reveal is-em" pathLength="1" d="M308 948L326 902C435 620 700 400 1003 346L1023 342"/></mask>
+                        <mask id="bpl-mask-gold-p"><path class="bpl-reveal is-gold" pathLength="1" d="M629 931L635 902C681 665 850 460 1071 348L1089 339"/></mask>
+                        <clipPath id="bpl-clip-p"><path d="M197 902C330 640 640 380 1003 346C760 420 540 600 455 902Z"/><path d="M524 902C610 650 820 450 1071 348C880 470 752 680 746 902Z"/></clipPath>
+                    </defs>
+                    <path fill="url(#bpl-em-p)" mask="url(#bpl-mask-em-p)" d="M197 902C330 640 640 380 1003 346C760 420 540 600 455 902Z"/>
+                    <path fill="url(#bpl-gold-p)" mask="url(#bpl-mask-gold-p)" d="M524 902C610 650 820 450 1071 348C880 470 752 680 746 902Z"/>
+                    <g clip-path="url(#bpl-clip-p)"><g transform="translate(634 624) rotate(-30)"><rect class="bpl-glint" x="-90" y="-700" width="180" height="1400" fill="url(#bpl-shine-p)"/></g></g>
+                    <g class="bpl-comet is-em"><path class="bpl-halo" filter="url(#bpl-soft-p)" pathLength="1" d="M308 948L326 902C435 620 700 400 1003 346L1023 342"/><path pathLength="1" d="M308 948L326 902C435 620 700 400 1003 346L1023 342"/></g>
+                    <g class="bpl-comet is-gold"><path class="bpl-halo" filter="url(#bpl-soft-p)" pathLength="1" d="M629 931L635 902C681 665 850 460 1071 348L1089 339"/><path pathLength="1" d="M629 931L635 902C681 665 850 460 1071 348L1089 339"/></g>
+                </svg>
+            </div>
+        </div>
+    </div>
+    <noscript>
+        <p style="font-family: system-ui, sans-serif; color: #FAF8F3; padding: 2rem; max-width: 40rem;">
+            BizPath — international company formation, licensing, banking and corporate structuring in Saudi Arabia,
+            the United States, the United Kingdom, Pakistan and the British Virgin Islands.
+            Call or WhatsApp <a style="color: #C89B48;" href="https://wa.me/12295360928">+1 (229) 536-0928</a>.
+            Please enable JavaScript to view this website.
+        </p>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

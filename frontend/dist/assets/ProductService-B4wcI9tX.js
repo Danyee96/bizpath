@@ -1,0 +1,1 @@
+const e={getProducts(){return Promise.resolve([])},getProductsSmall(){return Promise.resolve([])},getProductsMedium(){return Promise.resolve([])},getProductsLarge(){return Promise.resolve([])},getProductsWithOrdersSmall(){return Promise.resolve([])}};export{e as P};
