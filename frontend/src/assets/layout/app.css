@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --shadow-stroke: 0px 1px 2px 0px rgba(164, 172, 185, 0.24), 0px 0px 0px 1px rgba(18, 55, 105, 0.08);
+        --border: var(--p-surface-200);
+        --background: var(--p-surface-0);
+        --foreground: var(--p-surface-950);
+        --p-primary-active: var(--p-primary-600);
+        --p-primary-active-contrast: #ffffff;
+
+        --primary-color: var(--p-primary-color);
+        --primary-contrast-color: var(--p-primary-contrast-color);
+        --text-color: var(--p-text-color);
+        --text-muted-color: var(--p-text-muted-color);
+        --surface-ground: #ffffff;
+        --surface-border: var(--p-content-border-color);
+        --surface-card: var(--p-surface-50);
+        --surface-hover: var(--p-content-hover-background);
+        --surface-overlay: var(--p-overlay-popover-background);
+        --transition-duration: var(--p-transition-duration);
+        --focus-ring-shadow: var(--p-focus-ring-shadow);
+
+        --border-radius: var(--p-content-border-radius);
+
+        /* ── Design system tokens (Apple-HIG-inspired: soft, restrained, one source of truth) ── */
+        --font-primary: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Tajawal', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+        --radius-sm: 0.5rem;   /* 8px  — chips, small controls */
+        --radius-md: 0.625rem; /* 10px — inputs, buttons */
+        --radius-lg: 0.875rem; /* 14px — cards, menus, popovers */
+        --radius-xl: 1.25rem;  /* 20px — sheets, modals, hero surfaces */
+
+        --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+        --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+        --shadow-md: 0 4px 12px -2px rgba(16, 24, 40, 0.08), 0 2px 6px -2px rgba(16, 24, 40, 0.05);
+        --shadow-lg: 0 12px 28px -6px rgba(16, 24, 40, 0.12), 0 4px 12px -4px rgba(16, 24, 40, 0.06);
+
+        --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+        --duration-fast: 150ms;
+        --duration-base: 250ms;
+        --duration-slow: 400ms;
+    }
+
+    .app-dark {
+        --shadow-stroke: 0px 1px 2px 0px rgba(0, 0, 0, 0.4), 0px 0px 0px 1px rgba(111, 206, 116, 0.15);
+        --border: rgba(111, 206, 116, 0.2);
+        --background: #08201f;
+        --foreground: #eefbea;
+        --p-primary-active: #6FCE74;
+        --p-primary-active-contrast: #ffffff;
+
+        --surface-ground: #08201f;
+        --surface-card: #163f3f;
+
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 1px 3px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 8px 20px -6px rgba(0, 0, 0, 0.5), 0 2px 8px -2px rgba(0, 0, 0, 0.3);
+        --shadow-lg: 0 16px 36px -8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(111, 206, 116, 0.1);
+    }
+
+    /** Users with Subsidiary role — slate chrome & softer strokes */
+    html.subsidiary-role-theme {
+        --shadow-stroke: 0px 1px 2px 0px rgba(100, 116, 139, 0.14), 0px 0px 0px 1px rgba(71, 85, 105, 0.1);
+        --p-primary-active: #64748b;
+        --p-primary-active-contrast: #ffffff;
+    }
+
+    html.app-dark.subsidiary-role-theme {
+        --shadow-stroke: 0px 1px 2px 0px rgba(0, 0, 0, 0.42), 0px 0px 0px 1px rgba(148, 163, 184, 0.22);
+        --border: rgba(148, 163, 184, 0.22);
+        --p-primary-active: #94a3b8;
+        --p-primary-active-contrast: #0f172a;
+    }
+
+    .p-noir {
+        --p-primary-active: var(--p-surface-950);
+        --p-primary-active-contrast: #ffffff;
+    }
+
+    .p-noir.app-dark {
+        --p-primary-active: #ffffff;
+        --p-primary-active-contrast: var(--p-surface-950);
+    }
+
+    html {
+        height: 100%;
+        line-height: 1.2;
+    }
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground overflow-x-clip p-0 m-0 min-h-full;
+        font-family: var(--font-primary);
+        font-weight: 400;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+@layer utilities {
+    .landing-container {
+        @apply max-w-[1184px] mx-auto px-4;
+    }
+}
+
+@layer components {
+    .card {
+        @apply p-4 rounded-2xl bg-transparent dark:bg-transparent shadow-stroke;
+    }
+}

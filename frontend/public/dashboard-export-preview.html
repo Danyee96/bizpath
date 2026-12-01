@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Balanced Scorecard Platform — PDF Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --pdf-bg: #f5f6fb;
+      --pdf-surface: #ffffff;
+      --pdf-border: #d6d9ec;
+      --pdf-border-soft: #e6e8f3;
+      --pdf-muted: #64748b;
+      --pdf-text: #0d0e2e;
+      --pdf-text-secondary: #2d2e80;
+      --pdf-accent: #3839b3;
+      --pdf-accent-deep: #2d2e80;
+      --pdf-accent-light: #5a5cff;
+      --pdf-accent-soft: #e8e9f5;
+      --pdf-accent-soft-2: #c5c7e8;
+      --pdf-strip-from: #2d2e80;
+      --pdf-strip-mid: #3839b3;
+      --pdf-strip-to: #5a5cff;
+      --pdf-row-alt: #fafbff;
+      --pdf-row-zebra: #f3f4fb;
+      --pdf-shadow: 0 1px 3px rgba(13, 14, 46, 0.08), 0 8px 28px rgba(45, 46, 128, 0.08);
+      --pdf-radius-lg: 16px;
+      --pdf-radius-md: 10px;
+      --pdf-radius-sm: 6px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 0;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--pdf-text);
+      background-color: var(--pdf-bg);
+      background-image:
+        radial-gradient(ellipse 110% 70% at 50% -10%, rgba(90, 92, 255, 0.12) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(90, 92, 255, 0.045) 0%, var(--pdf-bg) 26%, var(--pdf-bg) 100%);
+    }
+    .preview-banner {
+      max-width: 900px;
+      margin: 0 auto 18px;
+      padding: 10px 16px;
+      background: var(--pdf-accent-deep);
+      color: #fff;
+      border-radius: var(--pdf-radius-md);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .preview-banner small { font-weight: 500; opacity: 0.85; letter-spacing: 0.06em; }
+    .pdf-wrap {
+      counter-reset: pdf-section;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 12px 32px;
+    }
+    .pdf-header-card {
+      background: var(--pdf-surface);
+      border: 1px solid var(--pdf-border);
+      border-radius: var(--pdf-radius-lg);
+      box-shadow: var(--pdf-shadow);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .pdf-header-strip {
+      display: flex; align-items: center; gap: 18px;
+      padding: 22px 24px;
+      background: linear-gradient(135deg, #06071a 0%, var(--pdf-strip-from) 38%, var(--pdf-strip-mid) 78%, var(--pdf-strip-to) 100%);
+      color: #fff; position: relative;
+    }
+    .pdf-header-strip::after {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 92% 18%, rgba(255, 255, 255, 0.18) 0%, transparent 38%),
+        radial-gradient(circle at 0% 110%, rgba(90, 92, 255, 0.35) 0%, transparent 48%);
+      pointer-events: none;
+    }
+    .pdf-header-icon {
+      flex-shrink: 0; width: 52px; height: 52px;
+      border-radius: var(--pdf-radius-md);
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 14px rgba(6, 7, 26, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      color: #fff; position: relative; z-index: 1;
+    }
+    .pdf-header-text { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; }
+    .pdf-wordmark { margin: 0 0 8px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.46em; text-transform: uppercase; color: rgba(255, 255, 255, 0.82); }
+    .pdf-header-text h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; text-shadow: 0 1px 24px rgba(6, 7, 26, 0.25); }
+    .pdf-brandline { margin: 0; font-size: 11px; font-weight: 500; opacity: 0.92; color: rgba(255, 255, 255, 0.92); }
+    .pdf-report-sub { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.22); font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.88); }
+    .pdf-meta-surface {
+      padding: 16px 18px;
+      background-color: #fbfbfe;
+      background-image: radial-gradient(circle at 1px 1px, rgba(45, 46, 128, 0.1) 1px, transparent 0);
+      background-size: 22px 22px;
+      border-top: 1px solid var(--pdf-border-soft);
+    }
+    .pdf-meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .pdf-meta-cell {
+      display: flex; flex-direction: column; justify-content: center; gap: 4px;
+      padding: 10px 14px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--pdf-row-alt) 100%);
+      border: 1px solid var(--pdf-border-soft);
+      border-left: 3px solid var(--pdf-accent);
+      border-radius: var(--pdf-radius-sm);
+      min-height: 48px;
+    }
+    .pdf-meta-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--pdf-muted); line-height: 1.3; }
+    .pdf-meta-value { font-size: 12px; font-weight: 700; color: var(--pdf-text-secondary); word-break: break-word; line-height: 1.35; }
+
+    .pdf-panel {
+      background: var(--pdf-surface);
+      border: 1px solid var(--pdf-border);
+      border-radius: var(--pdf-radius-lg);
+      padding: 0 20px 20px;
+      box-shadow: 0 2px 8px rgba(13, 14, 46, 0.05);
+      overflow: hidden;
+    }
+    .pdf-panel-accent {
+      height: 4px; margin: 0 -20px 18px -20px;
+      background: linear-gradient(90deg, var(--pdf-strip-from) 0%, var(--pdf-strip-mid) 50%, var(--pdf-strip-to) 100%);
+    }
+    .pdf-panel--chart .pdf-chart-frame {
+      padding: 18px;
+      border: 1px solid var(--pdf-accent-soft-2);
+      border-radius: var(--pdf-radius-md);
+      background: linear-gradient(165deg, #ffffff 0%, #fafbff 45%, var(--pdf-accent-soft) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 8px 24px rgba(45, 46, 128, 0.06);
+      min-height: 220px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pdf-block { margin-bottom: 22px; }
+    h2.pdf-section-title {
+      display: flex; align-items: center; gap: 10px;
+      margin: 0 0 14px; padding: 0; border: none;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--pdf-accent-deep); line-height: 1.3;
+    }
+    h2.pdf-section-title::before {
+      counter-increment: pdf-section;
+      content: counter(pdf-section, decimal-leading-zero);
+      font-weight: 800; font-size: 10.5px;
+      min-width: 28px; height: 22px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--pdf-strip-from), var(--pdf-strip-to));
+      padding: 0 8px; border-radius: var(--pdf-radius-sm);
+      letter-spacing: 0.04em; text-transform: none; flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(45, 46, 128, 0.32);
+    }
+    .pdf-stats-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .pdf-stat-card {
+      padding: 14px 14px 16px;
+      background: linear-gradient(165deg, #ffffff 0%, var(--pdf-accent-soft) 140%);
+      border: 1px solid var(--pdf-border-soft);
+      border-top: 3px solid var(--pdf-accent);
+      border-radius: var(--pdf-radius-md);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(13, 14, 46, 0.06);
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 84px; text-align: left;
+    }
+    .pdf-stat-label { display: block; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--pdf-muted); margin-bottom: 8px; line-height: 1.3; }
+    .pdf-stat-value { display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.025em; color: var(--pdf-accent-deep); font-variant-numeric: tabular-nums; line-height: 1.15; }
+
+    .data-table {
+      border-collapse: separate; border-spacing: 0; width: 100%; margin: 0;
+      background: var(--pdf-surface);
+      border-radius: var(--pdf-radius-md);
+      overflow: hidden;
+      border: 1px solid var(--pdf-border);
+      box-shadow: 0 1px 2px rgba(13, 14, 46, 0.04);
+    }
+    .data-table tbody tr:nth-child(odd) { background: #ffffff; }
+    .data-table tbody tr:nth-child(even) { background: var(--pdf-row-zebra); }
+    .data-table td, .data-table th {
+      border-bottom: 1px solid var(--pdf-border-soft);
+      padding: 10px 12px; text-align: left; vertical-align: middle;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table thead th {
+      border-bottom: 2px solid var(--pdf-accent);
+      background: linear-gradient(180deg, var(--pdf-accent-soft) 0%, #d8dafa 100%);
+      color: var(--pdf-accent-deep);
+      font-weight: 800; font-size: 9.5px;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 9px 12px;
+    }
+    .data-table.data-table--compact td, .data-table.data-table--compact th { padding: 6px 8px; font-size: 9px; line-height: 1.4; }
+    .data-table.data-table--compact thead th { font-size: 8.5px; padding: 7px 8px; }
+    .pdf-table-trend thead th, .pdf-table-trend tbody td {
+      text-align: center; font-weight: 700; font-variant-numeric: tabular-nums;
+      font-size: 11px; color: var(--pdf-accent-deep);
+    }
+    .pdf-cell-primary { font-weight: 700; color: var(--pdf-text); max-width: 280px; }
+    .pdf-cell-kpi { font-size: 9.5px; line-height: 1.4; }
+    .pdf-cell-muted { color: var(--pdf-muted); font-weight: 600; font-size: 9.5px; }
+    .pdf-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--pdf-text-secondary); white-space: nowrap; }
+    .data-table:not(.data-table--compact) thead th:first-child,
+    .data-table:not(.data-table--compact) tbody td:first-child { text-align: left; }
+    .data-table:not(.data-table--compact) thead th:nth-child(n + 2),
+    .data-table:not(.data-table--compact) tbody td:nth-child(n + 2) { text-align: right; }
+    .data-table--compact thead th:nth-child(-n + 2),
+    .data-table--compact tbody td:nth-child(-n + 2) { text-align: left; }
+    .data-table--compact thead th:nth-child(n + 3),
+    .data-table--compact tbody td:nth-child(n + 3) { text-align: right; }
+
+    .pdf-footer {
+      margin-top: 26px; padding: 18px 6px 0;
+      border-top: 3px solid var(--pdf-accent);
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 18px;
+    }
+    .pdf-footer-note { flex: 1; min-width: 220px; font-size: 10px; color: var(--pdf-muted); line-height: 1.55; }
+    .pdf-footer-note strong { display: block; font-size: 11px; font-weight: 800; color: var(--pdf-accent-deep); margin-bottom: 6px; letter-spacing: 0.02em; }
+    .pdf-footer-brand { display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pdf-accent); }
+    .pdf-stamp-block { flex-shrink: 0; text-align: center; }
+    .pdf-stamp-wrap {
+      display: inline-block; padding: 10px 14px 8px; background: #fff;
+      border: 1px solid var(--pdf-border-soft); border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(13, 14, 46, 0.06);
+    }
+    .pdf-stamp-fallback {
+      width: 110px; height: 110px; border-radius: 50%; margin: 0 auto 6px;
+      display: flex; align-items: center; justify-content: center;
+      border: 3px double var(--pdf-accent-deep);
+      color: var(--pdf-accent-deep); font-weight: 800;
+      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      transform: rotate(-8deg);
+      background: radial-gradient(circle, #fff 60%, rgba(45,46,128,0.05) 100%);
+      text-align: center; line-height: 1.2; padding: 8px;
+    }
+    .pdf-stamp-caption { font-size: 9px; font-weight: 800; color: var(--pdf-accent-deep); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* Chart placeholder */
+    .chart-mock {
+      width: 100%; max-width: 560px; height: 220px;
+      display: flex; align-items: flex-end; gap: 14px;
+      padding: 14px 6px 0;
+    }
+    .chart-mock .bar {
+      flex: 1; background: linear-gradient(180deg, var(--pdf-accent-light), var(--pdf-accent-deep));
+      border-radius: 4px 4px 0 0;
+      box-shadow: 0 2px 6px rgba(45, 46, 128, 0.25);
+      position: relative;
+    }
+    .chart-mock .bar::after {
+      content: attr(data-label);
+      position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+      font-size: 9px; font-weight: 700; color: var(--pdf-accent-deep);
+      white-space: nowrap;
+    }
+    .donut-mock {
+      width: 200px; height: 200px; border-radius: 50%;
+      background: conic-gradient(#22c55e 0 62%, #f59e0b 62% 84%, #ef4444 84% 100%);
+      position: relative;
+      box-shadow: 0 4px 18px rgba(45, 46, 128, 0.12);
+    }
+    .donut-mock::after {
+      content: ''; position: absolute; inset: 24%;
+      background: #fff; border-radius: 50%;
+    }
+    .donut-legend { display: flex; flex-direction: column; gap: 8px; margin-left: 24px; font-size: 11px; font-weight: 600; color: var(--pdf-text-secondary); }
+    .donut-legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <div class="preview-banner">
+    <span>📄 Dashboard Report — Generated PDF Preview</span>
+    <small>(open this file in browser; same CSS as live export)</small>
+  </div>
+  <div class="pdf-wrap">
+    <header class="pdf-header-card">
+      <div class="pdf-header-strip">
+        <div class="pdf-header-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" d="M4 19V5m0 14h16M8 17V9m4 8V6m4 11v-5m4 5V7"/>
+          </svg>
+        </div>
+        <div class="pdf-header-text">
+          <div class="pdf-wordmark">BIZPATH</div>
+          <h1>Balanced Scorecard Platform</h1>
+          <p class="pdf-brandline">Executive performance overview</p>
+          <p class="pdf-report-sub">Performance intelligence report · FY 2026 Q1</p>
+        </div>
+      </div>
+      <div class="pdf-meta-surface">
+        <div class="pdf-meta-grid">
+          <div class="pdf-meta-cell"><span class="pdf-meta-label">Generated</span><span class="pdf-meta-value">30 Apr 2026, 11:42 AM</span></div>
+          <div class="pdf-meta-cell"><span class="pdf-meta-label">View</span><span class="pdf-meta-value">Holding overview</span></div>
+          <div class="pdf-meta-cell"><span class="pdf-meta-label">Period scope</span><span class="pdf-meta-value">Quarterly</span></div>
+          <div class="pdf-meta-cell"><span class="pdf-meta-label">Period</span><span class="pdf-meta-value">Q1 2026</span></div>
+          <div class="pdf-meta-cell"><span class="pdf-meta-label">Period key</span><span class="pdf-meta-value">2026-Q1</span></div>
+          <div class="pdf-meta-cell"><span class="pdf-meta-label">Entity scope</span><span class="pdf-meta-value">All subsidiaries</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="pdf-block">
+      <div class="pdf-panel">
+        <div class="pdf-panel-accent"></div>
+        <h2 class="pdf-section-title">Executive summary</h2>
+        <div class="pdf-stats-grid">
+          <div class="pdf-stat-card"><span class="pdf-stat-label">Holding Score</span><span class="pdf-stat-value">87.4%</span></div>
+          <div class="pdf-stat-card"><span class="pdf-stat-label">Subsidiaries</span><span class="pdf-stat-value">12</span></div>
+          <div class="pdf-stat-card"><span class="pdf-stat-label">On track / At risk</span><span class="pdf-stat-value">9 / 3</span></div>
+          <div class="pdf-stat-card"><span class="pdf-stat-label">KPIs Tracked</span><span class="pdf-stat-value">148</span></div>
+          <div class="pdf-stat-card"><span class="pdf-stat-label">Objectives</span><span class="pdf-stat-value">36</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pdf-block">
+      <div class="pdf-panel">
+        <div class="pdf-panel-accent"></div>
+        <h2 class="pdf-section-title">Perspectives</h2>
+        <table class="data-table">
+          <thead><tr><th>Perspective</th><th>Score</th><th>KPIs</th><th>Weight %</th></tr></thead>
+          <tbody>
+            <tr><td class="pdf-cell-primary">Financial</td><td class="pdf-num">91.2</td><td class="pdf-num">38</td><td class="pdf-num">35%</td></tr>
+            <tr><td class="pdf-cell-primary">Customer</td><td class="pdf-num">84.6</td><td class="pdf-num">32</td><td class="pdf-num">25%</td></tr>
+            <tr><td class="pdf-cell-primary">Internal Processes</td><td class="pdf-num">86.1</td><td class="pdf-num">44</td><td class="pdf-num">25%</td></tr>
+            <tr><td class="pdf-cell-primary">Learning &amp; Growth</td><td class="pdf-num">81.9</td><td class="pdf-num">34</td><td class="pdf-num">15%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pdf-block">
+      <div class="pdf-panel pdf-panel--chart">
+        <div class="pdf-panel-accent"></div>
+        <h2 class="pdf-section-title">Subsidiary ranking</h2>
+        <div class="pdf-chart-frame">
+          <div class="chart-mock">
+            <div class="bar" style="height:92%" data-label="Tamkeen"></div>
+            <div class="bar" style="height:86%" data-label="Hadaf"></div>
+            <div class="bar" style="height:82%" data-label="Taqat"></div>
+            <div class="bar" style="height:78%" data-label="Sanad"></div>
+            <div class="bar" style="height:71%" data-label="Maharat"></div>
+            <div class="bar" style="height:64%" data-label="Iktifa"></div>
+            <div class="bar" style="height:58%" data-label="Doroob"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pdf-block">
+      <div class="pdf-panel pdf-panel--chart">
+        <div class="pdf-panel-accent"></div>
+        <h2 class="pdf-section-title">KPI distribution (RAG)</h2>
+        <div class="pdf-chart-frame">
+          <div style="display:flex;align-items:center;">
+            <div class="donut-mock"></div>
+            <div class="donut-legend">
+              <div><span style="background:#22c55e"></span> Green — 62%</div>
+              <div><span style="background:#f59e0b"></span> Amber — 22%</div>
+              <div><span style="background:#ef4444"></span> Red — 16%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pdf-block">
+      <div class="pdf-panel">
+        <div class="pdf-panel-accent"></div>
+        <h2 class="pdf-section-title">Subsidiary ranking</h2>
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Score</th></tr></thead>
+          <tbody>
+            <tr><td class="pdf-cell-primary">Tamkeen Holding</td><td class="pdf-num">92.4</td></tr>
+            <tr><td class="pdf-cell-primary">Hadaf Capital</td><td class="pdf-num">88.1</td></tr>
+            <tr><td class="pdf-cell-primary">Taqat Logistics</td><td class="pdf-num">84.7</td></tr>
+            <tr><td class="pdf-cell-primary">Sanad Industries</td><td class="pdf-num">81.3</td></tr>
+            <tr><td class="pdf-cell-primary">Maharat Tech</td><td class="pdf-num">76.5</td></tr>
+            <tr><td class="pdf-cell-primary">Iktifa Energy</td><td class="pdf-num">68.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pdf-block">
+      <div class="pdf-panel">
+        <div class="pdf-panel-accent"></div>
+        <h2 class="pdf-section-title">RAG distribution</h2>
+        <table class="data-table">
+          <thead><tr><th>Bucket</th><th>%</th></tr></thead>
+          <tbody>
+            <tr><td class="pdf-cell-primary">Green</td><td class="pdf-num">62%</td></tr>
+            <tr><td class="pdf-cell-primary">Amber</td><td class="pdf-num">22%</td></tr>
+            <tr><td class="pdf-cell-primary">Red</td><td class="pdf-num">16%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pdf-block">
+      <div class="pdf-panel">
+        <div class="pdf-panel-accent"></div>
+        <h2 class="pdf-section-title">Score trend</h2>
+        <table class="data-table meta-table pdf-table-trend">
+          <thead><tr><th>Q2 25</th><th>Q3 25</th><th>Q4 25</th><th>Q1 26</th></tr></thead>
+          <tbody><tr><td>78.2</td><td>81.6</td><td>84.9</td><td>87.4</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pdf-block">
+      <div class="pdf-panel">
+        <div class="pdf-panel-accent"></div>
+        <h2 class="pdf-section-title">KPI performance</h2>
+        <table class="data-table data-table--compact">
+          <thead><tr><th>KPI</th><th>Perspective</th><th>Target</th><th>Actual</th><th>R</th><th>Score</th><th>Weight</th><th>Dir</th></tr></thead>
+          <tbody>
+            <tr><td class="pdf-cell-primary pdf-cell-kpi">Revenue growth YoY</td><td class="pdf-cell-muted">Financial</td><td class="pdf-num">12%</td><td class="pdf-num">14.2%</td><td class="pdf-num">1.18</td><td class="pdf-num">95</td><td class="pdf-num">8</td><td class="pdf-num">↑</td></tr>
+            <tr><td class="pdf-cell-primary pdf-cell-kpi">Net profit margin</td><td class="pdf-cell-muted">Financial</td><td class="pdf-num">22%</td><td class="pdf-num">21.4%</td><td class="pdf-num">0.97</td><td class="pdf-num">88</td><td class="pdf-num">7</td><td class="pdf-num">↑</td></tr>
+            <tr><td class="pdf-cell-primary pdf-cell-kpi">Customer NPS</td><td class="pdf-cell-muted">Customer</td><td class="pdf-num">60</td><td class="pdf-num">64</td><td class="pdf-num">1.07</td><td class="pdf-num">92</td><td class="pdf-num">6</td><td class="pdf-num">↑</td></tr>
+            <tr><td class="pdf-cell-primary pdf-cell-kpi">On-time delivery rate</td><td class="pdf-cell-muted">Internal Processes</td><td class="pdf-num">95%</td><td class="pdf-num">93.2%</td><td class="pdf-num">0.98</td><td class="pdf-num">85</td><td class="pdf-num">5</td><td class="pdf-num">↑</td></tr>
+            <tr><td class="pdf-cell-primary pdf-cell-kpi">Employee engagement</td><td class="pdf-cell-muted">Learning &amp; Growth</td><td class="pdf-num">80</td><td class="pdf-num">76</td><td class="pdf-num">0.95</td><td class="pdf-num">79</td><td class="pdf-num">4</td><td class="pdf-num">↑</td></tr>
+            <tr><td class="pdf-cell-primary pdf-cell-kpi">Process automation %</td><td class="pdf-cell-muted">Internal Processes</td><td class="pdf-num">70%</td><td class="pdf-num">66%</td><td class="pdf-num">0.94</td><td class="pdf-num">78</td><td class="pdf-num">5</td><td class="pdf-num">↑</td></tr>
+            <tr><td class="pdf-cell-primary pdf-cell-kpi">Cost per acquisition</td><td class="pdf-cell-muted">Customer</td><td class="pdf-num">SAR 320</td><td class="pdf-num">SAR 298</td><td class="pdf-num">1.07</td><td class="pdf-num">90</td><td class="pdf-num">4</td><td class="pdf-num">↓</td></tr>
+            <tr><td class="pdf-cell-primary pdf-cell-kpi">Training hours / FTE</td><td class="pdf-cell-muted">Learning &amp; Growth</td><td class="pdf-num">40</td><td class="pdf-num">42</td><td class="pdf-num">1.05</td><td class="pdf-num">87</td><td class="pdf-num">3</td><td class="pdf-num">↑</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="pdf-footer">
+      <div class="pdf-footer-note">
+        <strong>Official export · BizPath Performance Management</strong>
+        <span class="pdf-footer-brand">BizPath · Performance Management</span>
+      </div>
+      <div class="pdf-stamp-block">
+        <div class="pdf-stamp-wrap">
+          <div class="pdf-stamp-fallback">OSM<br/>Approved</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,220 @@
+/* You can add global styles to this file, and also import other style files */
+@use 'primeicons/primeicons.css';
+@use '@/assets/layout/app.css';
+@use '@/assets/demo/demo.scss';
+
+/* RTL Support Styles */
+html[dir="rtl"] {
+  direction: rtl;
+  
+  /* Fix PrimeVue component positioning in RTL */
+  .p-dropdown-panel,
+  .p-menu,
+  .p-menu-overlay,
+  .p-tooltip,
+  .p-overlaypanel {
+    left: auto !important;
+    right: 0 !important;
+  }
+  
+  /* Specific fix for menu overlays to position correctly below trigger */
+  .p-menu-overlay {
+    transform-origin: top right !important;
+  }
+  
+  /* Fix for dropdowns that should align to the right in RTL */
+  .p-dropdown .p-dropdown-panel {
+    transform-origin: top right;
+  }
+  
+  /* Fix for sidebar and navigation */
+  .p-sidebar-left {
+    left: auto;
+    right: 0;
+  }
+  
+  .p-sidebar-right {
+    right: auto;
+    left: 0;
+  }
+  
+  /* Icon direction fixes */
+  .pi-chevron-left::before { content: "\e908"; } /* chevron-right */
+  .pi-chevron-right::before { content: "\e907"; } /* chevron-left */
+  .pi-angle-left::before { content: "\e931"; } /* angle-right */
+  .pi-angle-right::before { content: "\e930"; } /* angle-left */
+  .pi-caret-left::before { content: "\e933"; } /* caret-right */
+  .pi-caret-right::before { content: "\e932"; } /* caret-left */
+  
+  /* Additional menu positioning fixes */
+  .p-button + .p-menu-overlay,
+  [aria-haspopup="true"] + .p-menu-overlay {
+    left: auto !important;
+    right: 0 !important;
+    transform-origin: top right !important;
+  }
+  
+  /* Fix menu positioning relative to trigger element */
+  .p-menu-overlay[data-pc-section="root"] {
+    right: 0 !important;
+    left: auto !important;
+  }
+  
+  /* Ensure menu items align correctly in RTL */
+  .p-menu .p-menuitem {
+    text-align: right !important;
+    
+    .p-menuitem-content {
+      justify-content: flex-end !important;
+    }
+    
+    .p-menuitem-link {
+      text-align: right !important;
+      flex-direction: row-reverse !important;
+    }
+  }
+  
+  /* Text alignment fixes */
+  .text-left { text-align: right; }
+  .text-right { text-align: left; }
+  
+  /* Margin and padding utilities for RTL */
+  .ml-auto { margin-left: 0; margin-right: auto; }
+  .mr-auto { margin-right: 0; margin-left: auto; }
+  
+  /* Flex direction adjustments */
+  .flex-row { flex-direction: row-reverse; }
+  .flex-row-reverse { flex-direction: row; }
+  
+  /* Positioning adjustments */
+  .left-0 { left: auto; right: 0; }
+  .right-0 { right: auto; left: 0; }
+}
+
+html[dir="ltr"] {
+  direction: ltr;
+}
+
+/* Smooth transitions for direction changes */
+* {
+  transition: margin 0.3s ease, padding 0.3s ease, transform 0.3s ease;
+}
+
+/* Ensure images and media don't flip unless intended */
+html[dir="rtl"] img,
+html[dir="rtl"] video,
+html[dir="rtl"] .no-flip {
+  transform: scaleX(1) !important;
+}
+
+/* Custom utilities for better RTL support */
+.rtl-flip {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(1);
+}
+
+html[dir="ltr"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Better support for TailwindCSS RTL classes */
+@media (min-width: 768px) {
+  html[dir="rtl"] .md\\:text-left { text-align: right; }
+  html[dir="rtl"] .md\\:text-right { text-align: left; }
+}
+
+@media (min-width: 1024px) {
+  html[dir="rtl"] .lg\\:text-left { text-align: right; }
+  html[dir="rtl"] .lg\\:text-right { text-align: left; }
+}
+
+/* Enhanced PrimeVue RTL positioning fixes */
+html[dir="rtl"] {
+  /* Force correct positioning for all PrimeVue overlays */
+  .p-component-overlay,
+  .p-menu-overlay,
+  .p-dropdown-panel,
+  .p-multiselect-panel,
+  .p-autocomplete-panel,
+  .p-tooltip,
+  .p-overlaypanel {
+    left: auto !important;
+    transform-origin: top right !important;
+  }
+  
+  /* Specific positioning for menu overlays triggered by buttons */
+  .p-button[aria-expanded="true"] + .p-menu-overlay,
+  .p-button[aria-haspopup="true"] + .p-menu-overlay {
+    right: 0 !important;
+    left: auto !important;
+  }
+  
+  /* Fix for dynamic positioning */
+  .p-menu-overlay {
+    direction: rtl !important;
+  }
+}
+
+/* Sidebar RTL fixes */
+html[dir="rtl"] {
+  /* Fix sidebar wrapper positioning in RTL - position on right side */
+  .group\/sidebar-wrapper {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    
+    &[data-variant="static"][data-state="collapsed"] {
+      width: 0 !important;
+      overflow: hidden;
+    }
+    
+    &[data-variant="static"][data-state="expanded"] {
+      width: var(--sidebar-width) !important;
+    }
+  }
+  
+  /* Ensure sidebar is positioned on right in RTL and slides correctly */
+  .sidebar-full-menu[data-variant="static"] {
+    right: 0 !important;
+    left: auto !important;
+    
+    &[data-state="collapsed"] {
+      transform: translateX(100%) !important;
+      pointer-events: none;
+    }
+    
+    &[data-state="expanded"] {
+      transform: translateX(0) !important;
+      pointer-events: auto;
+    }
+  }
+  
+  /* RTL overlay positioning */
+  .sidebar-full-menu[data-variant="overlay"] {
+    right: 0 !important;
+    left: auto !important;
+    
+    &[data-state="collapsed"] {
+      transform: translateX(100%) !important;
+    }
+    
+    &[data-state="expanded"] {
+      transform: translateX(0) !important;
+    }
+  }
+  
+  /* RTL main layout adjustments - sidebar on right side */
+  .h-dvh.bg-primary-50 {
+    flex-direction: row !important;
+    
+    .group\/sidebar-wrapper {
+      order: 2; /* Move sidebar to right side */
+    }
+    
+    main {
+      order: 1; /* Move main content to left side */
+    }
+  }
+}

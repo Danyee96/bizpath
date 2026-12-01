@@ -1,0 +1,1279 @@
+// English copy for the BizPath website. `*word*` renders in the brand accent style.
+// Regulatory references are deliberately general: requirements change, and each case is
+// confirmed with the client before work starts (see the disclaimer page).
+
+import servicesMore from './services-more.en.js';
+
+const services = {
+    'company-formation': {
+        title: 'International company formation',
+        short: 'The right entity, in the right place — set up properly from day one.',
+        meta: {
+            title: 'International company formation',
+            description:
+                'Set up a company in Saudi Arabia, the United States, the United Kingdom, Pakistan or the British Virgin Islands. BizPath handles jurisdiction choice, documents, filings and handover.'
+        },
+        hero: {
+            title: 'Your company, *established* where it belongs.',
+            lead: 'We help you choose the jurisdiction and legal structure that fit your plans — then prepare, file and follow through until your company is registered and ready to operate.'
+        },
+        overview: [
+            'Where you incorporate shapes almost everything that follows: who can own the company, how it is taxed, which banks will work with it and how easily it can raise capital or expand. Getting the foundations right is far cheaper than fixing them later.',
+            'BizPath compares the options with you, explains the trade-offs in plain language, and then manages the formation end to end — documents, filings, registry queries and the handover of everything your new company needs.'
+        ],
+        idealFor: [
+            'Founders launching their first company abroad',
+            'Businesses opening a subsidiary, branch or regional office',
+            'Investors setting up holding or special-purpose vehicles'
+        ],
+        includes: [
+            { title: 'Jurisdiction and entity selection', text: 'A side-by-side view of the options against your activity, ownership, tax position and growth plans.' },
+            { title: 'Name and constitutional documents', text: 'Name checks and reservation, articles or memorandum of association, resolutions and shareholder records.' },
+            { title: 'Filing and registration', text: 'Submissions to the relevant registry or authority, with every query and follow-up handled for you.' },
+            { title: 'Registered office and agent', text: 'Arranged through licensed providers wherever a jurisdiction requires a local address or registered agent.' },
+            { title: 'Corporate records', text: 'Certificates, registers and constitutional documents organised and delivered in one place.' },
+            { title: 'Post-formation handover', text: 'A clear list of the filings, renewals and deadlines your company will need to meet.' }
+        ],
+        steps: [
+            { title: 'Consultation', text: 'Your activity, owners, markets and timing.' },
+            { title: 'Recommendation', text: 'Jurisdiction, structure and a written scope.' },
+            { title: 'Documents and checks', text: 'Identity, corporate documents and any certification.' },
+            { title: 'Filing', text: 'Submission, registry queries and approvals.' },
+            { title: 'Handover', text: 'Records, next steps and your compliance calendar.' }
+        ],
+        notes: [
+            'Timelines depend on the jurisdiction, the activity and how quickly documents are ready. We give you a realistic estimate once we have reviewed your case.',
+            'Some jurisdictions and activities require in-person steps, certified or apostilled documents, or a minimum capital. We tell you before you commit.'
+        ],
+        faqs: [
+            { q: 'Do I need to travel to set up my company?', a: 'Often not. Many steps can be completed remotely, but some registrations and bank onboarding processes require an in-person visit or a video verification. We confirm this for your jurisdiction at the start.' },
+            { q: 'Can I own 100% of the company as a foreign national?', a: 'In many jurisdictions and activities, yes. Some activities restrict foreign ownership or require additional approvals. We check your specific activity before recommending a structure.' },
+            { q: 'What documents will I need?', a: 'Typically passport copies and proof of address for each shareholder and director, plus a short description of the business. Corporate shareholders also need their own corporate documents, sometimes certified or apostilled.' },
+            { q: 'How long does formation take?', a: 'It varies by jurisdiction, activity and document readiness. After reviewing your case we give you a realistic timeline and keep you updated at every stage.' }
+        ],
+        related: ['licences-registrations', 'banking-payments', 'corporate-structuring']
+    },
+
+    'licences-registrations': {
+        title: 'Licences, registrations and tax numbers',
+        short: 'Every licence, registration and tax number your business needs to trade lawfully.',
+        meta: {
+            title: 'Business licences, registrations and tax numbers',
+            description:
+                'Commercial and investment licences, tax registrations and employer registrations in Saudi Arabia, the US, the UK, Pakistan and the BVI — mapped, filed and tracked by BizPath.'
+        },
+        hero: {
+            title: 'Licensed, registered and *ready* to trade.',
+            lead: 'A registered company is not yet an operating one. We identify every licence, registration and tax number your activity requires — and secure them in the right order.'
+        },
+        overview: [
+            'Each jurisdiction layers its own requirements on top of incorporation: investment and commercial licences, tax and VAT registrations, sector permits and employer accounts. Missing one can delay banking, contracts or your first invoice.',
+            'We map what applies to your activity, prepare the applications, deal with the authorities and keep a calendar of renewals so nothing quietly expires.'
+        ],
+        idealFor: [
+            'New companies preparing to start trading',
+            'Existing companies adding activities or locations',
+            'Businesses hiring their first employees in a new market'
+        ],
+        includes: [
+            { title: 'Activity and licence mapping', text: 'A clear list of the licences and registrations your specific activity needs, in the order they are needed.' },
+            { title: 'Commercial and investment licences', text: 'For example, a foreign investment licence and commercial registration for Saudi Arabia.' },
+            { title: 'Tax registrations', text: 'Such as an EIN in the United States, Corporation Tax and VAT with HMRC in the UK, or an NTN in Pakistan.' },
+            { title: 'Sector-specific permits', text: 'Coordinated with the relevant regulator where your activity requires additional approval.' },
+            { title: 'Employer registrations', text: 'Payroll, social insurance and labour registrations when you are ready to hire.' },
+            { title: 'Renewals calendar', text: 'Expiry dates and annual obligations tracked, with reminders well ahead of each deadline.' }
+        ],
+        steps: [
+            { title: 'Activity review', text: 'What you will do, where and with whom.' },
+            { title: 'Requirements map', text: 'Licences, registrations and their sequence.' },
+            { title: 'Applications', text: 'Prepared, submitted and followed up.' },
+            { title: 'Approvals', text: 'Certificates and numbers issued and filed.' },
+            { title: 'Renewals', text: 'Ongoing tracking so nothing lapses.' }
+        ],
+        notes: [
+            'Licensing requirements depend on your exact activity. We confirm the current requirements with the relevant authority for your case.',
+            'Where a regulated activity needs a licensed professional or local representative, we coordinate with qualified partners.'
+        ],
+        faqs: [
+            { q: 'Which tax registrations will my company need?', a: 'It depends on the jurisdiction, your activity and your turnover. Most companies need a corporate tax registration; many also need VAT or sales tax registration once they reach a threshold or sell certain goods or services. We map this with you.' },
+            { q: 'Can you add licences to a company that already exists?', a: 'Yes. We regularly help existing companies add activities, update licences or complete registrations that were missed at formation.' },
+            { q: 'Do you handle renewals?', a: 'Yes. We can track renewal dates and annual obligations and prepare the filings on your behalf.' }
+        ],
+        related: ['company-formation', 'banking-payments', 'legal-support']
+    },
+
+    'banking-payments': {
+        title: 'Business banking and payments',
+        short: 'Bank accounts and payment setup that let you get paid from day one.',
+        meta: {
+            title: 'Business bank accounts and payment setup',
+            description:
+                'BizPath prepares your business banking application, supports account opening and helps set up payment gateways and multi-currency tools for your new company.'
+        },
+        hero: {
+            title: 'Bank accounts and payments, *properly* prepared.',
+            lead: 'Opening a business account abroad is often the slowest step. We prepare you thoroughly, present your company clearly and help you set up the tools to get paid.'
+        },
+        overview: [
+            'Banks assess every new business carefully: who owns it, where its money comes from, what it does and where it trades. Incomplete or unclear applications are the most common reason for delays.',
+            'We help you assemble a complete, consistent application, introduce you to suitable banking and payment options, and support you through onboarding. Approval always remains the bank’s decision — our job is to make your application as strong and clear as it can be.'
+        ],
+        idealFor: [
+            'Newly formed companies opening their first account',
+            'Non-resident owners banking in a new jurisdiction',
+            'Online businesses that need payment gateways and multi-currency accounts'
+        ],
+        includes: [
+            { title: 'Banking readiness review', text: 'Ownership, business model, source of funds and documents checked before any application is made.' },
+            { title: 'Bank and provider options', text: 'Traditional banks and regulated payment providers that suit your jurisdiction, activity and currencies.' },
+            { title: 'Application support', text: 'Forms, business descriptions and supporting documents prepared consistently and completely.' },
+            { title: 'Payment setup', text: 'Card acceptance, online checkout and merchant accounts for the markets you sell into.' },
+            { title: 'Multi-currency tools', text: 'Options for receiving, holding and paying in the currencies your business uses.' },
+            { title: 'Ongoing KYC updates', text: 'Help responding to periodic reviews and information requests from your providers.' }
+        ],
+        steps: [
+            { title: 'Readiness review', text: 'Documents, ownership and source of funds.' },
+            { title: 'Options', text: 'Banks and providers that fit your profile.' },
+            { title: 'Application', text: 'Prepared, submitted and supported.' },
+            { title: 'Onboarding', text: 'Verification, interviews and follow-ups.' },
+            { title: 'Payments live', text: 'Gateways and tools connected.' }
+        ],
+        notes: [
+            'No adviser can guarantee a bank account. Banks make independent decisions based on their own risk policies.',
+            'Some banks require an in-person meeting or a local director, and timelines vary widely between institutions.'
+        ],
+        faqs: [
+            { q: 'Can you guarantee that my account will be opened?', a: 'No — and you should be cautious of anyone who does. Account decisions rest with each bank. We maximise your chances by preparing a complete, accurate application and approaching providers that suit your profile.' },
+            { q: 'Can I open an account without visiting the country?', a: 'Sometimes. Some banks and payment providers offer remote onboarding; others require an in-person visit. We explain the options available for your jurisdiction and profile.' },
+            { q: 'Do you help with online payment gateways?', a: 'Yes. We help you choose and set up card payments, online checkout and merchant accounts appropriate to your markets and business model.' }
+        ],
+        related: ['company-formation', 'licences-registrations', 'corporate-structuring']
+    },
+
+    'corporate-structuring': {
+        title: 'Corporate structuring and shareholder agreements',
+        short: 'Structures and agreements that protect founders, partners and investors.',
+        meta: {
+            title: 'Corporate structuring and shareholder agreements',
+            description:
+                'Holding structures, share classes, joint ventures and shareholder agreements designed around your goals. BizPath structures companies across five jurisdictions.'
+        },
+        hero: {
+            title: 'Structures that *protect* what you build.',
+            lead: 'The right structure makes ownership clear, decisions predictable and growth easier. We design it around your goals — and document it properly.'
+        },
+        overview: [
+            'As soon as there is more than one owner, more than one company or more than one country involved, structure matters. It determines control, how value flows, how risk is contained and how easily you can bring in investors or exit.',
+            'We help you design group, holding and ownership structures and put the agreements in place that govern them — so everyone knows their rights and obligations before they are tested.'
+        ],
+        idealFor: [
+            'Co-founders formalising their partnership',
+            'Groups adding holding companies or new subsidiaries',
+            'Investors and partners entering a joint venture'
+        ],
+        includes: [
+            { title: 'Group and holding structures', text: 'How your companies should relate to each other across jurisdictions, and why.' },
+            { title: 'Shareholder agreements', text: 'Rights, decision-making, transfers, vesting, deadlock, exit and dispute provisions.' },
+            { title: 'Share classes and cap tables', text: 'Ordinary, preference and other share rights designed and recorded clearly.' },
+            { title: 'Joint ventures', text: 'Structures and agreements for partnerships between companies or investors.' },
+            { title: 'Restructuring', text: 'Share transfers, reorganisations and moving companies within or between groups.' },
+            { title: 'Governance', text: 'Board composition, reserved matters and the resolutions that keep decisions valid.' }
+        ],
+        steps: [
+            { title: 'Objectives', text: 'Ownership, control, investment and exit goals.' },
+            { title: 'Design', text: 'Structure options and their trade-offs.' },
+            { title: 'Documentation', text: 'Agreements and constitutional changes drafted.' },
+            { title: 'Implementation', text: 'Filings, transfers and registers updated.' },
+            { title: 'Review', text: 'Kept current as your business evolves.' }
+        ],
+        notes: [
+            'Structures often have tax consequences. Where they do, we work alongside qualified tax advisers so the design holds up.',
+            'Agreements are drafted to your instructions and should be reviewed by every party before signing.'
+        ],
+        faqs: [
+            { q: 'When do I need a shareholder agreement?', a: 'As soon as a company has more than one shareholder. It sets out how decisions are made, what happens if someone wants to leave, and how disputes are resolved — before those questions become urgent.' },
+            { q: 'Why would I need a holding company?', a: 'A holding company can separate ownership from operations, simplify bringing in investors and make it easier to hold several businesses or expand into new markets. Whether it makes sense depends on your plans.' },
+            { q: 'Do you provide tax advice?', a: 'Where a structure has tax implications, we work with qualified tax advisers in the relevant jurisdictions and coordinate their input with the structure we design.' }
+        ],
+        related: ['legal-support', 'company-formation', 'process-ipo-readiness']
+    },
+
+    'process-ipo-readiness': {
+        title: 'Business process development and IPO readiness',
+        short: 'Systems, governance and reporting that get you ready to scale — or to list.',
+        meta: {
+            title: 'Business process development and IPO readiness',
+            description:
+                'Process design, governance frameworks, internal policies and IPO readiness assessments that prepare your company to scale, raise capital or list.'
+        },
+        hero: {
+            title: 'Ready to *scale*. Ready to list.',
+            lead: 'Growth exposes every weak process. We help you build the operations, governance and reporting discipline that investors, auditors and markets expect.'
+        },
+        overview: [
+            'Companies rarely fail to scale for lack of ambition. More often, processes that worked for ten people break at fifty, decisions lack a clear owner, and reporting can’t keep pace with the business.',
+            'We document and improve how your company runs, put governance and policies in place, and — if a listing is on your horizon — assess your readiness and coordinate the preparation alongside the licensed advisers a listing requires.'
+        ],
+        idealFor: [
+            'Fast-growing companies formalising how they operate',
+            'Businesses preparing for investment or due diligence',
+            'Companies considering a public listing'
+        ],
+        includes: [
+            { title: 'Process mapping and SOPs', text: 'Core processes documented, simplified and turned into standard operating procedures.' },
+            { title: 'Governance framework', text: 'Board structure, committees, delegations of authority and decision rights.' },
+            { title: 'Policies and controls', text: 'Internal policies and control frameworks that scale with the business.' },
+            { title: 'Reporting readiness', text: 'Management and financial reporting prepared for investors and auditors, with your accountants.' },
+            { title: 'IPO readiness assessment', text: 'A gap analysis against listing expectations, with a prioritised plan to close the gaps.' },
+            { title: 'Data room preparation', text: 'Corporate, legal and operational documents organised for investors or advisers.' }
+        ],
+        steps: [
+            { title: 'Diagnostic', text: 'How the business runs today.' },
+            { title: 'Gap analysis', text: 'Against your goals or listing expectations.' },
+            { title: 'Roadmap', text: 'Prioritised actions and owners.' },
+            { title: 'Implementation', text: 'Processes, policies and governance in place.' },
+            { title: 'Readiness review', text: 'Checked before investors or advisers arrive.' }
+        ],
+        notes: [
+            'A listing involves licensed advisers such as auditors, legal counsel and financial advisers. We prepare your company and coordinate with them; we do not replace them.',
+            'Listing requirements differ by exchange and change over time. Your readiness plan is built around the current rules of your target market.'
+        ],
+        faqs: [
+            { q: 'How early should we think about IPO readiness?', a: 'Earlier than most companies do. Governance, reporting and controls take time to embed, and investors look for a track record. Starting the work well ahead of a listing makes the process smoother.' },
+            { q: 'Do you work with our existing advisers?', a: 'Yes. We work alongside your accountants, auditors and legal counsel and coordinate the workstreams so nothing falls between them.' },
+            { q: 'We are not planning to list. Is this still relevant?', a: 'Yes. The same discipline makes a company easier to run, easier to invest in and more valuable on a sale.' }
+        ],
+        related: ['corporate-structuring', 'legal-support', 'licences-registrations']
+    },
+
+    'legal-support': {
+        title: 'Legal due diligence and corporate legal support',
+        short: 'Clear-eyed diligence and dependable legal support for every stage.',
+        meta: {
+            title: 'Legal due diligence and corporate legal support',
+            description:
+                'Legal due diligence, corporate secretarial support, contract review and transaction support, coordinated with qualified local counsel across five jurisdictions.'
+        },
+        hero: {
+            title: 'Know what you are signing. *Before* you sign.',
+            lead: 'Whether you are investing, partnering or simply running your company, we help you see the risks clearly and keep your corporate affairs in order.'
+        },
+        overview: [
+            'Every investment, partnership and contract carries legal risk. Due diligence brings that risk into view before you commit; good corporate housekeeping keeps your own company defensible when others look at it.',
+            'We review targets and partners, keep your corporate records and filings in order, and support you on contracts and transactions. Where a matter requires a lawyer licensed in a particular jurisdiction, we work with qualified local counsel.'
+        ],
+        idealFor: [
+            'Investors evaluating a company or partner',
+            'Companies entering significant contracts or transactions',
+            'Groups that need reliable corporate secretarial support'
+        ],
+        includes: [
+            { title: 'Legal due diligence', text: 'Corporate, contractual and compliance review of targets, partners and investments, with clear findings.' },
+            { title: 'Corporate secretarial', text: 'Board and shareholder minutes, statutory registers and annual filings kept current.' },
+            { title: 'Contract review and drafting', text: 'Commercial agreements, NDAs and standard terms reviewed or prepared.' },
+            { title: 'Transaction support', text: 'Share transfers, capital changes and closing documents coordinated end to end.' },
+            { title: 'Compliance calendar', text: 'Statutory deadlines across your companies tracked in one place.' },
+            { title: 'Local counsel coordination', text: 'Qualified lawyers engaged and managed where a matter requires local licensing.' }
+        ],
+        steps: [
+            { title: 'Scope', text: 'What needs to be reviewed or supported.' },
+            { title: 'Information', text: 'Documents gathered and organised.' },
+            { title: 'Review', text: 'Issues identified and assessed.' },
+            { title: 'Findings', text: 'Clear report and recommended actions.' },
+            { title: 'Support', text: 'Negotiation, closing and follow-through.' }
+        ],
+        notes: [
+            'BizPath provides corporate services. Matters requiring a licensed lawyer in a given jurisdiction are handled with qualified local counsel.',
+            'Due diligence relies on the information made available. We set out the scope and its limits clearly in every report.'
+        ],
+        faqs: [
+            { q: 'Are you a law firm?', a: 'BizPath is a corporate services firm. We handle corporate, secretarial and transactional work directly and coordinate with qualified local counsel wherever a matter requires a licensed lawyer.' },
+            { q: 'What does a due diligence report cover?', a: 'Typically corporate status and ownership, material contracts, licences and permits, compliance, disputes and other liabilities — scoped to the size and nature of the transaction.' },
+            { q: 'Can you act as our company secretary?', a: 'We can provide corporate secretarial support: minutes, registers, resolutions and statutory filings. Formal appointment requirements vary by jurisdiction, and we will explain the options.' }
+        ],
+        related: ['corporate-structuring', 'process-ipo-readiness', 'company-formation']
+    }
+};
+
+const jurisdictions = {
+    'saudi-arabia': {
+        marketEntry: {
+            eyebrow: 'Saudi market entry',
+            title: 'Plan your first steps in *Saudi Arabia*.',
+            lead: 'Whether you’re opening your first company in the Kingdom or expanding an existing group, start with the work the Saudi entity will actually do.',
+            text: 'Tell us what you’ll sell, who will own the business and whether you’ll hire locally. We’ll help you compare a Saudi company and a branch, map the documents and approvals involved, and plan for banking and the first months of operation.',
+            cta: 'Discuss your Saudi setup',
+            guide: 'Explore Saudi company formation',
+            eligibility: 'Check your MISA eligibility',
+            reviewTitle: 'What we review with you',
+            review: [
+                { title: 'Activity and ownership', text: 'Which activities you want to register, who will hold shares and whether an activity needs a separate approval.' },
+                { title: 'Company and shareholder documents', text: 'Which corporate records to gather and whether they need translation, certification or attestation.' },
+                { title: 'Operating requirements', text: 'What to prepare for banking, tax registrations and, if you plan to hire, employer registrations.' }
+            ]
+        },
+        name: 'Saudi Arabia',
+        city: 'Riyadh',
+        chosenFor: 'A fast-transforming market at the heart of the Gulf, opening to foreign investment under Vision 2030.',
+        meta: {
+            title: 'Company formation in Saudi Arabia',
+            description:
+                'Set up a company in Saudi Arabia with BizPath: investment licence, commercial registration, tax registration, banking and ongoing support for foreign investors.'
+        },
+        hero: {
+            title: 'Build in *Saudi Arabia*.',
+            lead: 'The Kingdom is reshaping its economy and actively welcoming foreign investors. We guide you through licensing, registration and everything that follows.'
+        },
+        overview: [
+            'Saudi Arabia is the largest economy in the Gulf and is in the middle of an ambitious diversification programme under Vision 2030. Sectors from technology and tourism to logistics, manufacturing and entertainment are opening up, and the government has made it easier for foreign companies to invest and operate.',
+            'Setting up involves several authorities working in sequence — investment licensing, commercial registration, tax, labour and residency. We coordinate the whole sequence so your company is not only registered but able to operate.'
+        ],
+        reasons: [
+            { title: 'A market in transformation', text: 'Large-scale investment and reform under Vision 2030 are creating opportunities across many sectors.' },
+            { title: 'Open to foreign ownership', text: 'Many activities now allow full foreign ownership with the appropriate investment licence.' },
+            { title: 'Regional reach', text: 'A base for serving customers across the Gulf and the wider Middle East.' }
+        ],
+        structures: [
+            { name: 'Limited liability company (LLC)', text: 'The most common vehicle for foreign investors. Ownership rules, capital and licensing depend on the activity.' },
+            { name: 'Branch of a foreign company', text: 'Lets an existing company operate in the Kingdom without creating a separate legal entity.' },
+            { name: 'Regional headquarters (RHQ)', text: 'For multinational groups managing their regional operations from Saudi Arabia, under a dedicated programme.' },
+            { name: 'Joint stock company', text: 'Suited to larger ventures and companies with capital-markets ambitions.' },
+            { name: 'Simplified joint stock company (SJSC)', text: 'A newer, more flexible form introduced by the Companies Law that took effect in 2023, often suited to startups and companies planning to bring in investors.' },
+            { name: 'Professional company', text: 'For licensed professional activities such as engineering, accounting or legal services, where the partners generally need the relevant professional licence.' }
+        ],
+        authorities: [
+            { name: 'Ministry of Investment (MISA)', role: 'Investment licences for foreign investors' },
+            { name: 'Ministry of Commerce', role: 'Commercial registration and company matters' },
+            { name: 'Saudi Business Center', role: 'A single access point for many company registration services' },
+            { name: 'Zakat, Tax and Customs Authority (ZATCA)', role: 'Zakat, tax and VAT registration and e-invoicing' },
+            { name: 'Ministry of Human Resources and Social Development', role: 'Labour, work permits and Saudization requirements' },
+            { name: 'Qiwa', role: 'Labour services platform for work permits, contracts and Saudization' },
+            { name: 'General Organization for Social Insurance (GOSI)', role: 'Social insurance registration for employers' },
+            { name: 'Muqeem', role: 'Residency (iqama) services for expatriate staff' },
+            { name: 'Saudi Post (SPL)', role: 'National Address registration for the company' }
+        ],
+        considerations: [
+            'Your activity determines the type of licence, whether full foreign ownership is permitted and any capital requirements.',
+            'Employers must meet Saudization (Nitaqat) requirements, which vary by sector and company size.',
+            'Corporate documents from abroad usually need to be certified or apostilled, and some must be translated into Arabic.',
+            'After commercial registration, the company is usually set up on several government platforms, such as the National Address, ZATCA, GOSI, Qiwa and Muqeem, before it can fully operate.',
+            'Foreign employees who will be based in the Kingdom need work visas and residency permits (iqama), which are linked to the company’s labour file and Saudization status.',
+            'Special economic zones and the Regional Headquarters programme offer additional incentives to qualifying companies, each with its own conditions.',
+            'Bank account opening generally follows commercial registration and may involve an in-person visit.'
+        ],
+        faqs: [
+            { q: 'Can a foreign investor own 100% of a Saudi company?', a: 'In many activities, yes, without a Saudi partner or sponsor, subject to obtaining an investment licence from the Ministry of Investment. Some activities remain restricted or carry additional conditions. We confirm the position for your specific activity.' },
+            { q: 'Do I need to be in Saudi Arabia to set up?', a: 'Many steps can be handled on your behalf, but some — such as bank onboarding or certain registrations — may require a visit. We plan the process so any travel is kept to a minimum.' },
+            { q: 'What happens after commercial registration?', a: 'The company is set up on the government platforms it needs to operate — typically the National Address, ZATCA for zakat and tax, GOSI, Qiwa for labour services and Muqeem for residency — and then opens its bank account. We coordinate these steps so the company can trade, hire and invoice.' },
+            { q: 'Can profits be transferred out of Saudi Arabia?', a: 'Generally, yes. Saudi Arabia does not restrict transferring profits or capital abroad. Payments to non-resident shareholders can be subject to withholding tax, and banks will expect the company’s filings and records to be in order. We explain what applies to your structure.' },
+            { q: 'What is the Regional Headquarters programme?', a: 'A programme for multinational companies that run their regional operations from Saudi Arabia. It has its own eligibility criteria and obligations, which we can walk you through.' }
+        ]
+    },
+
+    'united-states': {
+        name: 'United States',
+        city: 'Sheridan, Wyoming',
+        chosenFor: 'The world’s largest economy, with flexible entities and access to global customers, platforms and capital.',
+        meta: {
+            title: 'Company formation in the United States',
+            description:
+                'Form a US LLC or corporation with BizPath: state selection, filing, registered agent, EIN, banking and compliance support for founders and companies worldwide.'
+        },
+        hero: {
+            title: 'Launch in the *United States*.',
+            lead: 'A US company opens doors to customers, payment platforms and investors around the world. We help you choose the right state and structure — and keep it compliant.'
+        },
+        overview: [
+            'The United States offers flexible company structures, a deep pool of customers and investors, and access to the payment and commerce platforms that global businesses rely on. Companies are formed at state level, and each state has its own fees, filing rules and annual obligations.',
+            'We help you choose between an LLC and a corporation, select the state that suits your plans, and manage the formation, federal tax registration, registered agent and banking — together with the ongoing filings foreign-owned companies need to keep up with.'
+        ],
+        reasons: [
+            { title: 'Market and platforms', text: 'Access to US customers and the payment, marketplace and software platforms built around them.' },
+            { title: 'Flexible structures', text: 'LLCs for simplicity and flexibility; corporations for issuing shares and raising capital.' },
+            { title: 'Investor familiarity', text: 'US corporations are a familiar, well-understood vehicle for venture and institutional investors.' }
+        ],
+        structures: [
+            { name: 'Limited liability company (LLC)', text: 'Flexible ownership and management. Tax treatment depends on the number of members and any elections made.' },
+            { name: 'C corporation', text: 'The usual choice for companies planning to raise venture capital, issue stock options or eventually list.' },
+            { name: 'State selection', text: 'Wyoming and Delaware are common choices, for different reasons. The right state depends on where and how you operate.' }
+        ],
+        authorities: [
+            { name: 'Secretary of State (state level)', role: 'Company formation, annual reports and good standing' },
+            { name: 'Internal Revenue Service (IRS)', role: 'Employer Identification Number (EIN) and federal tax' },
+            { name: 'Registered agent', role: 'A required in-state address for official notices' },
+            { name: 'State tax authorities', role: 'Sales tax and state-level tax registrations where applicable' }
+        ],
+        considerations: [
+            'Every company needs a registered agent in its state of formation, and most states require annual reports or franchise taxes.',
+            'Foreign-owned US companies can have federal reporting obligations even when they have no US income.',
+            'Federal beneficial ownership reporting rules have changed recently. We confirm what applies to your company at the time of filing.',
+            'Non-resident owners may need additional documentation to open US bank accounts.'
+        ],
+        faqs: [
+            { q: 'Should I form an LLC or a corporation?', a: 'An LLC is often simpler for owner-operated businesses. A C corporation is usually preferred if you plan to raise venture capital, issue stock options or list. We explain the tax and practical implications for your situation.' },
+            { q: 'Which state should I choose?', a: 'It depends on where you will operate, how you plan to raise money and your budget for annual fees. Wyoming and Delaware are popular, but they suit different needs. We recommend a state after understanding your plans.' },
+            { q: 'Can a non-US resident own a US company?', a: 'Yes. There is no US citizenship or residency requirement to own an LLC or corporation, although non-residents should plan for banking and tax-reporting requirements.' }
+        ]
+    },
+
+    'united-kingdom': {
+        name: 'United Kingdom',
+        city: 'London',
+        chosenFor: 'A trusted legal system, efficient incorporation and a respected base for international business.',
+        meta: {
+            title: 'Company formation in the United Kingdom',
+            description:
+                'Incorporate a UK limited company with BizPath: Companies House registration, registered office, HMRC registrations, banking and ongoing compliance.'
+        },
+        hero: {
+            title: 'Establish in the *United Kingdom*.',
+            lead: 'The UK combines a respected legal system with an efficient, largely digital incorporation process. We set your company up properly and keep it in good standing.'
+        },
+        overview: [
+            'A UK company carries credibility with customers, partners and investors worldwide. Incorporation through Companies House is efficient, English law is widely used in international contracts, and London remains one of the world’s leading financial centres.',
+            'We handle incorporation, the registered office, registrations with HMRC and the ongoing filings every UK company must make — including the identity verification and transparency requirements now being introduced.'
+        ],
+        reasons: [
+            { title: 'Credibility', text: 'A familiar, respected jurisdiction for customers, partners and investors.' },
+            { title: 'Efficient incorporation', text: 'A clear, largely online process through Companies House.' },
+            { title: 'Legal certainty', text: 'English law and courts are widely chosen for international commercial agreements.' }
+        ],
+        structures: [
+            { name: 'Private company limited by shares (Ltd)', text: 'The standard vehicle for most businesses, with liability limited to the shares held.' },
+            { name: 'Limited liability partnership (LLP)', text: 'Often used by professional firms and partnerships that want flexibility with limited liability.' },
+            { name: 'UK establishment of an overseas company', text: 'Registers a foreign company’s presence in the UK without forming a new subsidiary.' },
+            { name: 'Public limited company (PLC)', text: 'For companies that intend to offer shares to the public.' }
+        ],
+        authorities: [
+            { name: 'Companies House', role: 'Incorporation, confirmation statements, accounts and the public register' },
+            { name: 'HM Revenue & Customs (HMRC)', role: 'Corporation Tax, VAT and payroll (PAYE)' },
+            { name: 'Registered office', role: 'A required UK address for official correspondence' }
+        ],
+        considerations: [
+            'Every UK company needs a registered office address in the UK.',
+            'Companies must keep a register of people with significant control and file annual accounts and a confirmation statement.',
+            'New identity verification requirements for directors and people with significant control are being phased in.',
+            'VAT registration becomes mandatory above a turnover threshold, and voluntary registration can sometimes help.'
+        ],
+        faqs: [
+            { q: 'Can a non-resident set up a UK company?', a: 'Yes. Directors and shareholders do not need to live in the UK, but the company needs a UK registered office address and its officers must meet identity verification requirements.' },
+            { q: 'What ongoing filings does a UK company have?', a: 'At a minimum, annual accounts and a confirmation statement with Companies House, and a Corporation Tax return with HMRC. Other filings depend on VAT registration and whether you employ staff.' },
+            { q: 'Is it difficult to open a UK bank account as a non-resident?', a: 'It can take longer, and some banks require UK-resident directors. Regulated payment and e-money providers can be an alternative. We help you find a suitable option.' }
+        ]
+    },
+
+    pakistan: {
+        name: 'Pakistan',
+        city: 'Islamabad',
+        chosenFor: 'A large, young market with deep talent and a growing technology and services sector.',
+        meta: {
+            title: 'Company formation in Pakistan',
+            description:
+                'Register a company in Pakistan with BizPath: SECP incorporation, NTN and tax registration, branch and liaison offices, banking and corporate compliance.'
+        },
+        hero: {
+            title: 'Grow in *Pakistan*.',
+            lead: 'Pakistan offers a large, young market and a deep pool of talent. We take you through incorporation, tax registration and the approvals foreign investors need.'
+        },
+        overview: [
+            'With one of the world’s largest and youngest populations, Pakistan offers a substantial consumer market and a fast-growing base of technology, IT and services talent. Its location connects South Asia, Central Asia and the Middle East.',
+            'Company registration runs through the Securities and Exchange Commission of Pakistan, followed by tax registration and, for foreign companies opening branches or liaison offices, approval from the Board of Investment. We coordinate each step.'
+        ],
+        reasons: [
+            { title: 'Talent', text: 'A large, skilled workforce, particularly in technology, IT services and engineering.' },
+            { title: 'Market size', text: 'One of the world’s most populous countries, with a young and increasingly digital population.' },
+            { title: 'Strategic location', text: 'A bridge between South Asia, Central Asia, China and the Gulf.' }
+        ],
+        structures: [
+            { name: 'Private limited company', text: 'The most common structure, registered with the SECP, with limited liability for shareholders.' },
+            { name: 'Single member company (SMC)', text: 'A private company with one shareholder, suited to sole founders.' },
+            { name: 'Branch or liaison office', text: 'Allows a foreign company to operate or represent itself in Pakistan, subject to Board of Investment approval.' },
+            { name: 'Public company', text: 'For larger enterprises and companies planning to raise capital publicly.' }
+        ],
+        authorities: [
+            { name: 'Securities and Exchange Commission of Pakistan (SECP)', role: 'Company incorporation and corporate compliance' },
+            { name: 'Federal Board of Revenue (FBR)', role: 'National Tax Number (NTN) and federal taxes' },
+            { name: 'Board of Investment (BOI)', role: 'Approvals for branch and liaison offices of foreign companies' },
+            { name: 'Provincial revenue authorities', role: 'Sales tax on services, depending on the province' }
+        ],
+        considerations: [
+            'Foreign directors and shareholders may be subject to security clearance as part of the registration process.',
+            'Sales tax on services is administered at provincial level, so obligations depend on where you operate.',
+            'Foreign investment and the repatriation of profits are subject to State Bank of Pakistan regulations.',
+            'Documents issued abroad usually need to be attested or apostilled.'
+        ],
+        faqs: [
+            { q: 'Can a foreign national own a company in Pakistan?', a: 'In most sectors, yes. Foreign shareholders and directors may need security clearance, and some sectors have specific rules. We confirm the requirements for your activity.' },
+            { q: 'What is the difference between a branch and a subsidiary?', a: 'A subsidiary is a separate Pakistani company owned by your business. A branch or liaison office is an extension of your foreign company and requires Board of Investment approval. Each has different tax, liability and activity implications.' },
+            { q: 'What tax registrations are needed?', a: 'Most companies need a National Tax Number from the FBR. Depending on your activity and location, you may also need sales tax registration at federal or provincial level.' }
+        ]
+    },
+
+    'british-virgin-islands': {
+        name: 'British Virgin Islands',
+        city: 'Road Town',
+        chosenFor: 'An established international business centre for holding companies, joint ventures and investment structures.',
+        meta: {
+            title: 'Company formation in the British Virgin Islands',
+            description:
+                'Form a BVI Business Company with BizPath for holding, joint venture and investment structures — with a licensed registered agent, economic substance guidance and banking support.'
+        },
+        hero: {
+            title: 'Structure through the *BVI*.',
+            lead: 'The British Virgin Islands is a long-established centre for international holding and investment structures. We set up and maintain your BVI company properly.'
+        },
+        overview: [
+            'The BVI Business Company is one of the world’s most widely used vehicles for international holding companies, joint ventures and investment structures. Its legal system is based on English common law, its corporate law is flexible, and the jurisdiction is tax-neutral.',
+            'Every BVI company must work through a licensed registered agent and meet the territory’s transparency and economic substance rules. We coordinate the formation with licensed providers and help you understand and meet your ongoing obligations.'
+        ],
+        reasons: [
+            { title: 'Flexible corporate law', text: 'Straightforward company administration and flexible share structures.' },
+            { title: 'Tax neutrality', text: 'A neutral base for international holding and investment structures.' },
+            { title: 'Familiar legal system', text: 'Based on English common law, with a well-developed commercial court.' }
+        ],
+        structures: [
+            { name: 'BVI Business Company (BC)', text: 'The standard company limited by shares, used for holding, trading and investment purposes.' },
+            { name: 'Holding and special-purpose vehicles', text: 'BCs used to hold shares, assets or intellectual property, or to ring-fence a project.' },
+            { name: 'Limited partnership', text: 'Used for some investment fund and partnership structures.' }
+        ],
+        authorities: [
+            { name: 'BVI Financial Services Commission (FSC)', role: 'Regulator of financial services, including registered agents' },
+            { name: 'Registry of Corporate Affairs', role: 'Company incorporation and the corporate register' },
+            { name: 'Licensed registered agent', role: 'Required by law for every BVI company' }
+        ],
+        considerations: [
+            'Every BVI company must have a licensed registered agent and a registered office in the BVI.',
+            'Companies carrying on certain relevant activities must meet economic substance requirements.',
+            'Beneficial ownership information is held through the registered agent, and annual filings apply.',
+            'Bank accounts for BVI companies are often opened outside the BVI, depending on where the business operates.'
+        ],
+        faqs: [
+            { q: 'What is a BVI company typically used for?', a: 'Most often as a holding company, a joint-venture vehicle or part of an investment structure, because of its flexible corporate law and tax-neutral status.' },
+            { q: 'What are economic substance requirements?', a: 'BVI companies carrying on certain “relevant activities” must show adequate substance — such as management, employees or premises — in the BVI. Whether they apply depends on what your company does.' },
+            { q: 'Is a BVI company suitable for trading with customers?', a: 'It can be, but many businesses use a BVI company as a holding vehicle above operating companies in the markets where they trade. We help you decide which structure fits your plans.' }
+        ]
+    }
+};
+
+export default {
+    meta: {
+        tagline: 'Your path to global business',
+        description:
+            'BizPath sets up, licenses, banks and structures companies in Saudi Arabia, the United States, the United Kingdom, Pakistan and the British Virgin Islands — with one dedicated team from first idea to fully operational.',
+        ogImageAlt: 'BizPath logo over Riyadh’s financial district at dusk'
+    },
+
+    ui: {
+        skip: 'Skip to content',
+        mainNav: 'Main navigation',
+        footerNav: 'Footer navigation',
+        homeLabel: 'BizPath home',
+        openMenu: 'Open menu',
+        closeMenu: 'Close menu',
+        menu: 'Menu',
+        switchLang: 'العربية',
+        switchLangLabel: 'اقرأ هذه الصفحة بالعربية',
+        switchLangCode: 'ar',
+        breadcrumb: 'Breadcrumb',
+        home: 'Home',
+        localTime: 'Local time',
+        explore: 'Explore',
+        serviceLabel: 'Service',
+        of: 'of',
+        scroll: 'Scroll',
+        whatsappFab: 'Chat with us on WhatsApp',
+        whatsappMessage: 'Hello BizPath, I would like to talk about setting up a business.',
+        relatedServices: 'Related services',
+        otherJurisdictions: 'Other jurisdictions',
+        idealFor: 'Ideal for',
+        included: 'What’s included',
+        howItWorks: 'How it works',
+        goodToKnow: 'Good to know',
+        availableIn: 'Available in',
+        commonQuestions: 'Common questions',
+        overview: 'Overview',
+        why: 'Why',
+        structures: 'Common structures',
+        structuresTitle: 'Choose the right *vehicle*.',
+        authorities: 'Authorities you may deal with',
+        authoritiesNote: 'BizPath is independent and is not affiliated with any government authority.',
+        considerations: 'Things to consider',
+        whatWeHandle: 'What we handle here',
+        disclaimerShort: 'General information only — not legal or tax advice. Requirements change and depend on your circumstances; we confirm the current position for your case.',
+        readDisclaimer: 'Read our disclaimer',
+        globeLabel: 'Globe showing BizPath’s five jurisdictions: Saudi Arabia, the United States, the United Kingdom, Pakistan and the British Virgin Islands.',
+        dragHint: 'Drag to rotate',
+        pageNotFound: 'Page not found',
+        soon: 'Soon',
+        comingSoon: 'Coming soon'
+    },
+
+    nav: {
+        services: 'Services',
+        jurisdictions: 'Jurisdictions',
+        'why-bizpath': 'Why BizPath',
+        about: 'About',
+        faq: 'FAQ',
+        news: 'News',
+        contact: 'Contact',
+        login: 'Client login',
+        allServices: 'All services',
+        allJurisdictions: 'All jurisdictions',
+        servicesIntro: 'Twenty-two services across four disciplines — establish, operate, people and finance.',
+        resources: 'Resources',
+        allResources: 'All resources',
+        saudiGuides: 'Saudi setup guides',
+        eligibility: 'MISA eligibility check',
+        formation: 'Company formation',
+        licences: 'Licences',
+        'why-saudi': 'Why Saudi',
+
+        // Mega menu and mobile menu (layout/navMenus.js).
+        formationIntro: 'Set up in Saudi Arabia, the United States, the United Kingdom, Pakistan or the British Virgin Islands, in the structure that fits your plans.',
+        licencesIntro: 'Commercial, industrial and specialised licences for doing business in Saudi Arabia.',
+        whySaudiIntro: 'A large, fast-growing market that is opening to foreign investors under Vision 2030.',
+        formationService: 'Our formation service',
+        licencesService: 'Our licensing service',
+        menuLabels: {
+            disciplines: 'By discipline',
+            jurisdictions: 'By jurisdiction',
+            companyTypes: 'Saudi company types',
+            planSetup: 'Plan your setup',
+            licences: 'Saudi licences',
+            beforeApplying: 'Before you apply',
+            relatedServices: 'Services that help',
+            opportunity: 'The opportunity',
+            investing: 'Investing as a foreigner',
+            programmes: 'Programmes and zones'
+        },
+        menuItems: {
+            // Company formation: jurisdictions (named from `jurisdictions`) and Saudi company types.
+            'saudi-arabia': { text: 'A fast-changing market, opening to foreign investors.' },
+            'united-states': { text: 'Flexible entities and access to global capital.' },
+            'united-kingdom': { text: 'A trusted legal system and efficient incorporation.' },
+            pakistan: { text: 'A large, young market with deep talent.' },
+            'british-virgin-islands': { text: 'Holding companies and investment structures.' },
+            llc: { title: 'Limited liability company (LLC)' },
+            'branch-office': { title: 'Branch of a foreign company' },
+            'simplified-joint-stock-company': { title: 'Simplified joint stock company' },
+            'joint-stock-company': { title: 'Joint stock company' },
+            'professional-company': { title: 'Professional company' },
+            'regional-headquarters': { title: 'Regional headquarters (RHQ)' },
+            // Licences
+            'services-licence': { title: 'Services licence', text: 'Consulting, technology and other services.' },
+            'trading-licence': { title: 'Trading licence', text: 'Import, distribution, retail and e-commerce.' },
+            'misa-licence': { title: 'MISA investment licence', text: 'Where every foreign investor starts.' },
+            'manufacturing-licence': { title: 'Manufacturing licence', text: 'Factories, production lines and industrial sites.' },
+            'agricultural-licence': { title: 'Agricultural licence', text: 'Farming, livestock, aquaculture and agri-tech.' },
+            'commercial-registration': { title: 'Commercial registration', text: 'The company’s legal identity, and what it unlocks.' },
+            // Why Saudi
+            overview: { title: 'Saudi Arabia overview', text: 'The market, structures and authorities.' },
+            'vision-2030': { title: 'Vision 2030', text: 'The national programme opening new sectors.' },
+            'expo-2030': { title: 'Expo 2030 Riyadh', text: 'What the world expo means for business.' },
+            'world-cup-2034': { title: 'FIFA World Cup 2034', text: 'Projects and supply chains ahead of 2034.' },
+            'foreign-ownership': { title: 'Foreign ownership', text: 'Where full foreign ownership is possible.' },
+            'setup-costs': { title: 'Setup costs', text: 'What to budget for a MISA licence and setup.' },
+            saudization: { title: 'Saudization and Nitaqat', text: 'Local hiring quotas, before you hire.' },
+            tax: { title: 'Zakat, tax and VAT', text: 'How companies are taxed in the Kingdom.' },
+            'free-zones': { title: 'Special economic zones', text: 'Zones with tax, customs and hiring incentives.' },
+            incubators: { title: 'Business incubators', text: 'Soft-landing support for start-ups.' },
+            'premium-residency': { title: 'Premium Residency', text: 'Residency without an employer sponsor.' }
+        },
+        panelTitle: 'Not sure where to start?',
+        panelText: 'Tell us what you are planning. We’ll recommend the path.',
+        consultCta: 'Book a consultation',
+        guidesCta: 'Browse the guides'
+    },
+
+    cta: {
+        book: 'Free consultation',
+        whatsapp: 'Chat on WhatsApp',
+        exploreServices: 'Explore services',
+        call: 'Call us'
+    },
+
+    authoritiesPage: {
+        eyebrow: 'Authorities and registries',
+        title: 'The authorities we *handle* for you.',
+        lead: 'Applications, registrations and filings — prepared, submitted and followed up with each authority on your behalf, so you deal with one team instead of many offices.',
+        filterLabel: 'Filter by jurisdiction',
+        all: 'All',
+        note: 'Names are shown for identification only. BizPath is independent and is not affiliated with any government authority.',
+        items: [
+            { mark: 'MISA', name: 'Ministry of Investment', code: 'KSA', role: 'Investment licences for foreign investors' },
+            { mark: 'MC', name: 'Ministry of Commerce', code: 'KSA', role: 'Commercial registration and company matters' },
+            { mark: 'SBC', name: 'Saudi Business Center', code: 'KSA', role: 'Single access point for company registration' },
+            { mark: 'ZATCA', name: 'Zakat, Tax and Customs Authority', code: 'KSA', role: 'Zakat, tax and VAT registration, e-invoicing' },
+            { mark: 'HRSD', name: 'Ministry of Human Resources and Social Development', code: 'KSA', role: 'Labour, work permits and Saudization' },
+            { mark: 'Qiwa', name: 'Labour services platform', code: 'KSA', role: 'Work permits and employment contracts' },
+            { mark: 'GOSI', name: 'General Organization for Social Insurance', code: 'KSA', role: 'Social insurance registration for employers' },
+            { mark: 'Muqeem', name: 'Residency services platform', code: 'KSA', role: 'Iqama services for expatriate staff' },
+            { mark: 'SPL', name: 'Saudi Post · National Address', code: 'KSA', role: 'National Address registration for the company' },
+            { mark: 'IRS', name: 'Internal Revenue Service', code: 'USA', role: 'Employer Identification Number (EIN) and federal tax' },
+            { mark: 'Secretary of State', name: 'State company filings', code: 'USA', role: 'Formation, annual reports and good standing' },
+            { mark: 'FinCEN', name: 'Financial Crimes Enforcement Network', code: 'USA', role: 'Beneficial ownership reporting, where it applies' },
+            { mark: 'Companies House', name: 'UK company registry', code: 'UK', role: 'Incorporation, confirmation statements and accounts' },
+            { mark: 'HMRC', name: 'HM Revenue & Customs', code: 'UK', role: 'Corporation Tax, VAT and payroll (PAYE)' },
+            { mark: 'SECP', name: 'Securities and Exchange Commission of Pakistan', code: 'PAK', role: 'Company incorporation and corporate compliance' },
+            { mark: 'FBR', name: 'Federal Board of Revenue', code: 'PAK', role: 'National Tax Number (NTN) and federal taxes' },
+            { mark: 'BOI', name: 'Board of Investment', code: 'PAK', role: 'Approvals for branch and liaison offices' },
+            { mark: 'SBP', name: 'State Bank of Pakistan', code: 'PAK', role: 'Banking and foreign exchange regulation' },
+            { mark: 'FSC', name: 'BVI Financial Services Commission', code: 'BVI', role: 'Regulator of registered agents and financial services' },
+            { mark: 'ROCA', name: 'Registry of Corporate Affairs', code: 'BVI', role: 'Company incorporation and the corporate register' }
+        ]
+    },
+
+    home: {
+        meta: {
+            title: 'International company formation & corporate services',
+            description:
+                'Company formation, licences, business banking and corporate structuring in Saudi Arabia, the US, the UK, Pakistan and the BVI. One dedicated team, from first idea to fully operational.'
+        },
+        hero: {
+            eyebrow: 'International business formation',
+            title: 'The clear path to a *global* business.',
+            lead: 'Company formation, licensing, banking and corporate structuring in five jurisdictions — handled by one dedicated team, from first idea to fully operational.',
+            // Alt text for each hero photograph.
+            sceneAlts: {
+                'saudi-arabia': 'The Kingdom Centre tower and the Riyadh skyline at dusk',
+                'united-states': 'One World Trade Center and the Lower Manhattan skyline, New York, at dusk',
+                'united-kingdom': 'The Shard and the City of London skyline at night',
+                pakistan: 'The Faisal Mosque in Islamabad, lit at blue hour',
+                'british-virgin-islands': 'Hillside homes above a beach on Tortola, British Virgin Islands, at golden hour'
+            },
+            where: 'Where we set up companies',
+            pauseBackgrounds: 'Pause background slideshow',
+            resumeBackgrounds: 'Resume background slideshow'
+        },
+        // Government agencies strip under the hero. It follows the jurisdiction the hero is showing.
+        agencies: {
+            note: 'No government affiliation.',
+            more: 'All authorities',
+            sets: {
+                'saudi-arabia': {
+                    title: 'We work with all Saudi government agencies',
+                    items: [
+                        { key: 'MISA', name: 'Ministry of Investment (MISA)' },
+                        { key: 'MC', name: 'Ministry of Commerce' },
+                        { key: 'SBC', name: 'Saudi Business Center' },
+                        { key: 'ZATCA', name: 'Zakat, Tax and Customs Authority (ZATCA)' },
+                        { key: 'HRSD', name: 'Ministry of Human Resources and Social Development (HRSD)' },
+                        { key: 'Qiwa', name: 'Qiwa' },
+                        { key: 'GOSI', name: 'General Organization for Social Insurance (GOSI)' },
+                        { key: 'Muqeem', name: 'Muqeem' },
+                        { key: 'SPL', name: 'Saudi Post (SPL)' }
+                    ]
+                },
+                'united-states': {
+                    title: 'We work with US federal and state agencies',
+                    items: [
+                        { key: 'IRS', name: 'Internal Revenue Service (IRS)' },
+                        { key: 'WYSOS', name: 'Wyoming Secretary of State', caption: 'Wyoming Secretary of State' },
+                        { key: 'FinCEN', name: 'Financial Crimes Enforcement Network (FinCEN)', caption: 'FinCEN' }
+                    ]
+                },
+                'united-kingdom': {
+                    title: 'We work with UK government agencies',
+                    items: [
+                        { key: 'CH', name: 'Companies House', caption: 'Companies House' },
+                        { key: 'HMRC', name: 'HM Revenue & Customs (HMRC)', caption: 'HM Revenue & Customs' }
+                    ]
+                },
+                pakistan: {
+                    title: 'We work with Pakistan’s government agencies',
+                    items: [
+                        { key: 'SECP', name: 'Securities and Exchange Commission of Pakistan (SECP)', caption: 'SECP' },
+                        { key: 'FBR', name: 'Federal Board of Revenue (FBR)' },
+                        { key: 'BOI', name: 'Board of Investment (BOI)' }
+                    ]
+                },
+                'british-virgin-islands': {
+                    title: 'We work with BVI government agencies',
+                    items: [
+                        { key: 'FSC', name: 'BVI Financial Services Commission (FSC)', caption: 'Financial Services Commission' },
+                        { key: 'ROCA', name: 'Registry of Corporate Affairs (ROCA)', caption: 'Registry of Corporate Affairs' }
+                    ]
+                }
+            }
+        },
+        services: {
+            eyebrow: 'What we do',
+            title: 'Set up, operate and *grow*.',
+            lead: 'Choose the service you need, or work with one team from company formation through ongoing operations.',
+            all: 'View all services',
+            featuredLead: 'Choose a jurisdiction and legal structure that fit your plans. We prepare your documents and handle the filings through registration.',
+            featuredCta: 'Explore formation',
+            start: 'Start here',
+            allTitle: 'All services',
+            allText: '{n} more across formation, operations, people and finance — from attestation and visas to free zones and IPO readiness.'
+        },
+        jurisdictions: {
+            eyebrow: 'Where we work',
+            title: 'Five jurisdictions. *One* standard of care.',
+            lead: 'Each market has its own rules, registries and rhythms. We know how they work — and how to make them work together.',
+            cardCta: 'Explore',
+            helpTitle: 'Not sure where to set up?',
+            helpText: 'We’ll compare the options with you — ownership rules, banking, tax position and the markets you want to reach.',
+            helpCta: 'Get a recommendation'
+        },
+        process: {
+            eyebrow: 'How it works',
+            title: 'From idea to *operational*.',
+            lead: 'A clear sequence, one point of contact, and no surprises about what comes next.',
+            stepLabel: 'Step',
+            prev: 'Previous steps',
+            next: 'Next steps',
+            steps: [
+                { title: 'Conversation', text: 'We start by understanding your business, where you want to operate, who owns it and what success looks like.' },
+                { title: 'Your path', text: 'We recommend the jurisdiction, structure and sequence of steps, and set out the scope, documents and fees before you commit.' },
+                { title: 'Preparation', text: 'We prepare your documents, coordinate any certification or attestation, and complete identity checks with you.' },
+                { title: 'Registration', text: 'We file with the relevant authorities and secure the licences, registrations and tax numbers your activity requires.' },
+                { title: 'Banking', text: 'We prepare your banking application and help set up the accounts and payment tools you need to trade.' },
+                { title: 'Operational — and beyond', text: 'You receive a complete handover. We stay on for compliance, structuring, governance and growth.' }
+            ]
+        },
+        audiences: {
+            eyebrow: 'Who we help',
+            title: 'Built around the way *you* grow.',
+            pathLabel: 'A typical path',
+            cta: 'Discuss your plans',
+            tabs: [
+                {
+                    key: 'entrepreneurs',
+                    label: 'Entrepreneurs',
+                    title: 'Your first international company, made simple.',
+                    text: 'You have the idea and the drive. We handle the jurisdiction choice, the filings, the licences and the bank — so you can focus on your first customers.',
+                    services: ['company-formation', 'licences-registrations', 'banking-payments']
+                },
+                {
+                    key: 'companies',
+                    label: 'Growing companies',
+                    title: 'A new market, without the friction.',
+                    text: 'Opening a subsidiary, branch or regional office? We set up the entity, align it with your group structure and build the processes that let it run properly.',
+                    services: ['company-formation', 'corporate-structuring', 'process-ipo-readiness']
+                },
+                {
+                    key: 'investors',
+                    label: 'Investors',
+                    title: 'Structures that protect what you invest.',
+                    text: 'From holding vehicles and joint ventures to legal due diligence on a target, we help you invest with clarity and the right protections in place.',
+                    services: ['corporate-structuring', 'legal-support', 'company-formation']
+                }
+            ]
+        },
+        principles: {
+            eyebrow: 'Our approach',
+            title: 'What you can expect from *us*.',
+            lead: 'One team, a clear plan, and support long after setup.',
+            stats: { jurisdictions: 'Jurisdictions', services: 'Services', contact: 'Point of contact' },
+            items: [
+                { title: 'One team, start to finish', text: 'A dedicated team that knows your file — not a chain of hand-offs between agents, banks and advisers.' },
+                { title: 'Clarity before commitment', text: 'You see the recommended path, the documents involved and the scope of work before anything is filed.' },
+                { title: 'Built around your plan', text: 'We recommend the structure that suits your activity, ownership and goals — not a package that suits us.' },
+                { title: 'Here after day one', text: 'Formation is the beginning. Compliance, governance and growth support keep your business on track.' }
+            ]
+        },
+        guides: {
+            eyebrow: 'Planning guides',
+            title: 'What to prepare before you *set up*.',
+            lead: 'Use these starting points to prepare for the decisions that come up before and after registration.',
+            library: 'Browse the resource library',
+            items: {
+                'company-formation': {
+                    title: 'Compare entity options',
+                    text: 'Write down who will own the entity, where your customers are and whether the new business needs to sign contracts, hire or raise capital. That gives you a basis for comparing a branch, subsidiary or standalone company.',
+                    cta: 'Explore formation options'
+                },
+                'banking-payments': {
+                    title: 'Prepare for business banking',
+                    text: 'Gather your ownership records and be ready to explain where your funding comes from, what customers pay you for and which currencies you use. If you sell online, include how you plan to take payments.',
+                    cta: 'Explore banking support'
+                },
+                'legal-support': {
+                    title: 'Plan your first year of compliance',
+                    text: 'Decide who will maintain company records and track filing and renewal dates. Keep your certificates, registers and resolutions together so your team can find them when a bank, adviser or authority asks.',
+                    cta: 'Explore compliance support'
+                }
+            }
+        },
+        faq: {
+            eyebrow: 'FAQ',
+            title: 'Questions, *answered*.',
+            lead: 'The questions we hear most often. If yours isn’t here, ask us directly.',
+            all: 'See all questions'
+        }
+    },
+
+    services: { ...services, ...servicesMore },
+    serviceGroups: {
+        establish: { title: 'Establish', lead: 'Plan your entry, form the company, license it and open its accounts.' },
+        operate: { title: 'Operate', lead: 'Government transactions, documents, suppliers, standards and premises.' },
+        people: { title: 'People and residency', lead: 'Visas, residency and payroll for owners, staff and visitors.' },
+        finance: { title: 'Finance, legal and growth', lead: 'Accounts, tax, structure, legal support and readiness to scale.' }
+    },
+    saudiHub: {
+        eyebrow: 'Saudi setup guides',
+        title: 'Go deeper on *Saudi* setup.',
+        lead: 'Entity types, licences and programmes explained in plain language.',
+        checkTitle: 'Do you qualify for a MISA licence?',
+        checkText: 'Answer six quick questions for a first view of your position. It takes about three minutes and needs no account.',
+        checkCta: 'Start the eligibility check'
+    },
+    servicesPage: {
+        meta: {
+            title: 'Services',
+            description:
+                'Company formation, licensing, banking, government relations, visas and residency, accounting, zakat and tax, structuring and legal support — 22 services from BizPath in four disciplines.'
+        },
+        hero: {
+            eyebrow: 'Services',
+            title: 'Every service you need. *One* team.',
+            lead: 'Each service stands on its own. Together they cover the full journey — from choosing where to incorporate to running a company that is ready to grow.'
+        },
+        engage: {
+            eyebrow: 'Working with us',
+            title: 'Simple to *start*.',
+            steps: [
+                { title: 'Talk to us', text: 'A consultation to understand your plans and answer your first questions.' },
+                { title: 'Receive a proposal', text: 'A recommended path with the scope, documents and fees set out in writing.' },
+                { title: 'We get to work', text: 'Your dedicated team takes it from there and keeps you updated at every step.' }
+            ]
+        }
+    },
+
+    jurisdictions,
+    jurisdictionsPage: {
+        meta: {
+            title: 'Jurisdictions',
+            description:
+                'Company formation and corporate services in Saudi Arabia, the United States, the United Kingdom, Pakistan and the British Virgin Islands. Compare the options with BizPath.'
+        },
+        hero: {
+            eyebrow: 'Jurisdictions',
+            title: 'Five jurisdictions, *one* team.',
+            lead: 'Different markets, different rules. We help you choose where to establish your business — and make every jurisdiction in your structure work together.'
+        },
+        glance: {
+            eyebrow: 'At a glance',
+            title: 'Compare the *options*.',
+            columns: ['Jurisdiction', 'Commonly used structures', 'Main registry or authority', 'Often chosen for'],
+            rows: {
+                'saudi-arabia': ['LLC, branch, regional HQ', 'Ministry of Investment and Ministry of Commerce', 'Access to a fast-growing Gulf market'],
+                'united-states': ['LLC, C corporation', 'Secretary of State of the chosen state; IRS', 'US customers, platforms and investors'],
+                'united-kingdom': ['Private limited company, LLP', 'Companies House; HMRC', 'Credibility and legal certainty'],
+                pakistan: ['Private limited company, SMC, branch', 'SECP; FBR; Board of Investment', 'Talent and a large, young market'],
+                'british-virgin-islands': ['BVI Business Company', 'Registry of Corporate Affairs; licensed agent', 'Holding and investment structures']
+            }
+        },
+        choose: {
+            eyebrow: 'Choosing well',
+            title: 'What decides the *right* jurisdiction.',
+            factors: [
+                { title: 'Where your customers are', text: 'Some markets require — or reward — a local entity.' },
+                { title: 'Who owns the business', text: 'Ownership rules, nationality and residency all shape the options.' },
+                { title: 'How you will bank', text: 'Banking and payment access can matter as much as the registration itself.' },
+                { title: 'Your tax position', text: 'Where the company and its owners are taxed, coordinated with tax advisers.' },
+                { title: 'Your plans for capital', text: 'Investors, listing ambitions and exits all favour certain structures.' },
+                { title: 'Substance and operations', text: 'Where decisions are made and people work has legal and tax consequences.' }
+            ],
+            cta: 'Get a recommendation'
+        }
+    },
+
+    about: {
+        meta: {
+            title: 'About BizPath',
+            description:
+                'BizPath helps entrepreneurs, companies and investors establish and grow businesses internationally, with one dedicated team. Powered by RGV Technologies LLC, USA.'
+        },
+        hero: {
+            eyebrow: 'About BizPath',
+            title: 'We make the complex feel *clear*.',
+            lead: 'BizPath exists for one reason: setting up a business abroad should not feel like solving a puzzle in a language you don’t speak.'
+        },
+        story: {
+            eyebrow: 'Our story',
+            title: 'One team instead of *ten* conversations.',
+            paragraphs: [
+                'Expanding internationally usually means working with many parties at once — registries, agents, banks, accountants, lawyers and translators — each with their own process and timeline. Information gets lost between them, and the business owner becomes the project manager.',
+                'BizPath brings all of it together. We give you one dedicated team that plans the path, coordinates every party and keeps you informed, so you can make good decisions and get on with building your business.'
+            ]
+        },
+        model: {
+            eyebrow: 'How we work',
+            title: 'You talk to us. We *coordinate* the rest.',
+            lead: 'Your dedicated BizPath team sits at the centre of your project and works with the specialists each step requires.',
+            you: 'You',
+            team: 'Your BizPath team',
+            nodes: ['Registries and authorities', 'Registered agents', 'Banks and payment providers', 'Local counsel', 'Tax advisers and accountants', 'Translators and notaries']
+        },
+        values: {
+            eyebrow: 'What guides us',
+            title: 'Principles we *work* by.',
+            items: [
+                { title: 'Straight answers', text: 'We tell you what a jurisdiction really requires — including the parts that are slow, costly or uncertain.' },
+                { title: 'Ownership', text: 'Your project has a dedicated team that is accountable for moving it forward.' },
+                { title: 'Discretion', text: 'Your information is handled carefully and shared only with the parties your case needs.' },
+                { title: 'The long view', text: 'We design for where your business is going, not just for the first filing.' }
+            ]
+        },
+        company: {
+            eyebrow: 'The company',
+            title: 'BizPath, powered by *RGV Technologies LLC*.',
+            text: 'We serve clients establishing and growing businesses in Saudi Arabia, the United States, the United Kingdom, Pakistan and the British Virgin Islands.',
+            addressLabel: 'Address'
+        }
+    },
+
+    why: {
+        meta: {
+            title: 'Why BizPath',
+            description:
+                'Why entrepreneurs, companies and investors choose BizPath: one dedicated team, 22 services and five jurisdictions — from first idea to fully operational.'
+        },
+        hero: {
+            eyebrow: 'Why BizPath',
+            title: 'One team. One *clear* path.',
+            lead: 'Setting up a business abroad shouldn’t mean managing every registry, bank and adviser yourself. Here’s what changes when BizPath walks the path with you.'
+        },
+        statement: {
+            eyebrow: 'Our promise',
+            text: 'Expanding abroad means new laws, new licences, new banks and new paperwork. BizPath turns all of it into one clear path — and walks it with you, from first idea to fully operational.',
+            facts: [
+                { value: '1', label: 'dedicated team for your whole journey' },
+                { value: '22', label: 'services under one roof' },
+                { value: '5', label: 'jurisdictions across three continents' }
+            ]
+        }
+    },
+
+    contact: {
+        meta: {
+            title: 'Contact & free consultation',
+            description:
+                'Get a free consultation with BizPath about company formation, licences, banking or corporate structuring. Call or WhatsApp +1 (229) 536-0928.'
+        },
+        hero: {
+            eyebrow: 'Contact',
+            title: 'Start with a *conversation*.',
+            lead: 'Tell us what you are planning. We’ll come back to you to arrange a consultation and talk through the path.'
+        },
+        side: {
+            title: 'Prefer to talk now?',
+            text: 'Call or message us on WhatsApp.',
+            phone: 'Phone and WhatsApp',
+            email: 'Email',
+            hours: 'Office hours',
+            address: 'Address',
+            company: 'BizPath, powered by RGV Technologies LLC, USA.',
+            nextTitle: 'What happens next',
+            next: ['We review your enquiry.', 'We contact you to arrange a consultation.', 'You receive a recommended path and a written proposal.']
+        },
+        form: {
+            title: 'Request your free consultation',
+            intro: 'Fields marked * are required.',
+            servicesLabel: 'What do you need help with?',
+            jurisdictionsLabel: 'Where are you looking to establish?',
+            notSure: 'Not sure yet',
+            name: 'Full name',
+            email: 'Email',
+            phone: 'Phone or WhatsApp',
+            phoneHint: 'Include your country code',
+            company: 'Company name',
+            optional: 'optional',
+            country: 'Country of residence',
+            countryPlaceholder: 'Select a country',
+            timeline: 'When would you like to start?',
+            timelineOptions: [
+                { value: 'asap', label: 'As soon as possible' },
+                { value: '1-3-months', label: 'Within 1–3 months' },
+                { value: '3-6-months', label: 'Within 3–6 months' },
+                { value: 'exploring', label: 'Just exploring' }
+            ],
+            contactMethod: 'How should we contact you?',
+            methods: [
+                { value: 'email', label: 'Email' },
+                { value: 'phone', label: 'Phone call' },
+                { value: 'whatsapp', label: 'WhatsApp' }
+            ],
+            message: 'Tell us about your plans',
+            messagePlaceholder: 'Your business, the activity you plan to carry out, and anything else we should know.',
+            consent: 'I agree that BizPath may use these details to respond to my enquiry, as described in the',
+            privacy: 'Privacy Policy',
+            submit: 'Send request',
+            sending: 'Sending…',
+            errors: {
+                required: 'This field is required.',
+                email: 'Enter a valid email address.',
+                phone: 'Enter a valid phone number, including the country code.',
+                consent: 'Please confirm you agree so we can respond.',
+                summary: 'Please check the highlighted fields.',
+                network: 'We couldn’t send your request just now. Please try again, or message us on WhatsApp.',
+                rate: 'Too many attempts in a short time. Please wait a minute and try again.'
+            },
+            success: {
+                title: 'Thank you — your request has been sent.',
+                text: 'We’ll be in touch to arrange your consultation.',
+                reference: 'Your reference',
+                whatsapp: 'Continue on WhatsApp',
+                again: 'Send another request'
+            }
+        }
+    },
+
+    faqPage: {
+        meta: {
+            title: 'Frequently asked questions',
+            description:
+                'Answers about international company formation, foreign ownership, bank accounts, fees, timelines and working with BizPath.'
+        },
+        hero: {
+            eyebrow: 'FAQ',
+            title: 'Questions, *answered*.',
+            lead: 'Clear answers to what our clients ask most. If yours isn’t here, we’re happy to help directly.'
+        },
+        groups: [
+            {
+                title: 'Getting started',
+                items: [
+                    { q: 'Which jurisdiction is right for my business?', a: 'It depends on where your customers are, who owns the business, how you will bank, your tax position and your plans for raising capital. In a consultation we compare the options and recommend a path.' },
+                    { q: 'What do you need from me to begin?', a: 'A short description of your business and plans, the details of the owners and directors, and an idea of your timeline. We tell you exactly which documents are needed once we recommend a path.' },
+                    { q: 'Can you help if my company already exists?', a: 'Yes. Many clients come to us for licences, banking, restructuring, corporate secretarial support or IPO readiness for companies that are already operating.' },
+                    { q: 'Do you work with clients from any country?', a: 'Our clients come from many countries. Our services focus on establishing and supporting businesses in Saudi Arabia, the United States, the United Kingdom, Pakistan and the British Virgin Islands.' }
+                ]
+            },
+            {
+                title: 'Formation and ownership',
+                items: [
+                    { q: 'Can I own 100% of my company as a foreigner?', a: 'In many jurisdictions and activities, yes. Some activities restrict foreign ownership or require additional approvals. We check your specific activity before recommending a structure.' },
+                    { q: 'Do I need to travel?', a: 'Often not, but some registrations and bank onboarding processes require an in-person visit or video verification. We tell you at the start and plan to keep travel to a minimum.' },
+                    { q: 'How long does it take?', a: 'Timelines vary by jurisdiction, activity and how quickly documents are ready. We give you a realistic estimate after reviewing your case, and keep you updated throughout.' },
+                    { q: 'Will my documents need to be certified or translated?', a: 'Frequently. Many authorities require certified, notarised or apostilled copies, and some require translations. We tell you exactly what is needed and can coordinate it.' }
+                ]
+            },
+            {
+                title: 'Banking',
+                items: [
+                    { q: 'Can you guarantee a bank account?', a: 'No one can guarantee a bank account — decisions rest with each bank. We prepare a complete, accurate application and approach providers that suit your profile, which gives you the best chance.' },
+                    { q: 'Can I bank remotely?', a: 'Some banks and regulated payment providers offer remote onboarding; others require a visit. We explain the realistic options for your jurisdiction and profile.' }
+                ]
+            },
+            {
+                title: 'Saudi Arabia',
+                items: [
+                    { q: 'Do I need a Saudi partner or sponsor?', a: 'In many activities, no. With an investment licence from the Ministry of Investment, a foreign investor can own a Saudi company outright. Some activities remain restricted or require Saudi participation, so we check yours first.' },
+                    { q: 'Can profits be transferred out of Saudi Arabia?', a: 'Generally, yes. Saudi Arabia does not restrict transferring profits or capital abroad. Payments to non-resident shareholders can be subject to withholding tax, and banks will expect the company’s filings and records to be in order.' },
+                    { q: 'Can you help with visas and residency for our team?', a: 'Yes. We handle work visas, work permits and iqamas for employees, visit visas for guests, and Premium Residency applications for eligible individuals.' },
+                    { q: 'Do you handle accounting, zakat and tax after setup?', a: 'Yes. We offer monthly bookkeeping, payroll and GOSI, VAT, zakat and income tax filings, and government relations, so your company stays compliant after registration.' }
+                ]
+            },
+            {
+                title: 'Working with BizPath',
+                items: [
+                    { q: 'How much do your services cost?', a: 'Fees depend on the jurisdiction, the structure and the scope of work. After a consultation we send a written proposal, so you know what is included before you commit.' },
+                    { q: 'Do you provide legal or tax advice?', a: 'We provide corporate services and coordinate specialist advice. Where a matter requires a licensed lawyer or tax adviser in a particular jurisdiction, we work with qualified professionals.' },
+                    { q: 'Is my information kept confidential?', a: 'Yes. We use your information to deliver our services and share it only with the parties your case requires — such as registries, registered agents, banks or local counsel — as described in our Privacy Policy.' },
+                    { q: 'How will we communicate?', a: 'By video call, phone, email or WhatsApp — whichever suits you. Your dedicated team keeps you updated at every stage.' }
+                ]
+            }
+        ]
+    },
+
+    legal: {
+        updatedLabel: 'Last updated',
+        updated: '29 November 2026',
+        contents: 'On this page',
+        docs: {
+            privacy: {
+                title: 'Privacy Policy',
+                description: 'How BizPath, a brand of RGV Technologies LLC, collects, uses and protects personal information.',
+                intro: 'This policy explains how BizPath, a brand of RGV Technologies LLC (“BizPath”, “we”, “us”), collects, uses, shares and protects personal information when you visit our website or contact us.',
+                sections: [
+                    { h: 'Who we are', p: ['BizPath is operated by RGV Technologies LLC, 30 N Gould St, Ste N, Sheridan, WY 82801, USA. RGV Technologies LLC is responsible for the personal information described in this policy.'] },
+                    { h: 'Information we collect', p: ['Information you give us: when you submit an enquiry or contact us, we collect the details you provide, such as your name, email address, phone number, company name, country of residence, the services and jurisdictions you are interested in, and your message.', 'Information collected automatically: our servers record technical information needed to operate and secure the website, such as your IP address, browser type and the pages requested. We store your language preference in your browser so the website opens in the language you chose.', 'Information from your project: if you become a client, we collect the information needed to deliver our services, such as identity documents, corporate documents and information about owners and directors.'] },
+                    { h: 'How we use information', p: ['We use personal information to respond to enquiries and arrange consultations; to deliver and administer our services; to meet legal, regulatory and know-your-customer obligations; to keep our website and systems secure; and to improve our services.', 'We do not sell personal information, and we do not use it for automated decision-making that has legal effects on you.'] },
+                    { h: 'Legal bases', p: ['Where data protection laws require a legal basis, we rely on: taking steps at your request before entering into a contract, and performing that contract; complying with legal obligations; our legitimate interests in running and securing our business, balanced against your rights; and your consent, where we ask for it. You may withdraw consent at any time.'] },
+                    { h: 'Sharing information', p: ['We share personal information only where it is needed: with registries, government authorities, registered agents, banks, payment providers, local counsel, tax advisers, translators and notaries involved in your case; with service providers that host our website, systems and communications under appropriate confidentiality obligations; and where required by law or to protect our rights.', 'If you contact us through WhatsApp, your messages are also processed by WhatsApp under its own terms and privacy policy.'] },
+                    { h: 'International transfers', p: ['Because we work across several jurisdictions, your information may be transferred to and processed in countries other than your own, including the United States. Where required, we use appropriate safeguards for these transfers.'] },
+                    { h: 'Retention', p: ['We keep enquiry information for as long as needed to respond and to follow up on your enquiry, and client information for as long as needed to provide our services and meet legal and regulatory record-keeping obligations. We then delete or anonymise it.'] },
+                    { h: 'Security', p: ['We use technical and organisational measures to protect personal information, including encrypted connections and access controls. No method of transmission or storage is completely secure, but we work to protect your information and to respond promptly to any incident.'] },
+                    { h: 'Your rights', p: ['Depending on where you live, you may have the right to access, correct or delete your personal information, to object to or restrict certain processing, to data portability, and to withdraw consent. You may also have the right to complain to a data protection authority. To exercise your rights, contact us using the details below.'] },
+                    { h: 'Cookies, analytics and local storage', p: ['Our website does not use advertising cookies. We store your language preference and analytics choice in your browser’s local storage. If analytics is configured, it remains off until you accept it through the privacy choices shown on the website. You can change that choice at any time.'] },
+                    { h: 'Changes to this policy', p: ['We may update this policy from time to time. The “last updated” date shows when it last changed.'] },
+                    { h: 'Contact', p: ['For privacy questions or requests, email hello@bizpath.org, contact us at +1 (229) 536-0928 (phone or WhatsApp), or write to RGV Technologies LLC, 30 N Gould St, Ste N, Sheridan, WY 82801, USA.'] }
+                ]
+            },
+            terms: {
+                title: 'Terms of Use',
+                description: 'The terms that apply to your use of the BizPath website.',
+                intro: 'These terms apply to your use of the BizPath website, operated by RGV Technologies LLC. By using the website, you agree to them. Our services are provided under separate written engagement terms.',
+                sections: [
+                    { h: 'About this website', p: ['The website provides general information about BizPath and its services. It does not create a client relationship. A client relationship begins only when we agree an engagement with you in writing.'] },
+                    { h: 'No professional advice', p: ['Content on the website is general information and is not legal, tax, financial or other professional advice. Do not act on it without advice that takes your circumstances into account. See our Disclaimer for more detail.'] },
+                    { h: 'Use of the website', p: ['You agree to use the website lawfully and not to misuse it — for example by attempting to gain unauthorised access, interfering with its operation, submitting false information or sending unsolicited or automated messages through its forms.'] },
+                    { h: 'Intellectual property', p: ['The website and its content, including text, graphics, logos and design, belong to RGV Technologies LLC or its licensors. You may view and print pages for your own reference, but you may not reproduce, distribute or modify them for commercial purposes without our written permission.'] },
+                    { h: 'Third-party links and services', p: ['The website may link to third-party websites and services, such as WhatsApp or map services. We are not responsible for their content, availability or privacy practices.'] },
+                    { h: 'Availability', p: ['We aim to keep the website available and accurate, but we do not guarantee that it will be uninterrupted, error-free or always up to date, and we may change or withdraw content at any time.'] },
+                    { h: 'Limitation of liability', p: ['To the extent permitted by law, RGV Technologies LLC is not liable for any loss arising from your use of, or reliance on, the website or its content. Nothing in these terms limits liability that cannot be limited by law.'] },
+                    { h: 'Governing law', p: ['These terms are governed by the laws of the State of Wyoming, United States, without regard to its conflict of law rules, and disputes relating to them are subject to the courts of that state, unless mandatory law where you live provides otherwise.'] },
+                    { h: 'Language', p: ['These terms are published in English and Arabic. If the two versions differ, the English version prevails.'] },
+                    { h: 'Changes', p: ['We may update these terms from time to time. Continued use of the website after a change means you accept the updated terms.'] },
+                    { h: 'Contact', p: ['Questions about these terms can be emailed to hello@bizpath.org, sent to RGV Technologies LLC, 30 N Gould St, Ste N, Sheridan, WY 82801, USA, or raised by phone or WhatsApp at +1 (229) 536-0928.'] }
+                ]
+            },
+            disclaimer: {
+                title: 'Disclaimer',
+                description: 'Important information about the general nature of the content on the BizPath website.',
+                intro: 'Please read this disclaimer before relying on any information on the BizPath website.',
+                sections: [
+                    { h: 'General information only', p: ['Information about jurisdictions, company structures, licences, tax registrations, banking and regulation on this website is provided for general guidance. It is not legal, tax, financial or investment advice and is not a substitute for advice on your specific circumstances.'] },
+                    { h: 'Requirements change', p: ['Laws, regulations, fees and administrative practices change frequently and differ by activity, nationality, residency and structure. While we take care to keep the website accurate, information may not reflect the latest position. We confirm the current requirements for your case before you commit.'] },
+                    { h: 'No guarantees of outcomes', p: ['Decisions by registries, government authorities, banks, payment providers and other third parties are made independently. BizPath does not guarantee approvals, timelines, account openings or any other outcome that depends on a third party.'] },
+                    { h: 'Professional services', p: ['BizPath provides corporate services. Where a matter requires a licensed lawyer, tax adviser, auditor or other regulated professional in a particular jurisdiction, we work with qualified professionals, who remain responsible for their own advice.'] },
+                    { h: 'Third-party names', p: ['Names of government bodies, programmes and other organisations are used for identification only. BizPath is independent and is not affiliated with or endorsed by any government authority.'] }
+                ]
+            }
+        }
+    },
+
+    analyticsConsent: {
+        title: 'Your privacy choices',
+        text: 'With your permission, we use analytics to understand how the website is used and improve it. Analytics remains off unless you accept.',
+        privacy: 'Read our Privacy Policy.',
+        accept: 'Accept analytics',
+        decline: 'Decline',
+        settings: 'Privacy choices'
+    },
+
+    footer: {
+        statement: 'One clear path to a global business.',
+        servicesTitle: 'Services',
+        jurisdictionsTitle: 'Jurisdictions',
+        companyTitle: 'Company',
+        contactTitle: 'Contact',
+        legalTitle: 'Legal',
+        privacy: 'Privacy Policy',
+        terms: 'Terms of Use',
+        disclaimer: 'Disclaimer',
+        rights: 'All rights reserved.',
+        backToTop: 'Back to top',
+        social: {
+            linkedin: 'BizPath on LinkedIn',
+            x: 'BizPath on X',
+            instagram: 'BizPath on Instagram',
+            facebook: 'BizPath on Facebook',
+            youtube: 'BizPath on YouTube',
+            tiktok: 'BizPath on TikTok'
+        }
+    },
+
+    notFound: {
+        meta: { title: 'Page not found', description: 'The page you were looking for could not be found.' },
+        eyebrow: '404',
+        title: 'This path doesn’t lead *anywhere* — yet.',
+        text: 'The page you were looking for has moved or no longer exists. These links will get you back on track.',
+        home: 'Back to home',
+        services: 'Our services',
+        contact: 'Contact us'
+    }
+};

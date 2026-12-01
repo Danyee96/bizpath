@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>BizPath — International company formation &amp; corporate services</title>
-    <meta name="description" content="BizPath sets up, licenses, banks and structures companies in Saudi Arabia, the United States, the United Kingdom, Pakistan and the British Virgin Islands — with one dedicated team from first idea to fully operational." />
+    <meta name="description" content="BizPath sets up, licenses, banks and structures companies in Saudi Arabia, the United States, the United Kingdom, Pakistan and the British Virgin Islands — with one dedicated team from first idea to fully operational." data-bp-seo="name:description" />
     <meta name="theme-color" content="#021A14" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/brand/mark.svg" type="image/svg+xml" />
@@ -66,6 +66,9 @@
                     });
                 }
             } else {
+                var robots = d.querySelector('meta[name="robots"]') || d.createElement('meta');
+                robots.name = 'robots'; robots.content = 'noindex, nofollow';
+                if (!robots.parentNode) d.head.appendChild(robots);
                 // Client portal: apply dark mode before mount to prevent a flash of light mode.
                 var dark = get('bizpath-dark-theme');
                 if (dark === null || dark === 'true') h.classList.add('app-dark');
@@ -79,6 +82,19 @@
         html[data-surface='site'],
         html[data-surface='site'] body { margin: 0; background: #021A14; }
         html[data-surface='site'] .loader-container { display: none; }
+        .bp-prerender {
+            box-sizing: border-box;
+            min-height: 100vh;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 18vh 24px 80px;
+            color: #fff;
+            font-family: Inter, system-ui, sans-serif;
+        }
+        .bp-prerender > p:first-child { color: #d6b36b; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+        .bp-prerender h1 { max-width: 16ch; margin: 20px 0; font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -.04em; }
+        .bp-prerender h1 + p { max-width: 65ch; color: #c2d0cc; font-size: 1.1rem; line-height: 1.7; }
+        .bp-prerender a { color: #e4c78c; }
         #bp-home-opening { display: none; }
         @media (prefers-reduced-motion: no-preference) {
             html[data-home-opening] #bp-home-opening {

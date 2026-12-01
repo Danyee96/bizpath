@@ -1,0 +1,30 @@
+/*
+ * Client-portal preloader frame. The animated BizPath mark itself (.bp-loader) is styled inline
+ * in index.html, where the website's home opening cover shares it.
+ */
+body {
+  margin: 0;
+}
+
+.loader-container {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #0b352b 0%, #021a14 65%);
+}
+
+/* Light portal theme: paper ground, deeper points of light so they read on it. */
+html:not(.app-dark) .loader-container {
+  background: radial-gradient(ellipse at center, #ffffff 0%, #faf8f3 65%);
+}
+
+html:not(.app-dark) .bp-loader {
+  --bpl-comet-em: #00a67c;
+  --bpl-comet-gold: #c08a2e;
+}
+
+html:not(.app-dark) .bp-loader::before {
+  background: radial-gradient(closest-side, rgba(200, 155, 72, 0.12), transparent);
+}

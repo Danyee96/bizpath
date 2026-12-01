@@ -11,20 +11,34 @@ import { SITE_PATHS } from './src/site/slugs.js';
  * website. The sitemap needs absolute URLs, so it is only generated when VITE_SITE_URL is set.
  */
 function siteSeoFiles(siteUrl) {
-    const origin = (siteUrl || '').replace(/\/+$/, '');
+    const origin = (siteUrl || 'https://bizpath.org').replace(/\/+$/, '');
     const url = (lang, path) => `${origin}/${lang}${path ? `/${path}` : ''}`;
     return {
         name: 'bizpath-site-seo',
         apply: 'build',
         generateBundle() {
-            const robots = ['User-agent: *', 'Allow: /', 'Disallow: /auth/', 'Disallow: /api/'];
+            const robots = [
+                'User-agent: *',
+                'Allow: /',
+                'Disallow: /auth/',
+                'Disallow: /api/',
+                'Disallow: /dashboard',
+                'Disallow: /analytics',
+                'Disallow: /organization',
+                'Disallow: /kpi',
+                'Disallow: /bsc',
+                'Disallow: /apps/',
+                'Disallow: /uikit/',
+                'Disallow: /ecommerce/',
+                'Disallow: /profile/',
+                'Disallow: /roles',
+                'Disallow: /permissions'
+            ];
             if (origin) {
-                const today = new Date().toISOString().slice(0, 10);
                 const entries = SITE_PATHS.flatMap((path) =>
                     ['en', 'ar'].map(
                         (lang) => `  <url>
     <loc>${url(lang, path)}</loc>
-    <lastmod>${today}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="${url('en', path)}"/>
     <xhtml:link rel="alternate" hreflang="ar" href="${url('ar', path)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', path)}"/>
@@ -37,8 +51,6 @@ function siteSeoFiles(siteUrl) {
                     source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`
                 });
                 robots.push('', `Sitemap: ${origin}/sitemap.xml`);
-            } else {
-                this.warn('VITE_SITE_URL is not set — sitemap.xml was not generated and canonical URLs will use the browser origin.');
             }
             this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `${robots.join('\n')}\n` });
         }
