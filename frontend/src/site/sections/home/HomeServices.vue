@@ -78,7 +78,7 @@ const photo = {
                 <li v-for="s in cells" :key="s.slug" class="hsv-cell">
                     <RouterLink :to="lp('services/' + s.slug)" class="hsv-card">
                         <span class="hsv-top">
-                            <span class="hsv-icon" aria-hidden="true"><BpGlyph :name="s.glyph" :animate="false" /></span>
+                            <span class="hsv-icon" aria-hidden="true"><BpGlyph :name="s.glyph" :animate="true" /></span>
                             <BpArrow class="hsv-arrow" :size="16" />
                         </span>
                         <span class="hsv-card__copy">
@@ -337,6 +337,19 @@ html[lang='ar'] .hsv-feature__title {
     width: 44px;
     margin: -6px;
     color: var(--em-800);
+    transform-origin: 50% 56%;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hsv-icon {
+        transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hsv-card:hover .hsv-icon,
+    .hsv-card:focus-visible .hsv-icon {
+        transform: translateY(-3px) scale(1.035);
+    }
 }
 
 .hsv-card__copy {

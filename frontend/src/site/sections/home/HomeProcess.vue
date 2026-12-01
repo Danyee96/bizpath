@@ -51,6 +51,7 @@ const parts = (card) => ({
     label: card.querySelector('.hp-card__label'),
     line: card.querySelector('.hp-card__line'),
     copy: card.querySelectorAll('.hp-card__title, .hp-card__text'),
+    art: card.querySelector('.hp-card__art'),
     strokes: card.querySelectorAll('.hp-card__art .bp-draw')
 });
 
@@ -60,6 +61,7 @@ function hide(card) {
     gsap.set(p.node, { scale: 0 });
     gsap.set([p.label, ...p.copy], { opacity: 0, y: 8 });
     if (p.line) gsap.set(p.line, { scaleX: 0 });
+    if (p.art) gsap.set(p.art, { opacity: 0, y: 10, scale: 0.965 });
     gsap.set(p.strokes, { strokeDasharray: 1, strokeDashoffset: 1 });
 }
 
@@ -70,11 +72,9 @@ function play(card, delay) {
         .to(p.node, { scale: 1, duration: 0.35, ease: 'power3.out' }, 0.1)
         .to(p.label, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.12);
     if (p.line) tl.to(p.line, { scaleX: 1, duration: 0.55, ease: 'power2.inOut' }, 0.16);
-    tl.to(p.copy, { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out' }, 0.16).to(
-        p.strokes,
-        { strokeDashoffset: 0, duration: 0.85, stagger: 0.04, ease: 'power2.inOut' },
-        0.25
-    );
+    tl.to(p.copy, { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out' }, 0.16);
+    if (p.art) tl.to(p.art, { opacity: 1, y: 0, scale: 1, duration: 0.62, ease: 'power3.out', clearProps: 'opacity,transform' }, 0.2);
+    tl.to(p.strokes, { strokeDashoffset: 0, duration: 0.92, stagger: 0.045, ease: 'power2.inOut' }, 0.28);
 }
 
 function setupMotion() {
@@ -293,6 +293,18 @@ html[lang='ar'] .hp-card__text {
     margin-inline-start: auto;
     padding-top: 24px;
     color: var(--ink);
+    transform-origin: 78% 78%;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hp-card__art {
+        transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hp-card:hover .hp-card__art {
+        transform: translateY(-4px) scale(1.02);
+    }
 }
 
 /* The outcome: the one dark tile at the end of the row */
