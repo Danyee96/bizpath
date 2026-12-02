@@ -125,7 +125,6 @@ function leave(el, done) {
                 </div>
                 <div class="bp-mmenu__row">
                     <BpLangSwitch placement="up" />
-                    <a href="/auth/login">{{ c.nav.login }}</a>
                 </div>
             </div>
         </div>

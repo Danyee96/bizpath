@@ -68,7 +68,11 @@ const inView = ref(true);
 const pageVisible = ref(!document.hidden);
 const paused = ref(false);
 const live = computed(() => inView.value && pageVisible.value);
-const rotating = computed(() => !market.value && !still && openingComplete.value && live.value && !paused.value && pendingScene.value === null);
+// The carousel runs on the shared home only; a country home keeps its own photograph.
+const autoplay = computed(() => !market.value && !still);
+const rotating = computed(() => autoplay.value && openingComplete.value && live.value && !paused.value && pendingScene.value === null);
+// Bumped whenever the timer (re)starts, so the progress line on the active tab restarts with it.
+const cycle = ref(0);
 
 const sceneStyle = (s) => ({ '--pos-ltr': s.ltr, '--pos-rtl': s.rtl });
 const sceneAlt = (slug) => hero.value.sceneAlts?.[slug] ?? '';
@@ -126,7 +130,12 @@ async function selectScene(index) {
 
 function updateRotation() {
     clearInterval(rotationTimer);
-    if (rotating.value) rotationTimer = setInterval(advanceScene, SCENE_INTERVAL);
+    if (!rotating.value) return;
+    cycle.value++;
+    rotationTimer = setInterval(() => {
+        advanceScene();
+        cycle.value++;
+    }, SCENE_INTERVAL);
 }
 
 watch(rotating, updateRotation);
@@ -365,7 +374,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <section ref="root" class="hh" :class="{ 'is-drawn': drawn, 'is-paused': !live, 'is-still': still }" :style="{ '--country': JURISDICTIONS[scene].accent }" data-hero>
+    <section
+        ref="root"
+        class="hh"
+        :class="{ 'is-drawn': drawn, 'is-paused': !live, 'is-still': still, 'is-auto': autoplay, 'is-rotating': rotating }"
+        :style="{ '--country': JURISDICTIONS[scene].accent, '--interval': `${SCENE_INTERVAL}ms` }"
+        data-hero
+    >
         <div class="hh-frame bp-dark">
             <!-- Scene -->
             <div class="hh-reveal">
@@ -521,6 +536,8 @@ onBeforeUnmount(() => {
                                     <span class="hh-place__name">{{ c.jurisdictions[j.slug].name }}</span>
                                 </span>
                                 <span class="hh-place__entities">{{ c.jurisdictionsPage.glance.rows[j.slug][0] }}</span>
+                                <!-- Time until the carousel moves on; restarts with each country and each resume -->
+                                <span v-if="autoplay && i === scene" :key="cycle" class="hh-place__progress" aria-hidden="true"></span>
                             </button>
                         </li>
                     </ul>
@@ -596,6 +613,18 @@ html[dir='rtl'] .hh-media img {
     object-position: var(--pos-rtl, 49% 40%);
 }
 
+/* A slow push-in while each city is on screen. The outgoing photo holds its framing while it
+   fades (the reset waits out the 1.2s crossfade), so nothing jumps. */
+.hh-scene img {
+    transform: scale(1.07);
+    transition: transform 0s linear 1.3s;
+}
+
+.hh-scene.is-active img {
+    transform: scale(1);
+    transition: transform calc(var(--interval, 7500ms) + 2.5s) cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
 /* Tall crops for portrait screens: landmark centred, crown above the headline */
 @media (max-aspect-ratio: 1/1) {
     .hh-media img,
@@ -612,6 +641,15 @@ html[dir='rtl'] .hh-media img {
     background:
         linear-gradient(180deg, rgba(2, 26, 20, 0.55) 0%, rgba(2, 26, 20, 0) 24%, rgba(2, 26, 20, 0.2) 55%, rgba(2, 26, 20, 0.95) 100%),
         linear-gradient(var(--side), rgba(2, 26, 20, 0.9) 0%, rgba(2, 26, 20, 0.62) 34%, rgba(2, 26, 20, 0.12) 66%, rgba(2, 26, 20, 0) 100%);
+}
+
+/* Vignette: the corners fall away a little, as in a graded film still */
+.hh-shade::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 90% at 60% 45%, transparent 55%, rgba(1, 14, 11, 0.45) 100%);
+    pointer-events: none;
 }
 
 html[dir='rtl'] .hh-shade {
@@ -690,20 +728,11 @@ html[dir='rtl'] .hh-shade {
     position: absolute;
     inset: -60%;
     background-image: var(--grain);
-    opacity: 0.08;
+    opacity: 0.05;
     mix-blend-mode: overlay;
-    animation: hh-grain 1.2s steps(6) infinite;
     pointer-events: none;
 }
 
-@keyframes hh-grain {
-    0% { transform: translate3d(0, 0, 0); }
-    20% { transform: translate3d(-4%, 3%, 0); }
-    40% { transform: translate3d(3%, -5%, 0); }
-    60% { transform: translate3d(-6%, -2%, 0); }
-    80% { transform: translate3d(5%, 4%, 0); }
-    100% { transform: translate3d(-2%, 6%, 0); }
-}
 
 /* ---------- Copy ---------- */
 .hh-body {
@@ -776,14 +805,17 @@ html[dir='rtl'] .hh-eyebrow__rule {
     line-height: 1.05;
     letter-spacing: -0.03em;
     color: var(--on-dark);
+    text-shadow: 0 2px 28px rgba(1, 14, 11, 0.28);
     text-wrap: balance;
     font-kerning: normal;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
 }
 
-/* Instrument Serif's italic sits small beside Inter: lift it to the same optical size. */
+/* Instrument Serif's italic sits small beside Inter: lift it to the same optical size. No shadow:
+   the gold is painted through the glyphs, and a shadow behind them would muddy it. */
 .hh-title :deep(.bp-accent) {
+    text-shadow: none;
     font-size: 1.07em;
     letter-spacing: -0.01em;
 }
@@ -899,7 +931,8 @@ html[dir='rtl'] .hh-title :deep(.bp-accent)::after {
     font-weight: 400;
     line-height: 1.45;
     letter-spacing: -0.012em;
-    color: rgba(246, 243, 236, 0.8);
+    color: rgba(246, 243, 236, 0.78);
+    text-shadow: 0 1px 18px rgba(1, 14, 11, 0.3);
 }
 
 html[lang='ar'] .hh-lead {
@@ -938,8 +971,17 @@ html[lang='ar'] .hh-lead {
 .hh-where {
     position: relative;
     z-index: 1;
-    border-top: 1px solid var(--line-dark);
-    background: linear-gradient(180deg, rgba(2, 26, 20, 0.25), rgba(2, 26, 20, 0.6));
+    border-top: 1px solid rgba(246, 243, 236, 0.12);
+    background: linear-gradient(180deg, rgba(2, 26, 20, 0.28), rgba(2, 26, 20, 0.62));
+    box-shadow: inset 0 1px 0 rgba(246, 243, 236, 0.05);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .hh-where {
+        background: linear-gradient(180deg, rgba(2, 26, 20, 0.18), rgba(2, 26, 20, 0.5));
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+        backdrop-filter: blur(22px) saturate(150%);
+    }
 }
 
 .hh-where__list {
@@ -1033,6 +1075,40 @@ html[dir='rtl'] .hh-place::before {
 
 .hh-place.is-active::before {
     transform: scaleX(1);
+}
+
+/* While the carousel runs, the active tab's rule is a timer instead: it fills over the interval
+   and stops where it is when the carousel is paused or scrolled away. */
+.hh.is-auto .hh-place.is-active::before {
+    opacity: 0.22;
+}
+
+.hh-place__progress {
+    position: absolute;
+    inset-inline: 0;
+    top: -1px;
+    height: 2px;
+    background: var(--place, var(--gold));
+    box-shadow: 0 0 12px color-mix(in srgb, var(--place, var(--gold)) 60%, transparent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: hh-progress var(--interval, 7500ms) linear forwards;
+    animation-play-state: paused;
+    pointer-events: none;
+}
+
+html[dir='rtl'] .hh-place__progress {
+    transform-origin: right center;
+}
+
+.hh.is-rotating .hh-place__progress {
+    animation-play-state: running;
+}
+
+@keyframes hh-progress {
+    to {
+        transform: scaleX(1);
+    }
 }
 
 .hh-place.is-active .hh-place__code {
@@ -1135,8 +1211,10 @@ html[lang='ar'] .hh-place__entities {
     animation: none;
 }
 
-.hh.is-still .hh-scene {
+.hh.is-still .hh-scene,
+.hh.is-still .hh-scene img {
     transition: none;
+    transform: none;
 }
 
 .hh.is-still .hh-comet {

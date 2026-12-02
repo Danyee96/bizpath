@@ -240,7 +240,6 @@ onBeforeUnmount(() => {
 
             <div class="bp-header__actions">
                 <BpLangSwitch class="bp-header__lang" />
-                <a href="/auth/login" class="bp-header__login">{{ c.nav.login }}</a>
                 <BpButton :to="lp('contact')" variant="gold" size="sm" class="bp-header__cta">{{ c.cta.book }}</BpButton>
                 <button
                     ref="burger"
@@ -489,22 +488,6 @@ onBeforeUnmount(() => {
     display: none;
 }
 
-.bp-header__login {
-    display: none;
-    height: 44px;
-    align-items: center;
-    padding-inline: 12px;
-    font-size: 0.92rem;
-    font-weight: 500;
-    white-space: nowrap;
-    opacity: 0.85;
-    transition: opacity 0.3s;
-}
-
-.bp-header__login:hover {
-    opacity: 1;
-}
-
 .bp-header__cta {
     display: none;
     margin-inline-start: 6px;
@@ -557,12 +540,6 @@ onBeforeUnmount(() => {
     }
     .bp-burger {
         display: none;
-    }
-}
-
-@media (min-width: 1280px) {
-    .bp-header__login {
-        display: inline-flex;
     }
 }
 
