@@ -20,7 +20,7 @@
 | Jurisdictions | {{ $list($inquiry->jurisdictions) }} |
 | Timeline | {{ $inquiry->timeline ? Inquiry::label($inquiry->timeline) : '—' }} |
 | Preferred contact | {{ Inquiry::label($inquiry->contact_method) }} |
-| Language | {{ $inquiry->locale === 'ar' ? 'Arabic' : 'English' }} |
+| Language | {{ ['ar' => 'Arabic', 'tr' => 'Turkish'][$inquiry->locale] ?? 'English' }} |
 | Page | {{ $inquiry->source_page ?: '—' }} |
 </x-mail::table>
 

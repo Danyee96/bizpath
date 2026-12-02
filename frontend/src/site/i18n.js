@@ -1,14 +1,18 @@
 import { computed, ref, shallowRef } from 'vue';
+import { LOCALE_META, SITE_LOCALES, marketHomePath, sitePath } from './slugs';
 
 // Each language's copy is its own chunk, so visitors only download the language they read.
 const loaders = {
     en: () => import('./content/en.js'),
-    ar: () => import('./content/ar.js')
+    ar: () => import('./content/ar.js'),
+    tr: () => import('./content/tr.js')
 };
 const cache = {};
 
-export const locale = ref(document.documentElement.lang === 'ar' ? 'ar' : 'en');
+export const locale = ref(SITE_LOCALES.includes(document.documentElement.lang) ? document.documentElement.lang : 'en');
 export const content = shallowRef(null);
+/** The visitor's remembered market code (sa, us, uk, pk, bvi) or ''. Set by the router. */
+export const activeMarket = ref('');
 
 export async function setLocale(next) {
     const lang = loaders[next] ? next : 'en';
@@ -18,7 +22,7 @@ export async function setLocale(next) {
 
     const html = document.documentElement;
     html.lang = lang;
-    html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    html.dir = LOCALE_META[lang].dir;
     try {
         // Shared with the client portal so both surfaces open in the visitor's language.
         localStorage.setItem('app-language', lang);
@@ -28,15 +32,15 @@ export async function setLocale(next) {
     }
 }
 
-/** '/services/x' → '/en/services/x' for the current (or given) language. */
+/** '/services/x' → '/en/services/x/' for the current (or given) language; see sitePath. */
 export function localePath(path = '', lang = locale.value) {
-    const clean = String(path || '').replace(/^\/+/, '');
-    return clean ? `/${lang}/${clean}` : `/${lang}`;
+    const [, base, rest] = String(path || '').match(/^([^?#]*)(.*)$/);
+    return sitePath(lang, base) + rest;
 }
 
-/** Same page in the other language. */
+/** Same page in another language (a country home stays in its country: /en/sa/ → /ar/sa/). */
 export function alternatePath(fullPath, lang) {
-    return fullPath.replace(/^\/(en|ar)(?=\/|$|\?|#)/, `/${lang}`);
+    return fullPath.replace(new RegExp(`^\\/(${SITE_LOCALES.join('|')})(?=\\/|$|\\?|#)`), `/${lang}`);
 }
 
 /** Escape copy and turn *word* into the brand's accent style. Copy is authored in ./content. */
@@ -56,7 +60,9 @@ export function useSite() {
     return {
         c: content,
         locale,
-        isRtl: computed(() => locale.value === 'ar'),
-        lp: (path) => localePath(path)
+        isRtl: computed(() => LOCALE_META[locale.value].dir === 'rtl'),
+        lp: (path) => localePath(path),
+        /** Home link: the visitor's country home when they have one, else the language home. */
+        home: computed(() => (activeMarket.value ? marketHomePath(activeMarket.value, locale.value) : sitePath(locale.value)))
     };
 }

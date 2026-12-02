@@ -2,12 +2,15 @@
 // Line-art illustrations for the services (see SERVICE_META in ../config.js), drawn with the brand's two strokes.
 defineProps({
     name: { type: String, required: true },
-    animate: { type: Boolean, default: true }
+    animate: { type: Boolean, default: true },
+    duration: { type: Number, default: 1.8 },
+    stagger: { type: Number, default: 0.1 },
+    delay: { type: Number, default: 0 }
 });
 </script>
 
 <template>
-    <svg v-draw="{ duration: 1.8, stagger: 0.1, off: !animate }" class="bp-glyph" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+    <svg v-draw="{ duration, stagger, delay, off: !animate }" class="bp-glyph" viewBox="0 0 240 240" fill="none" aria-hidden="true">
         <template v-if="name === 'formation'">
             <path pathLength="1" class="bp-draw g-line" d="M40 200h160" />
             <path pathLength="1" class="bp-draw g-em" d="M52 196C78 140 120 98 186 82" />

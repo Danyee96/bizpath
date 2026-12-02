@@ -1,21 +1,27 @@
 import { access, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { SITE_PATHS } from '../src/site/slugs.js';
+import { MARKETS, SITE_LOCALES, SITE_PATHS, alternatesFor, marketHomePath, sitePath } from '../src/site/slugs.js';
 
 const dist = resolve(import.meta.dirname, '..', 'dist');
 const origin = 'https://bizpath.org';
 const failures = [];
-const titles = { en: new Map(), ar: new Map() };
-const descriptions = { en: new Map(), ar: new Map() };
+const titles = Object.fromEntries(SITE_LOCALES.map((l) => [l, new Map()]));
+const descriptions = Object.fromEntries(SITE_LOCALES.map((l) => [l, new Map()]));
 
 function match(source, pattern) {
     return source.match(pattern)?.[1]?.trim() || '';
 }
 
-for (const lang of ['en', 'ar']) {
-    for (const path of SITE_PATHS) {
-        const route = `/${lang}${path ? `/${path}` : ''}`;
-        const file = resolve(dist, lang, path, 'index.html');
+
+// Every indexable page: shared pages per language, then the country homes (path '' = home cluster).
+const pages = [
+    ...SITE_LOCALES.flatMap((lang) => SITE_PATHS.map((path) => ({ lang, path, route: sitePath(lang, path) }))),
+    ...MARKETS.flatMap((m) => SITE_LOCALES.map((lang) => ({ lang, path: '', route: marketHomePath(m.code, lang) })))
+];
+
+{
+    for (const { lang, path, route } of pages) {
+        const file = resolve(dist, `.${route}`, 'index.html');
         let source = '';
         try {
             source = await readFile(file, 'utf8');
@@ -36,12 +42,16 @@ for (const lang of ['en', 'ar']) {
         if (canonical !== expected) failures.push(`${route}: canonical is ${canonical || 'missing'}`);
         if (!robots.startsWith('index, follow')) failures.push(`${route}: incorrect robots directive`);
         if (!h1) failures.push(`${route}: missing crawlable H1`);
-        if (!source.includes(`hreflang="en" href="${origin}/en${path ? `/${path}` : ''}"`)) failures.push(`${route}: missing English hreflang`);
-        if (!source.includes(`hreflang="ar" href="${origin}/ar${path ? `/${path}` : ''}"`)) failures.push(`${route}: missing Arabic hreflang`);
+        // Exactly one alternate per language plus x-default, each pointing at the 200 (slash) URL.
+        const alternates = [...source.matchAll(/<link rel="alternate" hreflang="(.*?)" href="(.*?)"/g)].map(([, hreflang, href]) => `${hreflang} ${href}`);
+        const expectedAlternates = alternatesFor(path).map(([hreflang, alt]) => `${hreflang} ${origin}${alt}`);
+        if (alternates.join('|') !== expectedAlternates.join('|')) failures.push(`${route}: hreflang set is ${alternates.join(', ') || 'missing'}`);
 
         const json = match(source, /<script type="application\/ld\+json" data-bp-seo="jsonld">(.*?)<\/script>/s);
         try {
-            JSON.parse(json);
+            const page = JSON.parse(json)['@graph'].find((node) => node['@id'] === `${expected}#webpage`);
+            if (!page) failures.push(`${route}: JSON-LD page node missing`);
+            else if (!page.spatialCoverage?.length || page.spatialCoverage.some((c) => c['@type'] !== 'Country' || !c.identifier)) failures.push(`${route}: JSON-LD countries missing`);
         } catch {
             failures.push(`${route}: invalid JSON-LD`);
         }
@@ -54,11 +64,13 @@ for (const lang of ['en', 'ar']) {
 }
 
 const sitemap = await readFile(resolve(dist, 'sitemap.xml'), 'utf8');
-for (const lang of ['en', 'ar']) {
-    for (const path of SITE_PATHS) {
-        const url = `${origin}/${lang}${path ? `/${path}` : ''}`;
-        if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`${url}: absent from sitemap`);
-    }
+for (const { route } of pages) {
+    const url = `${origin}${route}`;
+    if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`${url}: absent from sitemap`);
+}
+// Every sitemap URL must be the slash form: the slashless one is a 301.
+for (const [, href] of sitemap.matchAll(/(?:<loc>|href=")(https?:[^<"]+)/g)) {
+    if (!href.endsWith('/')) failures.push(`sitemap: ${href} redirects (no trailing slash)`);
 }
 
 const robots = await readFile(resolve(dist, 'robots.txt'), 'utf8');
@@ -70,5 +82,5 @@ if (failures.length) {
     console.error(`SEO validation failed with ${failures.length} issue(s):\n- ${failures.join('\n- ')}`);
     process.exitCode = 1;
 } else {
-    console.log(`SEO validation passed: ${SITE_PATHS.length * 2} localized routes, sitemap, robots.txt, JSON-LD and 404 output.`);
+    console.log(`SEO validation passed: ${pages.length} pages (${MARKETS.length * SITE_LOCALES.length} country homes), sitemap, robots.txt, JSON-LD and 404 output.`);
 }

@@ -4,7 +4,7 @@ import { PrimeVueResolver } from '@primevue/auto-import-resolver';
 import vue from '@vitejs/plugin-vue';
 import Components from 'unplugin-vue-components/vite';
 import { defineConfig, loadEnv } from 'vite';
-import { SITE_PATHS } from './src/site/slugs.js';
+import { MARKETS, SITE_LOCALES, SITE_PATHS, alternatesFor, marketHomePath, sitePath } from './src/site/slugs.js';
 
 /**
  * Emits robots.txt and a multilingual sitemap.xml (with hreflang alternates) for the public
@@ -12,7 +12,9 @@ import { SITE_PATHS } from './src/site/slugs.js';
  */
 function siteSeoFiles(siteUrl) {
     const origin = (siteUrl || 'https://bizpath.org').replace(/\/+$/, '');
-    const url = (lang, path) => `${origin}/${lang}${path ? `/${path}` : ''}`;
+    // Same URLs and hreflang sets as the pages themselves (canonical, trailing slash).
+    const entry = (loc, path) =>
+        [`  <url>`, `    <loc>${origin}${loc}</loc>`, ...alternatesFor(path).map(([hreflang, alt]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${origin}${alt}"/>`), `  </url>`].join('\n');
     return {
         name: 'bizpath-site-seo',
         apply: 'build',
@@ -35,16 +37,10 @@ function siteSeoFiles(siteUrl) {
                 'Disallow: /permissions'
             ];
             if (origin) {
-                const entries = SITE_PATHS.flatMap((path) =>
-                    ['en', 'ar'].map(
-                        (lang) => `  <url>
-    <loc>${url(lang, path)}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${url('en', path)}"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="${url('ar', path)}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', path)}"/>
-  </url>`
-                    )
-                );
+                const entries = [
+                    ...SITE_PATHS.flatMap((path) => SITE_LOCALES.map((lang) => entry(sitePath(lang, path), path))),
+                    ...MARKETS.flatMap((m) => SITE_LOCALES.map((lang) => entry(marketHomePath(m.code, lang), '')))
+                ];
                 this.emitFile({
                     type: 'asset',
                     fileName: 'sitemap.xml',

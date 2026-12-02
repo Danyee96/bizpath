@@ -14,7 +14,7 @@ export const MENUS = ['services', 'formation', 'licences', 'why-saudi'];
 const SAUDI = 'jurisdictions/saudi-arabia';
 const ELIGIBILITY = `${SAUDI}/${SAUDI_ELIGIBILITY_SLUG}`;
 
-/** Saudi company types, listed beside the five jurisdictions. */
+/** Saudi company types, listed beside the jurisdictions. */
 const FORMATION_TYPES = [
     { key: 'llc', path: SAUDI, hash: '#company-structures' },
     { key: 'branch-office', path: `${SAUDI}/branch-office` },

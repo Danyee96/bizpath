@@ -9,7 +9,7 @@ export default {
         meta: {
             title: 'Market-entry consulting',
             description:
-                'Market-entry planning for Saudi Arabia, the US, the UK, Pakistan and the BVI: entry route, structure, costs, timeline and approvals — mapped by BizPath before you commit.'
+                'Market-entry planning for Saudi Arabia, the US, the UK, Türkiye, Pakistan and the BVI: entry route, structure, costs, timeline and approvals — mapped by BizPath before you commit.'
         },
         hero: {
             title: 'Know the route *before* you set out.',
@@ -249,7 +249,7 @@ export default {
         meta: {
             title: 'Document attestation and apostille',
             description:
-                'Notarisation, apostille and attestation of corporate and personal documents for use in Saudi Arabia, the US, the UK, Pakistan and the BVI — managed end to end by BizPath.'
+                'Notarisation, apostille and attestation of corporate and personal documents for use in Saudi Arabia, the US, the UK, Türkiye, Pakistan and the BVI — managed end to end by BizPath.'
         },
         hero: {
             title: 'Documents *accepted* the first time.',
@@ -681,7 +681,7 @@ export default {
         meta: {
             title: 'Accounting and bookkeeping',
             description:
-                'Bookkeeping, monthly management accounts, e-invoicing and year-end support for companies in Saudi Arabia, the US, the UK, Pakistan and the BVI — from BizPath.'
+                'Bookkeeping, monthly management accounts, e-invoicing and year-end support for companies in Saudi Arabia, the US, the UK, Türkiye, Pakistan and the BVI — from BizPath.'
         },
         hero: {
             title: 'Clean books. *Clear* numbers.',

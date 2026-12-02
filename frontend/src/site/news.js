@@ -4,13 +4,13 @@ import { readingMinutes } from './articles';
 import { JURISDICTIONS } from './config';
 import { useSite } from './i18n';
 import { useLazyContent } from './lazyContent';
-import { NEWS_SLUGS } from './slugs';
+import { LOCALE_META, NEWS_SLUGS } from './slugs';
 
 /** "24 Nov 2026" / "24 نوفمبر 2026" (Gregorian calendar, Latin digits, to match the rest of the site). */
 export function formatDay(iso, lang) {
-    return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-ca-gregory-nu-latn' : 'en-GB', {
+    return new Intl.DateTimeFormat(LOCALE_META[lang].intl, {
         day: 'numeric',
-        month: lang === 'ar' ? 'long' : 'short',
+        month: lang === 'en' ? 'short' : 'long',
         year: 'numeric',
         timeZone: 'UTC'
     }).format(new Date(`${iso}T00:00:00Z`));

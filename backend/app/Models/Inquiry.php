@@ -39,6 +39,7 @@ class Inquiry extends Model
         'saudi-arabia',
         'united-states',
         'united-kingdom',
+        'turkiye',
         'pakistan',
         'british-virgin-islands',
         'not-sure',

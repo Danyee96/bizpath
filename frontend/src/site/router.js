@@ -1,31 +1,48 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { setLocale } from './i18n';
 import { loadLazyContent } from './lazyContent';
-import { preferredSiteLocale, siteHomePath, syncRegionOnDocument } from './siteUrl';
-import { SAUDI_ELIGIBILITY_SLUG } from './slugs';
+import { preferredSiteLocale, rememberMarket, rememberedMarket, siteHomePath, syncRegionOnDocument } from './siteUrl';
+import { activeMarket } from './i18n';
+import { MARKET_ALIASES, MARKET_CODES, SAUDI_ELIGIBILITY_SLUG, SITE_LOCALES, marketHomePath, sitePath } from './slugs';
 
-const L = ':lang(en|ar)';
-const M = ':market(ksa|sa|uk|gb|us|pk|bvi|vg)';
+const L = `:lang(${SITE_LOCALES.join('|')})`;
+const M = `:market(${MARKET_CODES.join('|')})`;
+const ALIAS = `:alias(${Object.keys(MARKET_ALIASES).join('|')})`;
+/** Market spellings used by the earlier country-first URLs (/sa/en/...). Türkiye ('tr') never had one,
+    and /tr/... is the Turkish language, so it is not listed. */
+const LEGACY_MARKET = ':market(sa|ksa|us|uk|gb|pk|bvi|vg)';
+const canonicalMarket = (code) => MARKET_ALIASES[code] || code;
+const restOf = (to) => [to.params.rest].flat().filter(Boolean).join('/');
 
 const routes = [
     { path: '/', redirect: () => siteHomePath(preferredSiteLocale()) },
     { path: '/landing/:rest(.*)*', redirect: () => siteHomePath(preferredSiteLocale()) },
     {
-        // Market+language roots (e.g. /us/en, /uk/ar) canonicalize to language home.
-        path: `/${M}/${L}`,
-        redirect: (to) => ({
-            path: `/${to.params.lang}`,
-            query: to.query,
-            hash: to.hash
-        })
+        // Earlier country-first URLs (/sa/en, /uk/ar/services/...): the home goes to its country home,
+        // anything deeper to the shared page, remembering the market.
+        path: `/${LEGACY_MARKET}/${L}/:rest(.*)*`,
+        redirect: (to) => {
+            const market = canonicalMarket(to.params.market);
+            rememberMarket(market);
+            const rest = restOf(to);
+            return { path: rest ? sitePath(to.params.lang, rest) : marketHomePath(market, to.params.lang), query: to.query, hash: to.hash };
+        }
     },
     {
-        path: `/${M}/${L}/:rest(.*)*`,
-        redirect: (to) => ({
-            path: `/${to.params.lang}/${to.params.rest || ''}`.replace(/\/+$/, ''),
-            query: to.query,
-            hash: to.hash
-        })
+        // Other spellings of a market (/en/ksa/, /ar/gb/...) → the canonical code.
+        path: `/${L}/${ALIAS}/:rest(.*)*`,
+        redirect: (to) => ({ path: `/${to.params.lang}/${MARKET_ALIASES[to.params.alias]}/${restOf(to)}`.replace(/\/*$/, '/'), query: to.query, hash: to.hash })
+    },
+    // Country home pages (/en/sa/, /ar/uk/, /tr/us/...): indexable, each with its own country copy.
+    { path: `/${L}/${M}`, name: 'market-home', component: () => import('./views/HomeView.vue') },
+    {
+        // Every other page is shared by all markets: /en/uk/services/ → /en/services/, keeping the market.
+        // (.+), not (.*)+: the latter also matches the empty rest of /en/uk/ and outranks the home route.
+        path: `/${L}/${M}/:rest(.+)`,
+        redirect: (to) => {
+            rememberMarket(to.params.market);
+            return { path: sitePath(to.params.lang, restOf(to)), query: to.query, hash: to.hash };
+        }
     },
     { path: `/${L}`, name: 'home', component: () => import('./views/HomeView.vue') },
     { path: `/${L}/services`, name: 'services', component: () => import('./views/ServicesView.vue') },
@@ -83,6 +100,10 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to) => {
+    // One URL per page: the trailing-slash form the host serves with a 200 (see sitePath).
+    if (to.params.lang && !to.path.endsWith('/')) return { path: `${to.path}/`, query: to.query, hash: to.hash, replace: true };
+    if (to.params.market) rememberMarket(to.params.market);
+    activeMarket.value = rememberedMarket();
     syncRegionOnDocument(to.path);
     if (to.params.lang) await setLocale(to.params.lang);
     return true;

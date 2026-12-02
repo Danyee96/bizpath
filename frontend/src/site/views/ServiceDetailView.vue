@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { useSite } from '../i18n';
 import { JURISDICTIONS, SERVICES, SITE_URL, serviceIndex } from '../config';
-import { breadcrumbLd, faqLd, pageUrl, useSeo } from '../seo';
+import { breadcrumbLd, countryLd, faqLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpButton from '../components/BpButton.vue';
 import BpFaq from '../components/BpFaq.vue';
@@ -41,7 +41,7 @@ useSeo(() =>
                       description: s.value.meta.description,
                       url: pageUrl(`/services/${slug.value}`),
                       provider: { '@id': `${SITE_URL}/#organization` },
-                      areaServed: regions.value.map((j) => c.value.jurisdictions[j.slug].name)
+                      areaServed: regions.value.map((j) => countryLd(j.slug))
                   },
                   faqLd(s.value.faqs)
               ]

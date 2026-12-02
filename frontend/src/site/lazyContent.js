@@ -8,15 +8,18 @@ import { locale } from './i18n';
 const LOADERS = {
     resources: {
         en: () => import('./content/resources.en.js'),
-        ar: () => import('./content/resources.ar.js')
+        ar: () => import('./content/resources.ar.js'),
+        tr: () => import('./content/resources.tr.js')
     },
     saudi: {
         en: () => import('./content/saudi.en.js'),
-        ar: () => import('./content/saudi.ar.js')
+        ar: () => import('./content/saudi.ar.js'),
+        tr: () => import('./content/saudi.tr.js')
     },
     news: {
         en: () => import('./content/news.en.js'),
-        ar: () => import('./content/news.ar.js')
+        ar: () => import('./content/news.ar.js'),
+        tr: () => import('./content/news.tr.js')
     }
 };
 

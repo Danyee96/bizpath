@@ -12,7 +12,7 @@
 // through the steps the row is. With reduced motion everything is static.
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useSite } from '../../i18n';
-import { gsap, reducedMotion } from '../../motion';
+import { drawStrokes, gsap, hideStrokes, reducedMotion } from '../../motion';
 import BpGlyph from '../../components/BpGlyph.vue';
 import BpStatementHead from '../../components/BpStatementHead.vue';
 
@@ -61,8 +61,8 @@ function hide(card) {
     gsap.set(p.node, { scale: 0 });
     gsap.set([p.label, ...p.copy], { opacity: 0, y: 8 });
     if (p.line) gsap.set(p.line, { scaleX: 0 });
-    if (p.art) gsap.set(p.art, { opacity: 0, y: 10, scale: 0.965 });
-    gsap.set(p.strokes, { strokeDasharray: 1, strokeDashoffset: 1 });
+    if (p.art) gsap.set(p.art, { opacity: 0, y: 10 });
+    hideStrokes(p.strokes);
 }
 
 function play(card, delay) {
@@ -73,8 +73,9 @@ function play(card, delay) {
         .to(p.label, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.12);
     if (p.line) tl.to(p.line, { scaleX: 1, duration: 0.55, ease: 'power2.inOut' }, 0.16);
     tl.to(p.copy, { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out' }, 0.16);
-    if (p.art) tl.to(p.art, { opacity: 1, y: 0, scale: 1, duration: 0.62, ease: 'power3.out', clearProps: 'opacity,transform' }, 0.2);
-    tl.to(p.strokes, { strokeDashoffset: 0, duration: 0.92, stagger: 0.045, ease: 'power2.inOut' }, 0.28);
+    if (p.art) tl.to(p.art, { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out', clearProps: 'opacity,transform' }, 0.2);
+    // Measured when it plays (the tile is laid out by then), so the strokes draw cleanly at any size.
+    tl.add(() => ctx?.add(() => drawStrokes(p.strokes, { duration: 1.1, stagger: 0.06 })), 0.26);
 }
 
 function setupMotion() {
@@ -294,7 +295,6 @@ html[lang='ar'] .hp-card__text {
     padding-top: 24px;
     color: var(--ink);
     transform-origin: 78% 78%;
-    will-change: transform;
 }
 
 @media (prefers-reduced-motion: no-preference) {

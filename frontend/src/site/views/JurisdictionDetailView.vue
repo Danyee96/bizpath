@@ -2,8 +2,8 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { accent, useSite } from '../i18n';
-import { JURISDICTIONS, jurisdictionBySlug, serviceNumber, servicesIn } from '../config';
-import { breadcrumbLd, faqLd, useSeo } from '../seo';
+import { JURISDICTIONS, SITE_URL, jurisdictionBySlug, serviceNumber, servicesIn } from '../config';
+import { breadcrumbLd, countryLd, faqLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpButton from '../components/BpButton.vue';
 import BpClock from '../components/BpClock.vue';
@@ -40,7 +40,19 @@ useSeo(() =>
               title: j.value.meta.title,
               description: j.value.meta.description,
               path: `/jurisdictions/${slug.value}`,
-              jsonLd: [breadcrumbLd(crumbs.value), faqLd(j.value.faqs)]
+              jsonLd: [
+                  breadcrumbLd(crumbs.value),
+                  {
+                      // The country this page targets, as the market BizPath sets companies up in.
+                      '@type': 'Service',
+                      name: j.value.meta.title,
+                      description: j.value.meta.description,
+                      url: pageUrl(`/jurisdictions/${slug.value}`),
+                      provider: { '@id': `${SITE_URL}/#organization` },
+                      areaServed: countryLd(slug.value)
+                  },
+                  faqLd(j.value.faqs)
+              ]
           }
         : null
 );
@@ -50,6 +62,7 @@ useSeo(() =>
     <NotFoundView v-if="!j" />
     <div v-else>
         <BpPageHero
+            :country-accent="meta.accent"
             :eyebrow="c.nav.jurisdictions"
             :title="j.hero.title"
             :lead="j.hero.lead"

@@ -1,7 +1,8 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useSite } from '../../i18n';
 import { JURISDICTIONS } from '../../config';
+import { usePageMarket } from '../../market';
 import { gsap, motionReady, refreshTriggers } from '../../motion';
 import BpArrow from '../../components/BpArrow.vue';
 import BpButton from '../../components/BpButton.vue';
@@ -9,6 +10,9 @@ import BpClock from '../../components/BpClock.vue';
 import BpSectionHead from '../../components/BpSectionHead.vue';
 
 const { c, lp, isRtl } = useSite();
+// A country home (/uk/en/ ...) lists its own jurisdiction first.
+const market = usePageMarket();
+const ordered = computed(() => (market.value ? [...JURISDICTIONS].sort((a, b) => (b.slug === market.value) - (a.slug === market.value)) : JURISDICTIONS));
 const root = ref(null);
 const viewport = ref(null);
 const track = ref(null);
@@ -56,7 +60,7 @@ onBeforeUnmount(() => mm?.revert());
         </div>
         <div ref="viewport" v-reveal="{ y: 16 }" class="hj-viewport">
             <ul ref="track" class="hj-track">
-                <li v-for="j in JURISDICTIONS" :key="j.slug" class="hj-card">
+                <li v-for="j in ordered" :key="j.slug" class="hj-card" :style="{ '--country': j.accent }">
                     <RouterLink :to="lp(`jurisdictions/${j.slug}`)" class="hj-card__link">
                         <img
                             class="hj-card__img"
@@ -188,6 +192,9 @@ a.hj-card__link::before {
 }
 
 .hj-card__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     padding: 5px 12px;
     border-radius: 999px;
     border: 1px solid rgba(200, 155, 72, 0.5);
@@ -196,6 +203,15 @@ a.hj-card__link::before {
     font-weight: 700;
     font-size: 0.74rem;
     letter-spacing: 0.08em;
+}
+
+/* The jurisdiction's own colour, as a dot before its code. */
+.hj-card__tag::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--country, var(--gold));
 }
 
 .hj-card__time {

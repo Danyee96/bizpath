@@ -1,8 +1,11 @@
 <script setup>
 import { computed } from 'vue';
-import { JURISDICTIONS, SERVICES } from '../config';
+import { useRoute } from 'vue-router';
+import { JURISDICTIONS, SERVICES, marketHomeCopy } from '../config';
 import { useSite } from '../i18n';
+import { usePageMarket } from '../market';
 import { useSeo } from '../seo';
+import { marketHomePath } from '../slugs';
 import HomeAgencies from '../sections/home/HomeAgencies.vue';
 import HomeAudiences from '../sections/home/HomeAudiences.vue';
 import HomeGuides from '../sections/home/HomeGuides.vue';
@@ -13,7 +16,7 @@ import HomePrinciples from '../sections/home/HomePrinciples.vue';
 import HomeProcess from '../sections/home/HomeProcess.vue';
 import HomeServices from '../sections/home/HomeServices.vue';
 
-const { c } = useSite();
+const { c, locale } = useSite();
 
 // Proof points under "Our approach", counted from the site's own data (services launching soon
 // are listed but not counted).
@@ -23,11 +26,20 @@ const principleStats = computed(() => [
     { value: '1', label: c.value.home.principles.stats.contact }
 ]);
 
-useSeo(() => ({
-    title: c.value.home.meta.title,
-    description: c.value.home.meta.description,
-    path: ''
-}));
+// A country home (/en/sa/ ...) has its own title, description and URL; the global home is /en/ or /ar/.
+const market = usePageMarket();
+const route = useRoute();
+useSeo(() => {
+    if (!market.value) return { title: c.value.home.meta.title, description: c.value.home.meta.description, path: '' };
+    const copy = marketHomeCopy(c.value, market.value);
+    return {
+        title: copy.title,
+        description: copy.description,
+        path: '',
+        href: marketHomePath(route.params.market, locale.value),
+        jurisdictions: [market.value]
+    };
+});
 </script>
 
 <template>

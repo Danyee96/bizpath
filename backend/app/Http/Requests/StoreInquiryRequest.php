@@ -54,7 +54,7 @@ class StoreInquiryRequest extends FormRequest
             'timeline' => ['nullable', Rule::in(Inquiry::TIMELINES)],
             'contact_method' => ['nullable', Rule::in(Inquiry::CONTACT_METHODS)],
             'message' => ['nullable', 'string', 'max:4000'],
-            'locale' => ['nullable', Rule::in(['en', 'ar'])],
+            'locale' => ['nullable', Rule::in(['en', 'ar', 'tr'])],
             'page' => ['nullable', 'string', 'max:255'],
             'consent' => ['accepted'],
             // Spam signals: a hidden field humans never fill, and time spent on the form.

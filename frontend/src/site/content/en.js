@@ -11,7 +11,7 @@ const services = {
         meta: {
             title: 'International company formation',
             description:
-                'Set up a company in Saudi Arabia, the United States, the United Kingdom, Pakistan or the British Virgin Islands. BizPath handles jurisdiction choice, documents, filings and handover.'
+                'Set up a company in Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan or the British Virgin Islands. BizPath handles jurisdiction choice, documents, filings and handover.'
         },
         hero: {
             title: 'Your company, *established* where it belongs.',
@@ -60,7 +60,7 @@ const services = {
         meta: {
             title: 'Business licences, registrations and tax numbers',
             description:
-                'Commercial and investment licences, tax registrations and employer registrations in Saudi Arabia, the US, the UK, Pakistan and the BVI — mapped, filed and tracked by BizPath.'
+                'Commercial and investment licences, tax registrations and employer registrations in Saudi Arabia, the US, the UK, Türkiye, Pakistan and the BVI — mapped, filed and tracked by BizPath.'
         },
         hero: {
             title: 'Licensed, registered and *ready* to trade.',
@@ -156,7 +156,7 @@ const services = {
         meta: {
             title: 'Corporate structuring and shareholder agreements',
             description:
-                'Holding structures, share classes, joint ventures and shareholder agreements designed around your goals. BizPath structures companies across five jurisdictions.'
+                'Holding structures, share classes, joint ventures and shareholder agreements designed around your goals. BizPath structures companies across six jurisdictions.'
         },
         hero: {
             title: 'Structures that *protect* what you build.',
@@ -252,7 +252,7 @@ const services = {
         meta: {
             title: 'Legal due diligence and corporate legal support',
             description:
-                'Legal due diligence, corporate secretarial support, contract review and transaction support, coordinated with qualified local counsel across five jurisdictions.'
+                'Legal due diligence, corporate secretarial support, contract review and transaction support, coordinated with qualified local counsel across six jurisdictions.'
         },
         hero: {
             title: 'Know what you are signing. *Before* you sign.',
@@ -462,6 +462,56 @@ const jurisdictions = {
         ]
     },
 
+    turkiye: {
+        name: 'Türkiye',
+        city: 'Istanbul',
+        chosenFor: 'A large, diversified economy bridging Europe and Asia, with a customs union with the EU and a strong manufacturing base.',
+        meta: {
+            title: 'Company formation in Türkiye',
+            description:
+                'Set up a company in Türkiye with BizPath: limited or joint stock company, trade registry registration, tax number, banking and ongoing compliance for foreign investors.'
+        },
+        hero: {
+            title: 'Expand into *Türkiye*.',
+            lead: 'Türkiye links Europe, the Middle East and Central Asia, and treats foreign investors the same as local ones. We take you through registration, tax and banking — and keep your company compliant.'
+        },
+        overview: [
+            'With more than 85 million people, a customs union with the European Union for industrial goods and a deep manufacturing and services base, Türkiye is both a sizeable market and a regional hub. Istanbul is its commercial centre, with direct flights across Europe, the Gulf and Central Asia.',
+            'Under the Foreign Direct Investment Law, foreign investors can set up and fully own companies on the same terms as Turkish investors. Companies are registered with the trade registry through the Ministry of Trade’s MERSİS system, then with the tax office and the Social Security Institution. We coordinate each step and the documents behind it.'
+        ],
+        reasons: [
+            { title: 'A bridge between regions', text: 'A base for serving customers across Europe, the Middle East, the Caucasus and Central Asia.' },
+            { title: 'Equal treatment for investors', text: 'Full foreign ownership in most sectors, with the same rights as Turkish-owned companies.' },
+            { title: 'Industry and talent', text: 'A strong manufacturing base and a large, skilled and young workforce.' }
+        ],
+        structures: [
+            { name: 'Limited company (Ltd. Şti.)', text: 'The most common vehicle for small and medium-sized businesses. It can have a single shareholder, and liability is limited to the capital committed.' },
+            { name: 'Joint stock company (A.Ş.)', text: 'Suited to larger ventures, companies bringing in investors and regulated sectors that require it. Shares are freely transferable.' },
+            { name: 'Branch of a foreign company', text: 'Lets a foreign company trade in Türkiye without forming a new company; the parent remains liable for its obligations.' },
+            { name: 'Liaison office', text: 'For market research and representation only. It cannot carry out commercial activity and needs approval from the Ministry of Industry and Technology.' }
+        ],
+        authorities: [
+            { name: 'Ministry of Trade (MERSİS)', role: 'Company registration system and trade registry matters' },
+            { name: 'Trade registry offices', role: 'Company registration and publication in the Trade Registry Gazette' },
+            { name: 'Revenue Administration (GİB)', role: 'Tax number, VAT, corporate tax and e-invoicing' },
+            { name: 'Social Security Institution (SGK)', role: 'Employer registration and social security contributions' },
+            { name: 'Ministry of Labour and Social Security', role: 'Work permits for foreign employees' },
+            { name: 'Investment Office of the Presidency', role: 'Information and support for foreign investors' }
+        ],
+        considerations: [
+            'Foreign shareholders and directors need a Turkish tax number, and documents issued abroad must be apostilled or legalised, translated into Turkish by a sworn translator and usually notarised.',
+            'Minimum capital requirements apply to limited and joint stock companies and were raised recently. We confirm the current amounts for your structure.',
+            'Companies keep statutory books, file VAT and corporate tax returns with the Revenue Administration, and move to e-invoicing and e-ledgers once they meet the thresholds.',
+            'Foreign employees need a work permit from the Ministry of Labour and Social Security, subject to conditions such as the company’s capital, turnover and Turkish employment.',
+            'Opening a bank account usually requires the tax number, the registration documents and an in-person visit by an authorised signatory.'
+        ],
+        faqs: [
+            { q: 'Can a foreigner own 100% of a Turkish company?', a: 'In most sectors, yes. The Foreign Direct Investment Law gives foreign investors the same rights as Turkish investors, and a company can have a single foreign shareholder. Some sectors, such as broadcasting, aviation and certain property matters, have specific rules.' },
+            { q: 'Do I need to travel to Türkiye to set up?', a: 'Not always. Registration can usually be handled through a power of attorney signed at a Turkish consulate or apostilled abroad. Bank account opening and some notarial steps may still require a visit.' },
+            { q: 'Limited company or joint stock company?', a: 'A limited company is simpler and suits most owner-run businesses. A joint stock company suits larger projects, outside investors or a future listing, and some regulated activities require it. We compare them for your plans.' }
+        ]
+    },
+
     pakistan: {
         name: 'Pakistan',
         city: 'Islamabad',
@@ -559,7 +609,7 @@ export default {
     meta: {
         tagline: 'Your path to global business',
         description:
-            'BizPath sets up, licenses, banks and structures companies in Saudi Arabia, the United States, the United Kingdom, Pakistan and the British Virgin Islands — with one dedicated team from first idea to fully operational.',
+            'BizPath sets up, licenses, banks and structures companies in Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan and the British Virgin Islands — with one dedicated team from first idea to fully operational.',
         ogImageAlt: 'BizPath logo over Riyadh’s financial district at dusk'
     },
 
@@ -571,9 +621,7 @@ export default {
         openMenu: 'Open menu',
         closeMenu: 'Close menu',
         menu: 'Menu',
-        switchLang: 'العربية',
-        switchLangLabel: 'اقرأ هذه الصفحة بالعربية',
-        switchLangCode: 'ar',
+        language: 'Language',
         breadcrumb: 'Breadcrumb',
         home: 'Home',
         localTime: 'Local time',
@@ -601,7 +649,7 @@ export default {
         whatWeHandle: 'What we handle here',
         disclaimerShort: 'General information only — not legal or tax advice. Requirements change and depend on your circumstances; we confirm the current position for your case.',
         readDisclaimer: 'Read our disclaimer',
-        globeLabel: 'Globe showing BizPath’s five jurisdictions: Saudi Arabia, the United States, the United Kingdom, Pakistan and the British Virgin Islands.',
+        globeLabel: 'Globe showing BizPath’s six jurisdictions: Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan and the British Virgin Islands.',
         dragHint: 'Drag to rotate',
         pageNotFound: 'Page not found',
         soon: 'Soon',
@@ -629,7 +677,7 @@ export default {
         'why-saudi': 'Why Saudi',
 
         // Mega menu and mobile menu (layout/navMenus.js).
-        formationIntro: 'Set up in Saudi Arabia, the United States, the United Kingdom, Pakistan or the British Virgin Islands, in the structure that fits your plans.',
+        formationIntro: 'Set up in Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan or the British Virgin Islands, in the structure that fits your plans.',
         licencesIntro: 'Commercial, industrial and specialised licences for doing business in Saudi Arabia.',
         whySaudiIntro: 'A large, fast-growing market that is opening to foreign investors under Vision 2030.',
         formationService: 'Our formation service',
@@ -651,6 +699,7 @@ export default {
             'saudi-arabia': { text: 'A fast-changing market, opening to foreign investors.' },
             'united-states': { text: 'Flexible entities and access to global capital.' },
             'united-kingdom': { text: 'A trusted legal system and efficient incorporation.' },
+            turkiye: { text: 'A bridge between Europe and Asia, open to investors.' },
             pakistan: { text: 'A large, young market with deep talent.' },
             'british-virgin-islands': { text: 'Holding companies and investment structures.' },
             llc: { title: 'Limited liability company (LLC)' },
@@ -714,6 +763,10 @@ export default {
             { mark: 'FinCEN', name: 'Financial Crimes Enforcement Network', code: 'USA', role: 'Beneficial ownership reporting, where it applies' },
             { mark: 'Companies House', name: 'UK company registry', code: 'UK', role: 'Incorporation, confirmation statements and accounts' },
             { mark: 'HMRC', name: 'HM Revenue & Customs', code: 'UK', role: 'Corporation Tax, VAT and payroll (PAYE)' },
+            { mark: 'MERSİS', name: 'Ministry of Trade', code: 'TUR', role: 'Company registration and trade registry matters' },
+            { mark: 'GİB', name: 'Revenue Administration', code: 'TUR', role: 'Tax number, VAT and corporate tax' },
+            { mark: 'SGK', name: 'Social Security Institution', code: 'TUR', role: 'Employer registration and contributions' },
+            { mark: 'ÇSGB', name: 'Ministry of Labour and Social Security', code: 'TUR', role: 'Work permits for foreign employees' },
             { mark: 'SECP', name: 'Securities and Exchange Commission of Pakistan', code: 'PAK', role: 'Company incorporation and corporate compliance' },
             { mark: 'FBR', name: 'Federal Board of Revenue', code: 'PAK', role: 'National Tax Number (NTN) and federal taxes' },
             { mark: 'BOI', name: 'Board of Investment', code: 'PAK', role: 'Approvals for branch and liaison offices' },
@@ -724,20 +777,31 @@ export default {
     },
 
     home: {
+        // Country home pages (/ksa/en/, /us/en/...). {country} is the jurisdiction's name; {intro} is its
+        // one-line summary (nav.menuItems). The rest of the home page is shared with /en/.
+        market: {
+            metaTitle: 'Business setup & corporate services in {country}',
+            metaDescription: '{intro} BizPath sets up, licenses and banks your company in {country} — one dedicated team, from first idea to fully operational.',
+            eyebrow: 'Business formation in {country}',
+            title: 'The clear path to a business in *{country}*.',
+            // {country} mid-sentence, where the name needs "the".
+            countryNames: { 'united-states': 'the United States', 'united-kingdom': 'the United Kingdom', 'british-virgin-islands': 'the British Virgin Islands' }
+        },
         meta: {
             title: 'International company formation & corporate services',
             description:
-                'Company formation, licences, business banking and corporate structuring in Saudi Arabia, the US, the UK, Pakistan and the BVI. One dedicated team, from first idea to fully operational.'
+                'Company formation, licences, business banking and corporate structuring in Saudi Arabia, the US, the UK, Türkiye, Pakistan and the BVI. One dedicated team, from first idea to fully operational.'
         },
         hero: {
             eyebrow: 'International business formation',
             title: 'The clear path to a *global* business.',
-            lead: 'Company formation, licensing, banking and corporate structuring in five jurisdictions — handled by one dedicated team, from first idea to fully operational.',
+            lead: 'Company formation, licensing, banking and corporate structuring in six jurisdictions — handled by one dedicated team, from first idea to fully operational.',
             // Alt text for each hero photograph.
             sceneAlts: {
                 'saudi-arabia': 'The Kingdom Centre tower and the Riyadh skyline at dusk',
                 'united-states': 'One World Trade Center and the Lower Manhattan skyline, New York, at dusk',
                 'united-kingdom': 'The Shard and the City of London skyline at night',
+                turkiye: 'Galata Tower and the Istanbul skyline at blue hour',
                 pakistan: 'The Faisal Mosque in Islamabad, lit at blue hour',
                 'british-virgin-islands': 'Hillside homes above a beach on Tortola, British Virgin Islands, at golden hour'
             },
@@ -779,6 +843,14 @@ export default {
                         { key: 'HMRC', name: 'HM Revenue & Customs (HMRC)', caption: 'HM Revenue & Customs' }
                     ]
                 },
+                turkiye: {
+                    title: 'We work with Turkish government agencies',
+                    items: [
+                        { key: 'MERSIS', name: 'Ministry of Trade (MERSİS)', caption: 'Ministry of Trade · MERSİS' },
+                        { key: 'GIB', name: 'Revenue Administration (GİB)', caption: 'Revenue Administration' },
+                        { key: 'SGK', name: 'Social Security Institution (SGK)', caption: 'Social Security Institution' }
+                    ]
+                },
                 pakistan: {
                     title: 'We work with Pakistan’s government agencies',
                     items: [
@@ -809,7 +881,7 @@ export default {
         },
         jurisdictions: {
             eyebrow: 'Where we work',
-            title: 'Five jurisdictions. *One* standard of care.',
+            title: 'Six jurisdictions. *One* standard of care.',
             lead: 'Each market has its own rules, registries and rhythms. We know how they work — and how to make them work together.',
             cardCta: 'Explore',
             helpTitle: 'Not sure where to set up?',
@@ -946,11 +1018,11 @@ export default {
         meta: {
             title: 'Jurisdictions',
             description:
-                'Company formation and corporate services in Saudi Arabia, the United States, the United Kingdom, Pakistan and the British Virgin Islands. Compare the options with BizPath.'
+                'Company formation and corporate services in Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan and the British Virgin Islands. Compare the options with BizPath.'
         },
         hero: {
             eyebrow: 'Jurisdictions',
-            title: 'Five jurisdictions, *one* team.',
+            title: 'Six jurisdictions, *one* team.',
             lead: 'Different markets, different rules. We help you choose where to establish your business — and make every jurisdiction in your structure work together.'
         },
         glance: {
@@ -961,6 +1033,7 @@ export default {
                 'saudi-arabia': ['LLC, branch, regional HQ', 'Ministry of Investment and Ministry of Commerce', 'Access to a fast-growing Gulf market'],
                 'united-states': ['LLC, C corporation', 'Secretary of State of the chosen state; IRS', 'US customers, platforms and investors'],
                 'united-kingdom': ['Private limited company, LLP', 'Companies House; HMRC', 'Credibility and legal certainty'],
+                turkiye: ['Limited company, joint stock company, branch', 'Ministry of Trade (MERSİS); trade registry; GİB', 'A bridge to Europe, the Middle East and Central Asia'],
                 pakistan: ['Private limited company, SMC, branch', 'SECP; FBR; Board of Investment', 'Talent and a large, young market'],
                 'british-virgin-islands': ['BVI Business Company', 'Registry of Corporate Affairs; licensed agent', 'Holding and investment structures']
             }
@@ -1020,7 +1093,7 @@ export default {
         company: {
             eyebrow: 'The company',
             title: 'BizPath, powered by *RGV Technologies LLC*.',
-            text: 'We serve clients establishing and growing businesses in Saudi Arabia, the United States, the United Kingdom, Pakistan and the British Virgin Islands.',
+            text: 'We serve clients establishing and growing businesses in Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan and the British Virgin Islands.',
             addressLabel: 'Address'
         }
     },
@@ -1029,7 +1102,7 @@ export default {
         meta: {
             title: 'Why BizPath',
             description:
-                'Why entrepreneurs, companies and investors choose BizPath: one dedicated team, 22 services and five jurisdictions — from first idea to fully operational.'
+                'Why entrepreneurs, companies and investors choose BizPath: one dedicated team, 22 services and six jurisdictions — from first idea to fully operational.'
         },
         hero: {
             eyebrow: 'Why BizPath',
@@ -1042,7 +1115,7 @@ export default {
             facts: [
                 { value: '1', label: 'dedicated team for your whole journey' },
                 { value: '22', label: 'services under one roof' },
-                { value: '5', label: 'jurisdictions across three continents' }
+                { value: '6', label: 'jurisdictions across three continents' }
             ]
         }
     },
@@ -1139,7 +1212,7 @@ export default {
                     { q: 'Which jurisdiction is right for my business?', a: 'It depends on where your customers are, who owns the business, how you will bank, your tax position and your plans for raising capital. In a consultation we compare the options and recommend a path.' },
                     { q: 'What do you need from me to begin?', a: 'A short description of your business and plans, the details of the owners and directors, and an idea of your timeline. We tell you exactly which documents are needed once we recommend a path.' },
                     { q: 'Can you help if my company already exists?', a: 'Yes. Many clients come to us for licences, banking, restructuring, corporate secretarial support or IPO readiness for companies that are already operating.' },
-                    { q: 'Do you work with clients from any country?', a: 'Our clients come from many countries. Our services focus on establishing and supporting businesses in Saudi Arabia, the United States, the United Kingdom, Pakistan and the British Virgin Islands.' }
+                    { q: 'Do you work with clients from any country?', a: 'Our clients come from many countries. Our services focus on establishing and supporting businesses in Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan and the British Virgin Islands.' }
                 ]
             },
             {
@@ -1181,7 +1254,7 @@ export default {
 
     legal: {
         updatedLabel: 'Last updated',
-        updated: '29 November 2026',
+        updated: '2 December 2026',
         contents: 'On this page',
         docs: {
             privacy: {
@@ -1216,7 +1289,7 @@ export default {
                     { h: 'Availability', p: ['We aim to keep the website available and accurate, but we do not guarantee that it will be uninterrupted, error-free or always up to date, and we may change or withdraw content at any time.'] },
                     { h: 'Limitation of liability', p: ['To the extent permitted by law, RGV Technologies LLC is not liable for any loss arising from your use of, or reliance on, the website or its content. Nothing in these terms limits liability that cannot be limited by law.'] },
                     { h: 'Governing law', p: ['These terms are governed by the laws of the State of Wyoming, United States, without regard to its conflict of law rules, and disputes relating to them are subject to the courts of that state, unless mandatory law where you live provides otherwise.'] },
-                    { h: 'Language', p: ['These terms are published in English and Arabic. If the two versions differ, the English version prevails.'] },
+                    { h: 'Language', p: ['These terms are published in English, Arabic and Turkish. If the versions differ, the English version prevails.'] },
                     { h: 'Changes', p: ['We may update these terms from time to time. Continued use of the website after a change means you accept the updated terms.'] },
                     { h: 'Contact', p: ['Questions about these terms can be emailed to hello@bizpath.org, sent to RGV Technologies LLC, 30 N Gould St, Ste N, Sheridan, WY 82801, USA, or raised by phone or WhatsApp at +1 (229) 536-0928.'] }
                 ]

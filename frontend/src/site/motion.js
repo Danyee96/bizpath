@@ -264,28 +264,104 @@ export const vClip = {
     unmounted: cleanup
 };
 
-/** v-draw — strokes SVG paths marked .bp-draw as the graphic enters the viewport. */
+// Stroke drawing ---------------------------------------------------------------
+// A draw-on animates stroke-dashoffset from the stroke's length to 0. The line art is drawn with
+// `vector-effect: non-scaling-stroke`, and browsers disagree on how that combines with the
+// `pathLength` attribute: some measure the dash in screen pixels and ignore pathLength, so a
+// "length 1" dash becomes a 1px dot pattern that flickers instead of drawing. So the length is
+// measured instead, in the units the dash uses (screen pixels for non-scaling strokes, user units
+// otherwise), at the moment the drawing plays, when layout has settled. pathLength is dropped.
+
+function strokeLength(p) {
+    let len = 0;
+    try {
+        len = p.getTotalLength();
+    } catch {
+        len = 0;
+    }
+    if (!len) return 2000;
+    if (getComputedStyle(p).vectorEffect === 'non-scaling-stroke') {
+        const svg = p.ownerSVGElement;
+        const vb = svg?.viewBox?.baseVal;
+        const box = svg?.getBoundingClientRect();
+        if (vb?.width && vb?.height && box?.width) len *= Math.max(box.width / vb.width, box.height / vb.height);
+        else len *= 4;
+    }
+    // A little over the true length, so no sliver of the stroke shows before it starts.
+    return Math.ceil(len * 1.04 + 2);
+}
+
+/** Hides strokes until drawStrokes plays them (no dash yet: round caps would leave dots). */
+export function hideStrokes(paths) {
+    gsap.set(paths, { visibility: 'hidden' });
+}
+
+/** Measures each stroke and draws it on; returns the tween (add it to a timeline if needed). */
+export function drawStrokes(paths, vars = {}) {
+    const list = Array.from(paths);
+    list.forEach((p) => {
+        p.removeAttribute('pathLength');
+        const len = strokeLength(p);
+        gsap.set(p, { strokeDasharray: `${len} ${len}`, strokeDashoffset: len, visibility: 'visible' });
+    });
+    return gsap.to(list, {
+        strokeDashoffset: 0,
+        duration: 1.6,
+        ease: 'power2.inOut',
+        stagger: 0.1,
+        ...vars,
+        // Drop the dash once drawn: the finished art renders exactly as it would unanimated.
+        onComplete() {
+            gsap.set(list, { clearProps: 'strokeDasharray,strokeDashoffset,visibility' });
+            vars.onComplete?.();
+        }
+    });
+}
+
+let drawObserver;
+const pendingDraws = new WeakMap();
+
+/** v-draw — draws an SVG's .bp-draw strokes (or, with { all: true }, every shape) as it comes into view. */
 export const vDraw = {
     mounted(el, { value, modifiers }) {
         const o = opts(value);
         if (reducedMotion() || o.off) return;
-        const paths = Array.from(el.querySelectorAll('.bp-draw'));
-        paths.forEach((p) => {
-            const len = Number(p.getAttribute('pathLength')) || p.getTotalLength?.() || 1000;
-            gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-        });
-        later(el, () => {
-            gsap.to(paths, {
-                strokeDashoffset: 0,
-                duration: o.duration ?? 2.2,
-                ease: 'power2.inOut',
-                stagger: o.stagger ?? 0.12,
-                delay: o.delay ?? 0,
-                scrollTrigger: modifiers.now || o.now ? undefined : { trigger: el, start: o.start ?? 'top 85%', once: true }
-            });
-        });
+        const paths = Array.from(el.querySelectorAll(o.all ? 'path, circle, rect, line, polyline, polygon, ellipse' : '.bp-draw'));
+        if (!paths.length) return;
+        const ctx = gsap.context(() => hideStrokes(paths));
+        el._bpCtx = ctx;
+
+        const play = () => {
+            if (!el.isConnected || el._bpCtx !== ctx) return;
+            ctx.add(() => drawStrokes(paths, { duration: o.duration ?? 2.2, stagger: o.stagger ?? 0.12, delay: o.delay ?? 0 }));
+        };
+
+        if (modifiers.now || o.now) {
+            motionReady.then(play);
+            return;
+        }
+        // An observer (not a ScrollTrigger) so drawings inside horizontal galleries play when
+        // they are swiped into view, not merely when the page scrolls past them.
+        drawObserver ??= new IntersectionObserver(
+            (entries) => {
+                for (const { target, isIntersecting } of entries) {
+                    if (!isIntersecting) continue;
+                    const run = pendingDraws.get(target);
+                    pendingDraws.delete(target);
+                    drawObserver.unobserve(target);
+                    run?.();
+                }
+            },
+            { rootMargin: '0px 0px -12% 0px', threshold: 0.2 }
+        );
+        pendingDraws.set(el, play);
+        drawObserver.observe(el);
     },
-    unmounted: cleanup
+    unmounted(el) {
+        pendingDraws.delete(el);
+        drawObserver?.unobserve(el);
+        cleanup(el);
+    }
 };
 
 export const directives = {

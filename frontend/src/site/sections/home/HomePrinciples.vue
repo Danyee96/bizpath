@@ -52,7 +52,7 @@ const ICONS = {
                     <li v-for="(item, i) in items" :key="item.title" class="hpr-tile" :class="{ 'is-feature': isFeature(i), 'is-wide': isWide(i) }">
                         <!-- Lead tile: you, one team, linked to every filing and authority around it -->
                         <div v-if="isFeature(i)" class="hpr-visual" aria-hidden="true">
-                            <svg v-draw="{ duration: 1.6, stagger: 0.07 }" viewBox="0 0 400 240" fill="none">
+                            <svg v-draw="{ duration: 1.3, stagger: 0.06, delay: 0.2 }" viewBox="0 0 400 240" fill="none">
                                 <path pathLength="1" class="bp-draw hv-gold" d="M153 89C120 70 100 50 74 45" />
                                 <path pathLength="1" class="bp-draw hv-gold" d="M151 129C118 140 90 162 56 166" />
                                 <path pathLength="1" class="bp-draw hv-gold" d="M247 89C280 70 300 50 326 45" />
@@ -74,7 +74,13 @@ const ICONS = {
                             </svg>
                         </div>
                         <span v-else class="hpr-chip" aria-hidden="true">
-                            <svg v-if="ICONS[icons[i]]" class="hpr-icon" viewBox="0 0 32 32" v-html="ICONS[icons[i]]" />
+                            <svg
+                                v-if="ICONS[icons[i]]"
+                                v-draw="{ all: true, duration: 0.9, stagger: 0.08, delay: 0.25 + i * 0.08 }"
+                                class="hpr-icon"
+                                viewBox="0 0 32 32"
+                                v-html="ICONS[icons[i]]"
+                            />
                             <span v-else class="hpr-num bp-num">{{ String(i + 1).padStart(2, '0') }}</span>
                         </span>
 

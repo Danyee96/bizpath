@@ -23,7 +23,9 @@ defineProps({
     imageAlt: { type: String, default: '' },
     /** Leave out the drawn BizPath mark (for heroes whose aside is already a visual, like the globe). */
     hidePathLines: Boolean,
-    compact: { type: Boolean, default: false }
+    compact: { type: Boolean, default: false },
+    /** A jurisdiction's accent colour for the eyebrow rule (config JURISDICTIONS[].accent). */
+    countryAccent: { type: String, default: '' }
 });
 
 const { isRtl } = useSite();
@@ -118,7 +120,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <section ref="root" class="bp-phero bp-dark" :class="{ 'is-compact': compact, 'has-image': image, 'is-drawn': drawn }" data-hero>
+    <section ref="root" class="bp-phero bp-dark" :class="{ 'is-compact': compact, 'has-image': image, 'is-drawn': drawn }" :style="countryAccent ? { '--country': countryAccent } : null" data-hero>
         <div v-if="image" class="bp-phero__media" aria-hidden="true">
             <img v-parallax="7" :src="image.src" :srcset="image.srcset" sizes="100vw" :width="image.width" :height="image.height" :alt="imageAlt" fetchpriority="high" />
         </div>
@@ -280,7 +282,7 @@ html[lang='ar'] .bp-phero__eyebrow {
     flex: none;
     width: 40px;
     height: 1px;
-    background: currentColor;
+    background: var(--country, currentColor);
     transform-origin: left center;
 }
 

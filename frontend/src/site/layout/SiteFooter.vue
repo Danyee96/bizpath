@@ -86,7 +86,7 @@ const wa = computed(() => whatsappUrl(c.value.ui.whatsappMessage));
                     <li><RouterLink :to="lp('legal/disclaimer')">{{ c.footer.disclaimer }}</RouterLink></li>
                 </ul>
                 <div class="bp-footer__tools">
-                    <BpLangSwitch />
+                    <BpLangSwitch placement="up" />
                     <button type="button" class="bp-footer__top-btn" @click="scrollToY(0, true)">{{ c.footer.backToTop }} ↑</button>
                 </div>
             </div>

@@ -9,7 +9,7 @@ import BpLogo from '../components/BpLogo.vue';
 import { MENUS, useMenus } from './navMenus';
 
 const open = defineModel('open', { type: Boolean, default: false });
-const { c, lp } = useSite();
+const { c, lp, home } = useSite();
 const { to, menus } = useMenus();
 const root = ref(null);
 const closeBtn = ref(null);
@@ -69,7 +69,7 @@ function leave(el, done) {
     <Transition :css="false" @enter="enter" @leave="leave">
         <div v-if="open" id="bp-mobile-menu" ref="root" class="bp-mmenu bp-dark" role="dialog" aria-modal="true" :aria-label="c.ui.menu">
             <div class="bp-container bp-mmenu__bar">
-                <RouterLink :to="lp('')" :aria-label="c.ui.homeLabel"><BpLogo tone="light" :height="26" /></RouterLink>
+                <RouterLink :to="home" :aria-label="c.ui.homeLabel"><BpLogo tone="light" :height="26" /></RouterLink>
                 <button ref="closeBtn" type="button" class="bp-mmenu__close" :aria-label="c.ui.closeMenu" @click="close">
                     <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6" /></svg>
                 </button>
@@ -124,7 +124,7 @@ function leave(el, done) {
                     <a :href="CONTACT.phoneHref" class="bp-ltr">{{ CONTACT.phoneDisplay }}</a>
                 </div>
                 <div class="bp-mmenu__row">
-                    <BpLangSwitch />
+                    <BpLangSwitch placement="up" />
                     <a href="/auth/login">{{ c.nav.login }}</a>
                 </div>
             </div>

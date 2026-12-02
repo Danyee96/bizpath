@@ -1,5 +1,5 @@
 <script setup>
-// Interactive dotted globe marking BizPath's five jurisdictions, with arcs between them.
+// Interactive dotted globe marking BizPath's jurisdictions, with arcs between them.
 // Canvas 2D, no dependencies; animates only while visible, and renders a still frame when
 // reduced motion is preferred. Drag (or swipe) to rotate.
 import { onBeforeUnmount, onMounted, ref } from 'vue';

@@ -1,5 +1,5 @@
 // English copy for the news pages and the home page's latest-news section. Loaded on demand (see
-// ../lazyContent.js). Stories report developments in BizPath's five jurisdictions and cite their
+// ../lazyContent.js). Stories report developments in BizPath's six jurisdictions and cite their
 // sources: keep every figure traceable to a source listed under the story, and say plainly when
 // sources disagree. Story order and slugs live in NEWS_SLUGS (../slugs.js).
 
@@ -8,12 +8,12 @@ export default {
         meta: {
             title: 'News',
             description:
-                'Regulatory and market news for companies in Saudi Arabia, the United States, the United Kingdom, Pakistan and the British Virgin Islands — what changed, when, and what it means for your business.'
+                'Regulatory and market news for companies in Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan and the British Virgin Islands — what changed, when, and what it means for your business.'
         },
         hero: {
             eyebrow: 'News',
             title: 'What’s changing where you *do business*.',
-            lead: 'New rules, deadlines and market signals across our five jurisdictions — explained in plain language, with the sources linked.'
+            lead: 'New rules, deadlines and market signals across our six jurisdictions — explained in plain language, with the sources linked.'
         },
         home: {
             eyebrow: 'News',

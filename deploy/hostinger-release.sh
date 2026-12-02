@@ -48,13 +48,39 @@ cat > "$web/.htaccess" <<'APACHE'
 </Files>
 
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 RewriteEngine On
 RewriteRule ^(?:api(?:/.*)?|up)$ gateway.php [END]
 RewriteRule "(^|/)\." - [F]
+# Country home pages live at /<lang>/<market>/: /en/sa/, /ar/uk/, /tr/us/, /en/tr/, /en/pk/, /en/bvi/...
+# Other spellings, and the earlier country-first form (/sa/en/), 301 there.
+RewriteRule ^(en|ar|tr)/ksa/?$ /$1/sa/ [R=301,L]
+RewriteRule ^(en|ar|tr)/gb/?$ /$1/uk/ [R=301,L]
+RewriteRule ^(en|ar|tr)/vg/?$ /$1/bvi/ [R=301,L]
+RewriteRule ^(?:ksa|sa)/(en|ar|tr)/?$ /$1/sa/ [R=301,L]
+RewriteRule ^(?:uk|gb)/(en|ar|tr)/?$ /$1/uk/ [R=301,L]
+RewriteRule ^us/(en|ar|tr)/?$ /$1/us/ [R=301,L]
+RewriteRule ^pk/(en|ar|tr)/?$ /$1/pk/ [R=301,L]
+RewriteRule ^(?:bvi|vg)/(en|ar|tr)/?$ /$1/bvi/ [R=301,L]
+# Inner pages are shared by every market: /en/uk/services/ → /en/services/.
+RewriteRule ^(en|ar|tr)/(?:sa|ksa|us|uk|gb|tr|pk|bvi|vg)/(.+)$ /$1/$2 [R=301,L]
+# Every public page is built as /<lang>/<path>/index.html for en, ar and tr (the slashless
+# URL gets the server's 301 to the slash form). Anything else under /en, /ar or /tr is a real 404,
+# not a soft 404 served by the app shell.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?:en|ar|tr)(?:/|$) - [R=404,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_URI} !\.[^/]+$
 RewriteRule ^ index.html [END]
+
+# Pages revalidate on every visit so a release reaches visitors at once; hashed assets stay cacheable.
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
 APACHE
 chmod -R a+rX "$web"
 
@@ -84,6 +110,10 @@ headers=$(curl --fail --silent --show-error --retry 3 --max-time 15 \
     -D - -o /dev/null "$origin/up?release=$release")
 printf '%s\n' "$headers" | tr -d '\r' | grep -Fxi "X-BizPath-Release: $release"
 curl --fail --silent --show-error --retry 3 --max-time 15 -o /dev/null "$origin/auth/login"
+curl --fail --silent --show-error --retry 3 --max-time 15 -o /dev/null "$origin/en/"
+curl --fail --silent --show-error --retry 3 --max-time 15 -o /dev/null "$origin/ar/contact/"
+curl --fail --silent --show-error --retry 3 --max-time 15 -o /dev/null "$origin/ar/sa/"
+curl --fail --silent --show-error --retry 3 --max-time 15 -o /dev/null "$origin/tr/"
 http_status=$(curl --silent --show-error --max-time 15 -H 'Accept: application/json' \
     -o /dev/null -w '%{http_code}' "$origin/api/auth/me?release=$release")
 test "$http_status" = 401

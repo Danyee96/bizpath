@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { locale } from '../i18n';
+import { LOCALE_META } from '../slugs';
 
 const props = defineProps({
     timeZone: { type: String, required: true },
@@ -21,7 +22,7 @@ onMounted(() => {
 onBeforeUnmount(() => clearTimeout(timer));
 
 const parts = computed(() => {
-    const fmt = new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
+    const fmt = new Intl.DateTimeFormat(LOCALE_META[locale.value].intl, {
         hour: '2-digit',
         minute: '2-digit',
         hour12: false,

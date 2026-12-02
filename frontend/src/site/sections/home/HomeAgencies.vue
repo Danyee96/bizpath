@@ -3,7 +3,7 @@
 // clients' behalf, as a row of monochrome marks on the same paper as the services below.
 // It follows the hero:
 // as the hero's photograph moves to another jurisdiction, the heading and marks crossfade to
-// that jurisdiction's agencies. All five sets share one grid cell, so the band keeps the height
+// that jurisdiction's agencies. All the sets share one grid cell, so the band keeps the height
 // of the tallest and the page below never shifts. The full list lives on the authorities page.
 import { computed, reactive } from 'vue';
 import { useSite } from '../../i18n';
@@ -49,7 +49,10 @@ const sets = computed(() =>
     JURISDICTIONS.map(({ slug }) => {
         const set = copy.value.sets[slug];
         if (!set) return null;
-        const items = set.items.filter((i) => LOGOS[i.key] && !failed.has(i.key)).map((i) => ({ ...i, ...LOGOS[i.key] }));
+        // Agencies without a logo file appear as a wordmark: the acronym in the name, e.g. "(MERSİS)".
+        const items = set.items
+            .filter((i) => !failed.has(i.key))
+            .map((i) => (LOGOS[i.key] ? { ...i, ...LOGOS[i.key] } : { ...i, wordmark: i.name.match(/\(([^)]+)\)/)?.[1] || i.key }));
         return { slug, title: set.title, items, captioned: items.some((i) => i.caption) };
     }).filter(Boolean)
 );
@@ -91,7 +94,9 @@ const active = computed(() => (sets.value.some((s) => s.slug === heroJurisdictio
                     <ul class="hag-list" role="list">
                         <li v-for="(item, i) in set.items" :key="item.key" class="hag-item" :style="{ '--i': i }">
                             <span class="hag-mark">
+                                <span v-if="item.wordmark" class="hag-wordmark" :title="item.name">{{ item.wordmark }}</span>
                                 <img
+                                    v-else
                                     :src="item.src"
                                     :alt="item.caption ? '' : item.name"
                                     :title="item.name"
@@ -247,6 +252,16 @@ html[lang='ar'] .hag-title {
 
 .hag-mark img:hover {
     opacity: 1;
+}
+
+.hag-wordmark {
+    font-family: 'Inter', sans-serif;
+    font-size: calc(40 * var(--hag-unit));
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--ink-2, var(--ink));
+    opacity: 0.78;
 }
 
 .hag-caption {

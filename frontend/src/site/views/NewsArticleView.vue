@@ -5,7 +5,7 @@ import { OG_IMAGE, SITE_URL } from '../config';
 import { useSite } from '../i18n';
 import { isDesktop, motionReady, scrollToElement, ScrollTrigger, smoother } from '../motion';
 import { useNews } from '../news';
-import { absoluteUrl, breadcrumbLd, pageUrl, useSeo } from '../seo';
+import { absoluteUrl, breadcrumbLd, countryLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpNewsCover from '../components/BpNewsCover.vue';
 import BpPageHero from '../components/BpPageHero.vue';
@@ -130,6 +130,7 @@ useSeo(() =>
               description: story.value.description,
               path: path.value,
               type: 'article',
+              jurisdictions: [story.value.jurisdiction],
               jsonLd: [
                   breadcrumbLd(crumbs.value),
                   {
@@ -143,7 +144,7 @@ useSeo(() =>
                       mainEntityOfPage: pageUrl(path.value),
                       image: absoluteUrl(OG_IMAGE.path),
                       articleSection: story.value.topicLabel,
-                      contentLocation: { '@type': 'Country', name: story.value.place },
+                      contentLocation: countryLd(story.value.jurisdiction),
                       citation: story.value.sources.map((s) => s.url),
                       author: { '@id': `${SITE_URL}/#organization` },
                       publisher: { '@id': `${SITE_URL}/#organization` }

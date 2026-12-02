@@ -1,5 +1,6 @@
 // Business facts and structural data shared by both languages. Copy lives in ./content/*.js.
-import { JURISDICTION_SLUGS, SERVICE_SLUGS } from './slugs';
+// Also imported by the Node build scripts (static pages), so keep it free of browser APIs.
+import { JURISDICTION_SLUGS, SERVICE_SLUGS } from './slugs.js';
 
 export const BRAND = 'BizPath';
 export const LEGAL_ENTITY = 'RGV Technologies LLC';
@@ -39,11 +40,11 @@ export const SOCIAL_LINKS = Object.entries(CONTACT.social)
     .filter(([, url]) => url)
     .map(([network, url]) => ({ network, url }));
 
-export const LOCALES = ['en', 'ar'];
+export { SITE_LOCALES as LOCALES } from './slugs.js';
 
 /** Absolute production origin used for canonical/hreflang/OG URLs. */
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://bizpath.org').replace(/\/+$/, '');
-export const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api').replace(/\/+$/, '');
+export const SITE_URL = (import.meta.env?.VITE_SITE_URL || 'https://bizpath.org').replace(/\/+$/, '');
+export const API_BASE = (import.meta.env?.VITE_API_BASE_URL || 'http://localhost:8000/api').replace(/\/+$/, '');
 
 export const whatsappUrl = (text = '') => `https://wa.me/${CONTACT.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 
@@ -92,12 +93,18 @@ function jurisdictionImage(city, cardPosition) {
     };
 }
 
+/**
+ * accent: each jurisdiction's own colour, used sparingly beside the brand's emerald and gold — the
+ * hero's country tabs and eyebrow rule, jurisdiction page heroes and card tags (as the CSS variable
+ * --country). Tuned to read on the dark hero and card backgrounds; the brand palette is unchanged.
+ */
 const JURISDICTION_META = {
-    'saudi-arabia': { code: 'KSA', iso: 'SA', timeZone: 'Asia/Riyadh', lat: 24.7136, lon: 46.6753, image: jurisdictionImage('riyadh-kingdom-centre') },
-    'united-states': { code: 'USA', iso: 'US', timeZone: 'America/Denver', lat: 44.7972, lon: -106.9562, image: jurisdictionImage('new-york-liberty') },
-    'united-kingdom': { code: 'UK', iso: 'GB', timeZone: 'Europe/London', lat: 51.5072, lon: -0.1276, image: jurisdictionImage('london', '36% center') },
-    pakistan: { code: 'PAK', iso: 'PK', timeZone: 'Asia/Karachi', lat: 33.6844, lon: 73.0479, image: jurisdictionImage('islamabad') },
-    'british-virgin-islands': { code: 'BVI', iso: 'VG', timeZone: 'America/Tortola', lat: 18.4286, lon: -64.6185, image: jurisdictionImage('road-town') }
+    'saudi-arabia': { code: 'KSA', iso: 'SA', accent: '#2FB386', timeZone: 'Asia/Riyadh', lat: 24.7136, lon: 46.6753, image: jurisdictionImage('riyadh-kingdom-centre') },
+    'united-states': { code: 'USA', iso: 'US', accent: '#8FAED6', timeZone: 'America/Denver', lat: 44.7972, lon: -106.9562, image: jurisdictionImage('new-york-liberty') },
+    'united-kingdom': { code: 'UK', iso: 'GB', accent: '#7E95F0', timeZone: 'Europe/London', lat: 51.5072, lon: -0.1276, image: jurisdictionImage('london', '36% center') },
+    turkiye: { code: 'TUR', iso: 'TR', accent: '#E58A6E', timeZone: 'Europe/Istanbul', lat: 41.0082, lon: 28.9784, image: jurisdictionImage('istanbul') },
+    pakistan: { code: 'PAK', iso: 'PK', accent: '#8FCB5C', timeZone: 'Asia/Karachi', lat: 33.6844, lon: 73.0479, image: jurisdictionImage('islamabad') },
+    'british-virgin-islands': { code: 'BVI', iso: 'VG', accent: '#3EC0CE', timeZone: 'America/Tortola', lat: 18.4286, lon: -64.6185, image: jurisdictionImage('road-town') }
 };
 
 export const SERVICES = SERVICE_SLUGS.map((slug) => ({ slug, ...SERVICE_META[slug] }));
@@ -109,8 +116,23 @@ export const servicesInGroup = (group) => SERVICES.filter((s) => s.group === gro
 export const servicesIn = (jurisdiction) => SERVICES.filter((s) => s.regions.includes(jurisdiction));
 export const jurisdictionBySlug = (slug) => JURISDICTIONS.find((j) => j.slug === slug);
 
+/**
+ * The jurisdictions a public page covers, for its structured data (the country targeting signal
+ * on every page): a service's regions, the one jurisdiction for its own pages and guides, Saudi
+ * Arabia for the resource library (all its articles are Saudi guides), otherwise all of them.
+ * News stories name their own jurisdiction and pass it instead.
+ */
+export function pageJurisdictions(path = '') {
+    const [section, slug] = String(path).split('/').filter(Boolean);
+    if (section === 'services' && SERVICE_META[slug]) return SERVICE_META[slug].regions;
+    if (section === 'jurisdictions' && JURISDICTION_SLUGS.includes(slug)) return [slug];
+    if (section === 'resources') return ['saudi-arabia'];
+    return JURISDICTION_SLUGS;
+}
+
 // Home hero carousel, one scene per jurisdiction. Each is a free-licence photo graded toward the brand emerald
-// (Pexels 39470846, Unsplash 1755547721816-61eec51b2ebf, Pexels 28056039, 16693762, 32178196).
+// (Pexels 39470846, Unsplash 1755547721816-61eec51b2ebf, Pexels 28056039, Pexels 18656142 (Istanbul, Galata Tower),
+// 16693762, 32178196).
 // Landscape screens get a wide crop; `ltr`/`rtl` are object-positions that put the landmark in the
 // open side of the hero, clear of the copy. Portrait screens get a tall crop with the landmark
 // centred and its crown high. Account for both dimensions because object-fit: cover can scale
@@ -137,8 +159,17 @@ export const HERO_SCENES = {
     'saudi-arabia': heroScene('hero-kingdom', { aspect: 2.55, wide: WIDE, portrait: TALL, ltr: '0% 40%', rtl: '49% 40%' }),
     'united-states': heroScene('hero-new-york', { aspect: 2.55, wide: WIDE, portrait: TALL, ltr: '20% 40%', rtl: '72% 40%' }),
     'united-kingdom': heroScene('hero-london', { aspect: 2.55, wide: WIDE, portrait: TALL, ltr: '59% 40%', rtl: '100% 40%' }),
+    turkiye: heroScene('hero-istanbul', { aspect: 2.4, wide: WIDE, portrait: TALL, ltr: '14% 40%', rtl: '86% 40%' }),
     pakistan: heroScene('hero-islamabad', { aspect: 2.4, wide: [1280, 1920, 2560, 3600, 4000], portrait: [640, 960, 1280, 1350], ltr: '0% 40%', rtl: '54% 40%' }),
     'british-virgin-islands': heroScene('hero-tortola', { aspect: 2, wide: [1280, 1920, 2560, 3600, 3944], portrait: [640, 960, 1280, 1775], ltr: '31% 40%', rtl: '0% 40%' })
 };
 
 export const OG_IMAGE = { path: '/media/og-bizpath.jpg', width: 1200, height: 630 };
+
+/** A country home page's copy (/en/sa/ ...): content `c` is either language's; slug a jurisdiction. */
+export function marketHomeCopy(c, slug) {
+    const m = c.home.market;
+    const country = m.countryNames?.[slug] || c.jurisdictions[slug].name;
+    const fill = (text) => text.replaceAll('{country}', country).replaceAll('{intro}', c.nav.menuItems[slug].text);
+    return { title: fill(m.metaTitle), description: fill(m.metaDescription), eyebrow: fill(m.eyebrow), heading: fill(m.title) };
+}

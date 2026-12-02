@@ -4,8 +4,9 @@
 // its line-art icon, one line of copy and its discipline), and a last cell that leads to the
 // full catalogue. Numbers and order follow the services page (SERVICES in config).
 import { computed } from 'vue';
-import { SERVICES } from '../../config';
+import { SERVICES, jurisdictionBySlug } from '../../config';
 import { useSite } from '../../i18n';
+import { usePageMarket } from '../../market';
 import BpArrow from '../../components/BpArrow.vue';
 import BpGlyph from '../../components/BpGlyph.vue';
 import BpSectionHead from '../../components/BpSectionHead.vue';
@@ -18,25 +19,40 @@ const FEATURED = 'company-formation';
 const HIGHLIGHTS = ['premium-residency', 'vendor-registration', 'accounting', 'zakat-tax', 'payroll-hr', 'gro-pro-services', 'iso-certification'];
 
 const bySlug = Object.fromEntries(SERVICES.map((s) => [s.slug, s]));
+// On a country home (/uk/en/ ...) only services offered there, topped up in catalogue order.
+const market = usePageMarket();
+const highlights = computed(() => {
+    if (!market.value) return HIGHLIGHTS;
+    const offered = (slug) => slug !== FEATURED && !bySlug[slug]?.soon && bySlug[slug]?.regions.includes(market.value);
+    const picks = HIGHLIGHTS.filter(offered);
+    for (const s of SERVICES) if (picks.length < HIGHLIGHTS.length && offered(s.slug) && !picks.includes(s.slug)) picks.push(s.slug);
+    return picks;
+});
 const featured = computed(() => {
     const s = bySlug[FEATURED];
     return { ...s, title: c.value.services[s.slug]?.title, group: c.value.serviceGroups?.[s.group]?.title };
 });
 const cells = computed(() =>
-    HIGHLIGHTS.filter((slug) => bySlug[slug] && c.value.services[slug]).map((slug) => {
+    highlights.value.filter((slug) => bySlug[slug] && c.value.services[slug]).map((slug) => {
         const s = bySlug[slug];
         return { ...s, title: c.value.services[slug].title, short: c.value.services[slug].short, group: c.value.serviceGroups?.[s.group]?.title };
     })
 );
 const allText = computed(() => copy.value.allText.replace('{n}', String(SERVICES.length - 1 - cells.value.length)));
 
-const photo = {
+const RIYADH = {
     src: '/media/services-feature-riyadh-1200.webp',
     srcset: '/media/services-feature-riyadh-800.webp 800w, /media/services-feature-riyadh-1200.webp 1200w, /media/services-feature-riyadh-1600.webp 1600w',
     sizes: '(min-width: 1024px) 50vw, 100vw',
     width: 1600,
     height: 1143
 };
+// A country home other than Saudi Arabia shows that country's city instead of Riyadh.
+const photo = computed(() => {
+    if (!market.value || market.value === 'saudi-arabia') return RIYADH;
+    const { src, srcset, width, height } = jurisdictionBySlug(market.value).image;
+    return { src, srcset, sizes: RIYADH.sizes, width, height };
+});
 </script>
 
 <template>
@@ -78,7 +94,7 @@ const photo = {
                 <li v-for="s in cells" :key="s.slug" class="hsv-cell">
                     <RouterLink :to="lp('services/' + s.slug)" class="hsv-card">
                         <span class="hsv-top">
-                            <span class="hsv-icon" aria-hidden="true"><BpGlyph :name="s.glyph" :animate="true" /></span>
+                            <span class="hsv-icon" aria-hidden="true"><BpGlyph :name="s.glyph" :duration="1.15" :stagger="0.07" :delay="0.2" /></span>
                             <BpArrow class="hsv-arrow" :size="16" />
                         </span>
                         <span class="hsv-card__copy">
@@ -338,7 +354,6 @@ html[lang='ar'] .hsv-feature__title {
     margin: -6px;
     color: var(--em-800);
     transform-origin: 50% 56%;
-    will-change: transform;
 }
 
 @media (prefers-reduced-motion: no-preference) {

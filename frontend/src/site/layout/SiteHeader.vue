@@ -11,7 +11,7 @@ import MobileMenu from './MobileMenu.vue';
 import { MENUS, useMenus } from './navMenus';
 
 const route = useRoute();
-const { c, lp } = useSite();
+const { c, lp, home } = useSite();
 const { to, menus, currentGroup, activeMenu } = useMenus();
 
 const overHero = ref(true);
@@ -211,7 +211,7 @@ onBeforeUnmount(() => {
         @focusout="onFocusOut"
     >
         <div class="bp-container bp-header__bar">
-            <RouterLink :to="lp('')" class="bp-header__logo" :aria-label="c.ui.homeLabel">
+            <RouterLink :to="home" class="bp-header__logo" :aria-label="c.ui.homeLabel">
                 <BpLogo :tone="dark ? 'light' : 'dark'" :height="28" />
             </RouterLink>
 

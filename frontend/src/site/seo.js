@@ -1,9 +1,10 @@
 // Per-page <head> management: title, description, canonical, hreflang alternates, Open Graph,
 // Twitter cards and JSON-LD. Pages call useSeo(() => ({ ... })) with reactive data.
 import { watchEffect } from 'vue';
-import { BRAND, CONTACT, JURISDICTIONS, LEGAL_ENTITY, LOCALES, OG_IMAGE, SITE_URL, SOCIAL_LINKS } from './config';
+import { BRAND, CONTACT, JURISDICTIONS, LEGAL_ENTITY, OG_IMAGE, SITE_URL, SOCIAL_LINKS, jurisdictionBySlug, pageJurisdictions } from './config';
 import { openingHoursSchema } from './contactDetails';
 import { content, locale } from './i18n';
+import { LOCALE_META, SITE_LOCALES, alternatesFor, sitePath } from './slugs';
 
 const MANAGED = 'data-bp-seo';
 
@@ -24,16 +25,16 @@ function meta(key, value, attr = 'name') {
 }
 
 export const absoluteUrl = (path = '') => `${SITE_URL}${path}`;
-export const pageUrl = (path = '', lang = locale.value) => absoluteUrl(`/${lang}${path}`);
+export const pageUrl = (path = '', lang = locale.value) => absoluteUrl(sitePath(lang, path));
 
-const COUNTRY_LANGUAGE_ALTERNATES = [
-    { hreflang: 'en-SA', lang: 'en' },
-    { hreflang: 'ar-SA', lang: 'ar' },
-    { hreflang: 'en-GB', lang: 'en' },
-    { hreflang: 'en-US', lang: 'en' },
-    { hreflang: 'en-PK', lang: 'en' },
-    { hreflang: 'en-VG', lang: 'en' }
-];
+/**
+ * A jurisdiction as a schema.org Country, named in the page's language with its ISO 3166 code.
+ * This is how shared pages signal the countries they cover. Region-coded hreflang (en-GB, ar-SA...)
+ * is only used for the country home pages, the one place each region has its own URL.
+ */
+export function countryLd(slug, c = content.value) {
+    return { '@type': 'Country', name: c.jurisdictions[slug].name, identifier: jurisdictionBySlug(slug).iso };
+}
 
 function organization() {
     const c = content.value;
@@ -56,7 +57,7 @@ function organization() {
             postalCode: CONTACT.address.postalCode,
             addressCountry: CONTACT.address.country
         },
-        areaServed: JURISDICTIONS.map((j) => ({ '@type': 'Country', name: c.jurisdictions[j.slug].name })),
+        areaServed: JURISDICTIONS.map((j) => countryLd(j.slug, c)),
         contactPoint: { '@type': 'ContactPoint', telephone: CONTACT.phoneSchema, contactType: 'customer service', ...(CONTACT.email && { email: CONTACT.email }) },
         ...(CONTACT.email && { email: CONTACT.email }),
         ...(SOCIAL_LINKS.length && { sameAs: SOCIAL_LINKS.map((s) => s.url) }),
@@ -84,7 +85,9 @@ export function faqLd(items) {
 }
 
 /**
- * @param {() => {title?: string, description: string, path: string, type?: string, jsonLd?: object[], noindex?: boolean}} getter
+ * `jurisdictions` overrides the countries the page covers (default: pageJurisdictions(path)).
+ * `href` overrides the page's own URL (a country home: '/en/sa/'); hreflang follows alternatesFor(path).
+ * @param {() => {title?: string, description: string, path: string, href?: string, type?: string, jsonLd?: object[], jurisdictions?: string[], noindex?: boolean}} getter
  */
 export function useSeo(getter) {
     watchEffect(() => {
@@ -93,16 +96,23 @@ export function useSeo(getter) {
         if (!c || !page) return;
         const lang = locale.value;
         const title = page.title ? `${page.title} | ${BRAND}` : `${BRAND} — ${c.meta.tagline}`;
-        const url = pageUrl(page.path, lang);
+        const url = page.href ? absoluteUrl(page.href) : pageUrl(page.path, lang);
         const image = absoluteUrl(OG_IMAGE.path);
 
         document.title = title;
         meta('description', page.description);
         meta('robots', page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
-        el('link', 'canonical', { rel: 'canonical', href: url });
-        for (const l of LOCALES) el('link', `alt:${l}`, { rel: 'alternate', hreflang: l, href: pageUrl(page.path, l) });
-    for (const a of COUNTRY_LANGUAGE_ALTERNATES) el('link', `alt:${a.hreflang}`, { rel: 'alternate', hreflang: a.hreflang, href: pageUrl(page.path, a.lang) });
-        el('link', 'alt:x-default', { rel: 'alternate', hreflang: 'x-default', href: pageUrl(page.path, 'en') });
+        // A noindex page (404) must not claim a canonical or alternates: that would point at another page.
+        const alternates = page.noindex ? [] : alternatesFor(page.path);
+        const keep = new Set(alternates.map(([hreflang]) => `alt:${hreflang}`));
+        document.head.querySelectorAll(`link[${MANAGED}^="alt:"]`).forEach((link) => keep.has(link.getAttribute(MANAGED)) || link.remove());
+        if (page.noindex) {
+            document.head.querySelector(`link[${MANAGED}="canonical"]`)?.remove();
+        } else {
+            // The home cluster (/en/, /ar/ and every country home) lists all of them; other pages list en, ar and x-default.
+            el('link', 'canonical', { rel: 'canonical', href: url });
+            for (const [hreflang, path] of alternates) el('link', `alt:${hreflang}`, { rel: 'alternate', hreflang, href: absoluteUrl(path) });
+        }
 
         meta('og:site_name', BRAND, 'property');
         meta('og:type', page.type || 'website', 'property');
@@ -114,8 +124,8 @@ export function useSeo(getter) {
         meta('og:image:width', String(OG_IMAGE.width), 'property');
         meta('og:image:height', String(OG_IMAGE.height), 'property');
         meta('og:image:alt', c.meta.ogImageAlt, 'property');
-        meta('og:locale', lang === 'ar' ? 'ar_SA' : 'en_US', 'property');
-        meta('og:locale:alternate', lang === 'ar' ? 'en_US' : 'ar_SA', 'property');
+        meta('og:locale', LOCALE_META[lang].og, 'property');
+        SITE_LOCALES.filter((l) => l !== lang).forEach((l, i) => el('meta', `property:og:locale:alternate:${i}`, { property: 'og:locale:alternate', content: LOCALE_META[l].og }));
         meta('twitter:card', 'summary_large_image');
         meta('twitter:title', title);
         meta('twitter:description', page.description);
@@ -125,7 +135,16 @@ export function useSeo(getter) {
         const graph = [
             organization(),
             { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: pageUrl('', lang), name: BRAND, inLanguage: lang, publisher: { '@id': `${SITE_URL}/#organization` } },
-            { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description: page.description, inLanguage: lang, isPartOf: { '@id': `${SITE_URL}/#website` } },
+            {
+                '@type': 'WebPage',
+                '@id': `${url}#webpage`,
+                url,
+                name: title,
+                description: page.description,
+                inLanguage: lang,
+                isPartOf: { '@id': `${SITE_URL}/#website` },
+                spatialCoverage: (page.jurisdictions || pageJurisdictions(page.path)).map((slug) => countryLd(slug, c))
+            },
             ...(page.jsonLd || [])
         ];
         const script = el('script', 'jsonld', { type: 'application/ld+json' });

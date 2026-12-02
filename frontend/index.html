@@ -37,14 +37,16 @@
             var tokenKey = '%VITE_AUTH_TOKEN_KEY%', userKey = '%VITE_USER_DATA_KEY%';
             if (tokenKey.charAt(0) === '%') tokenKey = 'auth_token';
             if (userKey.charAt(0) === '%') userKey = 'user_data';
-            var m = p.match(/^\/(?:[a-z]{2,3}\/)?(en|ar)(?=\/|$)/i);
+            // Site languages: keep in step with SITE_LOCALES in src/site/slugs.js.
+            var m = p.match(/^\/(?:[a-z]{2,3}\/)?(en|ar|tr)(?=\/|$)/i);
             var signedIn = !!(get(tokenKey) && get(userKey));
             var site = !!m || /^\/landing(\/|$)/.test(p) || (p === '/' && !signedIn);
             h.setAttribute('data-surface', site ? 'site' : 'app');
 
             if (site) {
                 var saved = get('app-language');
-                var lang = m ? m[1] : (saved === 'ar' || saved === 'en') ? saved : (/^ar\b/i.test(navigator.language || '') ? 'ar' : 'en');
+                var browser = (String(navigator.language || '').match(/^(en|ar|tr)\b/i) || [])[1];
+                var lang = (m ? m[1] : /^(en|ar|tr)$/.test(saved || '') ? saved : browser || 'en').toLowerCase();
                 h.lang = lang;
                 h.dir = lang === 'ar' ? 'rtl' : 'ltr';
                 var preload = function (href, as, attrs) {
@@ -61,19 +63,51 @@
                 } else {
                     preload('/fonts/instrument-serif-latin-italic-400.woff2', 'font');
                 }
-                if (!m || /^\/(?:[a-z]{2,3}\/)?(en|ar)\/?$/i.test(p)) {
+                if (lang === 'tr') {
+                    // ş, ğ, İ... live in the Latin Extended subsets.
+                    preload('/fonts/inter-latin-ext-normal-300-700.woff2', 'font');
+                    preload('/fonts/instrument-serif-latin-ext-italic-400.woff2', 'font');
+                }
+                // Home pages: /en/, a country home (/en/sa/) or an earlier country-first URL (/sa/en).
+                var home = /^\/(?:en|ar|tr)(?:\/(?:sa|ksa|us|uk|gb|tr|pk|bvi|vg))?\/?$/i.test(p) || /^\/[a-z]{2,3}\/(?:en|ar|tr)\/?$/i.test(p);
+                if (!m || home) {
                     if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
                         h.setAttribute('data-home-opening', '');
                     }
-                    // Keep in step with HERO_SCENES['saudi-arabia'] in src/site/config.js (wide crop / portrait crop).
-                    preload('/media/hero-kingdom-2560.webp', 'image', {
-                        imagesrcset: '/media/hero-kingdom-1280.webp 1280w, /media/hero-kingdom-1920.webp 1920w, /media/hero-kingdom-2560.webp 2560w, /media/hero-kingdom-3600.webp 3600w, /media/hero-kingdom-4800.webp 4800w',
-                        imagesizes: 'max(100vw, 255svh)',
+                    // Preload the hero photograph of the visitor's jurisdiction, chosen the way the hero
+                    // chooses it (jurisdictionFromPath in src/site/siteUrl.js): URL market, the remembered
+                    // entry market, time zone, browser language. Scenes keep in step with HERO_SCENES in
+                    // src/site/config.js: [file name, wide sizes in svh, wide widths, portrait widths].
+                    var markets = { ksa: 'sa', sa: 'sa', uk: 'gb', gb: 'gb', us: 'us', tr: 'tr', pk: 'pk', bvi: 'vg', vg: 'vg' };
+                    var scenes = {
+                        sa: ['hero-kingdom', 255, [1280, 1920, 2560, 3600, 4800], [640, 960, 1280, 1800]],
+                        us: ['hero-new-york', 255, [1280, 1920, 2560, 3600, 4800], [640, 960, 1280, 1800]],
+                        gb: ['hero-london', 255, [1280, 1920, 2560, 3600, 4800], [640, 960, 1280, 1800]],
+                        tr: ['hero-istanbul', 240, [1280, 1920, 2560, 3600, 4800], [640, 960, 1280, 1800]],
+                        pk: ['hero-islamabad', 240, [1280, 1920, 2560, 3600, 4000], [640, 960, 1280, 1350]],
+                        vg: ['hero-tortola', 200, [1280, 1920, 2560, 3600, 3944], [640, 960, 1280, 1775]]
+                    };
+                    var market = function (code) { code = String(code || '').toLowerCase(); return markets.hasOwnProperty(code) ? markets[code] : ''; };
+                    var tz = '', stored = '';
+                    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+                    try { stored = localStorage.getItem('bp-market'); } catch (e) {}
+                    var inUrl = (p.match(/^\/(?:en|ar|tr)\/([a-z]{2,3})(?=\/|$)/i) || p.match(/^\/([a-z]{2,3})\/(?:en|ar|tr)(?=\/|$)/i) || [])[1];
+                    var region = market(inUrl) || market(stored) ||
+                        (/^Asia\/Riyadh$/i.test(tz) ? 'sa' : /^Europe\/London$/i.test(tz) ? 'gb' : /^Europe\/Istanbul$/i.test(tz) ? 'tr' : /^Asia\/Karachi$/i.test(tz) ? 'pk' :
+                            /^America\/Tortola$/i.test(tz) ? 'vg' : /^America\//i.test(tz) ? 'us' : '') ||
+                        market(String(navigator.language || '').split('-')[1]) || 'sa';
+                    var scene = scenes[region];
+                    var srcset = function (name, widths) {
+                        return widths.map(function (w) { return '/media/' + name + '-' + w + '.webp ' + w + 'w'; }).join(', ');
+                    };
+                    preload('/media/' + scene[0] + '-2560.webp', 'image', {
+                        imagesrcset: srcset(scene[0], scene[2]),
+                        imagesizes: 'max(100vw, ' + scene[1] + 'svh)',
                         media: '(min-aspect-ratio: 1/1)',
                         fetchpriority: 'high'
                     });
-                    preload('/media/hero-kingdom-portrait-1280.webp', 'image', {
-                        imagesrcset: '/media/hero-kingdom-portrait-640.webp 640w, /media/hero-kingdom-portrait-960.webp 960w, /media/hero-kingdom-portrait-1280.webp 1280w, /media/hero-kingdom-portrait-1800.webp 1800w',
+                    preload('/media/' + scene[0] + '-portrait-1280.webp', 'image', {
+                        imagesrcset: srcset(scene[0] + '-portrait', scene[3]),
                         imagesizes: 'max(100vw, 60svh)',
                         media: '(max-aspect-ratio: 1/1)',
                         fetchpriority: 'high'
@@ -106,7 +140,7 @@
             font-family: Inter, system-ui, sans-serif;
         }
         .bp-prerender > p:first-child { color: #d6b36b; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
-        .bp-prerender h1 { max-width: 16ch; margin: 20px 0; font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -.04em; }
+        .bp-prerender h1 { max-width: 15ch; margin: 20px 0; font-size: clamp(2.5rem, 5.2vw, 5rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
         .bp-prerender h1 + p { max-width: 65ch; color: #c2d0cc; font-size: 1.1rem; line-height: 1.7; }
         .bp-prerender a { color: #e4c78c; }
         #bp-home-opening { display: none; }

@@ -2,7 +2,7 @@
 
 **Audit and implementation date:** 1 December 2026  
 **Production origin:** `https://bizpath.org`  
-**Languages:** English (`/en`) and Arabic (`/ar`)  
+**Languages:** English (`/en`), Arabic (`/ar`) and Turkish (`/tr`, added 2 December 2026)  
 **Official email:** `hello@bizpath.org`
 
 ## Executive summary
@@ -65,6 +65,18 @@ The implementation follows Google's preference for static rendering or server-si
 - Retained the existing Vue application; the static route content is replaced when Vue mounts, so design, animations and behavior remain unchanged.
 - Generated `404.html` and configured localized unknown paths to return HTTP 404 in Nginx.
 - Added `noindex, nofollow` to the authenticated portal surface.
+
+### International targeting (language and country), 2 December 2026
+
+- **One URL form:** `/<lang>/<path>/` with a trailing slash. Hostinger serves each page from `<path>/index.html` and 301-redirects the slashless URL, so canonicals, hreflang, `og:url`, the sitemap and internal links all used to point at redirects. They now use the 200 URL. `sitePath()` in `frontend/src/site/slugs.js` is the single source, and `validate:seo` fails the build on any slashless sitemap URL.
+- **Language targeting:** every page lists exactly `en`, `ar`, `tr` and `x-default` (English), identically in the static HTML, the rendered page and the sitemap. Languages are defined once in `SITE_LOCALES` and `LOCALE_META` (`frontend/src/site/slugs.js`). To add one, add it there, add its content files and add it to the backend enquiry validation. Turkish uses the Latin Extended font subsets in `public/fonts`.
+- **Country home pages:** `/<lang>/<market>/`, e.g. `/en/sa/`, `/ar/sa/`, `/tr/uk/`, `/en/us/`, `/en/tr/` (Türkiye), `/en/pk/` and `/en/bvi/` (18 pages: six countries in three languages, statically generated and in the sitemap). `/tr/tr/` is the Turkish-language Türkiye home; `/tr/` stays the Turkish global home. Language comes first, like every other URL on the site. Each has its own canonical, title, description and H1 naming the country. The hero stays on that country, the services grid shows only services offered there, and its jurisdiction is listed first. `/en/ksa/`, `/en/gb/` and `/en/vg/` 301 to the canonical codes. So do the earlier country-first URLs (`/sa/en/`, `/ksa/ar/`, `/uk/en/`), which go to the matching `/<lang>/<market>/` page. Markets are defined once in `MARKETS` (`frontend/src/site/slugs.js`).
+- **hreflang:** the home cluster (`/en/`, `/ar/`, `/tr/` and the 18 country homes) lists all 21 URLs: `en`, `ar`, `tr`, and `en-SA`, `ar-SA`, `tr-SA`, `en-GB` and so on per country home, with `x-default` set to `/en/`. Every other page lists `en`, `ar`, `tr` and `x-default`. Other pages stay shared at `/<lang>/<path>/` and are not duplicated per country. A country URL for an inner page (`/en/uk/services/`) redirects to the shared page (`/en/services/`) and remembers the market. Duplicating 70 pages × 5 markets with near-identical copy would only create pages that Google consolidates. Add per-country inner pages only when their content genuinely differs (prices, contacts, legal terms).
+- **Country targeting:** every page's JSON-LD names the countries it covers as `Country` entities with ISO codes (`spatialCoverage`). Values: a service's regions, the single country for jurisdiction pages and Saudi guides, Saudi Arabia for the resource library, a news story's own jurisdiction, and all five elsewhere (`pageJurisdictions()` in `config.js`). Jurisdiction pages add a country-targeted `Service`. The five jurisdiction pages remain the country landing pages.
+- **Automatic country routing:** `bizpath.org/` sends visitors to their country home in their language. The country comes from their remembered market (set whenever they open a country URL), then time zone, then browser language. Visitors outside the six markets get `/en/`, `/ar/` or `/tr/`. Only `/` redirects. An explicit URL is never overridden by location, because Google crawls mostly from the US and would otherwise never see the other country pages. The logo returns visitors to their country home, and the language switch (EN · AR · TR) keeps the page and the country (`/en/uk/` ↔ `/tr/uk/`). `index.html` preloads the same country's hero photograph.
+- **Country accents:** the brand palette (emerald and gold, from the logo) is the same everywhere. Each jurisdiction adds one accent colour (`accent` in `config.js`): Saudi Arabia emerald, the US slate blue, the UK royal blue, Türkiye tulip coral, Pakistan leaf green and the BVI ocean teal. It appears on the hero's country tabs and eyebrow rule (following the photograph on screen), on jurisdiction page heroes and on the jurisdiction cards. Flag palettes are avoided because they could suggest a government affiliation.
+- **Türkiye (added 2 December 2026):** the sixth jurisdiction, with a page in all three languages, a hero scene (Galata Tower, Pexels 18656142, graded to the brand like the others), a country home, menu entries and authorities. Its agencies (MERSİS, GİB, SGK) show as wordmarks because no logo files were added.
+- **HTTP status:** unknown `/en/…` and `/ar/…` URLs return a real 404, and HTML is served `no-cache` so releases reach browsers immediately (`deploy/hostinger-release.sh`). The 404 page carries `noindex` with no canonical or hreflang.
 
 ### Indexing controls
 

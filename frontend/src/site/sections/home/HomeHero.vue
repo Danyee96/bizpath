@@ -6,19 +6,38 @@
 //   3. the BizPath mark grows across the skyline behind two points of light, as in the page
 //      loader, and dissolves into the city at its base
 //   4. lead, actions and the jurisdiction bar follow
-// The backgrounds then crossfade through the five jurisdictions while the hero is visible, and
+// The backgrounds then crossfade through the jurisdictions while the hero is visible, and
 // every change of jurisdiction replays the mark over the new city (see drawMark).
 // Reduced motion keeps the selected photograph still and allows manual selection.
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { accent, useSite } from '../../i18n';
-import { HERO_SCENES, JURISDICTIONS } from '../../config';
+import { HERO_SCENES, JURISDICTIONS, marketHomeCopy } from '../../config';
 import { heroJurisdiction } from '../../heroScene';
-import { jurisdictionFromMarket, preferredJurisdictionSlug } from '../../siteUrl';
+import { jurisdictionFromPath } from '../../siteUrl';
+import { usePageMarket } from '../../market';
 import { fontsReady, gsap, reducedMotion, SplitText } from '../../motion';
 import BpButton from '../../components/BpButton.vue';
 
 const { c, lp, isRtl } = useSite();
-const hero = computed(() => c.value.home.hero);
+const market = usePageMarket();
+// The copy follows the jurisdiction on screen. The page opens on the shared headline (or, on a
+// country home such as /ksa/en/, that country's), which is what search engines index; once the
+// jurisdiction changes — by the carousel or a tab — eyebrow, headline and lead switch to that
+// country's copy (see swapCopy).
+const shownSlug = ref(null);
+const hero = computed(() => {
+    const base = c.value.home.hero;
+    const slug = shownSlug.value ?? market.value;
+    if (!slug) return base;
+    const copy = marketHomeCopy(c.value, slug);
+    const lead = shownSlug.value ? (c.value.jurisdictions[slug]?.chosenFor ?? base.lead).replaceAll('*', '') : base.lead;
+    return { ...base, eyebrow: copy.eyebrow, title: copy.heading, lead };
+});
+// The consultation button carries the jurisdiction on screen once the visitor has moved to one.
+const contactTarget = computed(() => {
+    const slug = shownSlug.value ?? market.value;
+    return slug ? { path: lp('contact'), query: { jurisdiction: slug } } : lp('contact');
+});
 
 const root = ref(null);
 const title = ref(null);
@@ -29,16 +48,19 @@ const drawn = ref(!playsOpening);
 const openingComplete = ref(!playsOpening);
 
 const scenes = JURISDICTIONS.map((j) => ({ slug: j.slug, ...HERO_SCENES[j.slug] }));
-const SCENE_INTERVAL = 6000;
+// Long enough to read a headline and its line of copy before the next country.
+const SCENE_INTERVAL = 7500;
 
+// Open on the visitor's jurisdiction (entry market, then time zone and browser language). The
+// headline and copy are the same for everyone, so search engines see one page; index.html
+// preloads this same photograph (keep its pick in step with siteUrl.js).
 function initialSceneIndex() {
-    const market = String(window.location.pathname.match(/^\/([a-z]{2,3})\/(en|ar)(?=\/|$)/i)?.[1] || '').toLowerCase();
-    const startSlug = jurisdictionFromMarket(market) || preferredJurisdictionSlug();
-    const idx = scenes.findIndex((s) => s.slug === startSlug);
+    const idx = scenes.findIndex((s) => s.slug === jurisdictionFromPath());
     return idx >= 0 ? idx : 0;
 }
 
-const scene = ref(initialSceneIndex());
+const firstScene = initialSceneIndex();
+const scene = ref(firstScene);
 const pendingScene = ref(null);
 // Share the jurisdiction on screen with the sections that follow it (the agencies strip).
 watch(scene, (i) => (heroJurisdiction.value = scenes[i].slug), { immediate: true });
@@ -46,7 +68,7 @@ const inView = ref(true);
 const pageVisible = ref(!document.hidden);
 const paused = ref(false);
 const live = computed(() => inView.value && pageVisible.value);
-const rotating = computed(() => !still && openingComplete.value && live.value && !paused.value && pendingScene.value === null);
+const rotating = computed(() => !market.value && !still && openingComplete.value && live.value && !paused.value && pendingScene.value === null);
 
 const sceneStyle = (s) => ({ '--pos-ltr': s.ltr, '--pos-rtl': s.rtl });
 const sceneAlt = (slug) => hero.value.sceneAlts?.[slug] ?? '';
@@ -109,8 +131,57 @@ function updateRotation() {
 
 watch(rotating, updateRotation);
 watch(live, (on) => markTl && (on ? markTl.resume() : markTl.pause()));
-// Every change of jurisdiction, automatic or clicked, replays the mark over the new city.
-watch(scene, () => drawMark());
+// Every change of jurisdiction, automatic or clicked, replays the mark over the new city and
+// brings in that country's copy.
+watch(scene, (i) => {
+    drawMark();
+    swapCopy(scenes[i].slug);
+});
+
+// Copy change: the current lines lift away together, the new country's copy is put in, and it
+// rises in line by line; the gold brushstroke then underlines the new accent word. A newer change
+// cancels an older one at any point, so fast clicking never leaves half-faded copy.
+let copyTween = null;
+let copyRun = 0;
+const copyTargets = () => (root.value ? root.value.querySelectorAll('.hh-eyebrow span, .hh-title, .hh-lead') : []);
+
+function swapCopy(slug) {
+    const run = ++copyRun;
+    copyTween?.kill();
+    if (still || !root.value) {
+        shownSlug.value = slug;
+        return;
+    }
+    copyTween = gsap.to(copyTargets(), {
+        opacity: 0,
+        y: -12,
+        duration: 0.38,
+        ease: 'power2.in',
+        stagger: 0.04,
+        onComplete: async () => {
+            if (run !== copyRun) return;
+            drawn.value = false;
+            shownSlug.value = slug;
+            await nextTick();
+            if (run !== copyRun || !root.value) return;
+            copyTween = gsap.fromTo(
+                copyTargets(),
+                { opacity: 0, y: 18 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.9,
+                    ease: 'expo.out',
+                    stagger: 0.08,
+                    clearProps: 'transform',
+                    onComplete: () => {
+                        if (run === copyRun) drawn.value = true;
+                    }
+                }
+            );
+        }
+    });
+}
 
 // The mark, one pass per jurisdiction, in the page loader's motion (.bp-loader in index.html) at
 // hero pace. If a mark is showing it first leaves through its tips while the photographs
@@ -281,6 +352,8 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
     dismissCover();
+    copyRun++;
+    copyTween?.kill();
     clearInterval(rotationTimer);
     observer?.disconnect();
     document.removeEventListener('visibilitychange', updateVisibility);
@@ -292,13 +365,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <section ref="root" class="hh" :class="{ 'is-drawn': drawn, 'is-paused': !live, 'is-still': still }" data-hero>
+    <section ref="root" class="hh" :class="{ 'is-drawn': drawn, 'is-paused': !live, 'is-still': still }" :style="{ '--country': JURISDICTIONS[scene].accent }" data-hero>
         <div class="hh-frame bp-dark">
             <!-- Scene -->
             <div class="hh-reveal">
                 <div v-parallax="5" class="hh-media">
                     <div class="hh-media__inner">
-                        <!-- One photograph per jurisdiction; the first loads with the page, the rest
+                        <!-- One photograph per jurisdiction; the visitor's loads with the page, the rest
                              once the opening has played. -->
                         <picture
                             v-for="(s, i) in scenes"
@@ -323,7 +396,7 @@ onBeforeUnmount(() => {
                                     :width="s.width"
                                     :height="s.height"
                                     :alt="i === scene ? sceneAlt(s.slug) : ''"
-                                    :fetchpriority="i === 0 ? 'high' : 'low'"
+                                    :fetchpriority="i === firstScene ? 'high' : 'low'"
                                     decoding="async"
                                 />
                             </template>
@@ -406,16 +479,17 @@ onBeforeUnmount(() => {
             <!-- Copy -->
             <div class="bp-container hh-body">
                 <div class="hh-copy">
+                    <!-- Changes with the jurisdiction; not announced, as it rotates on its own (the bar below says which is shown). -->
                     <p class="hh-eyebrow"><i class="hh-eyebrow__rule" aria-hidden="true"></i><span>{{ hero.eyebrow }}</span></p>
                     <h1 ref="title" class="bp-display hh-title" v-html="accent(hero.title)" />
                     <p data-in class="bp-lead hh-lead">{{ hero.lead }}</p>
                     <div data-in class="hh-actions">
-                        <BpButton :to="lp('contact')" variant="gold">{{ c.cta.book }}</BpButton>
+                        <BpButton :to="contactTarget" variant="gold">{{ c.cta.book }}</BpButton>
                         <BpButton :to="lp('services')" variant="outline-light">{{ c.cta.exploreServices }}</BpButton>
                     </div>
                 </div>
                 <button
-                    v-if="!still"
+                    v-if="!still && !market"
                     data-in
                     class="hh-carousel-toggle"
                     type="button"
@@ -433,7 +507,7 @@ onBeforeUnmount(() => {
             <div class="hh-where" role="group" :aria-label="hero.where">
                 <div class="bp-container">
                     <ul class="hh-where__list">
-                        <li v-for="(j, i) in JURISDICTIONS" :key="j.slug" data-place>
+                        <li v-for="(j, i) in JURISDICTIONS" :key="j.slug" data-place :style="{ '--place': j.accent }">
                             <button
                                 type="button"
                                 class="hh-place"
@@ -646,7 +720,6 @@ html[dir='rtl'] .hh-shade {
 
 .hh-copy {
     display: grid;
-    gap: 26px;
     justify-items: start;
 }
 
@@ -654,9 +727,10 @@ html[dir='rtl'] .hh-shade {
     display: inline-flex;
     align-items: center;
     gap: 14px;
-    font-size: 0.76rem;
+    margin-bottom: clamp(18px, 1.8vw, 24px);
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--gold);
 }
@@ -675,28 +749,54 @@ html[dir='rtl'] .hh-shade {
 html[lang='ar'] .hh-eyebrow {
     letter-spacing: 0;
     text-transform: none;
-    font-size: 0.95rem;
+    font-size: 0.9375rem;
 }
 
 .hh-eyebrow__rule {
     flex: none;
     width: 40px;
     height: 1px;
-    background: currentColor;
+    /* The colour of the jurisdiction on screen, following the photograph. */
+    background: var(--country, currentColor);
     transform-origin: left center;
+    transition: background-color 1.2s var(--ease-out);
 }
 
 html[dir='rtl'] .hh-eyebrow__rule {
     transform-origin: right center;
 }
 
+/* The headline, sized as a product page would set it: large but measured (80px at most), a
+   touch of negative tracking for Inter at display size, and room between lines so the serif
+   accent never crowds the line above. Balanced into two or three even lines. */
 .hh-title {
-    max-width: 12.2ch;
+    max-width: 15ch;
+    font-size: clamp(2.5rem, 5.2vw, 5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
     color: var(--on-dark);
+    text-wrap: balance;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Instrument Serif's italic sits small beside Inter: lift it to the same optical size. */
+.hh-title :deep(.bp-accent) {
+    font-size: 1.07em;
+    letter-spacing: -0.01em;
 }
 
 html[lang='ar'] .hh-title {
-    max-width: 12.5ch;
+    max-width: 14ch;
+    font-size: clamp(2.25rem, 4.6vw, 4.5rem);
+    line-height: 1.3;
+}
+
+html[lang='ar'] .hh-title :deep(.bp-accent) {
+    font-size: 1em;
+    letter-spacing: 0;
 }
 
 /* While SplitText runs, its line masks get room for ascenders and descenders (layout unchanged).
@@ -793,16 +893,25 @@ html[dir='rtl'] .hh-title :deep(.bp-accent)::after {
 }
 
 .hh-lead {
-    max-width: 34rem;
-    margin-top: 14px;
-    color: rgba(246, 243, 236, 0.84);
+    max-width: 33rem;
+    margin-top: clamp(20px, 2vw, 28px);
+    font-size: clamp(1.0625rem, 1.3vw, 1.3125rem);
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: -0.012em;
+    color: rgba(246, 243, 236, 0.8);
+}
+
+html[lang='ar'] .hh-lead {
+    max-width: 36rem;
+    line-height: 1.8;
 }
 
 .hh-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 6px;
+    margin-top: clamp(28px, 2.8vw, 40px);
 }
 
 .hh-carousel-toggle {
@@ -884,14 +993,14 @@ html[dir='rtl'] .hh-title :deep(.bp-accent)::after {
     padding-inline-start: 0;
 }
 
-/* A gold rule draws across the top of the cell on hover */
+/* A rule in the jurisdiction's own colour draws across the top of the cell on hover and while it is on screen */
 .hh-place::before {
     content: '';
     position: absolute;
     inset-inline: 0;
     top: -1px;
-    height: 1px;
-    background: var(--gold);
+    height: 2px;
+    background: var(--place, var(--gold));
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.6s var(--ease-out);
@@ -924,6 +1033,10 @@ html[dir='rtl'] .hh-place::before {
 
 .hh-place.is-active::before {
     transform: scaleX(1);
+}
+
+.hh-place.is-active .hh-place__code {
+    color: var(--place, var(--gold));
 }
 
 .hh-place.is-active .hh-place__entities {
@@ -1002,7 +1115,10 @@ html[lang='ar'] .hh-place__entities {
         padding-bottom: 36px;
     }
     .hh-title {
-        font-size: clamp(2.75rem, 6.4vw, 5.6rem);
+        font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+    }
+    html[lang='ar'] .hh-title {
+        font-size: clamp(2.25rem, 4.1vw, 3.75rem);
     }
 }
 

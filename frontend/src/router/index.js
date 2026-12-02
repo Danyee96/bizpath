@@ -477,7 +477,7 @@ const routes = [
     {
         // The public website (/en, /ar) is a separate bundle (src/site). If portal code links to it,
         // or an old /landing URL is opened in-app, hand over with a full page load.
-        path: '/:site(en|ar|landing)/:rest(.*)*',
+        path: '/:site(en|ar|tr|landing)/:rest(.*)*',
         name: 'site',
         component: AuthLayout,
         beforeEnter: (to) => {
