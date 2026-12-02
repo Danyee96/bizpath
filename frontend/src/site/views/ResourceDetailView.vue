@@ -79,6 +79,7 @@ useSeo(() =>
 
         <section class="bp-section">
             <div class="bp-container">
+                <img v-if="ogImage" :src="ogImage" :alt="a.title" class="rd-banner" width="1200" height="630" loading="eager" />
                 <BpArticleBody :sections="a.sections" :contents-label="p.contents">
                     <template #aside>
                         <RouterLink :to="lp('resources')" class="bp-link">{{ p.back }}</RouterLink>
@@ -135,6 +136,16 @@ useSeo(() =>
 </template>
 
 <style scoped>
+.rd-banner {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1200 / 630;
+    border-radius: 20px;
+    object-fit: cover;
+    margin-bottom: 3rem;
+    box-shadow: 0 4px 40px rgba(0, 0, 0, 0.14);
+}
+
 .rd-sources {
     margin-block: 2rem;
 }

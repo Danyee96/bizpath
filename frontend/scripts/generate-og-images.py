@@ -80,6 +80,36 @@ def draw_bg(img, dark_accent):
             tx = x / W * 0.15
             px[x, y] = lerp_color(c, BG_BASE, tx)
 
+# ── Dot-grid background texture ──────────────────────────────────────────────
+def draw_dot_grid(draw, spacing=32, alpha=8):
+    """Subtle dot matrix texture for depth."""
+    for y in range(spacing // 2, H, spacing):
+        for x in range(spacing // 2, W, spacing):
+            draw.ellipse([x, y, x + 1, y + 1], fill=(255, 255, 255, alpha))
+
+# ── BizPath mark watermark — full brand colors, bottom-right ─────────────────
+_mark_cache = None
+
+def paste_mark_watermark(img, opacity=0.32):
+    """Paste the BizPath path-mark in its brand colors as a background element."""
+    global _mark_cache
+    if _mark_cache is None:
+        raw = Image.open(str(MARK_PATH)).convert("RGBA")
+        # Scale to ~800px wide so it sweeps dramatically across the right side
+        target_w = 800
+        target_h = int(target_w * raw.height / raw.width)
+        raw = raw.resize((target_w, target_h), Image.LANCZOS)
+        # Reduce alpha to target opacity; background is already transparent
+        r_ch, g_ch, b_ch, a_ch = raw.split()
+        a_ch = a_ch.point(lambda p: int(p * opacity))
+        _mark_cache = Image.merge("RGBA", (r_ch, g_ch, b_ch, a_ch))
+
+    mark = _mark_cache
+    # Overflow bottom-right for a cinematic sweep effect
+    x_pos = W - mark.width + 120
+    y_pos = H - mark.height + 100
+    img.paste(mark, (x_pos, y_pos), mark)
+
 # ── Draw decorative circles ───────────────────────────────────────────────────
 def draw_circles(draw, accent):
     r, a = accent, 25  # alpha simulation via layer
@@ -195,12 +225,13 @@ def draw_title(draw, title, accent, max_width=820):
 # ── Draw footer ───────────────────────────────────────────────────────────────
 def draw_footer(draw, accent):
     f_domain = font(REG_PATH, 16)
-    f_tag    = font(REG_PATH, 15)
-    draw.text((64, H - 68), "bizpath.org", font=f_domain, fill=(70, 78, 100))
-    # Right side dot + tagline
-    dot_x = W - 320
-    draw.ellipse([dot_x, H-61, dot_x+6, H-55], fill=(*accent, 160))
-    draw.text((dot_x + 16, H - 66), "Saudi Arabia Business Setup", font=f_tag, fill=(55, 62, 80))
+    f_tag    = font(REG_PATH, 14)
+    # Domain left
+    draw.text((64, H - 68), "bizpath.org", font=f_domain, fill=(90, 100, 125))
+    # Tagline immediately right of domain, with accent dot separator
+    dot_x = 180
+    draw.ellipse([dot_x, H - 62, dot_x + 5, H - 57], fill=(*accent, 180))
+    draw.text((dot_x + 14, H - 66), "Saudi Arabia Business Setup", font=f_tag, fill=(75, 85, 110))
 
 # ── Main render function ──────────────────────────────────────────────────────
 def render(title, category, type_key, out_path):
@@ -215,9 +246,13 @@ def render(title, category, type_key, out_path):
 
     draw = ImageDraw.Draw(img, "RGBA")
 
+    draw_dot_grid(draw)
+    paste_mark_watermark(img)
+
+    # Re-acquire draw after pasting (pasting converts to RGB layer)
+    draw = ImageDraw.Draw(img, "RGBA")
+
     draw_accent_bar(draw, accent)
-    draw_star(draw, accent)
-    draw_circles(draw, accent)
 
     # Header: logo left, badges right
     paste_logo(img)

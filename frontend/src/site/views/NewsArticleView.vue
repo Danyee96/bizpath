@@ -174,7 +174,8 @@ useSeo(() =>
 
         <section class="bp-section--tight">
             <div class="bp-container">
-                <BpNewsCover v-reveal :story="story" size="wide" class="na-cover" />
+                <img v-if="ogImage" v-reveal :src="ogImage" :alt="story.title" class="na-cover na-banner" width="1200" height="630" loading="eager" />
+                <BpNewsCover v-else v-reveal :story="story" size="wide" class="na-cover" />
 
                 <div ref="layout" class="na-layout">
                     <aside class="na-aside">
@@ -341,6 +342,15 @@ useSeo(() =>
 
 .na-cover {
     margin-bottom: clamp(48px, 7vw, 96px);
+}
+
+.na-banner {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1200 / 630;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 4px 40px rgba(0, 0, 0, 0.14);
 }
 
 .na-layout {
