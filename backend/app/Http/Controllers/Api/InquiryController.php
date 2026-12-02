@@ -4,11 +4,14 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreInquiryRequest;
+use App\Mail\InquiryReceived;
 use App\Mail\NewInquiry;
 use App\Models\Inquiry;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+
+use function Illuminate\Support\defer;
 use Throwable;
 
 class InquiryController extends Controller
@@ -48,14 +51,24 @@ class InquiryController extends Controller
             'consented_at' => now(),
         ]);
 
-        // The inquiry is already saved; a mail outage must not lose it or fail the request.
-        if ($to = config('services.inquiries.notify')) {
-            try {
-                Mail::to(array_map('trim', explode(',', $to)))->send(new NewInquiry($inquiry));
-            } catch (Throwable $e) {
-                report($e);
+        // Emails go out once the visitor has their response (no queue worker needed on shared hosting).
+        // The inquiry is already saved, so a mail outage is reported but never fails the request.
+        defer(function () use ($inquiry) {
+            if ($to = config('services.inquiries.notify')) {
+                try {
+                    Mail::to(array_map('trim', explode(',', $to)))->send(new NewInquiry($inquiry));
+                } catch (Throwable $e) {
+                    report($e);
+                }
             }
-        }
+            if (config('services.inquiries.confirm')) {
+                try {
+                    Mail::to($inquiry->email, InquiryReceived::firstName($inquiry->name) ?: null)->send(new InquiryReceived($inquiry));
+                } catch (Throwable $e) {
+                    report($e);
+                }
+            }
+        });
 
         return response()->json(['success' => true, 'reference' => $inquiry->reference], 201);
     }

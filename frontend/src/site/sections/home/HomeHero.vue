@@ -73,6 +73,9 @@ const autoplay = computed(() => !market.value && !still);
 const rotating = computed(() => autoplay.value && openingComplete.value && live.value && !paused.value && pendingScene.value === null);
 // Bumped whenever the timer (re)starts, so the progress line on the active tab restarts with it.
 const cycle = ref(0);
+// Starts the slow push-in on the first photograph (later ones start as they become active).
+const zoom = ref(false);
+const startZoom = () => requestAnimationFrame(() => requestAnimationFrame(() => (zoom.value = true)));
 
 const sceneStyle = (s) => ({ '--pos-ltr': s.ltr, '--pos-rtl': s.rtl });
 const sceneAlt = (slug) => hero.value.sceneAlts?.[slug] ?? '';
@@ -293,6 +296,7 @@ function play(q) {
             openingComplete.value = true;
         }
     })
+        .add(startZoom, 0.2)
         .to(openingCover, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.2, ease: 'expo.inOut', onComplete: dismissCover }, 0.2)
         .to(q('.hh-media__inner'), { scale: 1, duration: 2.55, ease: 'power3.out', clearProps: 'transform' }, 0.25)
         .to(q('.hh-eyebrow__rule'), { scaleX: 1, duration: 0.8, ease: 'expo.out' }, 0.65)
@@ -349,6 +353,7 @@ onMounted(() => {
             if (root.value) ctx.add(() => play(q));
         });
     } else {
+        startZoom();
         startMark(q);
         ctx.add(() => (unbindPointer = bindPointer(q)));
     }
@@ -377,7 +382,7 @@ onBeforeUnmount(() => {
     <section
         ref="root"
         class="hh"
-        :class="{ 'is-drawn': drawn, 'is-paused': !live, 'is-still': still, 'is-auto': autoplay, 'is-rotating': rotating }"
+        :class="{ 'is-drawn': drawn, 'is-paused': !live, 'is-still': still, 'is-auto': autoplay, 'is-rotating': rotating, 'is-zoom': zoom }"
         :style="{ '--country': JURISDICTIONS[scene].accent, '--interval': `${SCENE_INTERVAL}ms` }"
         data-hero
     >
@@ -620,7 +625,7 @@ html[dir='rtl'] .hh-media img {
     transition: transform 0s linear 1.3s;
 }
 
-.hh-scene.is-active img {
+.hh.is-zoom .hh-scene.is-active img {
     transform: scale(1);
     transition: transform calc(var(--interval, 7500ms) + 2.5s) cubic-bezier(0.25, 0.1, 0.25, 1);
 }
@@ -945,6 +950,78 @@ html[lang='ar'] .hh-lead {
     flex-wrap: wrap;
     gap: 12px;
     margin-top: clamp(28px, 2.8vw, 40px);
+}
+
+/* Buttons, hero only: a metallic gold with a lit top edge and a warm glow, and a frosted-glass
+   partner. Hover lifts with `translate`, so the shared press-in (transform) still works. */
+.hh-actions :deep(.bp-btn) {
+    transition:
+        color 0.45s var(--ease-out),
+        border-color 0.45s var(--ease-out),
+        box-shadow 0.5s var(--ease-out),
+        translate 0.5s var(--ease-out),
+        transform 0.45s var(--ease-out);
+}
+
+.hh-actions :deep(.bp-btn--gold) {
+    --btn-bg: linear-gradient(180deg, #e6c88a 0%, #c89b48 58%, #b68737 100%);
+    --btn-fill: linear-gradient(180deg, #f1dcab 0%, #dcb66c 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 248, 230, 0.55),
+        inset 0 -1px 0 rgba(90, 60, 10, 0.18),
+        0 12px 32px -12px rgba(200, 155, 72, 0.6);
+}
+
+/* A band of light crosses the gold on hover */
+.hh-actions :deep(.bp-btn--gold)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 30%, rgba(255, 250, 235, 0.55) 50%, transparent 70%);
+    transform: translateX(-120%);
+    pointer-events: none;
+}
+
+.hh-actions :deep(.bp-btn--outline-light) {
+    --btn-bg: rgba(246, 243, 236, 0.06);
+    --btn-border: rgba(246, 243, 236, 0.26);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(246, 243, 236, 0.08);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hh-actions :deep(.bp-btn:hover) {
+        translate: 0 -2px;
+    }
+
+    .hh-actions :deep(.bp-btn--gold:hover) {
+        box-shadow:
+            inset 0 1px 0 rgba(255, 248, 230, 0.6),
+            inset 0 -1px 0 rgba(90, 60, 10, 0.18),
+            0 18px 40px -12px rgba(200, 155, 72, 0.8);
+    }
+
+    .hh-actions :deep(.bp-btn--gold:hover)::after {
+        transform: translateX(120%);
+        transition: transform 0.9s var(--ease-out);
+    }
+
+    .hh-actions :deep(.bp-btn--outline-light:hover) {
+        box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.5);
+    }
+}
+
+html[dir='rtl'] .hh-actions :deep(.bp-btn--gold)::after {
+    background: linear-gradient(-105deg, transparent 30%, rgba(255, 250, 235, 0.55) 50%, transparent 70%);
+    transform: translateX(120%);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    html[dir='rtl'] .hh-actions :deep(.bp-btn--gold:hover)::after {
+        transform: translateX(-120%);
+    }
 }
 
 .hh-carousel-toggle {

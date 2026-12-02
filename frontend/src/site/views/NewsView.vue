@@ -172,7 +172,6 @@ useSeo(() =>
 
 .nv-chip {
     cursor: pointer;
-    background: transparent;
 }
 
 .nv-chip:hover {

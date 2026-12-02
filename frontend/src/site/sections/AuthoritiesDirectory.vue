@@ -20,18 +20,22 @@ const LOGOS = {
     ZATCA: { src: '/media/authorities/zatca.png' },
     HRSD: { src: '/media/authorities/hrsd.png' },
     Qiwa: { src: '/media/authorities/qiwa.svg' },
-    GOSI: { src: '/media/authorities/gosi.png' },
+    GOSI: { src: '/media/authorities/gosi.svg', wide: true },
     Muqeem: { src: '/media/authorities/muqeem.svg', wide: true },
     SPL: { src: '/media/authorities/spl.svg' },
     IRS: { src: '/media/authorities/irs.svg', wide: true },
-    'Secretary of State': { src: '/media/authorities/secretary-of-state-wy.jpg' },
-    FinCEN: { src: '/media/authorities/fincen-official.png' },
+    'Secretary of State': { src: '/media/authorities/wyoming-seal.png' },
+    FinCEN: { src: '/media/authorities/fincen-seal.png' },
     'Companies House': { src: '/media/authorities/companies-house.svg' },
-    HMRC: { src: '/media/authorities/hmrc.png' },
+    HMRC: { src: '/media/authorities/hmrc.svg', wide: true },
+    MERSİS: { src: '/media/authorities/mersis.svg' },
+    GİB: { src: '/media/authorities/gib.svg', wide: true },
+    SGK: { src: '/media/authorities/sgk.svg', wide: true },
+    ÇSGB: { src: '/media/authorities/csgb.svg' },
     SECP: { src: '/media/authorities/secp.png' },
     FBR: { src: '/media/authorities/fbr-mark.png', wide: true },
     BOI: { src: '/media/authorities/boi.png' },
-    SBP: { src: null },
+    SBP: { src: '/media/authorities/sbp.svg' },
     FSC: { src: '/media/authorities/fsc.png' },
     ROCA: { src: '/media/authorities/roca.png' }
 };
@@ -188,10 +192,11 @@ async function choose(code) {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 9px 12px 9px 16px;
+    min-height: 40px;
+    padding: 8px 12px 8px 16px;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
-    background: transparent;
+    background: #fff;
     color: var(--ink-2);
     font: inherit;
     font-size: 0.88rem;
@@ -205,18 +210,24 @@ async function choose(code) {
 }
 
 html[dir='rtl'] .ha-filter {
-    padding: 9px 16px 9px 12px;
+    padding: 8px 16px 8px 12px;
 }
 
+/* Same selected state as the other filter chips (button.bp-chip in styles/site.css). */
 .ha-filter:hover {
-    border-color: var(--ink);
-    color: var(--ink);
+    border-color: var(--em-600);
+    color: var(--em-600);
 }
 
 .ha-filter[aria-pressed='true'] {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--paper);
+    background: var(--em-600);
+    border-color: var(--em-600);
+    color: #fff;
+}
+
+.ha-filter:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
 }
 
 .ha-filter__count {

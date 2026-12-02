@@ -67,6 +67,10 @@ class Inquiry extends Model
         'user_agent',
         'consented_at',
         'status',
+        'booking_uid',
+        'booking_status',
+        'booked_for',
+        'booked_until',
     ];
 
     protected function casts(): array
@@ -75,6 +79,8 @@ class Inquiry extends Model
             'services' => 'array',
             'jurisdictions' => 'array',
             'consented_at' => 'datetime',
+            'booked_for' => 'datetime',
+            'booked_until' => 'datetime',
         ];
     }
 
@@ -93,8 +99,15 @@ class Inquiry extends Model
     }
 
     /** Readable label for a slug, e.g. "company-formation" → "Company formation". */
-    public static function label(string $slug): string
+    /**
+     * A slug's name as the website shows it (lang/<locale>/inquiry_labels.php, generated from the site's
+     * content by frontend/scripts/generate-mail-labels.mjs), in the current or given locale.
+     */
+    public static function label(string $slug, ?string $locale = null): string
     {
-        return Str::ucfirst(str_replace('-', ' ', $slug));
+        $key = "inquiry_labels.{$slug}";
+        $label = __($key, [], $locale);
+
+        return $label === $key ? Str::ucfirst(str_replace('-', ' ', $slug)) : $label;
     }
 }

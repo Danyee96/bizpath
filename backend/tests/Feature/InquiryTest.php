@@ -73,7 +73,7 @@ class InquiryTest extends TestCase
         $html = (new NewInquiry($inquiry))->render();
 
         $this->assertStringContainsString($inquiry->reference, $html);
-        $this->assertStringContainsString('Company formation', $html);
+        $this->assertStringContainsString('International company formation', $html);
     }
 
     public function test_it_requires_contact_details_and_consent(): void
@@ -109,7 +109,7 @@ class InquiryTest extends TestCase
         $this->postJson('/api/inquiries', $this->payload())->assertCreated();
 
         $this->assertDatabaseCount('inquiries', 1);
-        Mail::assertNothingSent();
+        Mail::assertNotSent(NewInquiry::class);
     }
 
     public function test_honeypot_and_instant_submissions_are_silently_discarded(): void

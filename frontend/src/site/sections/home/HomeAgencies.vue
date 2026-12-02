@@ -1,6 +1,6 @@
 <script setup>
 // A quiet band of trust right after the hero: the government agencies BizPath files with on
-// clients' behalf, as a row of monochrome marks on the same paper as the services below.
+// clients' behalf, as a row of marks in their original colours on the same paper as the services below.
 // It follows the hero:
 // as the hero's photograph moves to another jurisdiction, the heading and marks crossfade to
 // that jurisdiction's agencies. All the sets share one grid cell, so the band keeps the height
@@ -16,8 +16,7 @@ const copy = computed(() => c.value.home.agencies);
 
 // Artwork per agency. `h` is the mark's height in px at full size: it evens out the optical
 // weight of wide bilingual lockups, seals and compact marks so each row reads as one line.
-// `tonal` marks seals and artwork drawn on a solid ground (a white page, a filled disc or shield):
-// as a flat silhouette they would read as a blank shape, so they keep their inner detail as tones
+// `tonal` marks artwork drawn on a white ground, which is blended into the paper
 // (see .hag-mark img.is-tonal).
 const A = '/media/authorities/';
 const LOGOS = {
@@ -27,18 +26,21 @@ const LOGOS = {
     SBC: { src: A + 'sbc-logo.svg', h: 46 },
     HRSD: { src: A + 'hrsd.png', h: 70 },
     Qiwa: { src: A + 'qiwa.svg', h: 58 },
-    GOSI: { src: A + 'gosi.png', h: 44, tonal: true },
+    GOSI: { src: A + 'gosi.svg', h: 40 },
     Muqeem: { src: A + 'muqeem.svg', h: 46 },
     SPL: { src: A + 'spl.svg', h: 56 },
     IRS: { src: A + 'irs.svg', h: 52, tonal: true },
-    WYSOS: { src: A + 'secretary-of-state-wy.jpg', h: 76, tonal: true },
-    FinCEN: { src: A + 'fincen-official.png', h: 76, tonal: true },
+    WYSOS: { src: A + 'wyoming-seal.png', h: 76 },
+    FinCEN: { src: A + 'fincen-seal.png', h: 76 },
     CH: { src: A + 'companies-house.svg', h: 76 },
-    HMRC: { src: A + 'hmrc.png', h: 68 },
-    SECP: { src: A + 'secp.png', h: 76, tonal: true },
+    HMRC: { src: A + 'hmrc.svg', h: 66 },
+    MERSIS: { src: A + 'mersis.svg', h: 76 },
+    GIB: { src: A + 'gib.svg', h: 46 },
+    SGK: { src: A + 'sgk.svg', h: 60 },
+    SECP: { src: A + 'secp.png', h: 76 },
     FBR: { src: A + 'fbr-mark.png', h: 60 },
     BOI: { src: A + 'boi.png', h: 72, tonal: true },
-    FSC: { src: A + 'fsc.png', h: 76, tonal: true },
+    FSC: { src: A + 'fsc.png', h: 76 },
     ROCA: { src: A + 'roca.png', h: 76, tonal: true }
 };
 
@@ -239,19 +241,12 @@ html[lang='ar'] .hag-title {
     max-width: 100%;
     height: calc(var(--h) * var(--hag-unit));
     object-fit: contain;
-    filter: brightness(0);
-    opacity: 0.58;
-    transition: opacity 0.5s var(--ease-out);
 }
 
-/* Multiply lets the paper show through white backdrops while preserving the seals' details. */
+/* Marks keep their original colours. Multiply lets the paper show through the white backdrops
+   of seals and photographed marks so they don't sit in white boxes. */
 .hag-mark img.is-tonal {
-    filter: grayscale(1) contrast(1.2);
     mix-blend-mode: multiply;
-}
-
-.hag-mark img:hover {
-    opacity: 1;
 }
 
 .hag-wordmark {

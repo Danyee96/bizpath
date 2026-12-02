@@ -840,7 +840,7 @@ export default {
                     title: 'We work with UK government agencies',
                     items: [
                         { key: 'CH', name: 'Companies House', caption: 'Companies House' },
-                        { key: 'HMRC', name: 'HM Revenue & Customs (HMRC)', caption: 'HM Revenue & Customs' }
+                        { key: 'HMRC', name: 'HM Revenue & Customs (HMRC)' }
                     ]
                 },
                 turkiye: {
@@ -1057,7 +1057,7 @@ export default {
         meta: {
             title: 'About BizPath',
             description:
-                'BizPath helps entrepreneurs, companies and investors establish and grow businesses internationally, with one dedicated team. Powered by RGV Technologies LLC, USA.'
+                'BizPath helps entrepreneurs, companies and investors establish and grow businesses internationally, with one dedicated team.'
         },
         hero: {
             eyebrow: 'About BizPath',
@@ -1092,7 +1092,7 @@ export default {
         },
         company: {
             eyebrow: 'The company',
-            title: 'BizPath, powered by *RGV Technologies LLC*.',
+            title: '*BizPath*.',
             text: 'We serve clients establishing and growing businesses in Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan and the British Virgin Islands.',
             addressLabel: 'Address'
         }
@@ -1138,9 +1138,11 @@ export default {
             email: 'Email',
             hours: 'Office hours',
             address: 'Address',
-            company: 'BizPath, powered by RGV Technologies LLC, USA.',
+            reassure: ['Free, with no obligation', 'A specialist who knows your market', 'Your details stay confidential'],
+            office: 'Office',
+            openMaps: 'Open in Maps',
             nextTitle: 'What happens next',
-            next: ['We review your enquiry.', 'We contact you to arrange a consultation.', 'You receive a recommended path and a written proposal.']
+            next: ['Tell us what you need and how to reach you.', 'Pick a time that suits you — or we contact you to arrange one.', 'Meet a specialist and receive a recommended path and a written proposal.']
         },
         form: {
             title: 'Request your free consultation',
@@ -1174,6 +1176,32 @@ export default {
             consent: 'I agree that BizPath may use these details to respond to my enquiry, as described in the',
             privacy: 'Privacy Policy',
             submit: 'Send request',
+            // Steps (BpInquiryForm). The third, booking, only shows when a Cal.com link is configured.
+            steps: ['Your needs', 'Your details', 'Book a time'],
+            servicesShort: 'Services',
+            servicesFor: 'Services available in {country}',
+            servicesForMany: 'Services available in your chosen countries',
+            showAll: 'Show all {n} services',
+            showFewer: 'Show fewer services',
+            edit: 'Edit',
+            noneSelected: 'Nothing chosen yet — we’ll cover it on the call',
+            stepOf: 'Step {n} of {total}',
+            step1Title: 'What can we help with?',
+            step1Intro: 'Choose any that apply — it helps us bring the right specialist to the call. Not sure yet? Just continue.',
+            step2Title: 'How can we reach you?',
+            step3Title: 'Choose a time for your free consultation',
+            step3Intro: 'A video call with a BizPath specialist. Your details are already filled in — pick a time that suits you.',
+            next: 'Continue',
+            back: 'Back',
+            toBooking: 'Continue to booking',
+            saved: 'Your request is saved.',
+            skipBooking: 'Skip — contact me to arrange a time',
+            bookingLoading: 'Loading available times…',
+            bookingFallback: 'The booking calendar didn’t load here.',
+            bookingOpen: 'Open the booking page',
+            bookedTitle: 'Your consultation is booked.',
+            bookedWhen: 'When',
+            bookedText: 'A calendar invitation with the video link is on its way to {email}.',
             sending: 'Sending…',
             errors: {
                 required: 'This field is required.',
@@ -1266,7 +1294,7 @@ export default {
                     { h: 'Information we collect', p: ['Information you give us: when you submit an enquiry or contact us, we collect the details you provide, such as your name, email address, phone number, company name, country of residence, the services and jurisdictions you are interested in, and your message.', 'Information collected automatically: our servers record technical information needed to operate and secure the website, such as your IP address, browser type and the pages requested. We store your language preference in your browser so the website opens in the language you chose.', 'Information from your project: if you become a client, we collect the information needed to deliver our services, such as identity documents, corporate documents and information about owners and directors.'] },
                     { h: 'How we use information', p: ['We use personal information to respond to enquiries and arrange consultations; to deliver and administer our services; to meet legal, regulatory and know-your-customer obligations; to keep our website and systems secure; and to improve our services.', 'We do not sell personal information, and we do not use it for automated decision-making that has legal effects on you.'] },
                     { h: 'Legal bases', p: ['Where data protection laws require a legal basis, we rely on: taking steps at your request before entering into a contract, and performing that contract; complying with legal obligations; our legitimate interests in running and securing our business, balanced against your rights; and your consent, where we ask for it. You may withdraw consent at any time.'] },
-                    { h: 'Sharing information', p: ['We share personal information only where it is needed: with registries, government authorities, registered agents, banks, payment providers, local counsel, tax advisers, translators and notaries involved in your case; with service providers that host our website, systems and communications under appropriate confidentiality obligations; and where required by law or to protect our rights.', 'If you contact us through WhatsApp, your messages are also processed by WhatsApp under its own terms and privacy policy.'] },
+                    { h: 'Sharing information', p: ['We share personal information only where it is needed: with registries, government authorities, registered agents, banks, payment providers, local counsel, tax advisers, translators and notaries involved in your case; with service providers that host our website, systems and communications under appropriate confidentiality obligations, including Cal.com, which handles consultation bookings when you choose a time; and where required by law or to protect our rights.', 'If you contact us through WhatsApp, your messages are also processed by WhatsApp under its own terms and privacy policy.'] },
                     { h: 'International transfers', p: ['Because we work across several jurisdictions, your information may be transferred to and processed in countries other than your own, including the United States. Where required, we use appropriate safeguards for these transfers.'] },
                     { h: 'Retention', p: ['We keep enquiry information for as long as needed to respond and to follow up on your enquiry, and client information for as long as needed to provide our services and meet legal and regulatory record-keeping obligations. We then delete or anonymise it.'] },
                     { h: 'Security', p: ['We use technical and organisational measures to protect personal information, including encrypted connections and access controls. No method of transmission or storage is completely secure, but we work to protect your information and to respond promptly to any incident.'] },

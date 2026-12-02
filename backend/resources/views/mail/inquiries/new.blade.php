@@ -1,6 +1,6 @@
 @php
     use App\Models\Inquiry;
-    $list = fn ($items) => $items ? collect($items)->map(fn ($s) => Inquiry::label($s))->join(', ') : '—';
+    $list = fn ($items) => $items ? collect($items)->map(fn ($s) => Inquiry::label($s, 'en'))->join(', ') : '—';
 @endphp
 <x-mail::message>
 # New consultation request
@@ -18,8 +18,8 @@
 | Country of residence | {{ $inquiry->country }} |
 | Services | {{ $list($inquiry->services) }} |
 | Jurisdictions | {{ $list($inquiry->jurisdictions) }} |
-| Timeline | {{ $inquiry->timeline ? Inquiry::label($inquiry->timeline) : '—' }} |
-| Preferred contact | {{ Inquiry::label($inquiry->contact_method) }} |
+| Timeline | {{ $inquiry->timeline ? Inquiry::label($inquiry->timeline, 'en') : '—' }} |
+| Preferred contact | {{ Inquiry::label($inquiry->contact_method, 'en') }} |
 | Language | {{ ['ar' => 'Arabic', 'tr' => 'Turkish'][$inquiry->locale] ?? 'English' }} |
 | Page | {{ $inquiry->source_page ?: '—' }} |
 </x-mail::table>

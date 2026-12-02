@@ -45,7 +45,8 @@ return [
             'port' => env('MAIL_PORT', 2525),
             'username' => env('MAIL_USERNAME'),
             'password' => env('MAIL_PASSWORD'),
-            'timeout' => null,
+            // Give up on an unresponsive mail server rather than holding the PHP process.
+            'timeout' => env('MAIL_TIMEOUT', 15),
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
@@ -113,6 +114,18 @@ return [
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@bizpath.org'),
         'name' => env('MAIL_FROM_NAME', 'BizPath'),
+    ],
+
+
+    /*
+    | Markdown mail: the BizPath theme (resources/views/vendor/mail/html/themes/bizpath.css) and the
+    | branded header, footer and right-to-left layout in resources/views/vendor/mail.
+    */
+    'markdown' => [
+        'theme' => env('MAIL_MARKDOWN_THEME', 'bizpath'),
+        'paths' => [
+            resource_path('views/vendor/mail'),
+        ],
     ],
 
 ];

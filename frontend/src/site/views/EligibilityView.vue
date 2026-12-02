@@ -10,7 +10,7 @@ import BpArrow from '../components/BpArrow.vue';
 import BpButton from '../components/BpButton.vue';
 import BpPageHero from '../components/BpPageHero.vue';
 
-const { c, lp } = useSite();
+const { c, lp, isRtl } = useSite();
 const saudi = useLazyContent('saudi');
 const e = computed(() => saudi.value?.eligibility);
 const uid = useId();
@@ -52,7 +52,7 @@ function restart() {
     <div v-if="e">
         <BpPageHero :eyebrow="e.hero.eyebrow" :title="e.hero.title" :lead="e.hero.lead" :crumbs="crumbs" compact />
 
-        <section class="bp-section--tight">
+        <section class="el-section">
             <div class="bp-container el">
                 <div class="el-card">
                     <div
@@ -62,8 +62,9 @@ function restart() {
                         aria-valuemin="0"
                         aria-valuemax="100"
                         :aria-valuenow="progress"
+                        :style="{ '--steps': total }"
                     >
-                        <span :style="{ inlineSize: `${progress}%` }"></span>
+                        <span v-for="i in total" :key="i" class="el-progress__seg" :class="{ 'is-on': done || i <= step + 1 }"></span>
                     </div>
 
                     <Transition name="el-swap" mode="out-in" @after-enter="focusHeading">
@@ -75,13 +76,15 @@ function restart() {
                                 <div class="el-options">
                                     <label v-for="o in current.options" :key="o.value" class="el-option" :class="{ 'is-on': answers[current.id] === o.value }">
                                         <input v-model="answers[current.id]" type="radio" :name="current.id" :value="o.value" />
-                                        <span class="el-option__mark" aria-hidden="true"></span>
-                                        <span>{{ o.label }}</span>
+                                        <span class="el-option__label">{{ o.label }}</span>
+                                        <span class="el-option__mark" aria-hidden="true">
+                                            <svg viewBox="0 0 14 14" width="12" height="12" fill="none"><path d="m3 7.4 2.6 2.6L11 4.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        </span>
                                     </label>
                                 </div>
                             </fieldset>
                             <div class="el-nav">
-                                <button v-if="step > 0" type="button" class="el-back" @click="back">{{ e.back }}</button>
+                                <button v-if="step > 0" type="button" class="el-back" @click="back">{{ isRtl ? '→' : '←' }} {{ e.back }}</button>
                                 <BpButton type="submit" variant="primary" :class="{ 'is-disabled': !answers[current.id] }" :aria-disabled="!answers[current.id]">
                                     {{ step === total - 1 ? e.finish : e.next }}
                                 </BpButton>
@@ -89,7 +92,13 @@ function restart() {
                         </form>
 
                         <div v-else key="result" class="el-result" :class="`is-${resultKey}`" role="status">
-                            <p class="bp-eyebrow">{{ e.resultEyebrow }}</p>
+                            <div class="el-result__head">
+                                <span class="el-result__icon" aria-hidden="true">
+                                    <svg v-if="resultKey === 'good'" viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="m6 12.5 4 4L18 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                    <svg v-else viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M12 7v6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><circle cx="12" cy="17" r="1.3" fill="currentColor" /></svg>
+                                </span>
+                                <p class="el-result__eyebrow">{{ e.resultEyebrow }}</p>
+                            </div>
                             <h2 ref="heading" tabindex="-1" class="bp-h2 el-result__title">{{ e.results[resultKey].title }}</h2>
                             <p class="bp-lead el-result__text">{{ e.results[resultKey].text }}</p>
 
@@ -105,8 +114,8 @@ function restart() {
                                 <h3 class="bp-h4">{{ e.nextTitle }}</h3>
                                 <ol class="el-steps">
                                     <li v-for="(s, i) in e.nextSteps" :key="s">
-                                        <span class="bp-num">{{ String(i + 1).padStart(2, '0') }}</span>
-                                        {{ s }}
+                                        <span class="el-steps__num">{{ i + 1 }}</span>
+                                        <span>{{ s }}</span>
                                     </li>
                                 </ol>
                             </div>
@@ -114,7 +123,7 @@ function restart() {
                             <div class="el-actions">
                                 <BpButton :to="{ path: lp('contact'), query: { service: 'company-formation', jurisdiction: 'saudi-arabia' } }" variant="gold">{{ e.cta }}</BpButton>
                                 <RouterLink :to="lp('jurisdictions/saudi-arabia/misa-licence')" class="bp-link">{{ e.guide }} <BpArrow :size="16" /></RouterLink>
-                                <button type="button" class="el-back" @click="restart">{{ e.restart }}</button>
+                                <button type="button" class="el-back el-restart" @click="restart">{{ e.restart }}</button>
                             </div>
                         </div>
                     </Transition>
@@ -127,6 +136,15 @@ function restart() {
 </template>
 
 <style scoped>
+/* Matches the consultation form (components/BpInquiryForm.vue): white card over the hero,
+   segmented progress, tappable answer rows and the same navigation row. */
+.el-section {
+    position: relative;
+    z-index: 2;
+    margin-top: -56px;
+    padding-bottom: clamp(64px, 8vw, 120px);
+}
+
 .el {
     display: grid;
     justify-items: center;
@@ -134,29 +152,16 @@ function restart() {
 
 .el-card {
     width: 100%;
-    max-width: 52rem;
+    max-width: 50rem;
     display: grid;
-    gap: 32px;
-    padding: clamp(28px, 4vw, 56px);
+    gap: 28px;
+    padding: clamp(24px, 4vw, 52px);
     border-radius: 28px;
-    border: 1px solid var(--line);
-    background: var(--paper);
-    box-shadow: 0 30px 80px -50px rgba(2, 26, 20, 0.35);
-}
-
-.el-progress {
-    height: 4px;
-    border-radius: 4px;
-    background: var(--paper-2);
-    overflow: hidden;
-}
-
-.el-progress span {
-    display: block;
-    block-size: 100%;
-    background: var(--em-600);
-    border-radius: inherit;
-    transition: inline-size 0.6s var(--ease-out);
+    background: #fff;
+    border: 1px solid rgba(15, 21, 18, 0.06);
+    box-shadow:
+        0 1px 2px rgba(2, 26, 20, 0.04),
+        0 24px 60px -32px rgba(2, 26, 20, 0.28);
 }
 
 .el-card > *,
@@ -165,6 +170,40 @@ function restart() {
     min-width: 0;
 }
 
+/* ---------- Progress: one segment per question ---------- */
+.el-progress {
+    display: grid;
+    grid-template-columns: repeat(var(--steps, 6), minmax(0, 1fr));
+    gap: 6px;
+}
+
+.el-progress__seg {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(15, 21, 18, 0.08);
+    overflow: hidden;
+}
+
+.el-progress__seg::after {
+    content: '';
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--em-600);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.5s var(--ease-out);
+}
+
+html[dir='rtl'] .el-progress__seg::after {
+    transform-origin: right center;
+}
+
+.el-progress__seg.is-on::after {
+    transform: scaleX(1);
+}
+
+/* ---------- Question ---------- */
 .el-q,
 .el-result {
     display: grid;
@@ -172,22 +211,14 @@ function restart() {
 }
 
 .el-count {
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold-700);
-}
-
-html[lang='ar'] .el-count {
-    letter-spacing: 0;
-    text-transform: none;
-    font-size: 0.9rem;
+    color: var(--ink-3);
+    font-size: 0.88rem;
+    font-weight: 500;
 }
 
 .el-q fieldset {
     display: grid;
-    gap: 12px;
+    gap: 10px;
     border: 0;
     padding: 0;
     margin: 0;
@@ -199,28 +230,33 @@ html[lang='ar'] .el-count {
 }
 
 .el-help {
-    color: var(--ink-2);
+    color: var(--ink-3);
 }
 
 .el-options {
     display: grid;
     gap: 10px;
-    margin-top: 10px;
+    margin-top: 12px;
 }
 
 .el-option {
     position: relative;
     display: grid;
-    grid-template-columns: 22px 1fr;
+    grid-template-columns: minmax(0, 1fr) 24px;
     align-items: center;
     gap: 14px;
-    padding: 16px 18px;
+    min-height: 60px;
+    padding: 14px 18px;
     border-radius: 16px;
     border: 1px solid var(--line-strong);
+    background: #fff;
+    color: var(--ink);
+    font-weight: 500;
     cursor: pointer;
     transition:
-        border-color 0.3s var(--ease-out),
-        background-color 0.3s var(--ease-out);
+        border-color 0.25s var(--ease-out),
+        background-color 0.25s var(--ease-out),
+        box-shadow 0.25s var(--ease-out);
 }
 
 .el-option:hover {
@@ -229,7 +265,8 @@ html[lang='ar'] .el-count {
 
 .el-option.is-on {
     border-color: var(--em-600);
-    background: var(--paper-2);
+    background: color-mix(in srgb, var(--em-600) 6%, #fff);
+    box-shadow: inset 0 0 0 1px var(--em-600);
 }
 
 .el-option input {
@@ -241,39 +278,44 @@ html[lang='ar'] .el-count {
 }
 
 .el-option:has(input:focus-visible) {
-    outline: 2px solid var(--em-600);
-    outline-offset: 2px;
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
 }
 
+/* Empty circle; a filled check when chosen. */
 .el-option__mark {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 1.5px solid var(--line-strong);
     display: grid;
     place-items: center;
-    transition: border-color 0.3s;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-strong);
+    color: transparent;
+    transition:
+        background-color 0.25s var(--ease-out),
+        border-color 0.25s var(--ease-out),
+        color 0.25s var(--ease-out);
 }
 
 .el-option.is-on .el-option__mark {
     border-color: var(--em-600);
-}
-
-.el-option.is-on .el-option__mark::after {
-    content: '';
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
     background: var(--em-600);
+    color: #fff;
 }
 
+/* ---------- Navigation ---------- */
 .el-nav,
 .el-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px 28px;
+    gap: 16px 24px;
+}
+
+.el-nav {
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
 }
 
 .el-actions {
@@ -286,33 +328,63 @@ html[lang='ar'] .el-count {
 }
 
 .el-nav .is-disabled {
-    opacity: 0.45;
+    opacity: 0.4;
     pointer-events: none;
 }
 
 .el-back {
-    font-weight: 500;
+    padding: 10px 0;
+    border: 0;
+    background: none;
     color: var(--ink-2);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    transition: color 0.3s;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
 }
 
 .el-back:hover {
-    color: var(--em-600);
+    color: var(--ink);
 }
 
+.el-restart {
+    color: var(--em-600);
+    font-weight: 600;
+}
+
+/* ---------- Result ---------- */
 .el-result {
-    padding-inline-start: 22px;
-    border-inline-start: 4px solid var(--em-600);
+    --tone: var(--em-600);
 }
 
 .el-result.is-check {
-    border-color: var(--gold);
+    --tone: var(--gold-700);
 }
 
 .el-result.is-review {
-    border-color: #b4532a;
+    --tone: #b4532a;
+}
+
+.el-result__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.el-result__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tone) 12%, #fff);
+    color: var(--tone);
+}
+
+.el-result__eyebrow {
+    color: var(--tone);
+    font-size: 0.88rem;
+    font-weight: 600;
 }
 
 .el-result__text {
@@ -322,6 +394,10 @@ html[lang='ar'] .el-count {
 .el-block {
     display: grid;
     gap: 12px;
+    padding: 20px 22px;
+    border-radius: 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
 }
 
 .el-notes {
@@ -330,29 +406,59 @@ html[lang='ar'] .el-count {
 }
 
 .el-notes li {
-    padding: 14px 18px;
-    border-radius: 14px;
-    background: var(--paper-2);
+    position: relative;
+    padding-inline-start: 18px;
     color: var(--ink-2);
+}
+
+.el-notes li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--tone);
 }
 
 .el-steps {
     display: grid;
-    gap: 10px;
+    gap: 12px;
     color: var(--ink-2);
 }
 
-.el-steps .bp-num {
-    color: var(--gold-700);
+.el-steps li {
+    display: flex;
+    gap: 12px;
+}
+
+.el-steps__num {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--em-600);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
     font-weight: 600;
-    margin-inline-end: 10px;
 }
 
 .el-disclaimer {
-    padding-top: 22px;
+    padding-top: 18px;
     border-top: 1px solid var(--line);
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     color: var(--ink-3);
+}
+
+@media (max-width: 640px) {
+    .el-nav .bp-btn {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
 }
 
 .el-swap-enter-active,
@@ -374,7 +480,9 @@ html[lang='ar'] .el-count {
 @media (prefers-reduced-motion: reduce) {
     .el-swap-enter-active,
     .el-swap-leave-active,
-    .el-progress span {
+    .el-progress__seg::after,
+    .el-option,
+    .el-option__mark {
         transition: none;
     }
 }

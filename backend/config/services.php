@@ -30,7 +30,22 @@ return [
 
     // Where website consultation requests are emailed (comma-separated for several recipients).
     'inquiries' => [
+        // Team addresses for new requests and bookings (comma-separated).
         'notify' => env('INQUIRY_NOTIFY_EMAIL'),
+        // Send the visitor an acknowledgement email in their language.
+        'confirm' => (bool) env('INQUIRY_CONFIRMATION', true),
+        // Where visitors' replies go (defaults to MAIL_FROM_ADDRESS).
+        'reply_to' => env('INQUIRY_REPLY_TO'),
+        // Time zone for booking times in team emails.
+        'timezone' => env('INQUIRY_TIMEZONE', 'Asia/Riyadh'),
+        'phone' => env('INQUIRY_PHONE', '+1 (229) 536-0928'),
+        'whatsapp' => env('INQUIRY_WHATSAPP', '12295360928'),
+        'site_url' => env('SITE_URL', 'https://bizpath.org'),
+    ],
+
+    // Cal.com webhook that records consultations booked after the enquiry form.
+    'cal' => [
+        'webhook_secret' => env('CAL_WEBHOOK_SECRET'),
     ],
 
     'slack' => [

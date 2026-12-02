@@ -847,7 +847,7 @@ export default {
                     title: 'Birleşik Krallık kamu kurumlarıyla çalışıyoruz',
                     items: [
                         { key: 'CH', name: 'Companies House', caption: 'Companies House' },
-                        { key: 'HMRC', name: 'HM Revenue & Customs (HMRC)', caption: 'HM Revenue & Customs' }
+                        { key: 'HMRC', name: 'HM Revenue & Customs (HMRC)' }
                     ]
                 },
                 turkiye: {
@@ -1064,7 +1064,7 @@ export default {
         meta: {
             title: 'BizPath hakkında',
             description:
-                'BizPath; girişimcilerin, şirketlerin ve yatırımcıların uluslararası alanda iş kurmasına ve büyümesine tek bir özel ekiple yardımcı olur. RGV Technologies LLC, ABD tarafından desteklenmektedir.'
+                'BizPath; girişimcilerin, şirketlerin ve yatırımcıların uluslararası alanda iş kurmasına ve büyümesine tek bir özel ekiple yardımcı olur.'
         },
         hero: {
             eyebrow: 'BizPath hakkında',
@@ -1099,7 +1099,7 @@ export default {
         },
         company: {
             eyebrow: 'Şirket',
-            title: 'BizPath, *RGV Technologies LLC* desteğiyle.',
+            title: '*BizPath*.',
             text: 'Suudi Arabistan, Amerika Birleşik Devletleri, Birleşik Krallık, Türkiye, Pakistan ve Britanya Virjin Adaları’nda iş kuran ve büyüten müşterilere hizmet veriyoruz.',
             addressLabel: 'Adres'
         }
@@ -1145,9 +1145,11 @@ export default {
             email: 'E-posta',
             hours: 'Çalışma saatleri',
             address: 'Adres',
-            company: 'BizPath, RGV Technologies LLC, ABD desteğiyle.',
+            reassure: ['Ücretsiz ve yükümlülük yok', 'Pazarınızı bilen bir uzman', 'Bilgileriniz gizli kalır'],
+            office: 'Ofis',
+            openMaps: 'Haritalarda aç',
             nextTitle: 'Sonra ne olur',
-            next: ['Talebinizi inceleriz.', 'Bir görüşme ayarlamak için sizinle iletişime geçeriz.', 'Önerilen bir yol ve yazılı bir teklif alırsınız.']
+            next: ['Neye ihtiyacınız olduğunu ve size nasıl ulaşacağımızı anlatın.', 'Size uyan bir zamanı seçin — ya da biz sizinle iletişime geçip ayarlayalım.', 'Bir uzmanla görüşün; önerilen bir yol ve yazılı bir teklif alın.']
         },
         form: {
             title: 'Ücretsiz görüşmenizi talep edin',
@@ -1181,6 +1183,32 @@ export default {
             consent: 'BizPath’in bu bilgileri talebime yanıt vermek için kullanabileceğini kabul ediyorum; ayrıntılar şurada açıklanmıştır:',
             privacy: 'Gizlilik Politikası',
             submit: 'Talebi gönder',
+            // Adımlar (BpInquiryForm). Üçüncüsü, randevu, yalnızca bir Cal.com bağlantısı ayarlandığında görünür.
+            steps: ['İhtiyaçlarınız', 'Bilgileriniz', 'Randevu seçin'],
+            servicesShort: 'Hizmetler',
+            servicesFor: '{country} sunulan hizmetler',
+            servicesForMany: 'Seçtiğiniz ülkelerde sunulan hizmetler',
+            showAll: '{n} hizmetin tümünü göster',
+            showFewer: 'Daha az hizmet göster',
+            edit: 'Düzenle',
+            noneSelected: 'Henüz bir seçim yok — görüşmede konuşuruz',
+            stepOf: 'Adım {n} / {total}',
+            step1Title: 'Size nasıl yardımcı olabiliriz?',
+            step1Intro: 'Uygun olanların hepsini seçin; görüşmeye doğru uzmanı getirmemize yardımcı olur. Henüz emin değil misiniz? Devam edin.',
+            step2Title: 'Size nasıl ulaşalım?',
+            step3Title: 'Ücretsiz görüşmeniz için bir zaman seçin',
+            step3Intro: 'Bir BizPath uzmanıyla görüntülü görüşme. Bilgileriniz zaten dolduruldu; size uyan bir zamanı seçin.',
+            next: 'Devam',
+            back: 'Geri',
+            toBooking: 'Randevuya devam et',
+            saved: 'Talebiniz kaydedildi.',
+            skipBooking: 'Atla — zamanı ayarlamak için benimle iletişime geçin',
+            bookingLoading: 'Uygun zamanlar yükleniyor…',
+            bookingFallback: 'Randevu takvimi burada yüklenemedi.',
+            bookingOpen: 'Randevu sayfasını açın',
+            bookedTitle: 'Görüşmeniz planlandı.',
+            bookedWhen: 'Zaman',
+            bookedText: 'Video bağlantısını içeren takvim daveti {email} adresine gönderiliyor.',
             sending: 'Gönderiliyor…',
             errors: {
                 required: 'Bu alan zorunludur.',
@@ -1273,7 +1301,7 @@ export default {
                     { h: 'Topladığımız bilgiler', p: ['Bize verdiğiniz bilgiler: bir talep gönderdiğinizde veya bizimle iletişime geçtiğinizde; adınız, e-posta adresiniz, telefon numaranız, şirket adınız, ikamet ettiğiniz ülke, ilgilendiğiniz hizmetler ve ülkeler ile mesajınız gibi sağladığınız bilgileri toplarız.', 'Otomatik olarak toplanan bilgiler: sunucularımız, web sitesini işletmek ve güvenliğini sağlamak için gereken IP adresiniz, tarayıcı türünüz ve talep edilen sayfalar gibi teknik bilgileri kaydeder. Web sitesinin seçtiğiniz dilde açılması için dil tercihinizi tarayıcınızda saklarız.', 'Projenize ilişkin bilgiler: müşterimiz olursanız, hizmetlerimizi sunmak için gereken kimlik belgeleri, şirket belgeleri ve ortaklar ile yöneticiler hakkındaki bilgileri toplarız.'] },
                     { h: 'Bilgileri nasıl kullanıyoruz', p: ['Kişisel bilgileri; taleplere yanıt vermek ve görüşme ayarlamak, hizmetlerimizi sunmak ve yönetmek, yasal, düzenleyici ve müşterini tanı yükümlülüklerini yerine getirmek, web sitemizin ve sistemlerimizin güvenliğini sağlamak ve hizmetlerimizi geliştirmek için kullanırız.', 'Kişisel bilgileri satmayız ve sizin üzerinizde hukuki sonuç doğuran otomatik karar alma süreçlerinde kullanmayız.'] },
                     { h: 'Hukuki dayanaklar', p: ['Veri koruma yasalarının hukuki dayanak gerektirdiği durumlarda şunlara dayanırız: bir sözleşme kurmadan önce talebiniz üzerine adım atılması ve bu sözleşmenin ifası; yasal yükümlülüklere uyum; haklarınızla dengelenmiş olarak işimizi yürütme ve güvenliğini sağlamadaki meşru menfaatlerimiz; ve istediğimiz durumlarda açık rızanız. Rızanızı istediğiniz zaman geri çekebilirsiniz.'] },
-                    { h: 'Bilgilerin paylaşılması', p: ['Kişisel bilgileri yalnızca gerektiğinde paylaşırız: dosyanızda yer alan siciller, kamu kurumları, kayıtlı temsilciler, bankalar, ödeme kuruluşları, yerel avukatlar, vergi danışmanları, tercümanlar ve noterlerle; uygun gizlilik yükümlülükleri altında web sitemizi, sistemlerimizi ve iletişimimizi barındıran hizmet sağlayıcılarla; ve kanunen gerektiğinde veya haklarımızı korumak için.', 'Bize WhatsApp üzerinden ulaşırsanız mesajlarınız WhatsApp tarafından da kendi şartları ve gizlilik politikası kapsamında işlenir.'] },
+                    { h: 'Bilgilerin paylaşılması', p: ['Kişisel bilgileri yalnızca gerektiğinde paylaşırız: dosyanızda yer alan siciller, kamu kurumları, kayıtlı temsilciler, bankalar, ödeme kuruluşları, yerel avukatlar, vergi danışmanları, tercümanlar ve noterlerle; uygun gizlilik yükümlülükleri altında web sitemizi, sistemlerimizi ve iletişimimizi barındıran hizmet sağlayıcılarla (bir görüşme zamanı seçtiğinizde randevuları yöneten Cal.com dahil); ve kanunen gerektiğinde veya haklarımızı korumak için.', 'Bize WhatsApp üzerinden ulaşırsanız mesajlarınız WhatsApp tarafından da kendi şartları ve gizlilik politikası kapsamında işlenir.'] },
                     { h: 'Uluslararası aktarımlar', p: ['Birden fazla ülkede çalıştığımız için bilgileriniz, Amerika Birleşik Devletleri dahil kendi ülkeniz dışındaki ülkelere aktarılabilir ve orada işlenebilir. Gerektiğinde bu aktarımlar için uygun güvenceler kullanırız.'] },
                     { h: 'Saklama', p: ['Talep bilgilerini talebinize yanıt vermek ve takip etmek için gerektiği süre boyunca, müşteri bilgilerini ise hizmetlerimizi sunmak ve yasal ve düzenleyici kayıt tutma yükümlülüklerini yerine getirmek için gerektiği süre boyunca saklarız. Ardından siler veya anonimleştiririz.'] },
                     { h: 'Güvenlik', p: ['Kişisel bilgileri korumak için şifreli bağlantılar ve erişim kontrolleri dahil teknik ve idari tedbirler kullanırız. Hiçbir iletim veya saklama yöntemi tamamen güvenli değildir; ancak bilgilerinizi korumak ve herhangi bir olaya hızla yanıt vermek için çalışırız.'] },

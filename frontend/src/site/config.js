@@ -46,6 +46,14 @@ export { SITE_LOCALES as LOCALES } from './slugs.js';
 export const SITE_URL = (import.meta.env?.VITE_SITE_URL || 'https://bizpath.org').replace(/\/+$/, '');
 export const API_BASE = (import.meta.env?.VITE_API_BASE_URL || 'http://localhost:8000/api').replace(/\/+$/, '');
 
+/**
+ * Cal.com booking page for the free consultation, as "<user or team>/<event>" (e.g. 'bizpath/consultation').
+ * Set it here or with VITE_CAL_LINK at build time. While it is empty, the consultation form ends after
+ * the details step and the team arranges the time, as before.
+ */
+export const CAL_LINK = (import.meta.env?.VITE_CAL_LINK || '').replace(/^https?:\/\/[^/]+\//, '').replace(/^\/+|\/+$/g, '');
+export const CAL_ORIGIN = 'https://cal.com';
+
 export const whatsappUrl = (text = '') => `https://wa.me/${CONTACT.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 
 const ALL = JURISDICTION_SLUGS;

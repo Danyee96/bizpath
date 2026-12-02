@@ -91,7 +91,6 @@ const wa = computed(() => whatsappUrl(c.value.ui.whatsappMessage));
                 </div>
             </div>
         </div>
-        <div class="bp-footer__giant bp-outline-text" aria-hidden="true">BizPath</div>
     </footer>
 </template>
 
@@ -223,18 +222,5 @@ html[lang='ar'] .bp-footer__title {
     padding-inline: 12px;
     font-size: 0.86rem;
     transition: color 0.3s;
-}
-
-.bp-footer__giant {
-    font-family: 'Inter', sans-serif;
-    font-weight: 700;
-    font-size: clamp(5rem, 23vw, 22rem);
-    letter-spacing: -0.06em;
-    line-height: 0.74;
-    text-align: center;
-    margin-top: 12px;
-    margin-bottom: -0.1em;
-    user-select: none;
-    direction: ltr;
 }
 </style>

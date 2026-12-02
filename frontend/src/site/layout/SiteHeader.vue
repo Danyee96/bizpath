@@ -291,7 +291,6 @@ onBeforeUnmount(() => {
                                                         <span class="bp-mega__item-title">
                                                             {{ l.title }}<span v-if="l.soon" class="bp-soon">{{ c.ui.soon }}</span>
                                                         </span>
-                                                        <span class="bp-mega__item-text">{{ l.text }}</span>
                                                     </RouterLink>
                                                 </li>
                                             </ul>
@@ -304,7 +303,6 @@ onBeforeUnmount(() => {
                                         <li v-for="l in menu.lead.links" :key="l.key" data-stagger>
                                             <RouterLink :to="to(l)" class="bp-mega__lead">
                                                 <span class="bp-mega__lead-title">{{ l.title }}</span>
-                                                <span v-if="l.text" class="bp-mega__lead-text">{{ l.text }}</span>
                                                 <svg class="bp-mega__chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
                                                     <path d="m5 2.5 4.5 4.5L5 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                                                 </svg>
@@ -320,7 +318,6 @@ onBeforeUnmount(() => {
                                                         <span class="bp-mega__item-title">
                                                             {{ l.title }}<span v-if="l.soon" class="bp-soon">{{ c.ui.soon }}</span>
                                                         </span>
-                                                        <span v-if="l.text" class="bp-mega__item-text">{{ l.text }}</span>
                                                     </RouterLink>
                                                 </li>
                                             </ul>
@@ -337,7 +334,6 @@ onBeforeUnmount(() => {
                             </div>
 
                             <div class="bp-mega__foot" data-stagger>
-                                <p>{{ menu.intro }}</p>
                                 <RouterLink v-for="l in menu.more" :key="l.label" :to="to(l)" class="bp-mega__more">
                                     {{ l.label }} <BpArrow :size="14" />
                                 </RouterLink>
@@ -461,7 +457,11 @@ onBeforeUnmount(() => {
 
 .bp-nav__link:hover,
 .bp-nav__link.is-open {
-    background: color-mix(in srgb, currentColor 7%, transparent);
+    opacity: 1;
+}
+
+.bp-nav__link:not(:hover):not(.is-open) {
+    opacity: 0.86;
 }
 
 /* While one menu is open the others step back, so the open one is obvious. */
@@ -548,40 +548,40 @@ onBeforeUnmount(() => {
    lead list · two columns · feature tile — over a footer line, so the eye
    finds things in the same place whichever menu is open.
    ========================================================================== */
+/* Mega menu, in the manner of Apple's: one calm sheet under the bar; large primary links on the
+   left, short plain link lists under quiet captions, no cards; the page behind softly blurred. */
 .bp-mega {
     position: absolute;
     inset: var(--header-h) 0 auto;
     overflow: hidden;
     background: var(--paper);
     color: var(--ink);
-    box-shadow:
-        0 1px 0 var(--line),
-        0 36px 70px -36px rgba(2, 26, 20, 0.32);
+    box-shadow: 0 1px 0 var(--line);
 }
 
 .bp-mega__panel {
-    padding-top: 30px;
+    padding-top: 36px;
 }
 
 .bp-mega__grid {
-    --lead-w: 17.5rem;
+    --lead-w: 19rem;
     display: grid;
     grid-template-columns: var(--lead-w) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
-    column-gap: clamp(40px, 4vw, 64px);
+    column-gap: clamp(40px, 5vw, 80px);
 }
 
 .bp-mega__grid.is-rail {
     grid-template-rows: auto repeat(4, auto) 1fr;
 }
 
-/* Labels: quiet, sentence case. */
+/* Captions: small and grey. */
 .bp-mega__label,
 .bp-mega__caption {
-    margin-bottom: 10px;
-    font-size: 0.8125rem;
+    margin-bottom: 14px;
+    font-size: 0.75rem;
     font-weight: 500;
-    line-height: 1.45;
+    line-height: 1.4;
     color: var(--ink-3);
 }
 
@@ -590,42 +590,31 @@ onBeforeUnmount(() => {
     grid-row: 1;
 }
 
-/* Lead list: the menu's primary destinations, set larger. */
+/* Primary destinations: large and bold, nothing else. */
 .bp-mega__leads {
     grid-column: 1;
     grid-row: 2;
     display: grid;
     align-content: start;
-    gap: 2px;
+    gap: 10px;
 }
 
 .bp-mega__lead {
     position: relative;
-    display: grid;
-    gap: 3px;
-    padding: 10px 40px 11px 14px;
-    margin-inline: -14px;
-    border-radius: 14px;
-    transition: background-color 0.3s var(--ease-out);
-}
-
-html[dir='rtl'] .bp-mega__lead {
-    padding: 10px 14px 11px 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 10px;
+    padding-block: 2px;
 }
 
 .bp-mega__lead-title {
-    font-size: 1.1875rem;
+    font-size: 1.375rem;
     font-weight: 600;
-    letter-spacing: -0.018em;
-    line-height: 1.25;
+    letter-spacing: -0.022em;
+    line-height: 1.2;
     color: var(--ink);
-    transition: color 0.3s var(--ease-out);
-}
-
-.bp-mega__lead-text {
-    font-size: 0.8125rem;
-    line-height: 1.45;
-    color: var(--ink-3);
+    transition: color 0.2s ease;
 }
 
 .bp-mega__count {
@@ -635,26 +624,22 @@ html[dir='rtl'] .bp-mega__lead {
     letter-spacing: 0;
     color: var(--ink-3);
     font-variant-numeric: tabular-nums;
-    vertical-align: 0.1em;
+    vertical-align: 0.25em;
 }
 
 .bp-mega__chev {
-    position: absolute;
-    inset-inline-end: 14px;
-    top: 50%;
-    margin-top: -7px;
-    color: var(--em-600);
+    flex: none;
+    color: var(--ink-3);
     opacity: 0;
     transform: translateX(calc(-4px * var(--dir))) scaleX(var(--dir));
     transition:
-        opacity 0.3s var(--ease-out),
-        transform 0.4s var(--ease-out);
+        opacity 0.2s ease,
+        transform 0.3s var(--ease-out);
 }
 
-.bp-mega__lead:hover,
-.bp-mega__lead:focus-visible,
-.bp-mega__tab.is-active {
-    background: var(--paper-2);
+.bp-mega__lead:hover .bp-mega__lead-title,
+.bp-mega__lead:focus-visible .bp-mega__lead-title {
+    color: var(--em-600);
 }
 
 .bp-mega__lead:hover .bp-mega__chev,
@@ -664,15 +649,19 @@ html[dir='rtl'] .bp-mega__lead {
     transform: translateX(0) scaleX(var(--dir));
 }
 
-/* Services: the disciplines act as a switch; the one not selected recede slightly. */
+/* Services: the disciplines switch the list beside them; the others recede to grey. */
 .bp-mega__tab {
     grid-column: 1;
     align-self: start;
-    padding-block: 11px;
+    padding-block: 5px;
 }
 
 .bp-mega__tab:not(.is-active) .bp-mega__lead-title {
-    color: var(--ink-2);
+    color: var(--ink-3);
+}
+
+.bp-mega__tab.is-active .bp-mega__chev {
+    color: var(--ink);
 }
 
 .bp-mega__pane {
@@ -697,32 +686,29 @@ html[dir='rtl'] .bp-mega__lead {
 .bp-mega__columns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(24px, 2.6vw, 44px);
+    column-gap: clamp(24px, 3vw, 56px);
     align-content: start;
 }
 
 .bp-mega__pane ul {
-    row-gap: 2px;
+    row-gap: 4px;
 }
 
 .bp-mega__columns {
     grid-column: 2;
     grid-row: 1 / -1;
+    row-gap: 28px;
 }
 
 .bp-mega__col ul {
     display: grid;
-    gap: 2px;
+    gap: 4px;
 }
 
-/* Column items: title, with a one-line description where there is one. */
+/* Column links: plain titles. */
 .bp-mega__item {
-    display: grid;
-    gap: 2px;
-    padding: 8px 12px 9px;
-    margin-inline: -12px;
-    border-radius: 12px;
-    transition: background-color 0.3s var(--ease-out);
+    display: inline-flex;
+    padding-block: 5px;
 }
 
 .bp-mega__item-title {
@@ -730,22 +716,12 @@ html[dir='rtl'] .bp-mega__lead {
     font-weight: 500;
     letter-spacing: -0.006em;
     line-height: 1.35;
-    color: var(--ink);
-    transition: color 0.3s var(--ease-out);
+    color: var(--ink-2);
+    transition: color 0.2s ease;
 }
 
-.bp-mega__item-text {
-    font-size: 0.8125rem;
-    line-height: 1.45;
-    color: var(--ink-3);
-}
-
-.bp-mega__item:hover,
-.bp-mega__item:focus-visible {
-    background: var(--paper-2);
-}
-
-.bp-mega__item:hover .bp-mega__item-title {
+.bp-mega__item:hover .bp-mega__item-title,
+.bp-mega__item:focus-visible .bp-mega__item-title {
     color: var(--em-600);
 }
 
@@ -759,11 +735,12 @@ html[dir='rtl'] .bp-mega__lead {
 .bp-mega__item:focus-visible,
 .bp-mega__tile:focus-visible,
 .bp-mega__more:focus-visible {
-    outline: 2px solid var(--em-600);
-    outline-offset: 2px;
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+    border-radius: 6px;
 }
 
-/* Feature tile: one next step per menu. Shown where there is room for it beside two columns. */
+/* Next step: a quiet text column, not a card. Shown where there is room beside two columns. */
 .bp-mega__tile {
     display: none;
     grid-column: 3;
@@ -771,31 +748,22 @@ html[dir='rtl'] .bp-mega__lead {
     align-self: start;
     align-content: start;
     gap: 8px;
-    padding: 24px 24px 22px;
-    border-radius: 20px;
-    background: #fff;
-    border: 1px solid var(--line);
-    transition:
-        border-color 0.3s var(--ease-out),
-        box-shadow 0.5s var(--ease-out);
-}
-
-.bp-mega__tile:hover {
-    border-color: var(--line-strong);
-    box-shadow: 0 22px 44px -28px rgba(2, 26, 20, 0.4);
+    padding-inline-start: clamp(24px, 3vw, 40px);
+    border-inline-start: 1px solid var(--line);
 }
 
 .bp-mega__tile-label {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--gold-700);
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-3);
 }
 
 .bp-mega__tile-title {
-    font-size: 1.3125rem;
+    font-size: 1.0625rem;
     font-weight: 600;
-    letter-spacing: -0.022em;
-    line-height: 1.22;
+    letter-spacing: -0.016em;
+    line-height: 1.3;
     color: var(--ink);
 }
 
@@ -808,8 +776,8 @@ html[dir='rtl'] .bp-mega__lead {
 .bp-mega__tile-cta {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    margin-top: 10px;
+    gap: 6px;
+    margin-top: 6px;
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--em-600);
@@ -817,7 +785,7 @@ html[dir='rtl'] .bp-mega__lead {
 
 .bp-mega__tile .bp-arrow,
 .bp-mega__more .bp-arrow {
-    transition: transform 0.45s var(--ease-out);
+    transition: transform 0.35s var(--ease-out);
 }
 
 .bp-mega__tile:hover .bp-arrow,
@@ -825,31 +793,22 @@ html[dir='rtl'] .bp-mega__lead {
     transform: translateX(calc(3px * var(--dir))) scaleX(var(--dir));
 }
 
-@media (min-width: 1360px) {
+@media (min-width: 1200px) {
     .bp-mega__grid {
-        grid-template-columns: var(--lead-w) minmax(0, 1fr) 17.5rem;
+        grid-template-columns: var(--lead-w) minmax(0, 1fr) 16rem;
     }
     .bp-mega__tile {
         display: grid;
     }
 }
 
-/* Footer line: what the menu covers, and the way to see all of it. */
+/* The way to see everything in the menu. */
 .bp-mega__foot {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 10px 28px;
-    margin-top: 28px;
-    padding-block: 16px 20px;
-    border-top: 1px solid var(--line);
-    font-size: 0.8125rem;
-    color: var(--ink-3);
-}
-
-.bp-mega__foot p {
-    flex: 1;
-    min-width: 0;
+    margin-top: 32px;
+    padding-bottom: 40px;
 }
 
 .bp-mega__more {
@@ -868,14 +827,14 @@ html[lang='ar'] .bp-mega__tile-title {
     letter-spacing: 0;
 }
 
-/* The page behind steps back: dimmed and softly blurred. */
+/* The page behind steps back: softly blurred, barely dimmed. */
 .bp-mega-scrim {
     position: fixed;
     inset: 0;
     z-index: 40;
-    background: rgba(2, 26, 20, 0.22);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(2, 26, 20, 0.12);
+    backdrop-filter: blur(20px) saturate(1.1);
+    -webkit-backdrop-filter: blur(20px) saturate(1.1);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.5s var(--ease-out);

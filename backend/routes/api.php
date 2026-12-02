@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\HomeController;
 use App\Http\Controllers\Api\InAppNotificationController;
 use App\Http\Controllers\Api\InquiryController;
+use App\Http\Controllers\Api\CalWebhookController;
 
 // Public routes
 Route::prefix('auth')->group(function () {
@@ -24,6 +25,7 @@ Route::prefix('auth')->group(function () {
 
 // Consultation requests from the public BizPath website (5 per minute per IP)
 Route::post('/inquiries', [InquiryController::class, 'store'])->middleware('throttle:5,1');
+Route::post('/webhooks/cal', CalWebhookController::class)->middleware('throttle:60,1');
 
 // Protected routes
 Route::middleware(['auth:sanctum'])->group(function () {

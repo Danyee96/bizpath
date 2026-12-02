@@ -1,8 +1,13 @@
 <script setup>
-import { computed, nextTick, reactive, ref, useId } from 'vue';
+// Free consultation, in up to three short steps: what you need → how to reach you → pick a time.
+// Leaving step 2 saves the enquiry (so no lead is lost if the visitor never books); step 3 embeds the
+// Cal.com calendar with their details filled in, and only appears when CAL_LINK is configured.
+import { computed, nextTick, reactive, ref, useId, watch } from 'vue';
 import { locale, useSite } from '../i18n';
-import { API_BASE, JURISDICTIONS, SERVICE_GROUPS, SERVICES, servicesInGroup, whatsappUrl } from '../config';
+import { API_BASE, CAL_LINK, JURISDICTIONS, SERVICE_GROUPS, SERVICES, servicesInGroup, whatsappUrl } from '../config';
+import { LOCALE_META } from '../slugs';
 import BpButton from './BpButton.vue';
+import BpCalBooking from './BpCalBooking.vue';
 import { trackEvent } from '../analytics';
 
 const props = defineProps({
@@ -10,10 +15,10 @@ const props = defineProps({
     jurisdiction: { type: String, default: '' }
 });
 
-const { c, lp } = useSite();
+const { c, lp, isRtl } = useSite();
 const f = computed(() => c.value.contact.form);
 const uid = useId();
-const formEl = ref(null);
+const root = ref(null);
 const startedAt = Date.now();
 
 // ISO 3166-1 alpha-2 codes; names come from the browser in the visitor's language.
@@ -45,7 +50,63 @@ const touched = reactive({});
 const status = ref('idle'); // idle | sending | success
 const banner = ref('');
 const reference = ref('');
+const booking = ref(null); // { start, end, uid } once a time is booked
 
+/* ---------- Step 1: country first, then the services offered there ---------- */
+// Choosing a country narrows the services to those offered in it (SERVICES[].regions). With no
+// country (or "not sure"), every service is available. Short lists show in full; long ones lead
+// with the most-asked-for services and "Show all" reveals the rest by discipline.
+const POPULAR = ['company-formation', 'licences-registrations', 'banking-payments', 'market-entry-consulting', 'gro-pro-services', 'work-visas', 'accounting', 'zakat-tax'];
+const SHOW_IN_FULL = 10;
+const showAllServices = ref(false);
+const chosenCountries = computed(() => form.jurisdictions.filter((j) => j !== 'not-sure'));
+const availableServices = computed(() =>
+    chosenCountries.value.length ? SERVICES.filter((s) => s.regions.some((r) => chosenCountries.value.includes(r))) : SERVICES
+);
+const isAvailable = (slug) => availableServices.value.some((s) => s.slug === slug);
+const listInFull = computed(() => availableServices.value.length <= SHOW_IN_FULL);
+const popularServices = computed(() => availableServices.value.filter((s) => POPULAR.includes(s.slug) || form.services.includes(s.slug)));
+const servicesInGroupHere = (g) => servicesInGroup(g).filter((s) => isAvailable(s.slug));
+
+// A service that is not offered in any chosen country drops out of the selection.
+watch(availableServices, () => {
+    form.services = form.services.filter(isAvailable);
+});
+
+/** "Services available in the United Kingdom", or a general label for none / several countries. */
+const servicesLegend = computed(() => {
+    const chosen = chosenCountries.value;
+    if (!chosen.length) return f.value.servicesShort;
+    if (chosen.length > 1) return f.value.servicesForMany;
+    const names = c.value.home.market.countryNames || {};
+    return f.value.servicesFor.replace('{country}', names[chosen[0]] || c.value.jurisdictions[chosen[0]].name);
+});
+
+/** What the visitor chose in step 1, as one line for the step 2 summary. */
+const selectionSummary = computed(() =>
+    [
+        form.services.map((s) => c.value.services[s]?.title).filter(Boolean).join(', '),
+        form.jurisdictions.map((j) => (j === 'not-sure' ? f.value.notSure : c.value.jurisdictions[j]?.name)).join(', ')
+    ]
+        .filter(Boolean)
+        .join(' · ')
+);
+
+/* ---------- Steps ---------- */
+const canBook = Boolean(CAL_LINK);
+const stepLabels = computed(() => (canBook ? f.value.steps : f.value.steps.slice(0, 2)));
+const step = ref(1);
+const stepOf = computed(() => f.value.stepOf.replace('{n}', step.value).replace('{total}', stepLabels.value.length));
+
+async function goTo(n) {
+    step.value = n;
+    banner.value = '';
+    await nextTick();
+    root.value?.querySelector('[data-step-title]')?.focus();
+    root.value?.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
+}
+
+/* ---------- Validation ---------- */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function check(field) {
     const e = f.value.errors;
@@ -77,6 +138,7 @@ const waFollowUp = computed(() =>
     whatsappUrl(`${c.value.ui.whatsappMessage}${reference.value ? ` (${f.value.success.reference}: ${reference.value})` : ''}`)
 );
 
+/* ---------- Step 2: save the enquiry ---------- */
 async function submit() {
     REQUIRED.forEach((k) => {
         touched[k] = true;
@@ -86,7 +148,7 @@ async function submit() {
     if (firstInvalid) {
         banner.value = f.value.errors.summary;
         await nextTick();
-        formEl.value?.querySelector(`[name="${firstInvalid}"]`)?.focus();
+        root.value?.querySelector(`[name="${firstInvalid}"]`)?.focus();
         return;
     }
 
@@ -101,16 +163,15 @@ async function submit() {
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
             reference.value = data.reference || '';
-            status.value = 'success';
             trackEvent('generate_lead', {
                 form_name: 'consultation_request',
                 language: locale.value,
                 selected_services: form.services.length,
                 selected_jurisdictions: form.jurisdictions.length
             });
-            await nextTick();
-            formEl.value?.closest('.bf')?.querySelector('.bf-success h3')?.focus();
-            return;
+            status.value = 'idle';
+            if (canBook) return goTo(3);
+            return finish();
         }
         status.value = 'idle';
         if (res.status === 422 && data.errors) {
@@ -127,12 +188,47 @@ async function submit() {
     }
 }
 
+/* ---------- Step 3: book a time ---------- */
+const bookingNotes = computed(() =>
+    [
+        form.services.length && `${f.value.servicesLabel} ${form.services.map((s) => c.value.services[s]?.title).filter(Boolean).join(', ')}`,
+        form.jurisdictions.length &&
+            `${f.value.jurisdictionsLabel} ${form.jurisdictions.map((j) => (j === 'not-sure' ? f.value.notSure : c.value.jurisdictions[j]?.name)).join(', ')}`,
+        `${f.value.phone}: ${form.phone}`,
+        form.message.trim() && form.message.trim().slice(0, 600),
+        reference.value && `${f.value.success.reference}: ${reference.value}`
+    ]
+        .filter(Boolean)
+        .join('\n')
+);
+
+function onBooked(b) {
+    booking.value = b;
+    trackEvent('consultation_booked', { language: locale.value });
+    finish();
+}
+
+async function finish() {
+    status.value = 'success';
+    await nextTick();
+    root.value?.querySelector('.bf-success h3')?.focus();
+}
+
+/** The booked time in the visitor's own time zone and language. */
+const bookedWhen = computed(() => {
+    const start = booking.value?.start ? new Date(booking.value.start) : null;
+    if (!start || Number.isNaN(start.getTime())) return '';
+    return new Intl.DateTimeFormat(LOCALE_META[locale.value].intl, { dateStyle: 'full', timeStyle: 'short' }).format(start);
+});
+
 function reset() {
     Object.assign(form, { name: '', email: '', phone: '', company: '', country: '', services: [], jurisdictions: [], timeline: '', contact_method: 'email', message: '', consent: false, website: '' });
     Object.keys(errors).forEach((k) => delete errors[k]);
     Object.keys(touched).forEach((k) => delete touched[k]);
     reference.value = '';
+    booking.value = null;
     status.value = 'idle';
+    goTo(1);
 }
 
 const err = (k) => (touched[k] && errors[k]) || '';
@@ -140,15 +236,25 @@ const aria = (k) => ({ 'aria-invalid': err(k) ? 'true' : 'false', 'aria-describe
 </script>
 
 <template>
-    <div class="bf">
+    <div ref="root" class="bf">
         <Transition name="bf-swap" mode="out-in">
             <div v-if="status === 'success'" key="ok" class="bf-success" role="status">
                 <svg class="bf-success__icon" viewBox="0 0 64 64" aria-hidden="true">
                     <circle cx="32" cy="32" r="30" />
                     <path d="m20 33 8 8 16-18" />
                 </svg>
-                <h3 tabindex="-1" class="bp-h3">{{ f.success.title }}</h3>
-                <p class="bp-body">{{ f.success.text }}</p>
+                <template v-if="booking">
+                    <h3 tabindex="-1" class="bp-h3">{{ f.bookedTitle }}</h3>
+                    <p v-if="bookedWhen" class="bf-when">
+                        <span class="bp-label">{{ f.bookedWhen }}</span>
+                        <strong>{{ bookedWhen }}</strong>
+                    </p>
+                    <p class="bp-body">{{ f.bookedText.replace('{email}', form.email) }}</p>
+                </template>
+                <template v-else>
+                    <h3 tabindex="-1" class="bp-h3">{{ f.success.title }}</h3>
+                    <p class="bp-body">{{ f.success.text }}</p>
+                </template>
                 <p v-if="reference" class="bf-success__ref">
                     {{ f.success.reference }} <strong class="bp-ltr">{{ reference }}</strong>
                 </p>
@@ -158,125 +264,201 @@ const aria = (k) => ({ 'aria-invalid': err(k) ? 'true' : 'false', 'aria-describe
                 </div>
             </div>
 
-            <form v-else key="form" ref="formEl" class="bf-form" novalidate @submit.prevent="submit">
+            <div v-else key="form" class="bf-form">
                 <div class="bf-head">
                     <h2 class="bp-h3">{{ f.title }}</h2>
-                    <p class="bf-intro">{{ f.intro }}</p>
+                    <!-- Progress: a segment per step, filled as the visitor moves through -->
+                    <ol class="bf-progress" :aria-label="stepOf" :style="{ '--steps': stepLabels.length }">
+                        <li
+                            v-for="(label, i) in stepLabels"
+                            :key="label"
+                            class="bf-progress__step"
+                            :class="{ 'is-current': i + 1 === step, 'is-done': i + 1 < step }"
+                            :aria-current="i + 1 === step ? 'step' : undefined"
+                        >
+                            <span class="bf-progress__bar" aria-hidden="true"></span>
+                            <span class="bf-progress__label">{{ label }}</span>
+                        </li>
+                    </ol>
                 </div>
 
                 <p v-if="banner" class="bf-banner" role="alert">{{ banner }}</p>
 
-                <fieldset class="bf-group">
-                    <legend class="bp-label">{{ f.servicesLabel }}</legend>
-                    <div v-for="g in SERVICE_GROUPS" :key="g" class="bf-subgroup">
-                        <p :id="`${uid}-group-${g}`" class="bf-subgroup__title">{{ c.serviceGroups[g].title }}</p>
-                        <div class="bf-chips" role="group" :aria-labelledby="`${uid}-group-${g}`">
-                            <label v-for="s in servicesInGroup(g)" :key="s.slug" class="bf-chip">
-                                <input v-model="form.services" type="checkbox" name="services" :value="s.slug" />
-                                <span>{{ c.services[s.slug].title }}<span v-if="s.soon" class="bp-soon">{{ c.ui.soon }}</span></span>
+                <!-- Step 1: what they need -->
+                <form v-if="step === 1" class="bf-step" novalidate @submit.prevent="goTo(2)">
+                    <div class="bf-step__head">
+                        <h3 tabindex="-1" data-step-title class="bp-h4">{{ f.step1Title }}</h3>
+                        <p class="bf-intro">{{ f.step1Intro }}</p>
+                    </div>
+
+                    <fieldset class="bf-group">
+                        <legend class="bf-legend">{{ f.jurisdictionsLabel }}</legend>
+                        <div class="bf-tiles">
+                            <label v-for="j in JURISDICTIONS" :key="j.slug" class="bf-tile" :style="{ '--country': j.accent }">
+                                <input v-model="form.jurisdictions" type="checkbox" name="jurisdictions" :value="j.slug" />
+                                <span class="bf-tile__body">
+                                    <span class="bf-tile__code">{{ j.code }}</span>
+                                    <span class="bf-tile__name">{{ c.jurisdictions[j.slug].name }}</span>
+                                </span>
+                            </label>
+                            <label class="bf-tile is-unsure">
+                                <input v-model="form.jurisdictions" type="checkbox" name="jurisdictions" value="not-sure" />
+                                <span class="bf-tile__body">
+                                    <span class="bf-tile__code">?</span>
+                                    <span class="bf-tile__name">{{ f.notSure }}</span>
+                                </span>
                             </label>
                         </div>
-                    </div>
-                </fieldset>
+                    </fieldset>
 
-                <fieldset class="bf-group">
-                    <legend class="bp-label">{{ f.jurisdictionsLabel }}</legend>
-                    <div class="bf-chips">
-                        <label v-for="j in JURISDICTIONS" :key="j.slug" class="bf-chip">
-                            <input v-model="form.jurisdictions" type="checkbox" name="jurisdictions" :value="j.slug" />
-                            <span>{{ c.jurisdictions[j.slug].name }}</span>
+                    <fieldset class="bf-group">
+                        <legend class="bf-legend" aria-live="polite">{{ servicesLegend }}</legend>
+                        <div v-if="listInFull || !showAllServices" class="bf-chips">
+                            <label v-for="s in listInFull ? availableServices : popularServices" :key="s.slug" class="bf-chip">
+                                <input v-model="form.services" type="checkbox" name="services" :value="s.slug" />
+                                <span>{{ c.services[s.slug].title }}<em v-if="s.soon" class="bf-chip__soon">{{ c.ui.soon }}</em></span>
+                            </label>
+                        </div>
+                        <template v-else>
+                            <template v-for="g in SERVICE_GROUPS" :key="g">
+                                <div v-if="servicesInGroupHere(g).length" class="bf-subgroup">
+                                    <p :id="`${uid}-group-${g}`" class="bf-subgroup__title">{{ c.serviceGroups[g].title }}</p>
+                                    <div class="bf-chips" role="group" :aria-labelledby="`${uid}-group-${g}`">
+                                        <label v-for="s in servicesInGroupHere(g)" :key="s.slug" class="bf-chip">
+                                            <input v-model="form.services" type="checkbox" name="services" :value="s.slug" />
+                                            <span>{{ c.services[s.slug].title }}<em v-if="s.soon" class="bf-chip__soon">{{ c.ui.soon }}</em></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </template>
+                        </template>
+                        <button v-if="!listInFull" type="button" class="bf-more" :aria-expanded="showAllServices" @click="showAllServices = !showAllServices">
+                            {{ showAllServices ? f.showFewer : f.showAll.replace('{n}', availableServices.length) }}
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                        </button>
+                    </fieldset>
+
+                    <fieldset class="bf-group">
+                        <legend class="bf-legend">{{ f.timeline }} <small>({{ f.optional }})</small></legend>
+                        <div class="bf-chips">
+                            <label v-for="o in f.timelineOptions" :key="o.value" class="bf-chip is-radio">
+                                <input v-model="form.timeline" type="radio" name="timeline" :value="o.value" @click="form.timeline === o.value && (form.timeline = '')" />
+                                <span>{{ o.label }}</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="bf-nav">
+                        <BpButton type="submit" variant="primary">{{ f.next }}</BpButton>
+                    </div>
+                </form>
+
+                <!-- Step 2: how to reach them; saves the enquiry -->
+                <form v-else-if="step === 2" class="bf-step" novalidate @submit.prevent="submit">
+                    <div class="bf-step__head">
+                        <h3 tabindex="-1" data-step-title class="bp-h4">{{ f.step2Title }}</h3>
+                        <p class="bf-intro">{{ f.intro }}</p>
+                    </div>
+
+                    <div class="bf-summary">
+                        <p class="bf-summary__text">{{ selectionSummary || f.noneSelected }}</p>
+                        <button type="button" class="bf-summary__edit" @click="goTo(1)">{{ f.edit }}</button>
+                    </div>
+
+                    <div class="bf-grid">
+                        <div class="bp-field">
+                            <label class="bp-label" :for="`${uid}-name`">{{ f.name }} *</label>
+                            <input :id="`${uid}-name`" v-model="form.name" name="name" class="bp-input" autocomplete="name" maxlength="120" v-bind="aria('name')" @blur="blur('name')" />
+                            <p v-if="err('name')" :id="`${uid}-name-err`" class="bp-error">{{ err('name') }}</p>
+                        </div>
+                        <div class="bp-field">
+                            <label class="bp-label" :for="`${uid}-email`">{{ f.email }} *</label>
+                            <input :id="`${uid}-email`" v-model="form.email" name="email" type="email" class="bp-input" autocomplete="email" maxlength="190" dir="ltr" v-bind="aria('email')" @blur="blur('email')" />
+                            <p v-if="err('email')" :id="`${uid}-email-err`" class="bp-error">{{ err('email') }}</p>
+                        </div>
+                        <div class="bp-field">
+                            <label class="bp-label" :for="`${uid}-phone`">{{ f.phone }} * <small>— {{ f.phoneHint }}</small></label>
+                            <input
+                                :id="`${uid}-phone`"
+                                v-model="form.phone"
+                                name="phone"
+                                type="tel"
+                                class="bp-input"
+                                autocomplete="tel"
+                                inputmode="tel"
+                                maxlength="40"
+                                dir="ltr"
+                                placeholder="+1 229 536 0928"
+                                v-bind="aria('phone')"
+                                @blur="blur('phone')"
+                            />
+                            <p v-if="err('phone')" :id="`${uid}-phone-err`" class="bp-error">{{ err('phone') }}</p>
+                        </div>
+                        <div class="bp-field">
+                            <label class="bp-label" :for="`${uid}-company`">{{ f.company }} <small>({{ f.optional }})</small></label>
+                            <input :id="`${uid}-company`" v-model="form.company" name="company" class="bp-input" autocomplete="organization" maxlength="160" />
+                        </div>
+                        <div class="bp-field">
+                            <label class="bp-label" :for="`${uid}-country`">{{ f.country }} *</label>
+                            <select :id="`${uid}-country`" v-model="form.country" name="country" class="bp-input" autocomplete="country" v-bind="aria('country')" @blur="blur('country')" @change="blur('country')">
+                                <option value="" disabled>{{ f.countryPlaceholder }}</option>
+                                <option v-for="co in countries" :key="co.code" :value="co.code">{{ co.name }}</option>
+                            </select>
+                            <p v-if="err('country')" :id="`${uid}-country-err`" class="bp-error">{{ err('country') }}</p>
+                        </div>
+                    </div>
+
+                    <fieldset class="bf-group">
+                        <legend class="bp-label">{{ f.contactMethod }}</legend>
+                        <div class="bf-seg">
+                            <label v-for="m in f.methods" :key="m.value" class="bf-seg__opt">
+                                <input v-model="form.contact_method" type="radio" name="contact_method" :value="m.value" />
+                                <span>{{ m.label }}</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="bp-field">
+                        <label class="bp-label" :for="`${uid}-message`">{{ f.message }} <small>({{ f.optional }})</small></label>
+                        <textarea :id="`${uid}-message`" v-model="form.message" name="message" class="bp-input" rows="4" maxlength="4000" :placeholder="f.messagePlaceholder"></textarea>
+                    </div>
+
+                    <div class="bf-hp" aria-hidden="true">
+                        <label :for="`${uid}-website`">Website</label>
+                        <input :id="`${uid}-website`" v-model="form.website" name="website" tabindex="-1" autocomplete="off" />
+                    </div>
+
+                    <div class="bp-field">
+                        <label class="bf-consent">
+                            <input v-model="form.consent" type="checkbox" name="consent" v-bind="aria('consent')" @change="blur('consent')" />
+                            <span>
+                                {{ f.consent }} <RouterLink :to="lp('legal/privacy')" class="bf-consent__link">{{ f.privacy }}</RouterLink>.
+                            </span>
                         </label>
-                        <label class="bf-chip">
-                            <input v-model="form.jurisdictions" type="checkbox" name="jurisdictions" value="not-sure" />
-                            <span>{{ f.notSure }}</span>
-                        </label>
+                        <p v-if="err('consent')" :id="`${uid}-consent-err`" class="bp-error">{{ err('consent') }}</p>
                     </div>
-                </fieldset>
 
-                <div class="bf-grid">
-                    <div class="bp-field">
-                        <label class="bp-label" :for="`${uid}-name`">{{ f.name }} *</label>
-                        <input :id="`${uid}-name`" v-model="form.name" name="name" class="bp-input" autocomplete="name" maxlength="120" v-bind="aria('name')" @blur="blur('name')" />
-                        <p v-if="err('name')" :id="`${uid}-name-err`" class="bp-error">{{ err('name') }}</p>
+                    <div class="bf-nav">
+                        <button type="button" class="bf-back" @click="goTo(1)">{{ isRtl ? '→' : '←' }} {{ f.back }}</button>
+                        <BpButton type="submit" variant="primary" :disabled="status === 'sending'">
+                            {{ status === 'sending' ? f.sending : canBook ? f.toBooking : f.submit }}
+                        </BpButton>
                     </div>
-                    <div class="bp-field">
-                        <label class="bp-label" :for="`${uid}-email`">{{ f.email }} *</label>
-                        <input :id="`${uid}-email`" v-model="form.email" name="email" type="email" class="bp-input" autocomplete="email" maxlength="190" dir="ltr" v-bind="aria('email')" @blur="blur('email')" />
-                        <p v-if="err('email')" :id="`${uid}-email-err`" class="bp-error">{{ err('email') }}</p>
+                </form>
+
+                <!-- Step 3: pick a time (Cal.com) -->
+                <div v-else class="bf-step">
+                    <div class="bf-step__head">
+                        <h3 tabindex="-1" data-step-title class="bp-h4">{{ f.step3Title }}</h3>
+                        <p class="bf-intro">{{ f.step3Intro }}</p>
                     </div>
-                    <div class="bp-field">
-                        <label class="bp-label" :for="`${uid}-phone`">{{ f.phone }} * <small>— {{ f.phoneHint }}</small></label>
-                        <input
-                            :id="`${uid}-phone`"
-                            v-model="form.phone"
-                            name="phone"
-                            type="tel"
-                            class="bp-input"
-                            autocomplete="tel"
-                            inputmode="tel"
-                            maxlength="40"
-                            dir="ltr"
-                            placeholder="+1 229 536 0928"
-                            v-bind="aria('phone')"
-                            @blur="blur('phone')"
-                        />
-                        <p v-if="err('phone')" :id="`${uid}-phone-err`" class="bp-error">{{ err('phone') }}</p>
-                    </div>
-                    <div class="bp-field">
-                        <label class="bp-label" :for="`${uid}-company`">{{ f.company }} <small>({{ f.optional }})</small></label>
-                        <input :id="`${uid}-company`" v-model="form.company" name="company" class="bp-input" autocomplete="organization" maxlength="160" />
-                    </div>
-                    <div class="bp-field">
-                        <label class="bp-label" :for="`${uid}-country`">{{ f.country }} *</label>
-                        <select :id="`${uid}-country`" v-model="form.country" name="country" class="bp-input" autocomplete="country" v-bind="aria('country')" @blur="blur('country')" @change="blur('country')">
-                            <option value="" disabled>{{ f.countryPlaceholder }}</option>
-                            <option v-for="co in countries" :key="co.code" :value="co.code">{{ co.name }}</option>
-                        </select>
-                        <p v-if="err('country')" :id="`${uid}-country-err`" class="bp-error">{{ err('country') }}</p>
-                    </div>
-                    <div class="bp-field">
-                        <label class="bp-label" :for="`${uid}-timeline`">{{ f.timeline }} <small>({{ f.optional }})</small></label>
-                        <select :id="`${uid}-timeline`" v-model="form.timeline" name="timeline" class="bp-input">
-                            <option value="">—</option>
-                            <option v-for="o in f.timelineOptions" :key="o.value" :value="o.value">{{ o.label }}</option>
-                        </select>
+                    <BpCalBooking :name="form.name" :email="form.email" :notes="bookingNotes" :reference="reference" :copy="f" @booked="onBooked" />
+                    <div class="bf-nav bf-nav--quiet">
+                        <p class="bf-saved">✓ {{ f.saved }}</p>
+                        <button type="button" class="bp-link" @click="finish">{{ f.skipBooking }}</button>
                     </div>
                 </div>
-
-                <fieldset class="bf-group">
-                    <legend class="bp-label">{{ f.contactMethod }}</legend>
-                    <div class="bf-seg">
-                        <label v-for="m in f.methods" :key="m.value" class="bf-seg__opt">
-                            <input v-model="form.contact_method" type="radio" name="contact_method" :value="m.value" />
-                            <span>{{ m.label }}</span>
-                        </label>
-                    </div>
-                </fieldset>
-
-                <div class="bp-field">
-                    <label class="bp-label" :for="`${uid}-message`">{{ f.message }} <small>({{ f.optional }})</small></label>
-                    <textarea :id="`${uid}-message`" v-model="form.message" name="message" class="bp-input" rows="5" maxlength="4000" :placeholder="f.messagePlaceholder"></textarea>
-                </div>
-
-                <div class="bf-hp" aria-hidden="true">
-                    <label :for="`${uid}-website`">Website</label>
-                    <input :id="`${uid}-website`" v-model="form.website" name="website" tabindex="-1" autocomplete="off" />
-                </div>
-
-                <div class="bp-field">
-                    <label class="bf-consent">
-                        <input v-model="form.consent" type="checkbox" name="consent" v-bind="aria('consent')" @change="blur('consent')" />
-                        <span>
-                            {{ f.consent }} <RouterLink :to="lp('legal/privacy')" class="bf-consent__link">{{ f.privacy }}</RouterLink>.
-                        </span>
-                    </label>
-                    <p v-if="err('consent')" :id="`${uid}-consent-err`" class="bp-error">{{ err('consent') }}</p>
-                </div>
-
-                <div class="bf-submit">
-                    <BpButton type="submit" variant="primary" :disabled="status === 'sending'">{{ status === 'sending' ? f.sending : f.submit }}</BpButton>
-                </div>
-            </form>
+            </div>
         </Transition>
     </div>
 </template>
@@ -302,11 +484,13 @@ html[lang='ar'] .bf-subgroup__title {
 }
 
 .bf {
-    padding: clamp(28px, 4vw, 56px);
-    border-radius: 32px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    box-shadow: 0 50px 100px -60px rgba(2, 26, 20, 0.35);
+    padding: clamp(24px, 4vw, 52px);
+    border-radius: 28px;
+    background: #fff;
+    border: 1px solid rgba(15, 21, 18, 0.06);
+    box-shadow:
+        0 1px 2px rgba(2, 26, 20, 0.04),
+        0 24px 60px -32px rgba(2, 26, 20, 0.28);
 }
 
 .bf-form {
@@ -369,6 +553,7 @@ html[lang='ar'] .bf-subgroup__title {
     padding: 9px 16px;
     border-radius: 999px;
     border: 1px solid var(--line-strong);
+    background: #fff;
     font-size: 0.92rem;
     font-weight: 500;
     color: var(--ink-2);
@@ -572,5 +757,296 @@ html[dir='rtl'] .bf-chip input:checked + span::before {
 .bf-swap-leave-to {
     opacity: 0;
     transform: translateY(12px);
+}
+
+.bf-step {
+    display: grid;
+    gap: 28px;
+}
+
+.bf-step__head {
+    display: grid;
+    gap: 6px;
+}
+
+.bf-step__head h3:focus {
+    outline: none;
+}
+
+.bf-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+}
+
+.bf-nav > :only-child {
+    margin-inline-start: auto;
+}
+
+.bf-nav--quiet {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.bf-back {
+    border: 0;
+    background: none;
+    padding: 10px 0;
+    color: var(--ink-2);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.bf-back:hover {
+    color: var(--ink);
+}
+
+.bf-saved {
+    color: var(--em-600);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.bf-when {
+    display: grid;
+    gap: 4px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.bf-when strong {
+    color: var(--ink);
+    font-size: 1.05rem;
+}
+
+/* ---------- Progress ---------- */
+.bf-progress {
+    display: grid;
+    grid-template-columns: repeat(var(--steps, 3), minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bf-progress__step {
+    display: grid;
+    gap: 10px;
+    color: var(--ink-3);
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.bf-progress__bar {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(15, 21, 18, 0.08);
+    overflow: hidden;
+}
+
+.bf-progress__bar::after {
+    content: '';
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--em-600);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.6s var(--ease-out);
+}
+
+html[dir='rtl'] .bf-progress__bar::after {
+    transform-origin: right center;
+}
+
+.bf-progress__step.is-done .bf-progress__bar::after,
+.bf-progress__step.is-current .bf-progress__bar::after {
+    transform: scaleX(1);
+}
+
+.bf-progress__step.is-current {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* ---------- Step 1 ---------- */
+.bf-legend {
+    margin-bottom: 4px;
+    padding: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.bf-legend small {
+    font-weight: 400;
+    color: var(--ink-3);
+}
+
+.bf-chip__soon {
+    font-style: normal;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--gold-700);
+}
+
+.bf-chip input:checked + span .bf-chip__soon {
+    color: inherit;
+    opacity: 0.8;
+}
+
+.bf-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    justify-self: start;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: var(--em-600);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bf-more svg {
+    transition: transform 0.3s var(--ease-out);
+}
+
+.bf-more[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+}
+
+.bf-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (min-width: 768px) {
+    .bf-tiles {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.bf-tile {
+    position: relative;
+    cursor: pointer;
+}
+
+.bf-tile input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.bf-tile__body {
+    display: grid;
+    gap: 6px;
+    height: 100%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    transition:
+        border-color 0.25s var(--ease-out),
+        box-shadow 0.25s var(--ease-out),
+        background-color 0.25s var(--ease-out);
+}
+
+.bf-tile__code {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+}
+
+/* Each jurisdiction's accent, as a dot before its code. */
+.bf-tile__code::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--country, var(--line-strong));
+}
+
+.bf-tile.is-unsure .bf-tile__code::before {
+    display: none;
+}
+
+.bf-tile__name {
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.bf-tile:hover .bf-tile__body {
+    border-color: var(--em-600);
+}
+
+.bf-tile input:checked + .bf-tile__body {
+    border-color: var(--em-600);
+    background: color-mix(in srgb, var(--em-600) 6%, #fff);
+    box-shadow: inset 0 0 0 1px var(--em-600);
+}
+
+.bf-tile input:focus-visible + .bf-tile__body {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* ---------- Step 2 ---------- */
+.bf-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+}
+
+.bf-summary__text {
+    color: var(--ink-2);
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+.bf-summary__edit {
+    flex: none;
+    border: 0;
+    background: none;
+    padding: 4px 0;
+    color: var(--em-600);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .bf-nav :deep(.bp-btn) {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+
+    .bf-progress__label {
+        font-size: 0.74rem;
+    }
 }
 </style>

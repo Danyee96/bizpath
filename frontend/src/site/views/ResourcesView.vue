@@ -111,7 +111,6 @@ useSeo(() =>
 
 .rl-chip {
     cursor: pointer;
-    background: transparent;
 }
 
 .rl-chip:hover {
