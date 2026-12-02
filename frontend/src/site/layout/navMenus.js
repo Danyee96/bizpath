@@ -24,31 +24,15 @@ const FORMATION_TYPES = [
     { key: 'regional-headquarters', path: `${SAUDI}/regional-headquarters` }
 ];
 
-/** Licences: what to read before applying, and the services that carry an application through. */
-const LICENCE_GUIDES = [
-    { key: 'setup-costs', path: 'resources/misa-licence-costs' },
-    { key: 'commercial-registration', path: 'resources/commercial-registration-saudi-arabia' },
-    { key: 'foreign-ownership', path: 'resources/foreign-ownership-saudi-arabia' }
-];
+/** Licences: services that carry an application through. */
 const LICENCE_SERVICES = ['licences-registrations', 'saudi-partners', 'document-attestation', 'gro-pro-services'];
 
-/** Why Saudi: the case for the Kingdom, drawn from existing guides, articles and services. */
+/** Why Saudi: the case for the Kingdom, drawn from jurisdiction pages and services. */
 const WHY_SAUDI_LEAD = [
     { key: 'overview', path: SAUDI },
-    { key: 'vision-2030', path: `${SAUDI}/vision-2030` },
-    { key: 'expo-2030', path: 'resources/expo-2030-riyadh' },
-    { key: 'world-cup-2034', path: 'resources/fifa-world-cup-2034' }
+    { key: 'vision-2030', path: `${SAUDI}/vision-2030` }
 ];
 const WHY_SAUDI_COLUMNS = [
-    {
-        key: 'investing',
-        links: [
-            { key: 'foreign-ownership', path: 'resources/foreign-ownership-saudi-arabia' },
-            { key: 'setup-costs', path: 'resources/misa-licence-costs' },
-            { key: 'saudization', path: 'resources/saudization-nitaqat' },
-            { key: 'tax', path: 'resources/zakat-tax-saudi-arabia' }
-        ]
-    },
     {
         key: 'programmes',
         links: [
@@ -122,7 +106,6 @@ export function useMenus() {
             licences: {
                 lead: { label: labels.licences, links: SAUDI_LICENCE_SLUGS.map((slug) => item({ key: slug, path: `${SAUDI}/${slug}` })) },
                 columns: [
-                    { label: labels.beforeApplying, links: LICENCE_GUIDES.map(item) },
                     { label: labels.relatedServices, links: LICENCE_SERVICES.map(service) }
                 ],
                 tile: tiles.eligibility,
