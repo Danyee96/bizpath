@@ -123,11 +123,7 @@ const crumbs = computed(() => [
     { name: story.value?.title, path: path.value }
 ]);
 
-const ogImage = computed(() => {
-    if (!story.value) return null;
-    const params = new URLSearchParams({ t: story.value.title, c: 'news', tp: story.value.topic || '' });
-    return `/api/og?${params}`;
-});
+const ogImage = computed(() => story.value ? `/media/og/news/${route.params.slug}.png` : null);
 
 useSeo(() =>
     story.value

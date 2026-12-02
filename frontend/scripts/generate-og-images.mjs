@@ -7,7 +7,7 @@
  *         public/media/og/news/{slug}.png
  */
 
-import { execSync, spawn } from 'child_process';
+import { execSync } from 'child_process';
 import { mkdirSync, writeFileSync, unlinkSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -16,7 +16,7 @@ const __dir  = dirname(fileURLToPath(import.meta.url));
 const ROOT   = join(__dir, '..');
 const OUT_A  = join(ROOT, 'public/media/og/articles');
 const OUT_N  = join(ROOT, 'public/media/og/news');
-const TMP    = join(ROOT, 'public/media/og/.tmp.html');
+const TMP    = '/tmp/bizpath-og-tmp.html';
 
 mkdirSync(OUT_A, { recursive: true });
 mkdirSync(OUT_N, { recursive: true });
@@ -25,18 +25,17 @@ mkdirSync(OUT_N, { recursive: true });
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 function screenshot(htmlPath, outputPng) {
+    // Use a /tmp staging path to avoid spaces in the output path (Chrome flag issue).
+    const tmp = '/tmp/bizpath-og-out.png';
+    const fileUrl = encodeURI(`file://${htmlPath}`);
     execSync(
-        `"${CHROME}" \
-         --headless=new \
-         --disable-gpu \
-         --no-sandbox \
-         --screenshot="${outputPng}" \
-         --window-size=1200,630 \
-         --hide-scrollbars \
-         --default-background-color=0 \
-         "file://${htmlPath}"`,
+        `"${CHROME}" --headless=new --disable-gpu --no-sandbox \
+         "--screenshot=${tmp}" --window-size=1200,630 --hide-scrollbars \
+         --default-background-color=0 "${fileUrl}"`,
         { stdio: 'pipe' }
     );
+    // Move to final destination
+    execSync(`cp "${tmp}" "${outputPng}"`);
 }
 
 // ── Colour palette ───────────────────────────────────────────────────────────
@@ -290,30 +289,24 @@ async function loadArticles() {
 }
 
 async function loadNews() {
-    const mods = await Promise.all([
-        import('../src/site/content/news.en.js'),
-        import('../src/site/content/news-more.en.js'),
-        import('../src/site/content/news-2027.en.js'),
-        import('../src/site/content/saudi.en.js'),
-        import('../src/site/content/saudi-2027.en.js'),
-    ]);
+    const { NEWS_SLUGS } = await import('../src/site/slugs.js');
+    const newsEn      = (await import('../src/site/content/news.en.js')).default;
+    const newsMoreEn  = (await import('../src/site/content/news-more.en.js')).default;
+    const news2027En  = (await import('../src/site/content/news-2027.en.js')).default;
+    const saudi2027   = await import('../src/site/content/saudi-2027.en.js');
+
+    const pool = {
+        ...newsEn.articles,
+        ...(newsMoreEn.articles || {}),
+        ...(news2027En.articles || {}),
+        ...(saudi2027.saudiNews || {}),
+        ...(saudi2027.saudiGuides || {}),
+    };
+
+    // Return only the stories that are actual news slugs
     const stories = {};
-    for (const mod of mods) {
-        const exp = mod.default || mod;
-        // news files export arrays or objects with story data
-        if (Array.isArray(exp)) {
-            exp.forEach(s => { if (s.slug) stories[s.slug] = s; });
-        } else {
-            // could be {saudiNews, saudiGuides} shape
-            const vals = typeof exp === 'object' ? Object.values(exp) : [];
-            vals.forEach(v => {
-                if (v && typeof v === 'object' && !Array.isArray(v)) {
-                    Object.entries(v).forEach(([slug, s]) => {
-                        if (s && s.title) stories[slug] = { ...s, slug };
-                    });
-                }
-            });
-        }
+    for (const slug of NEWS_SLUGS) {
+        if (pool[slug]) stories[slug] = pool[slug];
     }
     return stories;
 }

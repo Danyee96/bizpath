@@ -36,11 +36,7 @@ const crumbs = computed(() => [
     { name: a.value?.title, path: path.value }
 ]);
 
-const ogImage = computed(() => {
-    if (!a.value) return null;
-    const params = new URLSearchParams({ t: a.value.title, c: a.value.category || '', tp: a.value.type || '' });
-    return `/api/og?${params}`;
-});
+const ogImage = computed(() => a.value ? `/media/og/articles/${slug.value}.png` : null);
 
 useSeo(() =>
     a.value
