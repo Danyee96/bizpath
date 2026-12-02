@@ -1,10 +1,12 @@
 // Per-page <head> management: title, description, canonical, hreflang alternates, Open Graph,
 // Twitter cards and JSON-LD. Pages call useSeo(() => ({ ... })) with reactive data.
 import { watchEffect } from 'vue';
-import { BRAND, CONTACT, JURISDICTIONS, LEGAL_ENTITY, OG_IMAGE, SITE_URL, SOCIAL_LINKS, jurisdictionBySlug, pageJurisdictions } from './config';
-import { openingHoursSchema } from './contactDetails';
+import { BRAND, OG_IMAGE, SITE_URL, TWITTER_HANDLE, pageJurisdictions } from './config';
 import { content, locale } from './i18n';
+import { SPEAKABLE, localizedCountryLd, organizationLd, websiteLd } from './schema';
 import { LOCALE_META, SITE_LOCALES, alternatesFor, sitePath } from './slugs';
+
+export { faqLd } from './schema';
 
 const MANAGED = 'data-bp-seo';
 
@@ -33,36 +35,7 @@ export const pageUrl = (path = '', lang = locale.value) => absoluteUrl(sitePath(
  * is only used for the country home pages, the one place each region has its own URL.
  */
 export function countryLd(slug, c = content.value) {
-    return { '@type': 'Country', name: c.jurisdictions[slug].name, identifier: jurisdictionBySlug(slug).iso };
-}
-
-function organization() {
-    const c = content.value;
-    return {
-        '@type': ['Organization', 'ProfessionalService'],
-        '@id': `${SITE_URL}/#organization`,
-        name: BRAND,
-        legalName: LEGAL_ENTITY,
-        url: SITE_URL,
-        logo: absoluteUrl('/icon-512.png'),
-        image: absoluteUrl(OG_IMAGE.path),
-        description: c.meta.description,
-        slogan: c.meta.tagline,
-        telephone: CONTACT.phoneSchema,
-        address: {
-            '@type': 'PostalAddress',
-            streetAddress: CONTACT.address.street,
-            addressLocality: CONTACT.address.locality,
-            addressRegion: CONTACT.address.region,
-            postalCode: CONTACT.address.postalCode,
-            addressCountry: CONTACT.address.country
-        },
-        areaServed: JURISDICTIONS.map((j) => countryLd(j.slug, c)),
-        contactPoint: { '@type': 'ContactPoint', telephone: CONTACT.phoneSchema, contactType: 'customer service', ...(CONTACT.email && { email: CONTACT.email }) },
-        ...(CONTACT.email && { email: CONTACT.email }),
-        ...(SOCIAL_LINKS.length && { sameAs: SOCIAL_LINKS.map((s) => s.url) }),
-        ...(CONTACT.hours && { openingHoursSpecification: openingHoursSchema() })
-    };
+    return localizedCountryLd(slug, c);
 }
 
 export function breadcrumbLd(items) {
@@ -77,17 +50,13 @@ export function breadcrumbLd(items) {
     };
 }
 
-export function faqLd(items) {
-    return {
-        '@type': 'FAQPage',
-        mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
-    };
-}
-
 /**
  * `jurisdictions` overrides the countries the page covers (default: pageJurisdictions(path)).
  * `href` overrides the page's own URL (a country home: '/en/sa/'); hreflang follows alternatesFor(path).
- * @param {() => {title?: string, description: string, path: string, href?: string, type?: string, jsonLd?: object[], jurisdictions?: string[], noindex?: boolean}} getter
+ * `dateModified` / `datePublished` add freshness signals to the WebPage node.
+ * `mainEntity` attaches a primary entity reference to the WebPage (e.g. FAQPage).
+ * `potentialAction` attaches an action (e.g. ReserveAction) to the WebPage.
+ * @param {() => {title?: string, description: string, path: string, href?: string, type?: string, jsonLd?: object[], jurisdictions?: string[], noindex?: boolean, dateModified?: string, datePublished?: string, mainEntity?: object, potentialAction?: object}} getter
  */
 export function useSeo(getter) {
     watchEffect(() => {
@@ -127,23 +96,35 @@ export function useSeo(getter) {
         meta('og:locale', LOCALE_META[lang].og, 'property');
         SITE_LOCALES.filter((l) => l !== lang).forEach((l, i) => el('meta', `property:og:locale:alternate:${i}`, { property: 'og:locale:alternate', content: LOCALE_META[l].og }));
         meta('twitter:card', 'summary_large_image');
+        if (TWITTER_HANDLE) meta('twitter:site', TWITTER_HANDLE);
         meta('twitter:title', title);
         meta('twitter:description', page.description);
         meta('twitter:image', image);
         meta('twitter:image:alt', c.meta.ogImageAlt);
 
+        const publisher = { '@type': 'Organization', '@id': `${SITE_URL}/#organization` };
+        const webPageType = page.path === 'contact' ? 'ContactPage'
+            : (page.path === 'about' || page.path === 'why-bizpath') ? 'AboutPage'
+            : 'WebPage';
         const graph = [
-            organization(),
-            { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: pageUrl('', lang), name: BRAND, inLanguage: lang, publisher: { '@id': `${SITE_URL}/#organization` } },
+            organizationLd(SITE_URL, c),
+            websiteLd(SITE_URL),
             {
-                '@type': 'WebPage',
+                '@type': webPageType,
                 '@id': `${url}#webpage`,
                 url,
                 name: title,
                 description: page.description,
                 inLanguage: lang,
                 isPartOf: { '@id': `${SITE_URL}/#website` },
-                spatialCoverage: (page.jurisdictions || pageJurisdictions(page.path)).map((slug) => countryLd(slug, c))
+                author: publisher,
+                publisher,
+                speakable: SPEAKABLE,
+                spatialCoverage: (page.jurisdictions || pageJurisdictions(page.path)).map((slug) => countryLd(slug, c)),
+                ...(page.dateModified && { dateModified: page.dateModified }),
+                ...(page.datePublished && { datePublished: page.datePublished }),
+                ...(page.mainEntity && { mainEntity: page.mainEntity }),
+                ...(page.potentialAction && { potentialAction: page.potentialAction })
             },
             ...(page.jsonLd || [])
         ];

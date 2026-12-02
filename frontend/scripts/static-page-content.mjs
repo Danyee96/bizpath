@@ -1,0 +1,124 @@
+import { BRAND, CONTACT, LEGAL_ENTITY, servicesIn } from '../src/site/config.js';
+import { JURISDICTION_SLUGS, LOCALE_META, MARKETS, NEWS_SLUGS, RESOURCE_SLUGS, SAUDI_ELIGIBILITY_SLUG, SAUDI_GUIDE_SLUGS, SERVICE_SLUGS, alternatesFor, marketHomePath, sitePath } from '../src/site/slugs.js';
+
+export const plain = (value = '') => String(value).replace(/\*(.+?)\*/g, '$1');
+export const html = (value = '') => plain(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+const paragraph = (value) => (value ? `<p>${html(value)}</p>` : '');
+const paragraphs = (values = []) => values.map(paragraph).join('');
+const list = (items, tag = 'ul') => (items?.length ? `<${tag}>${items.map((item) => `<li>${item}</li>`).join('')}</${tag}>` : '');
+const indexedList = (items, idPrefix, tag = 'ol') => (items?.length ? `<${tag}>${items.map((item, i) => `<li id="${idPrefix}-${i + 1}">${item}</li>`).join('')}</${tag}>` : '');
+const section = (title, body, attrs = '') => (body ? `<section${attrs}><h2>${html(title)}</h2>${body}</section>` : '');
+const anchor = (href, label) => `<a href="${html(href)}">${html(label)}</a>`;
+const answers = (items) => items.map(({ q, a }) => `<h3>${html(q)}</h3>${paragraph(a)}`).join('');
+const facts = (items) => `<dl>${items.map(({ label, value }) => `<dt>${html(label)}</dt><dd>${html(value)}</dd>`).join('')}</dl>`;
+const entries = (items, tag) => list(items.map(({ title, text }) => `<h3>${html(title)}</h3>${paragraph(text)}`), tag);
+const saudiPath = 'jurisdictions/saudi-arabia';
+
+function articleBody(sections) {
+    return sections.map(({ h, p, list: items, note, cite }, i) => {
+        const references = cite?.map((n) => anchor(`#source-${n}`, `[${n}]`)).join(' ');
+        return section(h, paragraphs(p) + list(items?.map(html)) + paragraph(note) + (references ? `<p><sup>${references}</sup></p>` : ''), ` id="section-${i + 1}"`);
+    }).join('\n');
+}
+
+function sourceList(sources) {
+    return `<ol>${sources.map(({ url, label }, i) => {
+        const href = new URL(url);
+        if (!['https:', 'http:'].includes(href.protocol)) throw new Error(`Unsupported source URL: ${url}`);
+        return `<li id="source-${i + 1}">${anchor(href.href, label)}</li>`;
+    }).join('')}</ol>`;
+}
+
+function bodyFor(lang, path, page, c, lib) {
+    const [group, slug, guide] = path.split('/');
+    const p = page.source;
+    const link = (target, label) => anchor(sitePath(lang, target), label);
+    const services = (slugs) => list(slugs.map((key) => link(`services/${key}`, c.services[key].title)));
+    const regions = (slugs) => list(slugs.map((key) => link(`jurisdictions/${key}`, c.jurisdictions[key].name)));
+    const guides = () => list(SAUDI_GUIDE_SLUGS.map((key) => link(`${saudiPath}/${key}`, lib.saudi.guides[key].title)));
+    const faq = () => section(c.ui.commonQuestions, answers(page.faqs));
+    const homeFaq = () => section(plain(c.home.faq.title), answers(page.faqs) + `<p>${link('faq', c.home.faq.all)}</p>`);
+    const disclaimer = () => `${paragraph(c.ui.disclaimerShort)}<p>${link('legal/disclaimer', c.ui.readDisclaimer)}</p>`;
+
+    if (!path) {
+        if (page.market) {
+            const market = c.jurisdictions[page.market];
+            return section(`${c.ui.why} ${market.name}`, paragraph(market.chosenFor) + `<p>${link(`jurisdictions/${page.market}`, market.meta.title)}</p>`)
+                + section(c.ui.structuresTitle, list(market.structures.map(({ name }) => html(name))))
+                + section(c.ui.whatWeHandle, services(servicesIn(page.market).filter((service) => !service.soon).slice(0, 5).map((service) => service.slug)))
+                + homeFaq();
+        }
+        return section(c.home.jurisdictions.title, list(MARKETS.map((market) => anchor(marketHomePath(market.code, lang), c.jurisdictions[market.jurisdiction].name))))
+            + section(c.home.guides.title, paragraph(c.home.guides.lead) + entries(Object.values(c.home.guides.items)))
+            + homeFaq();
+    }
+    if (path === 'services') return section(c.nav.allServices, services(SERVICE_SLUGS));
+    if (path === 'jurisdictions') return section(c.nav.allJurisdictions, regions(JURISDICTION_SLUGS));
+    if (path === 'resources') return section(c.nav.allResources, list(RESOURCE_SLUGS.map((key) => link(`resources/${key}`, lib.resources.articles[key].title))));
+    if (path === 'news') return section(lib.news.page.allNews, list(NEWS_SLUGS.map((key) => link(`news/${key}`, lib.news.articles[key].title))));
+    if (path === 'faq') return p.groups.map((item) => section(item.title, answers(item.items))).join('\n');
+
+    if (group === 'services' && slug) {
+        return section(c.ui.overview, paragraphs(p.overview))
+            + section(c.ui.idealFor, list(p.idealFor.map(html)))
+            + section(c.ui.included, entries(p.includes))
+            + section(c.ui.howItWorks, indexedList(p.steps.map(({ title, text }) => `<h3>${html(title)}</h3>${paragraph(text)}`), 'step'))
+            + section(c.ui.availableIn, regions(page.jurisdictions))
+            + section(c.ui.goodToKnow, list(p.notes?.map(html)))
+            + faq();
+    }
+    if (group === 'jurisdictions' && slug && !guide) {
+        return section(`${c.ui.why} ${p.name}`, paragraph(p.chosenFor) + paragraphs(p.overview) + entries(p.reasons))
+            + section(c.ui.structuresTitle, entries(p.structures.map(({ name, text }) => ({ title: name, text }))), ' id="company-structures"')
+            + section(c.ui.authorities, list(p.authorities.map(({ name, role }) => `<strong>${html(name)}</strong> — ${html(role)}`)))
+            + section(c.ui.considerations, list(p.considerations?.map(html)))
+            + section(c.ui.whatWeHandle, services(servicesIn(slug).map((service) => service.slug)))
+            + (path === saudiPath ? section(c.nav.saudiGuides, guides() + `<p>${link(`${saudiPath}/${SAUDI_ELIGIBILITY_SLUG}`, c.nav.eligibility)}</p>`) : '')
+            + faq();
+    }
+    if (guide === SAUDI_ELIGIBILITY_SLUG) {
+        return section(c.nav.eligibility, list(p.questions.map(({ q, help }) => `<strong>${html(q)}</strong>${paragraph(help)}`), 'ol'))
+            + paragraph(p.disclaimer)
+            + `<p>${link(saudiPath, c.jurisdictions['saudi-arabia'].name)}</p>`;
+    }
+    if (page.article) {
+        const summary = p.keyPoints?.length ? section(lib.resources.page.keyPoints, list(p.keyPoints.map(html))) : '';
+        const glance = p.facts ? section(lib.saudi.ui.atAGlance, facts(p.facts)) : '';
+        const sources = p.sources ? section(lib.news.page.sourcesTitle, sourceList(p.sources), ' id="sources"') : '';
+        const dateLabel = group === 'resources' ? `${html(lib.resources.page.updated)} ` : '';
+        const date = page.lastmod ? `<p>${dateLabel}<time datetime="${page.lastmod}">${html(new Intl.DateTimeFormat(LOCALE_META[lang].intl, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(page.lastmod)))}</time></p>` : '';
+        return `<article>${date}${summary}${glance}${articleBody(p.sections)}${sources}${faq()}${disclaimer()}</article>`
+            + section(c.ui.relatedServices, services(p.services));
+    }
+    if (path === 'about') {
+        const { address } = CONTACT;
+        return section(p.story.title, paragraphs(p.story.paragraphs))
+            + section(p.company.title, paragraph(LEGAL_ENTITY) + paragraph(p.company.text)
+                + `<address>${html(`${address.street}, ${address.locality}, ${address.region} ${address.postalCode}, ${address.country}`)}</address>`);
+    }
+    if (group === 'legal') return articleBody(p.sections);
+    return '';
+}
+
+/** Visible fallback for users and crawlers. Copy comes from the same locale data as Vue. */
+export function renderStaticBody(lang, path, page, c, lib) {
+    const siteNav = list([
+        ...['services', 'jurisdictions', 'resources', 'news', 'why-bizpath', 'about', 'faq', 'contact'].map((target) => anchor(sitePath(lang, target), c.nav[target])),
+        anchor(sitePath(lang, 'authorities'), c.authoritiesPage.eyebrow)
+    ]);
+    const legalLinks = list(['privacy', 'terms', 'disclaimer'].map((target) => anchor(sitePath(lang, `legal/${target}`), c.footer[target])));
+    const languageLinks = list(alternatesFor(path).filter(([code, href]) => code !== 'x-default' && href !== page.href
+        && (path || href.split('/')[2] === page.href.split('/')[2])).map(([code, href]) => {
+        const locale = code.split('-')[0];
+        return `<a lang="${locale}" hreflang="${code}" href="${href}">${html(LOCALE_META[locale].name)}</a>`;
+    }));
+    return `<main class="bp-prerender" lang="${lang}" dir="${LOCALE_META[lang].dir}">
+        <p>${BRAND}</p><h1>${html(page.heading)}</h1>${paragraph(page.lead)}
+        ${bodyFor(lang, path, page, c, lib)}
+        <p>${anchor(CONTACT.phoneHref, CONTACT.phoneDisplay)} · ${anchor(`mailto:${CONTACT.email}`, CONTACT.email)}</p>
+        <nav aria-label="${html(c.ui.mainNav)}">${siteNav}</nav>
+        <nav aria-label="${html(c.ui.language)}">${languageLinks}</nav>
+        <nav aria-label="${html(c.ui.footerNav)}">${legalLinks}</nav>
+    </main>`;
+}

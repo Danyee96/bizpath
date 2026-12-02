@@ -1,12 +1,13 @@
 <script setup>
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
-import { JURISDICTIONS, SERVICES, marketHomeCopy } from '../config';
+import { JURISDICTIONS, SERVICES, homeFaqs, marketHomeCopy } from '../config';
 import { useSite } from '../i18n';
 import { usePageMarket } from '../market';
-import { useSeo } from '../seo';
+import { faqLd, useSeo } from '../seo';
 import { marketHomePath } from '../slugs';
 import HomeAgencies from '../sections/home/HomeAgencies.vue';
+import HomeFaq from '../sections/home/HomeFaq.vue';
 import HomeAudiences from '../sections/home/HomeAudiences.vue';
 import HomeGuides from '../sections/home/HomeGuides.vue';
 import HomeHero from '../sections/home/HomeHero.vue';
@@ -30,14 +31,16 @@ const principleStats = computed(() => [
 const market = usePageMarket();
 const route = useRoute();
 useSeo(() => {
-    if (!market.value) return { title: c.value.home.meta.title, description: c.value.home.meta.description, path: '' };
+    const jsonLd = [faqLd(homeFaqs(c.value, market.value))];
+    if (!market.value) return { title: c.value.home.meta.title, description: c.value.home.meta.description, path: '', jsonLd };
     const copy = marketHomeCopy(c.value, market.value);
     return {
         title: copy.title,
         description: copy.description,
         path: '',
         href: marketHomePath(route.params.market, locale.value),
-        jurisdictions: [market.value]
+        jurisdictions: [market.value],
+        jsonLd
     };
 });
 </script>
@@ -64,5 +67,6 @@ useSeo(() => {
             <HomeGuides />
             <HomeNews />
         </div>
+        <HomeFaq />
     </div>
 </template>

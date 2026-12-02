@@ -186,10 +186,6 @@ onMounted(() => {
     window.addEventListener('bp:page-enter', onPageEnter);
     document.addEventListener('keydown', onKeydown);
     measure();
-    // First load: the header settles in just after the page begins to reveal.
-    if (!reducedMotion()) {
-        gsap.from(header.value.querySelector('.bp-header__bar'), { opacity: 0, y: -14, duration: 1.1, ease: 'expo.out', delay: 0.45, clearProps: 'opacity,transform' });
-    }
 });
 onBeforeUnmount(() => {
     window.removeEventListener('scroll', onScroll);

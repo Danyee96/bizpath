@@ -208,10 +208,12 @@ function onBooked(b) {
     finish();
 }
 
-async function finish() {
+function finish() {
     status.value = 'success';
-    await nextTick();
-    root.value?.querySelector('.bf-success h3')?.focus();
+}
+
+function focusResult(el) {
+    el.querySelector('.bf-success h3, [data-step-title]')?.focus();
 }
 
 /** The booked time in the visitor's own time zone and language. */
@@ -237,7 +239,7 @@ const aria = (k) => ({ 'aria-invalid': err(k) ? 'true' : 'false', 'aria-describe
 
 <template>
     <div ref="root" class="bf">
-        <Transition name="bf-swap" mode="out-in">
+        <Transition name="bf-swap" mode="out-in" @after-enter="focusResult">
             <div v-if="status === 'success'" key="ok" class="bf-success" role="status">
                 <svg class="bf-success__icon" viewBox="0 0 64 64" aria-hidden="true">
                     <circle cx="32" cy="32" r="30" />

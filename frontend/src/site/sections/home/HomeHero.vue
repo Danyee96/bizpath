@@ -1,29 +1,21 @@
 <script setup>
-// The first home load starts with the branded cover from index.html. Once the photograph and
-// fonts are ready, the cover lifts and the hero plays as one sequence:
-//   1. the skyline settles into its responsive crop
-//   2. headline lines rise into place; a gold brushstroke then underlines the accent word
-//   3. the BizPath mark grows across the skyline behind two points of light, as in the page
-//      loader, and dissolves into the city at its base
-//   4. lead, actions and the jurisdiction bar follow
-// The backgrounds then crossfade through the jurisdictions while the hero is visible, and
-// every change of jurisdiction replays the mark over the new city (see drawMark).
-// Reduced motion keeps the selected photograph still and allows manual selection.
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+// The photo, copy and controls are visible immediately. The decorative mark plays after paint,
+// and backgrounds crossfade while the hero is visible. Reduced motion keeps manual selection.
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import { accent, useSite } from '../../i18n';
 import { HERO_SCENES, JURISDICTIONS, marketHomeCopy } from '../../config';
 import { heroJurisdiction } from '../../heroScene';
 import { jurisdictionFromPath } from '../../siteUrl';
 import { usePageMarket } from '../../market';
-import { fontsReady, gsap, reducedMotion, SplitText } from '../../motion';
+import { gsap, reducedMotion } from '../../motion';
 import BpButton from '../../components/BpButton.vue';
 
-const { c, lp, isRtl } = useSite();
+const { c, lp } = useSite();
 const market = usePageMarket();
 // The copy follows the jurisdiction on screen. The page opens on the shared headline (or, on a
 // country home such as /ksa/en/, that country's), which is what search engines index; once the
 // jurisdiction changes — by the carousel or a tab — eyebrow, headline and lead switch to that
-// country's copy (see swapCopy).
+// country's copy.
 const shownSlug = ref(null);
 const hero = computed(() => {
     const base = c.value.home.hero;
@@ -40,12 +32,7 @@ const contactTarget = computed(() => {
 });
 
 const root = ref(null);
-const title = ref(null);
 const still = reducedMotion();
-const openingCover = document.querySelector('html[data-home-opening] #bp-home-opening');
-const playsOpening = !still && Boolean(openingCover);
-const drawn = ref(!playsOpening);
-const openingComplete = ref(!playsOpening);
 
 const scenes = JURISDICTIONS.map((j) => ({ slug: j.slug, ...HERO_SCENES[j.slug] }));
 // Long enough to read a headline and its line of copy before the next country.
@@ -62,6 +49,8 @@ function initialSceneIndex() {
 const firstScene = initialSceneIndex();
 const scene = ref(firstScene);
 const pendingScene = ref(null);
+const requestedScenes = reactive(new Set([firstScene]));
+const failedScenes = new Set();
 // Share the jurisdiction on screen with the sections that follow it (the agencies strip).
 watch(scene, (i) => (heroJurisdiction.value = scenes[i].slug), { immediate: true });
 const inView = ref(true);
@@ -70,12 +59,11 @@ const paused = ref(false);
 const live = computed(() => inView.value && pageVisible.value);
 // The carousel runs on the shared home only; a country home keeps its own photograph.
 const autoplay = computed(() => !market.value && !still);
-const rotating = computed(() => autoplay.value && openingComplete.value && live.value && !paused.value && pendingScene.value === null);
+const rotating = computed(() => autoplay.value && live.value && !paused.value && pendingScene.value === null);
 // Bumped whenever the timer (re)starts, so the progress line on the active tab restarts with it.
 const cycle = ref(0);
 // Starts the slow push-in on the first photograph (later ones start as they become active).
 const zoom = ref(false);
-const startZoom = () => requestAnimationFrame(() => requestAnimationFrame(() => (zoom.value = true)));
 
 const sceneStyle = (s) => ({ '--pos-ltr': s.ltr, '--pos-rtl': s.rtl });
 const sceneAlt = (slug) => hero.value.sceneAlts?.[slug] ?? '';
@@ -97,10 +85,11 @@ const RAIL = {
 const MARK_TIMING = { exit: 0.6, exitStagger: 0.1, regrowAt: 0.75, grow: 2.4, stagger: 0.4, glint: 1.5 };
 
 let ctx;
-let split;
 let unbindPointer;
 let observer;
 let rotationTimer;
+let decorationFrame;
+let selection = 0;
 let blades = [];
 let glint = null;
 let markTl = null;
@@ -110,90 +99,48 @@ function updateVisibility() {
 }
 
 function advanceScene() {
-    const images = root.value.querySelectorAll('.hh-scene img');
     for (let offset = 1; offset < scenes.length; offset++) {
         const next = (scene.value + offset) % scenes.length;
-        const img = images[next];
-        if (img?.complete && img.naturalWidth) {
-            scene.value = next;
-            return;
-        }
+        if (!failedScenes.has(next)) return selectScene(next, true);
     }
+    updateRotation();
 }
 
-async function selectScene(index) {
+async function selectScene(index, automatic = false) {
+    const run = ++selection;
+    if (index === scene.value) {
+        pendingScene.value = null;
+        return;
+    }
     pendingScene.value = index;
+    requestedScenes.add(index);
     await nextTick();
     const img = root.value?.querySelector(`[data-scene="${index}"] img`);
     if (img && !(img.complete && img.naturalWidth)) await img.decode().catch(() => {});
-    if (!root.value || pendingScene.value !== index) return;
-    if (img?.naturalWidth) scene.value = index;
+    if (run !== selection || !root.value) return;
+    if (img?.naturalWidth) {
+        failedScenes.delete(index);
+        if (!automatic || (live.value && !paused.value)) {
+            scene.value = index;
+            shownSlug.value = scenes[index].slug;
+        }
+    } else {
+        failedScenes.add(index);
+        requestedScenes.delete(index);
+    }
     pendingScene.value = null;
 }
 
 function updateRotation() {
-    clearInterval(rotationTimer);
+    clearTimeout(rotationTimer);
     if (!rotating.value) return;
     cycle.value++;
-    rotationTimer = setInterval(() => {
-        advanceScene();
-        cycle.value++;
-    }, SCENE_INTERVAL);
+    rotationTimer = setTimeout(advanceScene, SCENE_INTERVAL);
 }
 
 watch(rotating, updateRotation);
 watch(live, (on) => markTl && (on ? markTl.resume() : markTl.pause()));
-// Every change of jurisdiction, automatic or clicked, replays the mark over the new city and
-// brings in that country's copy.
-watch(scene, (i) => {
-    drawMark();
-    swapCopy(scenes[i].slug);
-});
-
-// Copy change: the current lines lift away together, the new country's copy is put in, and it
-// rises in line by line; the gold brushstroke then underlines the new accent word. A newer change
-// cancels an older one at any point, so fast clicking never leaves half-faded copy.
-let copyTween = null;
-let copyRun = 0;
-const copyTargets = () => (root.value ? root.value.querySelectorAll('.hh-eyebrow span, .hh-title, .hh-lead') : []);
-
-function swapCopy(slug) {
-    const run = ++copyRun;
-    copyTween?.kill();
-    if (still || !root.value) {
-        shownSlug.value = slug;
-        return;
-    }
-    copyTween = gsap.to(copyTargets(), {
-        opacity: 0,
-        y: -12,
-        duration: 0.38,
-        ease: 'power2.in',
-        stagger: 0.04,
-        onComplete: async () => {
-            if (run !== copyRun) return;
-            drawn.value = false;
-            shownSlug.value = slug;
-            await nextTick();
-            if (run !== copyRun || !root.value) return;
-            copyTween = gsap.fromTo(
-                copyTargets(),
-                { opacity: 0, y: 18 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.9,
-                    ease: 'expo.out',
-                    stagger: 0.08,
-                    clearProps: 'transform',
-                    onComplete: () => {
-                        if (run === copyRun) drawn.value = true;
-                    }
-                }
-            );
-        }
-    });
-}
+watch(scene, drawMark);
 
 // The mark, one pass per jurisdiction, in the page loader's motion (.bp-loader in index.html) at
 // hero pace. If a mark is showing it first leaves through its tips while the photographs
@@ -250,12 +197,6 @@ function drawMark() {
     if (!live.value) markTl.pause();
 }
 
-function startMark(q) {
-    if (markTl || !root.value) return;
-    ctx.add(() => setupMark(q));
-    drawMark();
-}
-
 function bindPointer(q) {
     if (!window.matchMedia('(pointer: fine)').matches) return undefined;
     const mark = q('.hh-mark')[0];
@@ -272,96 +213,19 @@ function bindPointer(q) {
     return () => window.removeEventListener('pointermove', onMove);
 }
 
-function dismissCover() {
-    if (openingCover) document.documentElement.removeAttribute('data-home-opening');
-}
-
-function play(q) {
-    let titleTargets = title.value;
-    if (isRtl.value) {
-        // Keep the browser's Arabic line breaks and punctuation placement throughout the reveal.
-        gsap.set(titleTargets, { yPercent: 10 });
-    } else {
-        // Measure without the accent's paint padding, then reveal each masked line.
-        title.value.classList.add('is-measuring');
-        split = SplitText.create(title.value, { type: 'lines', mask: 'lines', linesClass: 'hhline' });
-        title.value.classList.replace('is-measuring', 'is-split');
-        titleTargets = split.lines;
-        gsap.set(titleTargets, { yPercent: 120 });
-        gsap.set(title.value, { opacity: 1 });
-    }
-
-    gsap.timeline({
-        onComplete: () => {
-            startMark(q);
-            unbindPointer = bindPointer(q);
-            openingComplete.value = true;
-        }
-    })
-        .add(startZoom, 0.2)
-        .to(openingCover, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.2, ease: 'expo.inOut', onComplete: dismissCover }, 0.2)
-        .to(q('.hh-media__inner'), { scale: 1, duration: 2.55, ease: 'power3.out', clearProps: 'transform' }, 0.25)
-        .to(q('.hh-eyebrow__rule'), { scaleX: 1, duration: 0.8, ease: 'expo.out' }, 0.65)
-        .to(q('.hh-eyebrow span'), { opacity: 1, x: 0, duration: 0.8, ease: 'expo.out' }, 0.76)
-        .to(
-            titleTargets,
-            {
-                opacity: 1,
-                yPercent: 0,
-                duration: 1.3,
-                ease: 'expo.out',
-                stagger: 0.12,
-                clearProps: 'transform',
-                onComplete: () => {
-                    title.value?.classList.remove('is-split');
-                    split?.revert();
-                    split = null;
-                    drawn.value = true;
-                }
-            },
-            0.82
-        )
-        // The mark's first pass starts as the cover lifts, continuing the loader's motion.
-        .add(() => startMark(q), 0.5)
-        .to(q('[data-in]'), { opacity: 1, y: 0, duration: 1.05, ease: 'expo.out', stagger: 0.14 }, 1.32)
-        .to(q('.hh-where [data-place]'), { opacity: 1, y: 0, duration: 0.95, ease: 'power3.out', stagger: 0.07 }, 1.78);
-}
-
 onMounted(() => {
-    if (still) {
-        dismissCover();
-        return;
-    }
-    const q = gsap.utils.selector(root.value);
-    const rtl = isRtl.value;
-
-    // Start states, applied before the first paint.
-    ctx = gsap.context(() => {
-        if (!playsOpening) return;
-        gsap.set(title.value, { opacity: 0 });
-        gsap.set(openingCover, { clipPath: 'inset(0% 0% 0% 0%)' });
-        gsap.set(q('.hh-media__inner'), { scale: 1.11 });
-        gsap.set(q('[data-in]'), { opacity: 0, y: 26 });
-        gsap.set(q('.hh-eyebrow span'), { opacity: 0, x: rtl ? 12 : -12 });
-        gsap.set(q('.hh-eyebrow__rule'), { scaleX: 0 });
-        gsap.set(q('.hh-where [data-place]'), { opacity: 0, y: 12 });
-        gsap.set(q('.hh-mark .hh-draw'), { strokeDashoffset: 1 });
-    }, root.value);
-
-    if (playsOpening) {
-        // Bound the wait for the photo and fonts before revealing the hero.
-        const img = q('.hh-media img')[0];
-        const imageReady = img.decode().catch(() => {});
-        const imageTimeout = new Promise((resolve) => setTimeout(resolve, 1400));
-        Promise.all([Promise.race([imageReady, imageTimeout]), fontsReady()]).then(() => {
-            if (root.value) ctx.add(() => play(q));
+    if (still) return;
+    decorationFrame = requestAnimationFrame(() => {
+        decorationFrame = requestAnimationFrame(() => {
+            const q = gsap.utils.selector(root.value);
+            zoom.value = true;
+            ctx = gsap.context(() => {
+                setupMark(q);
+                drawMark();
+                unbindPointer = bindPointer(q);
+            }, root.value);
         });
-    } else {
-        startZoom();
-        startMark(q);
-        ctx.add(() => (unbindPointer = bindPointer(q)));
-    }
-
+    });
     observer = new IntersectionObserver(([entry]) => (inView.value = entry.isIntersecting));
     observer.observe(root.value);
     document.addEventListener('visibilitychange', updateVisibility);
@@ -369,15 +233,12 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
-    dismissCover();
-    copyRun++;
-    copyTween?.kill();
-    clearInterval(rotationTimer);
+    selection++;
+    cancelAnimationFrame(decorationFrame);
+    clearTimeout(rotationTimer);
     observer?.disconnect();
     document.removeEventListener('visibilitychange', updateVisibility);
     unbindPointer?.();
-    title.value?.classList.remove('is-split');
-    split?.revert();
     ctx?.revert();
 });
 </script>
@@ -386,7 +247,7 @@ onBeforeUnmount(() => {
     <section
         ref="root"
         class="hh"
-        :class="{ 'is-drawn': drawn, 'is-paused': !live, 'is-still': still, 'is-auto': autoplay, 'is-rotating': rotating, 'is-zoom': zoom }"
+        :class="{ 'is-paused': !live, 'is-still': still, 'is-auto': autoplay, 'is-rotating': rotating, 'is-zoom': zoom }"
         :style="{ '--country': JURISDICTIONS[scene].accent, '--interval': `${SCENE_INTERVAL}ms` }"
         data-hero
     >
@@ -395,8 +256,7 @@ onBeforeUnmount(() => {
             <div class="hh-reveal">
                 <div v-parallax="5" class="hh-media">
                     <div class="hh-media__inner">
-                        <!-- One photograph per jurisdiction; the visitor's loads with the page, the rest
-                             once the opening has played. -->
+                        <!-- Keep previously loaded photos for crossfades and revisits. -->
                         <picture
                             v-for="(s, i) in scenes"
                             :key="s.slug"
@@ -405,7 +265,7 @@ onBeforeUnmount(() => {
                             :data-scene="i"
                             :style="sceneStyle(s)"
                         >
-                            <template v-if="i === scene || i === pendingScene || (!still && openingComplete)">
+                            <template v-if="requestedScenes.has(i)">
                                 <source
                                     :media="s.portrait.media"
                                     :srcset="s.portrait.srcset"
@@ -515,16 +375,15 @@ onBeforeUnmount(() => {
                 <div class="hh-copy">
                     <!-- Changes with the jurisdiction; not announced, as it rotates on its own (the bar below says which is shown). -->
                     <p class="hh-eyebrow"><i class="hh-eyebrow__rule" aria-hidden="true"></i><span>{{ hero.eyebrow }}</span></p>
-                    <h1 ref="title" class="bp-display hh-title" v-html="accent(hero.title)" />
-                    <p data-in class="bp-lead hh-lead">{{ hero.lead }}</p>
-                    <div data-in class="hh-actions">
+                    <h1 class="bp-display hh-title" v-html="accent(hero.title)" />
+                    <p class="bp-lead hh-lead">{{ hero.lead }}</p>
+                    <div class="hh-actions">
                         <BpButton :to="contactTarget" variant="gold">{{ c.cta.book }}</BpButton>
                         <BpButton :to="lp('services')" variant="outline-light">{{ c.cta.exploreServices }}</BpButton>
                     </div>
                 </div>
                 <button
                     v-if="!still && !market"
-                    data-in
                     class="hh-carousel-toggle"
                     type="button"
                     :aria-label="paused ? hero.resumeBackgrounds : hero.pauseBackgrounds"
@@ -541,13 +400,12 @@ onBeforeUnmount(() => {
             <div class="hh-where" role="group" :aria-label="hero.where">
                 <div class="bp-container">
                     <ul class="hh-where__list">
-                        <li v-for="(j, i) in JURISDICTIONS" :key="j.slug" data-place :style="{ '--place': j.accent }">
+                        <li v-for="(j, i) in JURISDICTIONS" :key="j.slug" :style="{ '--place': j.accent }">
                             <button
                                 type="button"
                                 class="hh-place"
                                 :class="{ 'is-active': i === scene }"
                                 :aria-pressed="i === scene"
-                                :disabled="!openingComplete"
                                 @click="selectScene(i)"
                             >
                                 <span class="hh-place__head">
@@ -781,6 +639,11 @@ html[dir='rtl'] .hh-shade {
     stroke: #fff;
     stroke-width: 300;
     stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+}
+
+.hh.is-still .hh-draw {
+    stroke-dashoffset: 0;
 }
 
 .hh-rail {
@@ -899,44 +762,16 @@ html[lang='ar'] .hh-title :deep(.bp-accent) {
     font-size: 1em;
     letter-spacing: 0;
     color: var(--gold);
-    text-decoration: underline transparent;
+    text-decoration: underline var(--gold);
     text-decoration-thickness: 0.025em;
     text-underline-offset: 0.16em;
 }
 
-html[lang='ar'] .hh.is-drawn .hh-title :deep(.bp-accent) {
-    text-decoration-color: var(--gold);
-}
-
-/* While SplitText runs, its line masks get room for ascenders and descenders (layout unchanged).
-   As a flex column the masks' negative margins don't collapse with each other, which would open
-   each line gap by the padding and make the headline jump when the split reverts. Set by play()
-   once the split exists: during SplitText's own measuring it would break lines. */
-.hh-title.is-split {
-    display: flex;
-    flex-direction: column;
-}
-
-/* Masks only: a bare `> div` also matched SplitText's temporary word boxes while it measured,
-   moving their tops and so the line breaks. */
-.hh-title > :deep(.hhline-mask) {
-    padding-block: 0.16em;
-    margin-block: -0.16em;
-}
-
-/* While SplitText measures (.is-measuring, see play()), the accent has no paint padding, so its
-   box top lines up with the words around it and the line test holds. */
-.hh-title.is-measuring :deep(.bp-accent) {
-    display: inline-block;
-    vertical-align: top;
-}
-
-/* Accent word: gold with a passing sheen, underlined by a brushstroke once the line lands.
+/* Accent word: gold with a passing sheen and a brushstroke underline.
    The gold is painted with background-clip: text, so any part of a glyph outside this box
    is invisible: the italic g's descender drops below the tight line box and its tail swings
-   left of it. Padding gives the glyphs room; matching negative margins keep the layout.
-   Off while SplitText measures lines (.is-measuring). */
-html:not([dir='rtl']) .hh-title:not(.is-measuring) :deep(.bp-accent) {
+   left of it. Padding gives the glyphs room; matching negative margins keep the layout. */
+html:not([dir='rtl']) .hh-title :deep(.bp-accent) {
     --pad-t: 0.06em;
     --pad-b: 0.3em;
     --pad-s: 0.14em;
@@ -974,12 +809,6 @@ html:not([dir='rtl']) .hh-title :deep(.bp-accent)::after {
     height: 0.16em;
     background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M3 15C48 7 118 3 197 6' fill='none' stroke='%23C89B48' stroke-width='3' stroke-linecap='round'/></svg>")
         no-repeat center / 100% 100%;
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 1.1s var(--ease-out);
-}
-
-.hh.is-drawn .hh-title :deep(.bp-accent)::after {
-    clip-path: inset(0 0 0 0);
 }
 
 .hh-lead {
@@ -1157,10 +986,6 @@ html[dir='rtl'] .hh-actions :deep(.bp-btn--gold)::after {
     cursor: pointer;
 }
 
-.hh-place:disabled {
-    cursor: default;
-}
-
 .hh-where__list > li:first-child .hh-place {
     padding-inline-start: 0;
 }
@@ -1332,13 +1157,11 @@ html[lang='ar'] .hh-place__entities {
 
 /* ---------- Paused (off screen) and still (reduced motion) ---------- */
 .hh.is-paused .hh-glow,
-.hh.is-paused .hh-grain,
 .hh.is-paused .hh-title :deep(.bp-accent) {
     animation-play-state: paused;
 }
 
 .hh.is-still .hh-glow,
-.hh.is-still .hh-grain,
 .hh.is-still .hh-title :deep(.bp-accent) {
     animation: none;
 }

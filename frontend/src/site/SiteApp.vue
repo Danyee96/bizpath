@@ -22,9 +22,18 @@ let curtainUp = false;
 let cover = null; // resolves once the curtain fully covers the page
 let curtainTl = null;
 
+function hashTarget(hash) {
+    const id = hash.slice(1);
+    try {
+        return document.getElementById(decodeURIComponent(id));
+    } catch {
+        return document.getElementById(id);
+    }
+}
+
 function applyScroll() {
     if (pendingScroll.hash) {
-        const target = document.querySelector(decodeURIComponent(pendingScroll.hash));
+        const target = hashTarget(pendingScroll.hash);
         if (target) return scrollToElement(target, 96);
     }
     scrollToY(pendingScroll.top, false);
@@ -44,8 +53,8 @@ function raiseCurtain() {
             curtainTl = gsap
                 .timeline({ onComplete: resolve })
                 .set(curtain.value, { visibility: 'visible' })
-                .fromTo(curtain.value, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'expo.inOut' })
-                .fromTo(loader.value, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, '-=0.2');
+                .fromTo(curtain.value, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.24, ease: 'power2.inOut' })
+                .fromTo(loader.value, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.16, ease: 'power3.out' }, 0.08);
         });
     });
     return cover;
@@ -62,8 +71,8 @@ function lowerCurtain(onDone) {
                 onDone?.();
             }
         })
-        .to(loader.value, { opacity: 0, y: -12, duration: 0.25, ease: 'power2.in' })
-        .to(curtain.value, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.75, ease: 'expo.inOut' }, 0.05);
+        .to(loader.value, { opacity: 0, y: -8, duration: 0.12, ease: 'power2.in' })
+        .to(curtain.value, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.3, ease: 'power2.inOut' }, 0);
 }
 
 /** A navigation that will swap the page: a new path within the site (not a hash or query change, not the first load). */
@@ -90,18 +99,24 @@ function onEnter(el, done) {
         refreshTriggers();
         main.value?.focus({ preventScroll: true });
         window.dispatchEvent(new CustomEvent('bp:page-enter'));
-        if (!curtainUp || reducedMotion()) return done();
+        if (!curtainUp) return done();
         lowerCurtain(done);
     });
 }
 
 function onHash(e) {
-    const target = document.querySelector(decodeURIComponent(e.detail));
+    const target = hashTarget(e.detail);
     if (target) scrollToElement(target, 96);
 }
 
 let removeBefore;
 let removeAfter;
+let removeError;
+
+function uncoverFailedNavigation() {
+    const failed = cover;
+    failed?.then(() => cover === failed && lowerCurtain());
+}
 
 onMounted(() => {
     initSmoother();
@@ -118,15 +133,16 @@ onMounted(() => {
     });
     removeAfter = router.afterEach((to, from, failure) => {
         // A cancelled navigation was replaced by a newer one, which keeps using this cover.
-        if (!failure || !cover || isNavigationFailure(failure, NavigationFailureType.cancelled)) return;
-        const failed = cover;
-        failed.then(() => cover === failed && lowerCurtain());
+        if (!failure || isNavigationFailure(failure, NavigationFailureType.cancelled)) return;
+        uncoverFailedNavigation();
     });
+    removeError = router.onError(uncoverFailedNavigation);
 });
 onBeforeUnmount(() => {
     window.removeEventListener('bp:hash', onHash);
     removeBefore?.();
     removeAfter?.();
+    removeError?.();
 });
 </script>
 

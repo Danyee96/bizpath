@@ -113,6 +113,39 @@ The implementation follows Google's preference for static rendering or server-si
 - Added secure social-image and image-alt metadata.
 - Avoided review, rating, credential and unsupported LocalBusiness claims. This follows Google's rule that structured data must describe visible page content and use applicable types: [structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies).
 
+### Answer-engine and generative-engine optimization (AEO/GEO), 2 December 2026
+
+Goal: make BizPath the source that Google AI Overviews, ChatGPT search, Copilot, Perplexity, Claude and Gemini read, quote and link to when someone asks how to set up a company in one of the six countries.
+
+- **AI crawlers welcomed by name** in `robots.txt`. These are the crawlers that answer engines search, fetch and train with: OpenAI (OAI-SearchBot, ChatGPT-User, GPTBot), Anthropic (Claude-SearchBot, Claude-User, ClaudeBot, anthropic-ai), Perplexity, Google-Extended (Gemini SGE), Applebot, Bing/Copilot, Meta AI, Amazon, DuckDuckGo, Mistral, Common Crawl, ByteDance (Bytespider), Allen AI (AI2Bot), Diffbot, You.com (YouBot) and Cohere. Private paths stay blocked for every one of them (`scripts/site-discovery.mjs`, `AI_CRAWLERS`).
+- **`/llms.txt` and `/llms-full.txt`** ([llmstxt.org](https://llmstxt.org)), generated at build time from the same content files as the pages, so they cannot drift from the site.
+  - `llms.txt` is a one-line-per-page map of the countries, services, Saudi guides, articles, FAQ, social profiles and the other languages.
+  - `llms-full.txt` (~140 KB) is the complete English reference text with a generation date header and a social profiles section, so assistants cite the right page and can link to BizPath's social presence.
+- **Answer-first home pages.** `/en/`, `/ar/` and `/tr/` now show a visible FAQ of the six most-asked questions. Each country home (`/en/sa/` …) answers that country's own questions instead. Both are marked up as FAQPage (`HomeFaq.vue`, `homeFaqs()` in `config.js`). Question-and-answer pairs are the format answer engines lift most directly.
+- **More of the content in the pre-rendered HTML.** This is the HTML that AI crawlers read, since most of them do not run JavaScript. It now includes jurisdiction "Things to consider", service "Good to know" notes and the home and country-home FAQs. Service how-it-works steps each carry an `id="step-N"` anchor matching the HowTo schema's step URLs.
+- **Entity signals.**
+  - `Organization` declares `knowsAbout`, covering every live service and every country formation topic in the page's language.
+  - It declares `knowsLanguage`, and `contactPoint.availableLanguage` lists English, Arabic and Turkish.
+  - `Organization` now also exposes `hasOfferCatalog`, listing all 22 live services as schema.org `Offer`→`Service` items so AI engines can enumerate the full service catalog from structured data.
+  - Every WebPage carries `author` and `publisher` pointing to the Organization node (E-E-A-T signal).
+  - `SpeakableSpecification` covers the H1, the lead paragraph and FAQ answer paragraphs (`.bp-faq__a p`) so voice assistants can read them aloud.
+- **Page-type accuracy.** The contact page's WebPage node uses `@type: ContactPage`; the about and why-BizPath pages use `@type: AboutPage`. Service and jurisdiction pages use `@type: WebPage` with a co-resident `Service` node.
+- **HowTo schema** on every live service page. The service's process steps (title + text) are exposed as `HowToStep` items, each linked to its `#step-N` anchor in the HTML. This enables voice AI and Google AI Overviews to answer "how do I set up a company in X?" step by step.
+- **`potentialAction: ReserveAction`** on every Service and jurisdiction schema node, pointing to the contact/consultation page in the page's language. AI booking assistants use this to surface the consultation action directly in search results.
+- **Article metadata.** News and resource article pages carry `article:published_time`, `article:modified_time`, `article:author` and `article:section` Open Graph tags. `datePublished` and `dateModified` are also set on the WebPage node.
+- **`twitter:site`** handle (`@bizpathorg`) added to every page's social card metadata.
+- **IndexNow.** The key file is `/2aeaca9ed8cabe7afe3d4ebeb82c9b43.txt`. After every deploy, `deploy/hostinger-release.sh` submits every sitemap URL to IndexNow, which reaches Bing, Yandex, Seznam and Naver. Bing's index also feeds ChatGPT search and Copilot, so changes reach them within hours instead of weeks. A failed ping never fails the deploy.
+- **Validator** (`npm run validate:seo`) now checks:
+  - `author` and `publisher` on every WebPage node.
+  - `hasOfferCatalog` on the Organization node.
+  - `ContactPage`/`AboutPage` `@type` on the matching pages.
+  - `HowTo` schema and `id="step-1"` HTML anchors on service pages.
+  - `@id` and `potentialAction` on Service nodes.
+  - `article:published_time` and `article:section` OG tags on article/news pages.
+  - `twitter:site` handle on every page.
+  - Every AI crawler allowed with private paths blocked.
+  - `llms.txt` and `llms-full.txt` exist and link only to real pages.
+
 ### Quality controls
 
 - Added `npm run validate:seo`, which checks all 140 route files for:
@@ -233,13 +266,14 @@ After deployment, record mobile and desktop Lighthouse runs for the homepage, Sa
 
 ## Remaining opportunities
 
-- Add named, verified author profiles and review dates to evergreen resources once actual authorship/review ownership is established.
+- Add named, verified author profiles and review dates to evergreen resources once actual authorship/review ownership is established. Expose them as `Person` schema nodes linked from `Article.author`.
 - Add genuine team profiles, credentials, client cases and testimonials only after approval and evidence are available.
 - Introduce CMS/editorial workflow if publication frequency grows; keep slugs, canonical URLs and update dates stable.
 - Add redirects when any existing path changes. The current implementation intentionally avoids speculative redirects.
 - Expand commercial pages only from Search Console demand and sales evidence, with substantial unique content.
-- `llms.txt` was not added: it is optional and is not an established ranking requirement. Re-evaluate if major AI search platforms publish a stable standard with measurable benefit.
 - Run a privacy/security review before enabling third-party analytics or advertising tags.
+- Add `SearchAction` to `WebSite` schema once a public site-search endpoint exists.
+- Add `VideoObject` schema if video content is published.
 
 ## 30/60/90-day roadmap
 

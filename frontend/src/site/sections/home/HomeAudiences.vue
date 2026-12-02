@@ -65,7 +65,7 @@ function enter(el, done) {
     gsap.fromTo(el.querySelectorAll('[data-a]'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.05, ease: 'expo.out', onComplete: done });
 }
 function leave(el, done) {
-    if (reducedMotion()) return done();
+    if (reducedMotion()) return queueMicrotask(done);
     gsap.to(el, { opacity: 0, duration: 0.2, ease: 'power2.out', onComplete: done });
 }
 </script>

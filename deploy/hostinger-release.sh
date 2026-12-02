@@ -76,6 +76,8 @@ RewriteCond %{REQUEST_URI} !\.[^/]+$
 RewriteRule ^ index.html [END]
 
 # Pages revalidate on every visit so a release reaches visitors at once; hashed assets stay cacheable.
+AddCharset UTF-8 .txt .xml
+
 <IfModule mod_headers.c>
     <FilesMatch "\.html$">
         Header set Cache-Control "no-cache"
@@ -120,3 +122,21 @@ test "$http_status" = 401
 
 needs_restore=0
 printf 'Deployed %s\n' "$release"
+
+# Tell Bing (which also feeds ChatGPT search and Copilot), Yandex, Seznam and Naver through IndexNow
+# that every page may have changed, so they recrawl now instead of on their own schedule. The key
+# file ships in the site root. A failure here never fails the deploy.
+indexnow_key=2aeaca9ed8cabe7afe3d4ebeb82c9b43
+"$php" -r '
+    [$live, $key] = array_slice($argv, 1);
+    $urls = [];
+    foreach (glob("$live/sitemap-*.xml") as $file) {
+        preg_match_all("#<loc>([^<]+)</loc>#", file_get_contents($file), $m);
+        array_push($urls, ...$m[1]);
+    }
+    $body = json_encode(["host" => "bizpath.org", "key" => $key, "keyLocation" => "https://bizpath.org/$key.txt", "urlList" => array_values(array_unique($urls))]);
+    $context = stream_context_create(["http" => ["method" => "POST", "header" => "Content-Type: application/json; charset=utf-8", "content" => $body, "timeout" => 20, "ignore_errors" => true]]);
+    @file_get_contents("https://api.indexnow.org/indexnow", false, $context);
+    $status = function_exists("http_get_last_response_headers") ? (http_get_last_response_headers()[0] ?? null) : null;
+    printf("IndexNow: %d URLs, %s\n", count($urls), $status ?? "no response");
+' "$live" "$indexnow_key" || true

@@ -6,21 +6,23 @@
 - [ ] Run `npm run lint:site`.
 - [ ] Run `npm run validate:seo` after the build.
 - [ ] Run the Laravel test suite with a valid test `APP_KEY`.
-- [ ] Confirm no secrets, analytics IDs or SMTP credentials were committed.
+- [ ] Confirm no secrets or SMTP credentials were committed, and verify the public analytics IDs.
 - [ ] Confirm `VITE_SITE_URL` is `https://bizpath.org` in production.
-- [ ] Test a known English URL, its Arabic equivalent, and an unknown localized URL for HTTP 200/200/404.
+- [ ] Test equivalent English, Arabic, and Turkish URLs for HTTP 200 and an unknown localized URL for HTTP 404.
 - [ ] Check canonical and reciprocal hreflang in the raw HTML response, not only the rendered DOM.
-- [ ] Confirm `robots.txt` and `sitemap.xml` return 200 and reference the production origin.
+- [ ] Confirm that `robots.txt`, `sitemap.xml`, `sitemap-en.xml`, `sitemap-ar.xml`, and `sitemap-tr.xml` return HTTP 200 and reference the production origin.
+- [ ] Submit the sitemap index in Search Console and check that it reads all three child sitemaps.
+- [ ] Confirm the host and CDN allow OAI-SearchBot on public URLs and that portal routes stay excluded from crawling.
 - [ ] Submit a real test enquiry and verify database storage, notification delivery and Reply-To behavior.
 
 ## P0 — every new or changed public page
 
 - [ ] Give the page one distinct search intent and primary topic.
-- [ ] Add complete, naturally localized English and Arabic content before adding its slug to `SITE_PATHS`.
+- [ ] Add complete, naturally localized English, Arabic, and Turkish content before adding its slug to `SITE_PATHS`.
 - [ ] Write a unique title, meta description, H1 and useful opening answer.
 - [ ] Add the route to navigation/internal links where appropriate.
-- [ ] Use one canonical URL and reciprocal `en`, `ar` and `x-default` references.
-- [ ] Add only structured data that matches visible content.
+- [ ] Use one canonical URL and reciprocal `en`, `ar`, `tr`, and `x-default` references. Country home pages also have language-region alternates.
+- [ ] Check that question headings, direct answers, and article sources are available in raw HTML and that structured data matches the page.
 - [ ] Add descriptive alternatives for informative images; use empty alternatives for decorative images.
 - [ ] Set explicit image dimensions and responsive sources.
 - [ ] Link to the primary service/jurisdiction page and at least one useful related page.
@@ -42,7 +44,8 @@
 - [ ] Review top landing pages by qualified leads, not traffic alone.
 - [ ] Add contextual links from new content to existing commercial pages.
 - [ ] Validate a sample of JSON-LD with Google's Rich Results Test.
-- [ ] Check sitemap URL count against the expected 140 or the newly approved total.
+- [ ] Compare the count in each language sitemap with the current public route list. Each starts with 77 URLs, including six country home pages.
+- [ ] Review Search Console impressions and clicks by country, query, and language URL. Compare qualified enquiries and ChatGPT referrals over the same period.
 
 ## P2 — quarterly
 

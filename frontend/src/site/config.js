@@ -40,6 +40,11 @@ export const SOCIAL_LINKS = Object.entries(CONTACT.social)
     .filter(([, url]) => url)
     .map(([network, url]) => ({ network, url }));
 
+/** @handle derived from the X profile URL, e.g. "@bizpathorg". Null when no X profile is configured. */
+export const TWITTER_HANDLE = CONTACT.social.x
+    ? '@' + CONTACT.social.x.replace(/\/+$/, '').split('/').pop()
+    : null;
+
 export { SITE_LOCALES as LOCALES } from './slugs.js';
 
 /** Absolute production origin used for canonical/hreflang/OG URLs. */
@@ -183,4 +188,13 @@ export function marketHomeCopy(c, slug) {
     const country = m.countryNames?.[slug] || c.jurisdictions[slug].name;
     const fill = (text) => text.replaceAll('{country}', country).replaceAll('{intro}', c.nav.menuItems[slug].text);
     return { title: fill(m.metaTitle), description: fill(m.metaDescription), eyebrow: fill(m.eyebrow), heading: fill(m.title) };
+}
+
+/**
+ * The questions answered on a home page, shown on the page and marked up as FAQPage: a country home
+ * (/en/sa/ ...) answers that country's questions, the global home the first general ones.
+ */
+export function homeFaqs(c, slug) {
+    if (slug) return c.jurisdictions[slug].faqs;
+    return c.faqPage.groups.slice(0, 2).flatMap((group) => group.items).slice(0, 6);
 }

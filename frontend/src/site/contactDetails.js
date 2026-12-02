@@ -1,6 +1,6 @@
 // Formatting for the optional contact details in CONTACT (./config.js). Each helper returns an
 // empty value while its detail is unset, so templates can hide it with a simple v-if.
-import { CONTACT } from './config';
+import { CONTACT } from './config.js';
 
 const SCHEMA_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
