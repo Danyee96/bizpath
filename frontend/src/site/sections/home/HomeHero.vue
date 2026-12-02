@@ -277,17 +277,19 @@ function dismissCover() {
 }
 
 function play(q) {
-    // Masked line reveal; the split is reverted afterwards so the heading is plain text again.
-    // SplitText 3.13 starts a new line at any word whose box top is lower than the previous one's
-    // (and, in right-to-left text, never finds real breaks), so the accent's paint padding and the
-    // direction are neutralised while it measures (.is-measuring, see the styles), then the lines
-    // stack as a flex column (.is-split) so the masks' negative margins don't collapse.
-    title.value.classList.add('is-measuring');
-    // One-word class: SplitText names each line's mask wrapper `<class>-mask` (styled below).
-    split = SplitText.create(title.value, { type: 'lines', mask: 'lines', linesClass: 'hhline' });
-    title.value.classList.replace('is-measuring', 'is-split');
-    gsap.set(split.lines, { yPercent: 120 });
-    gsap.set(title.value, { opacity: 1 });
+    let titleTargets = title.value;
+    if (isRtl.value) {
+        // Keep the browser's Arabic line breaks and punctuation placement throughout the reveal.
+        gsap.set(titleTargets, { yPercent: 10 });
+    } else {
+        // Measure without the accent's paint padding, then reveal each masked line.
+        title.value.classList.add('is-measuring');
+        split = SplitText.create(title.value, { type: 'lines', mask: 'lines', linesClass: 'hhline' });
+        title.value.classList.replace('is-measuring', 'is-split');
+        titleTargets = split.lines;
+        gsap.set(titleTargets, { yPercent: 120 });
+        gsap.set(title.value, { opacity: 1 });
+    }
 
     gsap.timeline({
         onComplete: () => {
@@ -302,12 +304,14 @@ function play(q) {
         .to(q('.hh-eyebrow__rule'), { scaleX: 1, duration: 0.8, ease: 'expo.out' }, 0.65)
         .to(q('.hh-eyebrow span'), { opacity: 1, x: 0, duration: 0.8, ease: 'expo.out' }, 0.76)
         .to(
-            split.lines,
+            titleTargets,
             {
+                opacity: 1,
                 yPercent: 0,
                 duration: 1.3,
                 ease: 'expo.out',
                 stagger: 0.12,
+                clearProps: 'transform',
                 onComplete: () => {
                     title.value?.classList.remove('is-split');
                     split?.revert();
@@ -423,8 +427,16 @@ onBeforeUnmount(() => {
                         </picture>
                     </div>
                 </div>
+                <div class="hh-glow" aria-hidden="true">
+                    <span
+                        v-for="(j, i) in JURISDICTIONS"
+                        :key="j.slug"
+                        class="hh-glow__wash"
+                        :class="{ 'is-active': i === scene }"
+                        :style="{ '--glow-color': j.accent }"
+                    ></span>
+                </div>
                 <div class="hh-shade" aria-hidden="true"></div>
-                <div class="hh-glow" aria-hidden="true"></div>
                 <div class="hh-mark-wrap" aria-hidden="true">
                     <svg class="hh-mark" viewBox="180 330 910 590" fill="none">
                         <defs>
@@ -437,14 +449,14 @@ onBeforeUnmount(() => {
                                 <stop offset="1" stop-color="#C89B48" stop-opacity="0" />
                             </linearGradient>
                             <radialGradient id="hh-halo">
-                                <stop offset="0" stop-color="#FFF4DA" stop-opacity="0.7" />
-                                <stop offset="0.35" stop-color="#E3C68C" stop-opacity="0.28" />
-                                <stop offset="1" stop-color="#C89B48" stop-opacity="0" />
+                                <stop class="hh-light-core" offset="0" stop-opacity="0.8" />
+                                <stop class="hh-light-color" offset="0.38" stop-opacity="0.48" />
+                                <stop class="hh-light-color" offset="1" stop-opacity="0" />
                             </radialGradient>
                             <linearGradient id="hh-shine">
-                                <stop offset="0" stop-color="#FFF4DA" stop-opacity="0" />
-                                <stop offset="0.5" stop-color="#FFF4DA" stop-opacity="0.2" />
-                                <stop offset="1" stop-color="#FFF4DA" stop-opacity="0" />
+                                <stop class="hh-light-core" offset="0" stop-opacity="0" />
+                                <stop class="hh-light-core" offset="0.5" stop-opacity="0.34" />
+                                <stop class="hh-light-core" offset="1" stop-opacity="0" />
                             </linearGradient>
                             <linearGradient id="hh-base-fade" x1="0" y1="1" x2="0" y2="0">
                                 <stop offset="0" stop-color="#fff" stop-opacity="0" />
@@ -468,10 +480,12 @@ onBeforeUnmount(() => {
                             <g :transform="isRtl ? 'translate(1270 0) scale(-1 1)' : undefined">
                                 <g mask="url(#hh-draw-em)">
                                     <path class="is-fill" fill="url(#hh-fill-em)" :d="MARK.em" />
+                                    <path class="hh-rim" :d="MARK.em" />
                                     <path class="is-line is-em" :d="MARK.em" />
                                 </g>
                                 <g mask="url(#hh-draw-gold)">
                                     <path class="is-fill" fill="url(#hh-fill-gold)" :d="MARK.gold" />
+                                    <path class="hh-rim" :d="MARK.gold" />
                                     <path class="is-line is-gold" :d="MARK.gold" />
                                 </g>
                                 <g clip-path="url(#hh-blades)">
@@ -555,6 +569,7 @@ onBeforeUnmount(() => {
 <style scoped>
 /* ---------- Frame & scene ---------- */
 .hh {
+    --hh-crossfade: 1.2s;
     position: relative;
     background: var(--paper);
 }
@@ -594,13 +609,13 @@ onBeforeUnmount(() => {
     inset: 0;
     z-index: 0;
     opacity: 0;
-    transition: opacity 0s linear 1.2s;
+    transition: opacity 0s linear var(--hh-crossfade);
 }
 
 .hh-scene.is-active {
     z-index: 1;
     opacity: 1;
-    transition: opacity 1.2s var(--ease-in-out);
+    transition: opacity var(--hh-crossfade) var(--ease-in-out);
 }
 
 /* Wide crops: each scene's position (set from config) puts its landmark in the open side of the
@@ -638,7 +653,7 @@ html[dir='rtl'] .hh-media img {
     }
 }
 
-/* Legibility: dark on the copy side and at the base, the golden sky left open */
+/* Legibility: dark on the copy side and at the base, with the lit skyline left open. */
 .hh-shade {
     position: absolute;
     inset: 0;
@@ -661,21 +676,42 @@ html[dir='rtl'] .hh-shade {
     --side: 270deg;
 }
 
-/* Warm light drifting over the skyline */
+/* Country light sits beneath the contrast shade. Only the opacity of each wash changes. */
 .hh-glow {
     position: absolute;
-    top: -34%;
+    top: -26%;
     inset-inline-end: -16%;
     width: min(70vw, 1100px);
     aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(236, 206, 146, 0.26) 0%, rgba(200, 155, 72, 0.1) 34%, transparent 64%);
     animation: hh-drift 18s var(--ease-in-out) infinite alternate;
+    pointer-events: none;
+}
+
+.hh-glow__wash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--glow-color) 52%, transparent),
+        color-mix(in srgb, var(--glow-color) 22%, transparent) 34%,
+        transparent 68%
+    );
+    opacity: 0;
+}
+
+.hh-glow__wash.is-active {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hh-glow__wash {
+        transition: opacity var(--hh-crossfade) var(--ease-in-out);
+    }
 }
 
 @keyframes hh-drift {
     to {
-        transform: translate3d(-6%, 10%, 0) scale(1.12);
+        transform: translate3d(calc(-6% * var(--dir)), 10%, 0) scale(1.12);
     }
 }
 
@@ -708,6 +744,34 @@ html[dir='rtl'] .hh-shade {
 
 .hh-mark .is-line.is-gold {
     stroke: #e3c68c;
+}
+
+/* The rim light, comet halos and glint follow the same accent as the active tab. */
+.hh-rim {
+    stroke: var(--country, var(--gold));
+    stroke-width: 4;
+    stroke-linejoin: round;
+    opacity: 0.24;
+    vector-effect: non-scaling-stroke;
+}
+
+.hh-light-color {
+    stop-color: var(--country, var(--gold));
+}
+
+.hh-light-core {
+    stop-color: color-mix(in srgb, var(--country, var(--gold)) 48%, white);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hh-rim {
+        transition: stroke 0.6s var(--ease-out);
+    }
+
+    .hh-light-color,
+    .hh-light-core {
+        transition: stop-color 0.6s var(--ease-out);
+    }
 }
 
 /* Reveal strokes cover a whole blade when drawn (offset 0, the still state); drawMark runs the
@@ -826,14 +890,22 @@ html[dir='rtl'] .hh-eyebrow__rule {
 }
 
 html[lang='ar'] .hh-title {
-    max-width: 14ch;
-    font-size: clamp(2.25rem, 4.6vw, 4.5rem);
+    max-inline-size: min(100%, 38rem);
+    font-size: clamp(2rem, 4.6vw, 4.5rem);
     line-height: 1.3;
 }
 
 html[lang='ar'] .hh-title :deep(.bp-accent) {
     font-size: 1em;
     letter-spacing: 0;
+    color: var(--gold);
+    text-decoration: underline transparent;
+    text-decoration-thickness: 0.025em;
+    text-underline-offset: 0.16em;
+}
+
+html[lang='ar'] .hh.is-drawn .hh-title :deep(.bp-accent) {
+    text-decoration-color: var(--gold);
 }
 
 /* While SplitText runs, its line masks get room for ascenders and descenders (layout unchanged).
@@ -852,11 +924,6 @@ html[lang='ar'] .hh-title :deep(.bp-accent) {
     margin-block: -0.16em;
 }
 
-html[lang='ar'] .hh-title > :deep(.hhline-mask) {
-    padding-block: 0.24em;
-    margin-block: -0.24em;
-}
-
 /* While SplitText measures (.is-measuring, see play()), the accent has no paint padding, so its
    box top lines up with the words around it and the line test holds. */
 .hh-title.is-measuring :deep(.bp-accent) {
@@ -864,21 +931,12 @@ html[lang='ar'] .hh-title > :deep(.hhline-mask) {
     vertical-align: top;
 }
 
-/* SplitText's line test also expects each line to start left of where the last one ended, so it
-   never finds a break in right-to-left text. Measured in logical order laid out left to right,
-   the same words break in the same places (widths are unchanged) and the test holds; the lines
-   render right to left again as soon as the split is made. */
-html[dir='rtl'] .hh-title.is-measuring {
-    direction: ltr;
-    unicode-bidi: bidi-override;
-}
-
 /* Accent word: gold with a passing sheen, underlined by a brushstroke once the line lands.
    The gold is painted with background-clip: text, so any part of a glyph outside this box
    is invisible: the italic g's descender drops below the tight line box and its tail swings
    left of it. Padding gives the glyphs room; matching negative margins keep the layout.
    Off while SplitText measures lines (.is-measuring). */
-.hh-title:not(.is-measuring) :deep(.bp-accent) {
+html:not([dir='rtl']) .hh-title:not(.is-measuring) :deep(.bp-accent) {
     --pad-t: 0.06em;
     --pad-b: 0.3em;
     --pad-s: 0.14em;
@@ -908,7 +966,7 @@ html[dir='rtl'] .hh-title.is-measuring {
 }
 
 /* Brushstroke sits below the descenders (offsets undo the accent's paint padding) */
-.hh-title :deep(.bp-accent)::after {
+html:not([dir='rtl']) .hh-title :deep(.bp-accent)::after {
     content: '';
     position: absolute;
     inset-inline: calc(var(--pad-s) - 2%) calc(var(--pad-e) - 0.04em);
@@ -918,11 +976,6 @@ html[dir='rtl'] .hh-title.is-measuring {
         no-repeat center / 100% 100%;
     clip-path: inset(0 100% 0 0);
     transition: clip-path 1.1s var(--ease-out);
-}
-
-html[dir='rtl'] .hh-title :deep(.bp-accent)::after {
-    transform: scaleX(-1);
-    bottom: calc(var(--pad-b) - 0.12em);
 }
 
 .hh.is-drawn .hh-title :deep(.bp-accent)::after {
@@ -1257,6 +1310,8 @@ html[lang='ar'] .hh-place__entities {
         opacity: 0.55;
     }
     .hh-glow {
+        top: -10%;
+        inset-inline-end: -25%;
         width: 120vw;
     }
 }

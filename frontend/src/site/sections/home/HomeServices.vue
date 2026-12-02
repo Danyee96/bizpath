@@ -59,8 +59,7 @@ const photo = computed(() => {
     <section class="bp-section hsv" aria-labelledby="home-services-title">
         <div class="bp-container">
             <header class="hsv-header">
-                <BpSectionHead title-id="home-services-title" :eyebrow="copy.eyebrow" :title="copy.title" />
-                <p v-reveal="0.15" class="bp-lead hsv-lead">{{ copy.lead }}</p>
+                <BpSectionHead title-id="home-services-title" :eyebrow="copy.eyebrow" :title="copy.title" :lead="copy.lead" />
             </header>
 
             <ul v-reveal.children="{ y: 24, stagger: 0.06 }" class="hsv-grid" role="list">
@@ -127,22 +126,30 @@ const photo = computed(() => {
 
 /* Header: title on the start side, lead on the end side ------------------- */
 .hsv-header {
-    display: grid;
-    gap: 24px;
     margin-block-end: clamp(40px, 5vw, 72px);
 }
 
 @media (min-width: 1024px) {
-    .hsv-header {
+    .hsv-header :deep(.bp-head) {
+        max-width: none;
         grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-        align-items: end;
-        gap: 64px;
+        column-gap: 64px;
+    }
+
+    .hsv-header :deep(.bp-eyebrow),
+    .hsv-header :deep(.bp-head__title) {
+        grid-column: 1;
+    }
+
+    .hsv-header :deep(.bp-head__lead) {
+        grid-area: 1 / 2 / 3;
+        align-self: end;
+        justify-self: end;
     }
 }
 
-.hsv-lead {
+.hsv-header :deep(.bp-head__lead) {
     max-width: 30rem;
-    justify-self: end;
 }
 
 /* Grid: 1px rules between cells, drawn by the gap over a line-coloured ground */
