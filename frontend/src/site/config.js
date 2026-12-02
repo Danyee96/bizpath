@@ -47,12 +47,15 @@ export const SITE_URL = (import.meta.env?.VITE_SITE_URL || 'https://bizpath.org'
 export const API_BASE = (import.meta.env?.VITE_API_BASE_URL || 'http://localhost:8000/api').replace(/\/+$/, '');
 
 /**
- * Cal.com booking page for the free consultation, as "<user or team>/<event>" (e.g. 'bizpath/consultation').
- * Set it here or with VITE_CAL_LINK at build time. While it is empty, the consultation form ends after
- * the details step and the team arranges the time, as before.
+ * Cal.com booking page for the free consultation, as "<user or team>/<event>" (cal.com/bizpath-consultation/meeting).
+ * VITE_CAL_LINK overrides it at build time. Set it to an empty string to end the consultation form after
+ * the details step (the team then arranges the time).
  */
-export const CAL_LINK = (import.meta.env?.VITE_CAL_LINK || '').replace(/^https?:\/\/[^/]+\//, '').replace(/^\/+|\/+$/g, '');
-export const CAL_ORIGIN = 'https://cal.com';
+export const CAL_LINK = (import.meta.env?.VITE_CAL_LINK ?? 'bizpath-consultation/meeting').replace(/^https?:\/\/[^/]+\//, '').replace(/^\/+|\/+$/g, '');
+/** Where the embed loads from (Cal.com's embed code uses app.cal.com). */
+export const CAL_ORIGIN = 'https://app.cal.com';
+/** The public booking page, for the link shown if the embed cannot load. */
+export const CAL_PAGE_ORIGIN = 'https://cal.com';
 
 export const whatsappUrl = (text = '') => `https://wa.me/${CONTACT.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 

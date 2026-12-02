@@ -5,7 +5,7 @@
 // CalWebhookController) can attach the booked time to the enquiry. If the calendar cannot load,
 // a link to the same booking page (also pre-filled) takes its place.
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { CAL_LINK, CAL_ORIGIN } from '../config';
+import { CAL_LINK, CAL_ORIGIN, CAL_PAGE_ORIGIN } from '../config';
 import { locale } from '../i18n';
 
 const props = defineProps({
@@ -35,7 +35,7 @@ const prefill = computed(() => ({
 
 /** The booking page itself, with the same details, for when the embed cannot load. */
 const directLink = computed(() => {
-    const url = new URL(`${CAL_ORIGIN}/${CAL_LINK}`);
+    const url = new URL(`${CAL_PAGE_ORIGIN}/${CAL_LINK}`);
     Object.entries(prefill.value).forEach(([k, v]) => v && url.searchParams.set(k, v));
     return url.toString();
 });
@@ -92,7 +92,7 @@ onMounted(() => {
     cal('inline', {
         elementOrSelector: el.value,
         calLink: CAL_LINK,
-        config: { layout: 'month_view', theme: 'light', ...prefill.value }
+        config: { layout: 'month_view', theme: 'light', useSlotsViewOnSmallScreen: 'true', ...prefill.value }
     });
     cal('ui', {
         theme: 'light',
