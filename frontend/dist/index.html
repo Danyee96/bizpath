@@ -12,19 +12,6 @@
     <link rel="icon" href="/brand/mark.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WP8CQ4RV"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-    </script>
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "zmakasyhp8");
-    </script>
     <script>
         /*
          * One index.html serves two surfaces: the public BizPath website (/en, /ar) and the
@@ -71,9 +58,6 @@
                 // Home pages: /en/, a country home (/en/sa/) or an earlier country-first URL (/sa/en).
                 var home = /^\/(?:en|ar|tr)(?:\/(?:sa|ksa|us|uk|gb|tr|pk|bvi|vg))?\/?$/i.test(p) || /^\/[a-z]{2,3}\/(?:en|ar|tr)\/?$/i.test(p);
                 if (!m || home) {
-                    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-                        h.setAttribute('data-home-opening', '');
-                    }
                     // Preload the hero photograph of the visitor's jurisdiction, chosen the way the hero
                     // chooses it (jurisdictionFromPath in src/site/siteUrl.js): URL market, the remembered
                     // entry market, time zone, browser language. Scenes keep in step with HERO_SCENES in
@@ -87,7 +71,7 @@
                         pk: ['hero-islamabad', 240, [1280, 1920, 2560, 3600, 4000], [640, 960, 1280, 1350]],
                         vg: ['hero-tortola', 200, [1280, 1920, 2560, 3600, 3944], [640, 960, 1280, 1775]]
                     };
-                    var market = function (code) { code = String(code || '').toLowerCase(); return markets.hasOwnProperty(code) ? markets[code] : ''; };
+                    var market = function (code) { code = String(code || '').trim().toLowerCase(); return markets.hasOwnProperty(code) ? markets[code] : ''; };
                     var tz = '', stored = '';
                     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
                     try { stored = localStorage.getItem('bp-market'); } catch (e) {}
@@ -103,7 +87,7 @@
                     preload('/media/' + scene[0] + '-2560.webp', 'image', {
                         imagesrcset: srcset(scene[0], scene[2]),
                         imagesizes: 'max(100vw, ' + scene[1] + 'svh)',
-                        media: '(min-aspect-ratio: 1/1)',
+                        media: 'not all and (max-aspect-ratio: 1/1)',
                         fetchpriority: 'high'
                     });
                     preload('/media/' + scene[0] + '-portrait-1280.webp', 'image', {
@@ -142,35 +126,21 @@
         .bp-prerender > p:first-child { color: #d6b36b; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
         .bp-prerender h1 { max-width: 15ch; margin: 20px 0; font-size: clamp(2.5rem, 5.2vw, 5rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
         .bp-prerender h1 + p { max-width: 65ch; color: #c2d0cc; font-size: 1.1rem; line-height: 1.7; }
+        .bp-prerender section { margin-block: 36px; scroll-margin-top: 24px; }
+        .bp-prerender p, .bp-prerender li, .bp-prerender dd { line-height: 1.6; }
+        .bp-prerender dt { font-weight: 650; }
+        .bp-prerender nav ul { display: flex; flex-wrap: wrap; gap: 10px 20px; padding: 0; list-style: none; }
         .bp-prerender a { color: #e4c78c; }
-        #bp-home-opening { display: none; }
-        @media (prefers-reduced-motion: no-preference) {
-            html[data-home-opening] #bp-home-opening {
-                position: fixed;
-                inset: 0;
-                z-index: 100;
-                display: grid;
-                place-items: center;
-                pointer-events: none;
-                background: radial-gradient(ellipse at center, #0B352B 0%, #021A14 65%);
-                animation: bp-opening-fallback 5s step-end forwards;
-            }
-            @keyframes bp-opening-fallback {
-                to { visibility: hidden; }
-            }
-        }
-
         /*
-         * BizPath loader, shared by the home opening cover and the client-portal preloader.
+         * BizPath loader, shared by the public page transition and the client-portal preloader.
          * A looping vector animation (crisp at any size, no image request) of the mark charting
          * its own path; one 3.2s cycle:
          *   2–40%   the emerald blade grows from its base to its tip behind a point of light
          *   9–48%   the gold blade follows
          *   50–70%  a glint travels up the finished mark
          *   70–97%  both blades leave through their tips, and the cycle starts again
-         * Reduced motion shows the finished mark, still. Each copy of the SVG has its own id suffix
-         * (-c cover, -p portal); the site's page-transition curtain draws a third copy from
-         * src/site/components/BpLoader.vue, which keeps the same markup and relies on these styles.
+         * Reduced motion shows the finished mark, still. The site's curtain uses BpLoader.vue
+         * with its own SVG IDs and relies on these styles.
          */
         .bp-loader {
             --bpl-loop: 3.2s;
@@ -260,30 +230,10 @@
             from { opacity: 0; transform: translateY(8px) scale(0.96); }
         }
     </style>
-  <script type="module" crossorigin src="/assets/index-DnO2L875.js"></script>
+  <script type="module" crossorigin src="/assets/index-C5Dpyju6.js"></script>
 </head>
 
 <body>
-    <div id="bp-home-opening" aria-hidden="true">
-        <div class="bp-loader">
-            <svg class="bp-loader__mark" viewBox="150 290 980 660" aria-hidden="true" focusable="false">
-                <defs>
-                    <linearGradient id="bpl-em-c" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#006B4F"/><stop offset="1" stop-color="#13936F"/></linearGradient>
-                    <linearGradient id="bpl-gold-c" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C89B48"/><stop offset="1" stop-color="#E4C78C"/></linearGradient>
-                    <linearGradient id="bpl-shine-c"><stop offset="0" stop-color="#FFF7E6" stop-opacity="0"/><stop offset=".5" stop-color="#FFF7E6" stop-opacity=".55"/><stop offset="1" stop-color="#FFF7E6" stop-opacity="0"/></linearGradient>
-                    <filter id="bpl-soft-c" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="13"/></filter>
-                    <mask id="bpl-mask-em-c"><path class="bpl-reveal is-em" pathLength="1" d="M308 948L326 902C435 620 700 400 1003 346L1023 342"/></mask>
-                    <mask id="bpl-mask-gold-c"><path class="bpl-reveal is-gold" pathLength="1" d="M629 931L635 902C681 665 850 460 1071 348L1089 339"/></mask>
-                    <clipPath id="bpl-clip-c"><path d="M197 902C330 640 640 380 1003 346C760 420 540 600 455 902Z"/><path d="M524 902C610 650 820 450 1071 348C880 470 752 680 746 902Z"/></clipPath>
-                </defs>
-                <path fill="url(#bpl-em-c)" mask="url(#bpl-mask-em-c)" d="M197 902C330 640 640 380 1003 346C760 420 540 600 455 902Z"/>
-                <path fill="url(#bpl-gold-c)" mask="url(#bpl-mask-gold-c)" d="M524 902C610 650 820 450 1071 348C880 470 752 680 746 902Z"/>
-                <g clip-path="url(#bpl-clip-c)"><g transform="translate(634 624) rotate(-30)"><rect class="bpl-glint" x="-90" y="-700" width="180" height="1400" fill="url(#bpl-shine-c)"/></g></g>
-                <g class="bpl-comet is-em"><path class="bpl-halo" filter="url(#bpl-soft-c)" pathLength="1" d="M308 948L326 902C435 620 700 400 1003 346L1023 342"/><path pathLength="1" d="M308 948L326 902C435 620 700 400 1003 346L1023 342"/></g>
-                <g class="bpl-comet is-gold"><path class="bpl-halo" filter="url(#bpl-soft-c)" pathLength="1" d="M629 931L635 902C681 665 850 460 1071 348L1089 339"/><path pathLength="1" d="M629 931L635 902C681 665 850 460 1071 348L1089 339"/></g>
-            </svg>
-        </div>
-    </div>
     <div id="app">
         <div class="loader-container" role="status" aria-label="Loading BizPath">
             <div class="bp-loader">

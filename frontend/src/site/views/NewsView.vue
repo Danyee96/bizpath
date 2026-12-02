@@ -5,7 +5,9 @@ import { JURISDICTIONS } from '../config';
 import { useSite } from '../i18n';
 import { useNews } from '../news';
 import { breadcrumbLd, pageUrl, useSeo } from '../seo';
+import { NEWS_SLUGS, RESOURCE_SLUGS } from '../slugs';
 import BpArrow from '../components/BpArrow.vue';
+import BpButton from '../components/BpButton.vue';
 import BpNewsCover from '../components/BpNewsCover.vue';
 import BpPageHero from '../components/BpPageHero.vue';
 
@@ -16,6 +18,7 @@ const router = useRouter();
 const { c, lp, locale } = useSite();
 const { lib, stories } = useNews();
 const p = computed(() => lib.value?.page);
+const articleCount = computed(() => new Intl.NumberFormat(locale.value).format(NEWS_SLUGS.length + RESOURCE_SLUGS.length));
 
 // Jurisdiction and topic live in the URL, so a filtered list can be shared and an article's topic
 // link lands on it. Search, sort and covers are per-visit preferences.
@@ -86,7 +89,11 @@ useSeo(() =>
 
 <template>
     <div v-if="p">
-        <BpPageHero :eyebrow="p.hero.eyebrow" :title="p.hero.title" :lead="p.hero.lead" :crumbs="crumbs" compact />
+        <BpPageHero :eyebrow="p.hero.eyebrow" :title="p.hero.title" :lead="p.hero.lead" :crumbs="crumbs" compact>
+            <template #actions>
+                <BpButton :to="lp('resources')" variant="gold">{{ c.nav.browseArticles.replace('{count}', articleCount) }}</BpButton>
+            </template>
+        </BpPageHero>
 
         <section class="bp-section--tight nv">
             <div class="bp-container">

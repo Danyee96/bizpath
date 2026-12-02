@@ -1,26 +1,42 @@
 // English copy for the resource library. Loaded on demand (see ../lazyContent.js).
 // Articles are general information and stay deliberately careful about figures that change.
 
+import additionalArticles from './resources-more.en.js';
+import { makePlaybookArticles } from './playbook-catalog.js';
+import market from './playbook/market.en.js';
+import company from './playbook/company.en.js';
+import finance from './playbook/finance.en.js';
+import compliance from './playbook/compliance.en.js';
+import people from './playbook/people.en.js';
+import sales from './playbook/sales.en.js';
+
 export default {
     page: {
         meta: {
-            title: 'Resource library',
+            title: 'Article library',
             description:
-                'Plain-language guides to setting up and running a company in Saudi Arabia: foreign ownership, MISA licence costs, commercial registration, banking, GOSI, Saudization, tax, vendor registration, Expo 2030 and the 2034 World Cup.'
+                'Browse BizPath guides and news on company formation, licensing, finance, and operations across our international markets.'
         },
         hero: {
-            eyebrow: 'Resources',
-            title: 'Know the ground *before* you build.',
-            lead: 'Plain-language guides to setting up, licensing and operating in Saudi Arabia — and to the opportunities ahead.'
+            eyebrow: 'Articles',
+            title: 'Guides and *news*.',
+            lead: 'Practical business guides and regulatory news from Saudi Arabia and our other markets.'
         },
-        all: 'All topics',
+        all: 'All articles',
         filterLabel: 'Filter by topic',
+        search: 'Search articles',
+        loadMore: 'Show more articles',
+        empty: 'No articles match your search.',
+        results: '{count} articles',
+        showAll: 'Show all',
+        showFewer: 'Show fewer',
         featured: 'Featured',
         minRead: 'min read',
         updated: 'Updated',
         read: 'Read the article',
         contents: 'On this page',
         keyPoints: 'Key points',
+        sources: 'Official references',
         related: 'Services for this topic',
         more: 'More from the library',
         back: 'All resources'
@@ -38,6 +54,8 @@ export default {
     types: { guide: 'Guide', explainer: 'Explainer', brief: 'Brief' },
 
     articles: {
+        ...additionalArticles,
+        ...makePlaybookArticles({ ...market, ...company, ...finance, ...compliance, ...people, ...sales }),
         'foreign-ownership-saudi-arabia': {
             title: '100% foreign ownership in Saudi Arabia: what is possible and what to check',
             description: 'Many activities in Saudi Arabia now allow full foreign ownership. How it works, where the limits are, and what to check before you choose a structure.',

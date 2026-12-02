@@ -1,3 +1,6 @@
+import { EDITORIAL_NEWS_SLUGS, EDITORIAL_RESOURCE_SLUGS } from './content/editorial.js';
+import { PLAYBOOK_SLUGS } from './content/playbook-catalog.js';
+
 // Page slugs for the public website. Plain data (no browser APIs) so the build can import it to
 // generate sitemap.xml — keep in sync with ./router.js.
 
@@ -131,6 +134,7 @@ export const SAUDI_ELIGIBILITY_SLUG = 'eligibility-check';
 
 /** Resource library articles, served under /resources/<slug>. */
 export const RESOURCE_SLUGS = [
+    ...EDITORIAL_RESOURCE_SLUGS,
     'foreign-ownership-saudi-arabia',
     'misa-licence-costs',
     'commercial-registration-saudi-arabia',
@@ -140,7 +144,8 @@ export const RESOURCE_SLUGS = [
     'zakat-tax-saudi-arabia',
     'vendor-registration-saudi-arabia',
     'expo-2030-riyadh',
-    'fifa-world-cup-2034'
+    'fifa-world-cup-2034',
+    ...PLAYBOOK_SLUGS
 ];
 
 /** News stories, served under /news/<slug>. Copy in ./content/news.*.js; pages sort them by date. */
@@ -151,7 +156,8 @@ export const NEWS_SLUGS = [
     'saudi-foreign-investor-licences-regional-hq',
     'bvi-beneficial-ownership-filings',
     'pakistan-secp-company-registrations',
-    'saudi-property-ownership-non-saudis'
+    'saudi-property-ownership-non-saudis',
+    ...EDITORIAL_NEWS_SLUGS
 ];
 
 export const LEGAL_DOCS = ['privacy', 'terms', 'disclaimer'];

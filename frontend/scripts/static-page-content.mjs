@@ -55,8 +55,15 @@ function bodyFor(lang, path, page, c, lib) {
     }
     if (path === 'services') return section(c.nav.allServices, services(SERVICE_SLUGS));
     if (path === 'jurisdictions') return section(c.nav.allJurisdictions, regions(JURISDICTION_SLUGS));
-    if (path === 'resources') return section(c.nav.allResources, list(RESOURCE_SLUGS.map((key) => link(`resources/${key}`, lib.resources.articles[key].title))));
-    if (path === 'news') return section(lib.news.page.allNews, list(NEWS_SLUGS.map((key) => link(`news/${key}`, lib.news.articles[key].title))));
+    if (path === 'resources') {
+        return section(c.nav.allResources, list(RESOURCE_SLUGS.map((key) => link(`resources/${key}`, lib.resources.articles[key].title))))
+            + section(c.nav.news, list(NEWS_SLUGS.map((key) => link(`news/${key}`, lib.news.articles[key].title))));
+    }
+    if (path === 'news') {
+        const count = new Intl.NumberFormat(lang).format(RESOURCE_SLUGS.length + NEWS_SLUGS.length);
+        return `<p>${link('resources', c.nav.browseArticles.replace('{count}', count))}</p>`
+            + section(lib.news.page.allNews, list(NEWS_SLUGS.map((key) => link(`news/${key}`, lib.news.articles[key].title))));
+    }
     if (path === 'faq') return p.groups.map((item) => section(item.title, answers(item.items))).join('\n');
 
     if (group === 'services' && slug) {
@@ -85,7 +92,8 @@ function bodyFor(lang, path, page, c, lib) {
     if (page.article) {
         const summary = p.keyPoints?.length ? section(lib.resources.page.keyPoints, list(p.keyPoints.map(html))) : '';
         const glance = p.facts ? section(lib.saudi.ui.atAGlance, facts(p.facts)) : '';
-        const sources = p.sources ? section(lib.news.page.sourcesTitle, sourceList(p.sources), ' id="sources"') : '';
+        const sourceHeading = group === 'resources' ? lib.resources.page.sources : lib.news.page.sourcesTitle;
+        const sources = p.sources ? section(sourceHeading, sourceList(p.sources), ' id="sources"') : '';
         const dateLabel = group === 'resources' ? `${html(lib.resources.page.updated)} ` : '';
         const date = page.lastmod ? `<p>${dateLabel}<time datetime="${page.lastmod}">${html(new Intl.DateTimeFormat(LOCALE_META[lang].intl, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(page.lastmod)))}</time></p>` : '';
         return `<article>${date}${summary}${glance}${articleBody(p.sections)}${sources}${faq()}${disclaimer()}</article>`

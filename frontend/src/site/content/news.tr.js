@@ -3,6 +3,8 @@
 // belirtir: her rakam, haberin altında listelenen bir kaynağa dayanmalıdır; kaynak başlıkları özgün
 // dillerinde bırakılmıştır. Haber sırası ve slug’lar NEWS_SLUGS’ta (../slugs.js) tutulur.
 
+import additionalArticles from './news-more.tr.js';
+
 export default {
     page: {
         meta: {
@@ -55,6 +57,7 @@ export default {
     },
 
     articles: {
+        ...additionalArticles,
         'zatca-e-invoicing-wave-25': {
             jurisdiction: 'saudi-arabia',
             topic: 'tax',

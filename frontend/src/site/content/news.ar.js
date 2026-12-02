@@ -1,6 +1,8 @@
 // النص العربي لصفحات الأخبار وقسم آخر الأخبار في الصفحة الرئيسية. يُحمَّل عند الطلب (انظر ../lazyContent.js).
 // يجب أن يطابق ./news.en.js في البنية والمصادر والأرقام.
 
+import additionalArticles from './news-more.ar.js';
+
 export default {
     page: {
         meta: {
@@ -53,6 +55,7 @@ export default {
     },
 
     articles: {
+        ...additionalArticles,
         'zatca-e-invoicing-wave-25': {
             jurisdiction: 'saudi-arabia',
             topic: 'tax',

@@ -114,6 +114,9 @@ function leave(el, done) {
                             </li>
                         </ul>
                     </li>
+                    <li data-stagger>
+                        <RouterLink :to="lp('resources')" class="bp-mmenu__link" @click="close">{{ c.nav.resources }}</RouterLink>
+                    </li>
                 </ul>
             </nav>
 

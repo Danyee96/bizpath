@@ -3,6 +3,8 @@
 // sources: keep every figure traceable to a source listed under the story, and say plainly when
 // sources disagree. Story order and slugs live in NEWS_SLUGS (../slugs.js).
 
+import additionalArticles from './news-more.en.js';
+
 export default {
     page: {
         meta: {
@@ -55,6 +57,7 @@ export default {
     },
 
     articles: {
+        ...additionalArticles,
         'zatca-e-invoicing-wave-25': {
             jurisdiction: 'saudi-arabia',
             topic: 'tax',

@@ -7,7 +7,7 @@ import { after, before, test } from 'node:test';
 import { promisify } from 'node:util';
 import { chromium, devices } from 'playwright-core';
 import { preview } from 'vite';
-import { MARKETS, SITE_LOCALES, marketHomePath, sitePath } from '../src/site/slugs.js';
+import { MARKETS, NEWS_SLUGS, RESOURCE_SLUGS, SITE_LOCALES, marketHomePath, sitePath } from '../src/site/slugs.js';
 
 const root = resolve(import.meta.dirname, '..');
 const exec = promisify(execFile);
@@ -169,6 +169,98 @@ test('localized FAQ answers and article sources remain visible without JavaScrip
         await source.waitFor();
         assert.match(await source.getAttribute('href'), /^https?:\/\//);
         await page.locator('.bp-prerender time').waitFor();
+    }
+});
+
+test('new localized news and guides are reachable from their listings and expose official sources', timeout, async (t) => {
+    const page = await openPage(t);
+    for (const lang of SITE_LOCALES) {
+        const news = `/${lang}/news/turkiye-january-2026-trade-figures/`;
+        await page.goto(`${origin}/${lang}/news/?in=turkiye`);
+        await page.locator(`.nv-grid a[href="${news}"]`).click();
+        await waitForUrl(page, news);
+        const tradeSource = page.locator('#main #sources a[href^="https://ticaret.gov.tr/"]');
+        await tradeSource.waitFor();
+        assert.equal(await page.locator('#main time').first().getAttribute('datetime'), '2026-02-02');
+
+        const guide = `/${lang}/resources/us-ein-for-founders-outside-the-us/`;
+        await page.goto(`${origin}/${lang}/resources/`);
+        await page.locator(`.rl-grid a[href="${guide}"]`).click();
+        await waitForUrl(page, guide);
+        await page.locator('#main #sources a[href="https://www.irs.gov/instructions/iss4"]').waitFor();
+        const graph = JSON.parse(await page.locator('script[data-bp-seo="jsonld"]').textContent())['@graph'];
+        const webPage = graph.find((node) => node['@type'] === 'WebPage');
+        assert.deepEqual(webPage.spatialCoverage.map((country) => country.identifier), ['US']);
+        assert.equal(webPage.inLanguage, lang);
+    }
+});
+
+test('the expanded guide library supports search, topic filters, and paging in all languages', timeout, async (t) => {
+    const page = await openPage(t, mobile);
+    const queries = { en: '13-WEEK', ar: '13 أسبوعاً', tr: '13 HAFTALIK' };
+    const setup = { en: 'Business setup', ar: 'تأسيس الأعمال', tr: 'Şirket kuruluşu' };
+    for (const lang of SITE_LOCALES) {
+        const guide = `/${lang}/resources/build-a-thirteen-week-cash-forecast/`;
+        await page.goto(`${origin}/${lang}/resources/`);
+        await page.locator('.rl-grid li').first().waitFor();
+        assert.equal(await page.locator('.rl-grid li').count(), 12);
+        await page.locator('.rl-more button').click();
+        await page.locator('.rl-grid li').nth(23).waitFor();
+
+        const search = page.getByRole('searchbox');
+        await search.fill('xyzzy-no-article');
+        await page.locator('.rl p[role="status"]').waitFor();
+        await search.fill(queries[lang]);
+        const match = page.locator(`.rl-grid a[href="${guide}"]`);
+        await match.waitFor();
+
+        await page.getByRole('button', { name: setup[lang], exact: true }).click();
+        await page.locator('.rl p[role="status"]').waitFor();
+        await page.locator('.rl-chip').first().click();
+        await match.click();
+        await waitForUrl(page, guide);
+        await page.locator('#main #section-3 p').waitFor();
+        assert.equal(await page.locator('#main .ba-section').count(), 3);
+    }
+});
+
+test('News links to the full article library, which displays every guide and story', timeout, async (t) => {
+    const page = await openPage(t, mobile);
+    const total = NEWS_SLUGS.length + RESOURCE_SLUGS.length;
+    const copy = {
+        en: { all: 'Show all', news: 'News', articles: 'Articles' },
+        ar: { all: 'اعرض الكل', news: 'الأخبار', articles: 'المقالات' },
+        tr: { all: 'Tümünü göster', news: 'Haberler', articles: 'Makaleler' }
+    };
+    assert.ok(total > 100);
+    for (const lang of SITE_LOCALES) {
+        const library = `/${lang}/resources/`;
+        const count = new Intl.NumberFormat(lang).format(total);
+        await page.goto(`${origin}/${lang}/news/`);
+        const browse = page.locator(`#main .bp-phero a[href="${library}"]`);
+        assert.ok((await browse.innerText()).includes(count));
+        await browse.click();
+        await waitForUrl(page, library);
+        await page.getByRole('button', { name: copy[lang].all, exact: true }).click();
+        const links = await page.locator('.rl-feature, .rl-card').evaluateAll((items) => items.map((item) => item.getAttribute('href')));
+        const expected = [
+            ...RESOURCE_SLUGS.map((slug) => `/${lang}/resources/${slug}/`),
+            ...NEWS_SLUGS.map((slug) => `/${lang}/news/${slug}/`)
+        ];
+        assert.equal(links.length, total);
+        assert.deepEqual(new Set(links), new Set(expected));
+        const response = await page.request.get(`${origin}${library}`);
+        const html = (await response.text()).match(/<main class="bp-prerender"[^>]*>([\s\S]*?)<\/main>/)?.[1];
+        assert.ok(html && expected.every((href) => html.includes(`href="${href}"`)));
+
+        await page.getByRole('button', { name: copy[lang].news, exact: true }).click();
+        await waitForUrl(page, `${library}?topic=news`);
+        await page.locator('.rl-card').first().waitFor();
+        assert.ok((await page.locator('.rl-card').first().getAttribute('href')).startsWith(`/${lang}/news/`));
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.locator('.bp-header:not(.is-hidden) .bp-burger').click();
+        await page.locator('#bp-mobile-menu').getByRole('link', { name: copy[lang].articles, exact: true }).click();
+        await waitForUrl(page, library);
     }
 });
 

@@ -52,6 +52,7 @@ useSeo(() =>
                       dateModified: a.value.updated,
                       inLanguage: locale.value,
                       url: pageUrl(path.value),
+                      citation: a.value.sources?.map((source) => source.url),
                       author: { '@id': `${SITE_URL}/#organization` },
                       publisher: { '@id': `${SITE_URL}/#organization` }
                   }
@@ -87,6 +88,14 @@ useSeo(() =>
                         </div>
                     </template>
                     <template #after>
+                        <section v-if="a.sources?.length" id="sources" class="rd-sources">
+                            <h2 class="bp-h3">{{ p.sources }}</h2>
+                            <ul>
+                                <li v-for="source in a.sources" :key="source.url">
+                                    <a :href="source.url" target="_blank" rel="noopener noreferrer" class="bp-link">{{ source.label }}</a>
+                                </li>
+                            </ul>
+                        </section>
                         <p class="rd-disclaimer">
                             {{ c.ui.disclaimerShort }}
                             <RouterLink :to="lp('legal/disclaimer')" class="bp-link">{{ c.ui.readDisclaimer }}</RouterLink>
@@ -122,6 +131,16 @@ useSeo(() =>
 </template>
 
 <style scoped>
+.rd-sources {
+    margin-block: 2rem;
+}
+
+.rd-sources ul {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
 .rd-meta {
     font-size: 0.92rem;
     color: var(--on-dark-2);

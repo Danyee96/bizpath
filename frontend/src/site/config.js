@@ -1,6 +1,7 @@
 // Business facts and structural data shared by both languages. Copy lives in ./content/*.js.
 // Also imported by the Node build scripts (static pages), so keep it free of browser APIs.
 import { JURISDICTION_SLUGS, SERVICE_SLUGS } from './slugs.js';
+import { editorialResourceMarkets } from './content/editorial.js';
 
 export const BRAND = 'BizPath';
 export const LEGAL_ENTITY = 'RGV Technologies LLC';
@@ -134,15 +135,15 @@ export const jurisdictionBySlug = (slug) => JURISDICTIONS.find((j) => j.slug ===
 
 /**
  * The jurisdictions a public page covers, for its structured data (the country targeting signal
- * on every page): a service's regions, the one jurisdiction for its own pages and guides, Saudi
- * Arabia for the resource library (all its articles are Saudi guides), otherwise all of them.
+ * on every page): a service's regions, the one jurisdiction for its own pages and guides, or the
+ * resource's publication scope. Shared sections cover all supported markets.
  * News stories name their own jurisdiction and pass it instead.
  */
 export function pageJurisdictions(path = '') {
     const [section, slug] = String(path).split('/').filter(Boolean);
     if (section === 'services' && SERVICE_META[slug]) return SERVICE_META[slug].regions;
     if (section === 'jurisdictions' && JURISDICTION_SLUGS.includes(slug)) return [slug];
-    if (section === 'resources') return ['saudi-arabia'];
+    if (section === 'resources' && slug) return editorialResourceMarkets(slug, JURISDICTION_SLUGS);
     return JURISDICTION_SLUGS;
 }
 

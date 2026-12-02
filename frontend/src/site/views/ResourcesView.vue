@@ -1,8 +1,9 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useSite } from '../i18n';
 import { useLazyContent } from '../lazyContent';
+import { useNews } from '../news';
 import { RESOURCE_SLUGS } from '../slugs';
 import { formatMonth, readingMinutes } from '../articles';
 import { breadcrumbLd, pageUrl, useSeo } from '../seo';
@@ -14,20 +15,53 @@ const router = useRouter();
 const { c, lp, locale } = useSite();
 const lib = useLazyContent('resources');
 const p = computed(() => lib.value?.page);
+const { lib: newsLib, stories } = useNews();
 
-const articles = computed(() =>
+const guides = computed(() =>
     lib.value
         ? RESOURCE_SLUGS.map((slug) => ({ slug, ...lib.value.articles[slug] })).map((a) => ({
               ...a,
+              path: `resources/${a.slug}`,
+              label: `${lib.value.categories[a.category]} · ${lib.value.types[a.type]}`,
               minutes: readingMinutes(a, locale.value),
               date: formatMonth(a.updated, locale.value)
           }))
         : []
 );
-const topics = computed(() => (lib.value ? Object.keys(lib.value.categories).filter((k) => articles.value.some((a) => a.category === k)) : []));
-const topic = computed(() => (topics.value.includes(route.query.topic) ? route.query.topic : ''));
-const featured = computed(() => (topic.value ? [] : articles.value.filter((a) => a.featured)));
-const list = computed(() => articles.value.filter((a) => (topic.value ? a.category === topic.value : !a.featured)));
+const articles = computed(() => [
+    ...guides.value,
+    ...stories.value.map((story) => ({
+        ...story,
+        category: 'news',
+        path: `news/${story.slug}`,
+        label: `${c.value.nav.news} · ${story.topicLabel}`,
+        date: story.day
+    }))
+]);
+const topics = computed(() =>
+    lib.value
+        ? [...Object.entries(lib.value.categories).filter(([key]) => guides.value.some((a) => a.category === key)), ['news', c.value.nav.news]]
+        : []
+);
+const topic = computed(() => (topics.value.some(([key]) => key === route.query.topic) ? route.query.topic : ''));
+const pageSize = 12;
+const visibleCount = ref(pageSize);
+const showAll = ref(false);
+const search = ref('');
+const fold = (value) => value.toLocaleLowerCase(locale.value).normalize('NFKD').replace(/\p{M}/gu, '').replaceAll('ـ', '');
+const needle = computed(() => fold(search.value.trim()));
+const featured = computed(() => (topic.value || needle.value ? [] : articles.value.filter((a) => a.featured)));
+const list = computed(() => articles.value.filter((article) => {
+    if (topic.value && article.category !== topic.value) return false;
+    if (needle.value) return fold(`${article.title} ${article.description} ${article.label}`).includes(needle.value);
+    return topic.value || !article.featured;
+}));
+const visible = computed(() => showAll.value ? list.value : list.value.slice(0, visibleCount.value));
+const resultCount = computed(() => new Intl.NumberFormat(locale.value).format(list.value.length + featured.value.length));
+watch([topic, needle, locale], () => {
+    visibleCount.value = pageSize;
+    showAll.value = false;
+});
 
 const setTopic = (t) => router.replace({ query: t ? { topic: t } : {} });
 
@@ -46,7 +80,7 @@ useSeo(() =>
                   breadcrumbLd(crumbs.value),
                   {
                       '@type': 'ItemList',
-                      itemListElement: articles.value.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.title, url: pageUrl(`/resources/${a.slug}`) }))
+                      itemListElement: articles.value.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.title, url: pageUrl(a.path) }))
                   }
               ]
           }
@@ -55,23 +89,39 @@ useSeo(() =>
 </script>
 
 <template>
-    <div v-if="p">
+    <div v-if="p && newsLib">
         <BpPageHero :eyebrow="p.hero.eyebrow" :title="p.hero.title" :lead="p.hero.lead" :crumbs="crumbs" compact />
 
         <section class="bp-section--tight rl">
             <div class="bp-container">
                 <div class="rl-filters" role="group" :aria-label="p.filterLabel">
                     <button type="button" class="bp-chip rl-chip" :aria-pressed="!topic" @click="setTopic('')">{{ p.all }}</button>
-                    <button v-for="t in topics" :key="t" type="button" class="bp-chip rl-chip" :aria-pressed="topic === t" @click="setTopic(t)">
-                        {{ lib.categories[t] }}
+                    <button v-for="[key, label] in topics" :key="key" type="button" class="bp-chip rl-chip" :aria-pressed="topic === key" @click="setTopic(key)">
+                        {{ label }}
                     </button>
+                </div>
+                <label class="rl-search">
+                    <span class="sr-only">{{ p.search }}</span>
+                    <input v-model="search" type="search" :placeholder="p.search" />
+                </label>
+
+                <div class="rl-results">
+                    <p class="bp-body" aria-live="polite">{{ p.results.replace('{count}', resultCount) }}</p>
+                    <button
+                        v-if="list.length > pageSize"
+                        type="button"
+                        class="bp-chip rl-chip"
+                        aria-controls="article-results"
+                        :aria-pressed="showAll"
+                        @click="showAll = !showAll"
+                    >{{ showAll ? p.showFewer : p.showAll }}</button>
                 </div>
 
                 <div v-if="featured.length" class="rl-featured">
-                    <RouterLink v-for="(a, i) in featured" :key="a.slug" v-reveal="i * 0.08" :to="lp(`resources/${a.slug}`)" class="rl-feature" :class="{ 'is-lead': i === 0 }">
+                    <RouterLink v-for="(a, i) in featured" :key="a.path" v-reveal="i * 0.08" :to="lp(a.path)" class="rl-feature" :class="{ 'is-lead': i === 0 }">
                         <span class="rl-meta">
                             <span class="rl-tag">{{ p.featured }}</span>
-                            {{ lib.categories[a.category] }} · {{ lib.types[a.type] }}
+                            {{ a.label }}
                         </span>
                         <span class="rl-feature__title">{{ a.title }}</span>
                         <span class="rl-desc">{{ a.description }}</span>
@@ -82,10 +132,10 @@ useSeo(() =>
                     </RouterLink>
                 </div>
 
-                <ul v-reveal.children="{ stagger: 0.05 }" class="rl-grid">
-                    <li v-for="a in list" :key="a.slug">
-                        <RouterLink :to="lp(`resources/${a.slug}`)" class="rl-card">
-                            <span class="rl-meta">{{ lib.categories[a.category] }} · {{ lib.types[a.type] }}</span>
+                <ul v-if="visible.length" id="article-results" class="rl-grid">
+                    <li v-for="a in visible" :key="a.path">
+                        <RouterLink :to="lp(a.path)" class="rl-card">
+                            <span class="rl-meta">{{ a.label }}</span>
                             <span class="rl-card__title">{{ a.title }}</span>
                             <span class="rl-desc">{{ a.description }}</span>
                             <span class="rl-foot">
@@ -95,6 +145,10 @@ useSeo(() =>
                         </RouterLink>
                     </li>
                 </ul>
+                <p v-else class="bp-body" role="status">{{ p.empty }}</p>
+                <div v-if="!showAll && visibleCount < list.length" class="rl-more">
+                    <button type="button" class="bp-btn bp-btn--outline" @click="visibleCount += pageSize">{{ p.loadMore }}</button>
+                </div>
             </div>
         </section>
 
@@ -122,6 +176,34 @@ useSeo(() =>
     background: var(--em-600);
     border-color: var(--em-600);
     color: #fff;
+}
+
+.rl-search {
+    display: block;
+    margin-block-end: 24px;
+}
+
+.rl-search input {
+    width: min(100%, 28rem);
+    padding: 12px 18px;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink);
+}
+
+.rl-results {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-block-end: 20px;
+}
+
+.rl-more {
+    display: flex;
+    justify-content: center;
+    margin-block-start: 24px;
 }
 
 .rl-featured {

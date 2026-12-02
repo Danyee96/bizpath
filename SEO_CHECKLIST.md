@@ -44,7 +44,7 @@
 - [ ] Review top landing pages by qualified leads, not traffic alone.
 - [ ] Add contextual links from new content to existing commercial pages.
 - [ ] Validate a sample of JSON-LD with Google's Rich Results Test.
-- [ ] Compare the count in each language sitemap with the current public route list. Each starts with 77 URLs, including six country home pages.
+- [ ] Compare the count in each language sitemap with the current public route list, including six country home pages.
 - [ ] Review Search Console impressions and clicks by country, query, and language URL. Compare qualified enquiries and ChatGPT referrals over the same period.
 
 ## P2 — quarterly

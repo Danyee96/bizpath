@@ -1,26 +1,42 @@
 // النسخة العربية لمكتبة المصادر. تُحمَّل عند الحاجة (انظر ../lazyContent.js).
 // المقالات معلومات عامة، وتتعامل بحذر مع الأرقام التي تتغير.
 
+import additionalArticles from './resources-more.ar.js';
+import { makePlaybookArticles } from './playbook-catalog.js';
+import market from './playbook/market.ar.js';
+import company from './playbook/company.ar.js';
+import finance from './playbook/finance.ar.js';
+import compliance from './playbook/compliance.ar.js';
+import people from './playbook/people.ar.js';
+import sales from './playbook/sales.ar.js';
+
 export default {
     page: {
         meta: {
-            title: 'مكتبة المصادر',
+            title: 'مكتبة المقالات',
             description:
-                'أدلة بلغة واضحة لتأسيس شركة وإدارتها في السعودية: الملكية الأجنبية، وتكاليف ترخيص الاستثمار، والسجل التجاري، والحسابات البنكية، والتأمينات الاجتماعية، والتوطين، والضرائب، وتسجيل الموردين، وإكسبو 2030، وكأس العالم 2034.'
+                'تصفح أدلة بيز باث وأخبارها عن تأسيس الشركات والتراخيص والتمويل والتشغيل في الأسواق الدولية التي نخدمها.'
         },
         hero: {
-            eyebrow: 'المصادر',
-            title: 'اعرف الأرض *قبل* أن تبني.',
-            lead: 'أدلة بلغة واضحة للتأسيس والترخيص والتشغيل في السعودية، وللفرص المقبلة.'
+            eyebrow: 'المقالات',
+            title: 'أدلة *وأخبار*.',
+            lead: 'أدلة عملية للأعمال وأخبار تنظيمية من السعودية وسائر الأسواق التي نخدمها.'
         },
-        all: 'كل المواضيع',
+        all: 'كل المقالات',
         filterLabel: 'التصفية حسب الموضوع',
+        search: 'ابحث في المقالات',
+        loadMore: 'اعرض مزيداً من المقالات',
+        empty: 'لا توجد مقالات تطابق بحثك.',
+        results: 'عدد المقالات: {count}',
+        showAll: 'اعرض الكل',
+        showFewer: 'اعرض عدداً أقل',
         featured: 'مختارات',
         minRead: 'دقائق قراءة',
         updated: 'آخر تحديث',
         read: 'اقرأ المقال',
         contents: 'في هذه الصفحة',
         keyPoints: 'أبرز النقاط',
+        sources: 'المراجع الرسمية',
         related: 'خدمات مرتبطة بهذا الموضوع',
         more: 'المزيد من المكتبة',
         back: 'كل المصادر'
@@ -38,6 +54,8 @@ export default {
     types: { guide: 'دليل', explainer: 'شرح', brief: 'موجز' },
 
     articles: {
+        ...additionalArticles,
+        ...makePlaybookArticles({ ...market, ...company, ...finance, ...compliance, ...people, ...sales }),
         'foreign-ownership-saudi-arabia': {
             title: 'الملكية الأجنبية الكاملة في السعودية: ما الممكن وما الذي ينبغي التحقق منه',
             description: 'كثير من الأنشطة في السعودية تسمح اليوم بالملكية الأجنبية الكاملة. كيف يعمل ذلك، وأين الحدود، وما الذي تتحقق منه قبل اختيار الهيكل.',

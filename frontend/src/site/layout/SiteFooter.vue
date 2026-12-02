@@ -53,6 +53,7 @@ const wa = computed(() => whatsappUrl(c.value.ui.whatsappMessage));
                     <ul>
                         <li><RouterLink :to="lp('why-bizpath')">{{ c.nav['why-bizpath'] }}</RouterLink></li>
                         <li><RouterLink :to="lp('about')">{{ c.nav.about }}</RouterLink></li>
+                        <li><RouterLink :to="lp('resources')">{{ c.nav.resources }}</RouterLink></li>
                         <li><RouterLink :to="lp('news')">{{ c.nav.news }}</RouterLink></li>
                         <li><RouterLink :to="lp('faq')">{{ c.nav.faq }}</RouterLink></li>
                         <li><RouterLink :to="lp('contact')">{{ c.nav.contact }}</RouterLink></li>

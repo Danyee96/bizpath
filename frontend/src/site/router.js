@@ -62,7 +62,7 @@ const routes = [
     },
     { path: `/${L}/jurisdictions/saudi-arabia/:guide`, name: 'saudi-guide', component: () => import('./views/SaudiGuideView.vue'), meta: { content: ['saudi'] } },
     { path: `/${L}/authorities`, name: 'authorities', component: () => import('./views/AuthoritiesView.vue') },
-    { path: `/${L}/resources`, name: 'resources', component: () => import('./views/ResourcesView.vue'), meta: { content: ['resources'] } },
+    { path: `/${L}/resources`, name: 'resources', component: () => import('./views/ResourcesView.vue'), meta: { content: ['resources', 'news'] } },
     { path: `/${L}/resources/:slug`, name: 'resource', component: () => import('./views/ResourceDetailView.vue'), meta: { content: ['resources'] } },
     { path: `/${L}/news`, name: 'news', component: () => import('./views/NewsView.vue'), meta: { content: ['news'] } },
     { path: `/${L}/news/:slug`, name: 'news-article', component: () => import('./views/NewsArticleView.vue'), meta: { content: ['news'] } },

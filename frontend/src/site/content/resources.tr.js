@@ -1,26 +1,42 @@
 // Kaynak kütüphanesinin Türkçe metinleri. İstek üzerine yüklenir (bkz. ../lazyContent.js).
 // Makaleler genel bilgidir ve değişen rakamlar konusunda bilinçli olarak temkinlidir.
 
+import additionalArticles from './resources-more.tr.js';
+import { makePlaybookArticles } from './playbook-catalog.js';
+import market from './playbook/market.tr.js';
+import company from './playbook/company.tr.js';
+import finance from './playbook/finance.tr.js';
+import compliance from './playbook/compliance.tr.js';
+import people from './playbook/people.tr.js';
+import sales from './playbook/sales.tr.js';
+
 export default {
     page: {
         meta: {
-            title: 'Kaynak kütüphanesi',
+            title: 'Makale kütüphanesi',
             description:
-                'Suudi Arabistan’da şirket kurma ve işletmeye dair sade dilli rehberler: yabancı sahipliği, MISA lisans maliyetleri, ticaret sicili, bankacılık, GOSI, Suudileştirme, vergi, tedarikçi kaydı, Expo 2030 ve 2034 Dünya Kupası.'
+                'BizPath’in uluslararası pazarlarda şirket kuruluşu, ruhsat, finans ve işletme konularındaki rehberlerine ve haberlere göz atın.'
         },
         hero: {
-            eyebrow: 'Kaynaklar',
-            title: 'İnşa etmeden *önce* zemini tanıyın.',
-            lead: 'Suudi Arabistan’da kurulma, lisans alma ve faaliyet göstermeye — ve önümüzdeki fırsatlara — dair sade dilli rehberler.'
+            eyebrow: 'Makaleler',
+            title: 'Rehberler ve *haberler*.',
+            lead: 'Suudi Arabistan ve hizmet verdiğimiz diğer pazarlardan iş rehberleri ve mevzuat haberleri.'
         },
-        all: 'Tüm konular',
+        all: 'Tüm makaleler',
         filterLabel: 'Konuya göre filtrele',
+        search: 'Makalelerde ara',
+        loadMore: 'Daha fazla makale göster',
+        empty: 'Aramanıza uygun makale bulunamadı.',
+        results: '{count} makale',
+        showAll: 'Tümünü göster',
+        showFewer: 'Daha az göster',
         featured: 'Öne çıkan',
         minRead: 'dk okuma',
         updated: 'Güncellendi',
         read: 'Makaleyi okuyun',
         contents: 'Bu sayfada',
         keyPoints: 'Önemli noktalar',
+        sources: 'Resmî kaynaklar',
         related: 'Bu konuyla ilgili hizmetler',
         more: 'Kütüphaneden daha fazlası',
         back: 'Tüm kaynaklar'
@@ -38,6 +54,8 @@ export default {
     types: { guide: 'Rehber', explainer: 'Açıklama', brief: 'Özet' },
 
     articles: {
+        ...additionalArticles,
+        ...makePlaybookArticles({ ...market, ...company, ...finance, ...compliance, ...people, ...sales }),
         'foreign-ownership-saudi-arabia': {
             title: 'Suudi Arabistan’da %100 yabancı sahipliği: neler mümkün, neler kontrol edilmeli',
             description: 'Suudi Arabistan’da pek çok faaliyet artık tamamen yabancı sahipliğe izin veriyor. Nasıl işlediği, sınırların nerede olduğu ve bir yapı seçmeden önce nelerin kontrol edilmesi gerektiği.',
