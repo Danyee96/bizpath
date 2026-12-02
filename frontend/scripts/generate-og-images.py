@@ -11,9 +11,11 @@ import sys, os, json, textwrap, subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT    = Path(__file__).parent.parent
-OUT_A   = ROOT / "public/media/og/articles"
-OUT_N   = ROOT / "public/media/og/news"
+ROOT      = Path(__file__).parent.parent
+LOGO_PATH = ROOT / "src/assets/images/logo/bizpath-logo-light.png"
+MARK_PATH = ROOT / "src/assets/images/logo/bizpath-mark.png"
+OUT_A     = ROOT / "public/media/og/articles"
+OUT_N     = ROOT / "public/media/og/news"
 OUT_A.mkdir(parents=True, exist_ok=True)
 OUT_N.mkdir(parents=True, exist_ok=True)
 
@@ -114,19 +116,18 @@ def draw_accent_bar(draw, accent):
         col = (*accent, alpha)
         draw.line([(x, 0), (x, 4)], fill=(*accent,) if t < 0.5 else (*lerp_color(accent, BG_BASE, (t-0.5)*2),))
 
-# ── Draw BizPath logomark ─────────────────────────────────────────────────────
-def draw_logo(draw, img, accent, x=64, y=52):
-    # Mark: rounded square with inner circle
-    sq = 42
-    r2 = 10  # corner radius
-    draw.rounded_rectangle([x, y, x+sq, y+sq], radius=r2, fill=accent)
-    # Inner circle
-    ci = 13
-    draw.ellipse([x+sq//2-ci, y+sq//2-ci, x+sq//2+ci, y+sq//2+ci],
-                 outline=(10, 14, 26), width=3)
-    # Wordmark
-    f = font(BOLD_PATH, 26)
-    draw.text((x + sq + 14, y + 7), "BizPath", font=f, fill=(255, 255, 255))
+# ── Paste official BizPath logo ───────────────────────────────────────────────
+_logo_cache = None
+
+def paste_logo(img, x=60, y=46, logo_h=46):
+    global _logo_cache
+    if _logo_cache is None:
+        raw = Image.open(str(LOGO_PATH)).convert("RGBA")
+        # Scale to target height preserving aspect ratio (720×132 native)
+        w = int(logo_h * raw.width / raw.height)
+        _logo_cache = raw.resize((w, logo_h), Image.LANCZOS)
+    logo = _logo_cache
+    img.paste(logo, (x, y), logo)
 
 # ── Draw badge ────────────────────────────────────────────────────────────────
 def draw_badge(draw, text, x, y, accent, is_accent=False):
@@ -219,7 +220,7 @@ def render(title, category, type_key, out_path):
     draw_circles(draw, accent)
 
     # Header: logo left, badges right
-    draw_logo(draw, img, accent)
+    paste_logo(img)
     # Badges — right-aligned
     bx = W - 64
     if type_label:

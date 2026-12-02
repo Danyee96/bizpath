@@ -5,7 +5,8 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build && node scripts/generate-static-site.mjs && node scripts/validate-seo.mjs",
+        "build": "python3 scripts/generate-og-images.py && vite build && node scripts/generate-static-site.mjs && node scripts/validate-seo.mjs",
+        "og": "python3 scripts/generate-og-images.py --force",
         "preview": "vite preview",
         "test:landing": "node --test tests/landing.test.mjs",
         "validate:seo": "node scripts/validate-seo.mjs",
