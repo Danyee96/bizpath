@@ -65,7 +65,7 @@ const groups = [
 const bySlug = new Map(groups.flatMap(({ slugs, ...meta }) => slugs.map((slug) => [slug, meta])));
 export const PLAYBOOK_SLUGS = [...bySlug.keys()];
 
-export function makePlaybookArticles(copy) {
+export function makePlaybookArticles(copy, faqs = {}) {
     if (Object.keys(copy).length !== PLAYBOOK_SLUGS.length) throw new Error('Every playbook topic must have localized copy');
     return Object.fromEntries(PLAYBOOK_SLUGS.map((slug) => {
         const fields = copy[slug];
@@ -77,7 +77,8 @@ export function makePlaybookArticles(copy) {
                 { h: firstHeading, p: [first] },
                 { h: secondHeading, p: [second] },
                 { h: finalHeading, p: [final] }
-            ]
+            ],
+            ...(faqs[slug]?.length && { faqs: faqs[slug] })
         }];
     }));
 }

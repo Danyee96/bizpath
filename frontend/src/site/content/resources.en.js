@@ -3,6 +3,7 @@
 
 import additionalArticles from './resources-more.en.js';
 import { makePlaybookArticles } from './playbook-catalog.js';
+import playbookFaqs from './playbook-faqs.en.js';
 import market from './playbook/market.en.js';
 import company from './playbook/company.en.js';
 import finance from './playbook/finance.en.js';
@@ -55,7 +56,7 @@ export default {
 
     articles: {
         ...additionalArticles,
-        ...makePlaybookArticles({ ...market, ...company, ...finance, ...compliance, ...people, ...sales }),
+        ...makePlaybookArticles({ ...market, ...company, ...finance, ...compliance, ...people, ...sales }, playbookFaqs),
         'foreign-ownership-saudi-arabia': {
             title: '100% foreign ownership in Saudi Arabia: what is possible and what to check',
             description: 'Many activities in Saudi Arabia now allow full foreign ownership. How it works, where the limits are, and what to check before you choose a structure.',

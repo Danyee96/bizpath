@@ -3,6 +3,7 @@
 
 import additionalArticles from './resources-more.tr.js';
 import { makePlaybookArticles } from './playbook-catalog.js';
+import playbookFaqs from './playbook-faqs.tr.js';
 import market from './playbook/market.tr.js';
 import company from './playbook/company.tr.js';
 import finance from './playbook/finance.tr.js';
@@ -55,7 +56,7 @@ export default {
 
     articles: {
         ...additionalArticles,
-        ...makePlaybookArticles({ ...market, ...company, ...finance, ...compliance, ...people, ...sales }),
+        ...makePlaybookArticles({ ...market, ...company, ...finance, ...compliance, ...people, ...sales }, playbookFaqs),
         'foreign-ownership-saudi-arabia': {
             title: 'Suudi Arabistan’da %100 yabancı sahipliği: neler mümkün, neler kontrol edilmeli',
             description: 'Suudi Arabistan’da pek çok faaliyet artık tamamen yabancı sahipliğe izin veriyor. Nasıl işlediği, sınırların nerede olduğu ve bir yapı seçmeden önce nelerin kontrol edilmesi gerektiği.',

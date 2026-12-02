@@ -3,6 +3,7 @@
 
 import additionalArticles from './resources-more.ar.js';
 import { makePlaybookArticles } from './playbook-catalog.js';
+import playbookFaqs from './playbook-faqs.ar.js';
 import market from './playbook/market.ar.js';
 import company from './playbook/company.ar.js';
 import finance from './playbook/finance.ar.js';
@@ -55,7 +56,7 @@ export default {
 
     articles: {
         ...additionalArticles,
-        ...makePlaybookArticles({ ...market, ...company, ...finance, ...compliance, ...people, ...sales }),
+        ...makePlaybookArticles({ ...market, ...company, ...finance, ...compliance, ...people, ...sales }, playbookFaqs),
         'foreign-ownership-saudi-arabia': {
             title: 'الملكية الأجنبية الكاملة في السعودية: ما الممكن وما الذي ينبغي التحقق منه',
             description: 'كثير من الأنشطة في السعودية تسمح اليوم بالملكية الأجنبية الكاملة. كيف يعمل ذلك، وأين الحدود، وما الذي تتحقق منه قبل اختيار الهيكل.',
