@@ -31,6 +31,39 @@ const libraries = {
     tr: { resources: resourcesTr, news: newsTr, saudi: saudiTr }
 };
 
+/**
+ * Trim a page title to ≤60 chars for the <title> tag while keeping the full text in H1/JSON-LD.
+ * News headlines are often 80-100 chars — the browser tab and SERP snippet should be concise.
+ */
+function seoTitle(title) {
+    if (title.length <= 60) return title;
+    const cut = title.lastIndexOf(' ', 57);
+    return (cut > 30 ? title.slice(0, cut) : title.slice(0, 57)) + '…';
+}
+
+/**
+ * Adjust a meta description to the 120-158 char sweet spot:
+ * - Trim long descriptions to 155 chars at the last word boundary.
+ * - Expand short playbook/checklist descriptions by appending the first section paragraph.
+ */
+function seoDesc(desc, source) {
+    const raw = plain(desc);
+    if (raw.length > 158) {
+        const cut = raw.lastIndexOf(' ', 155);
+        return (cut > 100 ? raw.slice(0, cut) : raw.slice(0, 155)) + '…';
+    }
+    if (raw.length < 100 && source?.sections?.[0]?.p?.[0]) {
+        const extra = plain(source.sections[0].p[0]);
+        const full = raw + ' ' + extra;
+        if (full.length > 158) {
+            const cut = full.lastIndexOf(' ', 155);
+            return (cut > 100 ? full.slice(0, cut) : full.slice(0, 155)) + '…';
+        }
+        return full;
+    }
+    return raw;
+}
+
 /** Start the public app, home route and its language download together from the HTML. */
 function homePreloads(lang) {
     const seen = new Set();
@@ -209,7 +242,10 @@ function structuredData({ lang, path, ...page }, url) {
 function render(page) {
     const { lang, path, href } = page;
     const url = `${origin}${href}`;
-    const title = `${page.title} | ${BRAND}`;
+    // metaTitle: ≤60 chars for <title> tag and social cards; JSON-LD keeps the full page.title.
+    const metaTitle = `${seoTitle(page.title)} | ${BRAND}`;
+    // metaDesc: 120–158 chars for meta/OG/Twitter; enriched from first section if too short.
+    const metaDesc = seoDesc(page.description, page.source);
     const image = `${origin}${OG_IMAGE.path}`;
     const imageAlt = locales[lang].meta.ogImageAlt;
     // hreflang identical to the app's (src/site/seo.js) and the sitemap's.
@@ -221,8 +257,8 @@ function render(page) {
     <link rel="canonical" href="${html(url)}" data-bp-seo="canonical" />${alternates}
     <meta property="og:site_name" content="${BRAND}" data-bp-seo="property:og:site_name" />
     <meta property="og:type" content="${page.article ? 'article' : 'website'}" data-bp-seo="property:og:type" />
-    <meta property="og:title" content="${html(title)}" data-bp-seo="property:og:title" />
-    <meta property="og:description" content="${html(page.description)}" data-bp-seo="property:og:description" />
+    <meta property="og:title" content="${html(metaTitle)}" data-bp-seo="property:og:title" />
+    <meta property="og:description" content="${html(metaDesc)}" data-bp-seo="property:og:description" />
     <meta property="og:url" content="${html(url)}" data-bp-seo="property:og:url" />
     <meta property="og:image" content="${image}" data-bp-seo="property:og:image" />
     <meta property="og:image:secure_url" content="${image}" data-bp-seo="property:og:image:secure_url" />
@@ -233,8 +269,8 @@ function render(page) {
         .map((l, i) => `\n    <meta property="og:locale:alternate" content="${LOCALE_META[l].og}" data-bp-seo="property:og:locale:alternate:${i}" />`)
         .join('')}
     <meta name="twitter:card" content="summary_large_image" data-bp-seo="name:twitter:card" />${TWITTER_HANDLE ? `\n    <meta name="twitter:site" content="${TWITTER_HANDLE}" data-bp-seo="name:twitter:site" />` : ''}
-    <meta name="twitter:title" content="${html(title)}" data-bp-seo="name:twitter:title" />
-    <meta name="twitter:description" content="${html(page.description)}" data-bp-seo="name:twitter:description" />
+    <meta name="twitter:title" content="${html(metaTitle)}" data-bp-seo="name:twitter:title" />
+    <meta name="twitter:description" content="${html(metaDesc)}" data-bp-seo="name:twitter:description" />
     <meta name="twitter:image" content="${image}" data-bp-seo="name:twitter:image" />
     <meta name="twitter:image:alt" content="${html(imageAlt)}" data-bp-seo="name:twitter:image:alt" />${page.article ? `${page.lastmod ? `
     <meta property="article:published_time" content="${page.source?.date || page.lastmod}" data-bp-seo="property:article:published_time" />
@@ -246,8 +282,8 @@ function render(page) {
     const staticBody = renderStaticBody(lang, path, page, locales[lang], libraries[lang]);
     return template
         .replace('<html lang="en">', `<html lang="${lang}" dir="${LOCALE_META[lang].dir}" data-surface="site">`)
-        .replace(/<title>.*?<\/title>/s, () => `<title>${html(title)}</title>`)
-        .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${html(page.description)}" data-bp-seo="name:description" />`)
+        .replace(/<title>.*?<\/title>/s, () => `<title>${html(metaTitle)}</title>`)
+        .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${html(metaDesc)}" data-bp-seo="name:description" />`)
         .replace('</head>', () => `${tags}${path ? '' : `\n    ${homePreloads(lang)}`}\n</head>`)
         .replace(/\s*<noscript>[\s\S]*?<\/noscript>/, '')
         .replace('<div id="app">', () => `<div id="app">${staticBody}`);
