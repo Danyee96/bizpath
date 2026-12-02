@@ -21,7 +21,6 @@ const menuOpen = ref(false);
 const header = ref(null);
 const sheet = ref(null);
 const burger = ref(null);
-const articlesLink = ref(null);
 const triggers = Object.fromEntries(MENUS.map((m) => [m, ref(null)]));
 
 const dark = computed(() => overHero.value && !panel.value);
@@ -99,7 +98,7 @@ function onSheetKeydown(e) {
     } else if (!e.shiftKey && i === links.length - 1) {
         e.preventDefault();
         const next = MENUS[MENUS.indexOf(panel.value) + 1];
-        const target = next ? triggers[next].value : articlesLink.value?.$el;
+        const target = next ? triggers[next].value : null;
         panel.value = null;
         target?.focus();
     }
@@ -231,11 +230,6 @@ onBeforeUnmount(() => {
                                 <path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" />
                             </svg>
                         </button>
-                    </li>
-                    <li>
-                        <RouterLink ref="articlesLink" :to="lp('resources')" class="bp-nav__link" active-class="is-active" @mouseenter="closePanel()" @focus="closePanel()">
-                            {{ c.nav.resources }}
-                        </RouterLink>
                     </li>
                 </ul>
             </nav>
