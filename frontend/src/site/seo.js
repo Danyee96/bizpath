@@ -66,7 +66,7 @@ export function useSeo(getter) {
         const lang = locale.value;
         const title = page.title ? `${page.title} | ${BRAND}` : `${BRAND} — ${c.meta.tagline}`;
         const url = page.href ? absoluteUrl(page.href) : pageUrl(page.path, lang);
-        const image = absoluteUrl(OG_IMAGE.path);
+        const image = page.image ? absoluteUrl(page.image) : absoluteUrl(OG_IMAGE.path);
 
         document.title = title;
         meta('description', page.description);
@@ -90,8 +90,8 @@ export function useSeo(getter) {
         meta('og:url', url, 'property');
         meta('og:image', image, 'property');
         meta('og:image:secure_url', image, 'property');
-        meta('og:image:width', String(OG_IMAGE.width), 'property');
-        meta('og:image:height', String(OG_IMAGE.height), 'property');
+        meta('og:image:width', page.image ? '1200' : String(OG_IMAGE.width), 'property');
+        meta('og:image:height', page.image ? '630' : String(OG_IMAGE.height), 'property');
         meta('og:image:alt', c.meta.ogImageAlt, 'property');
         meta('og:locale', LOCALE_META[lang].og, 'property');
         SITE_LOCALES.filter((l) => l !== lang).forEach((l, i) => el('meta', `property:og:locale:alternate:${i}`, { property: 'og:locale:alternate', content: LOCALE_META[l].og }));

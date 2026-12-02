@@ -13,4 +13,9 @@ for (const [name, directive] of Object.entries(directives)) app.directive(name, 
 router.isReady().then(() => {
     app.mount('#app');
     installAnalytics(router);
+    const loader = document.querySelector('.loader-container');
+    if (loader) {
+        loader.classList.add('is-done');
+        setTimeout(() => loader.remove(), 600);
+    }
 });

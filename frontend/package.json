@@ -24,6 +24,7 @@
         "chartjs-adapter-date-fns": "^3.0.0",
         "class-variance-authority": "^0.7.1",
         "exceljs": "^4.4.0",
+        "@vercel/og": "^0.6.3",
         "gsap": "^3.13.0",
         "html2pdf.js": "^0.14.0",
         "jspdf": "^4.2.1",

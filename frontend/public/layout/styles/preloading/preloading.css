@@ -7,10 +7,11 @@ body {
 }
 
 .loader-container {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
   display: grid;
   place-items: center;
-  min-height: 100vh;
-  min-height: 100dvh;
   overflow: hidden;
   background: radial-gradient(ellipse at center, #0b352b 0%, #021a14 65%);
 }

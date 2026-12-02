@@ -36,6 +36,12 @@ const crumbs = computed(() => [
     { name: a.value?.title, path: path.value }
 ]);
 
+const ogImage = computed(() => {
+    if (!a.value) return null;
+    const params = new URLSearchParams({ t: a.value.title, c: a.value.category || '', tp: a.value.type || '' });
+    return `/api/og?${params}`;
+});
+
 useSeo(() =>
     a.value
         ? {
@@ -43,6 +49,7 @@ useSeo(() =>
               description: a.value.description,
               path: path.value,
               type: 'article',
+              image: ogImage.value,
               jsonLd: [
                   breadcrumbLd(crumbs.value),
                   {
@@ -52,6 +59,7 @@ useSeo(() =>
                       dateModified: a.value.updated,
                       inLanguage: locale.value,
                       url: pageUrl(path.value),
+                      image: `${SITE_URL}${ogImage.value}`,
                       citation: a.value.sources?.map((source) => source.url),
                       author: { '@id': `${SITE_URL}/#organization` },
                       publisher: { '@id': `${SITE_URL}/#organization` }

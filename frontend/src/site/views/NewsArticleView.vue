@@ -1,11 +1,11 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { OG_IMAGE, SITE_URL } from '../config';
+import { SITE_URL } from '../config';
 import { useSite } from '../i18n';
 import { isDesktop, motionReady, scrollToElement, ScrollTrigger, smoother } from '../motion';
 import { useNews } from '../news';
-import { absoluteUrl, breadcrumbLd, countryLd, pageUrl, useSeo } from '../seo';
+import { breadcrumbLd, countryLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpNewsCover from '../components/BpNewsCover.vue';
 import BpPageHero from '../components/BpPageHero.vue';
@@ -123,6 +123,12 @@ const crumbs = computed(() => [
     { name: story.value?.title, path: path.value }
 ]);
 
+const ogImage = computed(() => {
+    if (!story.value) return null;
+    const params = new URLSearchParams({ t: story.value.title, c: 'news', tp: story.value.topic || '' });
+    return `/api/og?${params}`;
+});
+
 useSeo(() =>
     story.value
         ? {
@@ -130,6 +136,7 @@ useSeo(() =>
               description: story.value.description,
               path: path.value,
               type: 'article',
+              image: ogImage.value,
               jurisdictions: [story.value.jurisdiction],
               jsonLd: [
                   breadcrumbLd(crumbs.value),
@@ -142,7 +149,7 @@ useSeo(() =>
                       inLanguage: locale.value,
                       url: pageUrl(path.value),
                       mainEntityOfPage: pageUrl(path.value),
-                      image: absoluteUrl(OG_IMAGE.path),
+                      image: `${SITE_URL}${ogImage.value}`,
                       articleSection: story.value.topicLabel,
                       contentLocation: countryLd(story.value.jurisdiction),
                       citation: story.value.sources.map((s) => s.url),

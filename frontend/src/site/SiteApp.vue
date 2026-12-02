@@ -79,7 +79,7 @@ function lowerCurtain(onDone) {
 const swapsPage = (to, from) => from.matched.length > 0 && to.path !== from.path && to.name !== 'portal';
 
 function onLeave(el, done) {
-    if (reducedMotion() || !curtain.value) {
+    if (reducedMotion() || !curtain.value || !cover) {
         // Let Vue finish the current RouterView patch before an out-in transition swaps pages.
         queueMicrotask(done);
         return;
@@ -112,8 +112,15 @@ function onHash(e) {
 let removeBefore;
 let removeAfter;
 let removeError;
+let navTimer = null;
+const NAV_DELAY = 200; // ms before the curtain rises — fast cached routes skip it entirely
+
+function cancelNavTimer() {
+    if (navTimer) { clearTimeout(navTimer); navTimer = null; }
+}
 
 function uncoverFailedNavigation() {
+    cancelNavTimer();
     const failed = cover;
     failed?.then(() => cover === failed && lowerCurtain());
 }
@@ -126,12 +133,16 @@ onMounted(() => {
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
     if (pendingScroll.hash) setTimeout(applyScroll, 300);
 
-    // Cover the page (with the loader) as soon as a page-swapping navigation starts; the router
-    // then loads the next page behind it. If that navigation is cancelled or fails, lift it again.
+    // Only raise the curtain if navigation takes longer than NAV_DELAY. Fast cached routes
+    // resolve before the timer fires, so afterEach cancels it and no curtain appears.
     removeBefore = router.beforeEach((to, from) => {
-        if (!reducedMotion() && swapsPage(to, from)) raiseCurtain();
+        if (reducedMotion() || !swapsPage(to, from)) return;
+        cancelNavTimer();
+        navTimer = setTimeout(() => { navTimer = null; raiseCurtain(); }, NAV_DELAY);
     });
     removeAfter = router.afterEach((to, from, failure) => {
+        // Navigation finished — cancel the pending curtain if it hasn't risen yet.
+        cancelNavTimer();
         // A cancelled navigation was replaced by a newer one, which keeps using this cover.
         if (!failure || isNavigationFailure(failure, NavigationFailureType.cancelled)) return;
         uncoverFailedNavigation();
@@ -139,6 +150,7 @@ onMounted(() => {
     removeError = router.onError(uncoverFailedNavigation);
 });
 onBeforeUnmount(() => {
+    cancelNavTimer();
     window.removeEventListener('bp:hash', onHash);
     removeBefore?.();
     removeAfter?.();

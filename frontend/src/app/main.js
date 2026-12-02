@@ -136,3 +136,9 @@ await authStore.initializeAuth();
 //app.component('BlockViewer', BlockViewer);
 
 app.mount('#app');
+
+const loader = document.querySelector('.loader-container');
+if (loader) {
+    loader.classList.add('is-done');
+    setTimeout(() => loader.remove(), 600);
+}
