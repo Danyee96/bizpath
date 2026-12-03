@@ -345,6 +345,51 @@ test('desktop, square and mobile homes load the matching crop with no horizontal
     }
 });
 
+test('mobile home keeps its controls visible and content within the viewport in each language', timeout, async (t) => {
+    for (const [lang, code] of [['en', 'bvi'], ['ar', 'sa'], ['tr', 'tr']]) {
+        const page = await openPage(t, { ...mobile, viewport: { width: 320, height: 640 } });
+        await home(page, `/${lang}/${code}/`);
+        await page.evaluate(() => document.fonts.ready);
+
+        const consent = page.locator('.bp-consent');
+        const buttons = await consent.locator('button').evaluateAll((items) => items.map((item) => {
+            const { top, height } = item.getBoundingClientRect();
+            return { top, height };
+        }));
+        assert.equal(buttons.length, 2);
+        assert.ok(Math.abs(buttons[0].top - buttons[1].top) < 1, `${lang} privacy actions share one row`);
+        assert.ok(buttons.every(({ height }) => height >= 44));
+        await page.locator('.bp-consent__decline').click();
+        assert.equal(await page.locator('footer .bp-consent__settings').count(), 1);
+
+        const fits = async (selector) => page.locator(selector).evaluateAll((items) => items.every((item) => {
+            const { left, right, width } = item.getBoundingClientRect();
+            return width > 0 && left >= -1 && right <= document.documentElement.clientWidth + 1;
+        }));
+        assert.ok(await fits('.hh-actions > *, .hsv-grid, .ha-seg__btn, .ha-tile, .hpr-tile, .hf, .bp-footer__cols > div, .bp-footer__tools'), lang);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth), lang);
+
+        const tabs = page.locator('.ha-seg__btn');
+        assert.equal(await tabs.count(), 3);
+        assert.ok(await tabs.evaluateAll((items) => items.every((item) => item.getBoundingClientRect().height >= 44)));
+        await tabs.last().click();
+        assert.equal(await tabs.last().getAttribute('aria-selected'), 'true');
+
+        const previous = page.locator('.hj-controls button').first();
+        assert.equal(await previous.isDisabled(), true);
+        await page.locator('.hj-controls button').last().click();
+        await page.waitForFunction(() => Math.abs(document.querySelector('.hj-viewport').scrollLeft) > 20);
+        await previous.and(page.locator(':enabled')).click();
+        await page.waitForFunction(() => Math.abs(document.querySelector('.hj-viewport').scrollLeft) <= 2);
+
+        const question = page.locator('.hf .bp-faq__q').first();
+        await question.click();
+        assert.equal(await question.getAttribute('aria-expanded'), 'true');
+        await page.locator('.hf .bp-faq__a:visible').waitFor();
+        assert.ok(await fits('.hf .bp-faq__a:visible'), lang);
+    }
+});
+
 test('mobile first load stays within the layout-shift budget', timeout, async (t) => {
     const page = await openPage(t, { ...mobile, reducedMotion: 'no-preference' });
     await page.addInitScript(() => {

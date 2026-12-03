@@ -1,6 +1,6 @@
 <script setup>
 // Home services, as a bento grid on paper: company formation as the large
-// "start here" card over a photograph of Riyadh, a curated set of services around it (each with
+// "start here" card with a photograph of the selected market, a curated set of services around it (each with
 // its line-art icon, one line of copy and its discipline), and a last cell that leads to the
 // full catalogue. Numbers and order follow the services page (SERVICES in config).
 import { computed } from 'vue';
@@ -74,25 +74,24 @@ const photo = computed(() => {
                 <!-- Start here: company formation -->
                 <li class="hsv-cell hsv-cell--feature">
                     <RouterLink :to="serviceTarget(featured.slug)" class="hsv-feature" :aria-label="featured.title">
-                        <img
-                            class="hsv-feature__photo"
-                            :src="photo.src"
-                            :srcset="photo.srcset"
-                            :sizes="photo.sizes"
-                            :width="photo.width"
-                            :height="photo.height"
-                            alt=""
-                            loading="lazy"
-                            decoding="async"
-                        />
-                        <span class="hsv-top">
-                            <span class="hsv-start">{{ copy.start }}</span>
-                            <BpArrow class="hsv-arrow" :size="16" />
+                        <span class="hsv-feature__media">
+                            <img
+                                class="hsv-feature__photo"
+                                :src="photo.src"
+                                :srcset="photo.srcset"
+                                :sizes="photo.sizes"
+                                :width="photo.width"
+                                :height="photo.height"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                            />
                         </span>
                         <span class="hsv-feature__copy">
+                            <span class="hsv-start">{{ copy.start }}</span>
                             <span class="hsv-feature__title">{{ featured.title }}</span>
                             <span class="hsv-feature__text">{{ copy.featuredLead }}</span>
-                            <span class="hsv-feature__cta">{{ copy.featuredCta }}</span>
+                            <span class="hsv-feature__cta">{{ copy.featuredCta }} <BpArrow class="hsv-arrow" :size="16" /></span>
                         </span>
                     </RouterLink>
                 </li>
@@ -208,10 +207,6 @@ const photo = computed(() => {
     outline-offset: -4px;
 }
 
-.hsv-cell > .hsv-feature:focus-visible {
-    outline-color: var(--gold-300);
-}
-
 /* Shared top row: icon or label on the start side, arrow on the end side */
 .hsv-top {
     display: flex;
@@ -236,83 +231,51 @@ a:focus-visible .hsv-arrow {
     transform: translateX(calc(4px * var(--dir))) scaleX(var(--dir));
 }
 
-/* Featured: company formation over the photograph ------------------------ */
+/* Featured: company formation, with its own image and reading surfaces. */
 .hsv-feature {
-    position: relative;
-    isolation: isolate;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 48px;
-    min-height: clamp(420px, 52vw, 620px);
-    padding: clamp(24px, 3vw, 40px);
+    min-width: 0;
+    color: var(--ink);
+}
+
+.hsv-feature__media {
+    position: relative;
+    flex: 1;
+    min-height: clamp(190px, 27vw, 340px);
     overflow: hidden;
-    background: var(--em-950);
-    color: var(--on-dark);
-}
-
-.hsv-feature .hsv-arrow {
-    color: var(--on-dark);
-}
-
-.hsv-feature:hover .hsv-arrow,
-.hsv-feature:focus-visible .hsv-arrow {
-    color: var(--gold-300);
+    background: var(--paper-2);
 }
 
 .hsv-feature__photo {
     position: absolute;
     inset: 0;
-    z-index: -2;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: 50% 40%;
-    transform: scale(1.02);
-    transition: transform 1.4s var(--ease-out);
 }
 
-.hsv-feature:hover .hsv-feature__photo {
-    transform: scale(1.06);
-}
+@media (prefers-reduced-motion: no-preference) {
+    .hsv-feature__photo {
+        transition: transform 0.8s var(--ease-out);
+    }
 
-/* Shade: open sky at the top, dark under the copy */
-.hsv-feature::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(180deg, rgba(2, 26, 20, 0.72) 0%, rgba(2, 26, 20, 0.1) 30%, rgba(2, 26, 20, 0.7) 66%, rgba(2, 26, 20, 0.94) 100%);
+    .hsv-feature:hover .hsv-feature__photo {
+        transform: scale(1.04);
+    }
 }
 
 .hsv-start {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--on-dark);
-}
-
-.hsv-start::before {
-    content: '';
-    width: 7px;
-    height: 7px;
-    background: var(--gold);
-}
-
-html[lang='ar'] .hsv-start {
-    letter-spacing: 0;
-    text-transform: none;
-    font-size: 0.9rem;
+    color: var(--em-700);
 }
 
 .hsv-feature__copy {
     display: grid;
-    gap: 16px;
-    max-width: 34rem;
+    gap: 12px;
+    padding: clamp(24px, 3vw, 40px);
 }
 
 .hsv-feature__title {
@@ -330,14 +293,22 @@ html[lang='ar'] .hsv-feature__title {
 .hsv-feature__text {
     font-size: 1.02rem;
     line-height: 1.6;
-    color: var(--on-dark-2);
+    color: var(--ink-2);
 }
 
 .hsv-feature__cta {
-    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
     font-size: 0.95rem;
     font-weight: 600;
-    color: var(--gold-300);
+    color: var(--em-700);
+}
+
+.hsv-feature__cta .hsv-arrow {
+    margin-top: 0;
+    color: inherit;
 }
 
 /* Service cells --------------------------------------------------------- */
@@ -349,17 +320,6 @@ html[lang='ar'] .hsv-feature__title {
     padding: clamp(24px, 2.4vw, 36px);
     color: var(--ink);
     transition: background-color 0.5s var(--ease-out);
-}
-
-/* One column on phones: cells size to their content */
-@media (max-width: 639px) {
-    .hsv-card {
-        min-height: 0;
-        gap: 28px;
-    }
-    .hsv-feature {
-        min-height: 440px;
-    }
 }
 
 .hsv-card:hover,
@@ -414,18 +374,79 @@ html[lang='ar'] .hsv-card__title {
     color: var(--ink-3);
 }
 
-/* A light emerald tint distinguishes the link to the full catalogue. */
 .hsv-card--all {
-    background: color-mix(in srgb, var(--em-600) 7%, var(--paper));
+    background: var(--paper);
 }
 
 .hsv-card--all:hover,
 .hsv-card--all:focus-visible {
-    background: color-mix(in srgb, var(--em-600) 12%, var(--paper));
+    background: var(--paper-2);
 }
 
 .hsv-card--all .hsv-card__copy {
     margin-top: 0;
+}
+
+@media (max-width: 639px) {
+    .hsv-header {
+        margin-block-end: 28px;
+    }
+
+    .hsv-market {
+        margin-block-start: 18px;
+    }
+
+    .hsv-market :deep(.bp-market-select__field) {
+        inline-size: 100%;
+    }
+
+    .hsv-card {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+        min-height: 0;
+        gap: 4px 12px;
+        padding: 16px;
+    }
+
+    .hsv-card .hsv-top {
+        display: contents;
+    }
+
+    .hsv-card .hsv-icon {
+        grid-column: 1;
+        grid-row: 1;
+        width: 36px;
+        margin: 0;
+    }
+
+    .hsv-card .hsv-arrow {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .hsv-card .hsv-card__copy {
+        grid-column: 2;
+        grid-row: 1;
+        gap: 4px;
+        margin: 0;
+    }
+
+    .hsv-card__title {
+        font-size: 1.0625rem;
+    }
+
+    .hsv-meta {
+        grid-column: 2;
+    }
+
+    .hsv-card--all {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .hsv-card--all .hsv-card__copy {
+        grid-column: 1;
+    }
 }
 
 .hsv-all {

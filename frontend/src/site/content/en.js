@@ -834,14 +834,18 @@ export default {
                     items: [
                         { key: 'IRS', name: 'Internal Revenue Service (IRS)' },
                         { key: 'WYSOS', name: 'Wyoming Secretary of State', caption: 'Wyoming Secretary of State' },
-                        { key: 'FinCEN', name: 'Financial Crimes Enforcement Network (FinCEN)', caption: 'FinCEN' }
+                        { key: 'FinCEN', name: 'Financial Crimes Enforcement Network (FinCEN)', caption: 'FinCEN' },
+                        { key: 'DEDOC', name: 'Delaware Division of Corporations', caption: 'Delaware Division of Corporations' },
+                        { key: 'USCIS', name: 'U.S. Citizenship and Immigration Services (USCIS)' }
                     ]
                 },
                 'united-kingdom': {
                     title: 'We work with UK government agencies',
                     items: [
                         { key: 'CH', name: 'Companies House', caption: 'Companies House' },
-                        { key: 'HMRC', name: 'HM Revenue & Customs (HMRC)' }
+                        { key: 'HMRC', name: 'HM Revenue & Customs (HMRC)' },
+                        { key: 'ICO', name: 'Information Commissioner’s Office (ICO)' },
+                        { key: 'FCA', name: 'Financial Conduct Authority (FCA)' }
                     ]
                 },
                 turkiye: {
@@ -849,7 +853,10 @@ export default {
                     items: [
                         { key: 'MERSIS', name: 'Ministry of Trade (MERSİS)', caption: 'Ministry of Trade · MERSİS' },
                         { key: 'GIB', name: 'Revenue Administration (GİB)', caption: 'Revenue Administration' },
-                        { key: 'SGK', name: 'Social Security Institution (SGK)', caption: 'Social Security Institution' }
+                        { key: 'SGK', name: 'Social Security Institution (SGK)', caption: 'Social Security Institution' },
+                        { key: 'CSGB', name: 'Ministry of Labour and Social Security', caption: 'Ministry of Labour and Social Security' },
+                        { key: 'YO', name: 'Investment Office of the Presidency' },
+                        { key: 'GOC', name: 'Presidency of Migration Management', caption: 'Presidency of Migration Management' }
                     ]
                 },
                 pakistan: {
@@ -857,14 +864,17 @@ export default {
                     items: [
                         { key: 'SECP', name: 'Securities and Exchange Commission of Pakistan (SECP)', caption: 'SECP' },
                         { key: 'FBR', name: 'Federal Board of Revenue (FBR)' },
-                        { key: 'BOI', name: 'Board of Investment (BOI)' }
+                        { key: 'BOI', name: 'Board of Investment (BOI)' },
+                        { key: 'SBP', name: 'State Bank of Pakistan (SBP)', caption: 'State Bank of Pakistan' },
+                        { key: 'TDAP', name: 'Trade Development Authority of Pakistan (TDAP)', caption: 'Trade Development Authority' }
                     ]
                 },
                 'british-virgin-islands': {
                     title: 'We work with BVI government agencies',
                     items: [
                         { key: 'FSC', name: 'BVI Financial Services Commission (FSC)', caption: 'Financial Services Commission' },
-                        { key: 'ROCA', name: 'Registry of Corporate Affairs (ROCA)', caption: 'Registry of Corporate Affairs' }
+                        { key: 'ROCA', name: 'Registry of Corporate Affairs (ROCA)', caption: 'Registry of Corporate Affairs' },
+                        { key: 'GVI', name: 'Government of the Virgin Islands', caption: 'Government of the Virgin Islands' }
                     ]
                 }
             }
@@ -886,6 +896,8 @@ export default {
             title: 'Six jurisdictions. *One* standard of care.',
             lead: 'Each market has its own rules, registries and rhythms. We know how they work — and how to make them work together.',
             cardCta: 'Explore',
+            previous: 'Previous country',
+            next: 'Next country',
             helpTitle: 'Not sure where to set up?',
             helpText: 'We’ll compare the options with you — ownership rules, banking, tax position and the markets you want to reach.',
             helpCta: 'Get a recommendation'
@@ -914,7 +926,7 @@ export default {
             tabs: [
                 {
                     key: 'entrepreneurs',
-                    label: 'Entrepreneurs',
+                    label: 'Founders',
                     title: 'Your first international company, made simple.',
                     text: 'You have the idea and the drive. We handle the jurisdiction choice, the filings, the licences and the bank — so you can focus on your first customers.',
                     services: ['company-formation', 'licences-registrations', 'banking-payments']

@@ -260,13 +260,13 @@ html[dir='rtl'] .el-progress__seg::after {
 }
 
 .el-option:hover {
-    border-color: var(--em-600);
+    border-color: var(--button-brand-outline);
 }
 
 .el-option.is-on {
-    border-color: var(--em-600);
-    background: color-mix(in srgb, var(--em-600) 6%, #fff);
-    box-shadow: inset 0 0 0 1px var(--em-600);
+    border-color: var(--button-brand-outline);
+    background: color-mix(in srgb, var(--button-brand-bg) 10%, #fff);
+    box-shadow: inset 0 0 0 1px var(--button-brand-outline);
 }
 
 .el-option__control {
@@ -278,7 +278,7 @@ html[dir='rtl'] .el-progress__seg::after {
 }
 
 .el-option:has(.el-option__control:focus-within) {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--button-brand-focus);
     outline-offset: 3px;
 }
 
@@ -298,9 +298,9 @@ html[dir='rtl'] .el-progress__seg::after {
 }
 
 .el-option.is-on .el-option__mark {
-    border-color: var(--em-600);
-    background: var(--em-600);
-    color: #fff;
+    border-color: var(--button-brand-bg);
+    background: var(--button-brand-bg);
+    color: var(--button-brand-text);
 }
 
 /* ---------- Navigation ---------- */

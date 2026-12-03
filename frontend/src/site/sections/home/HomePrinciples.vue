@@ -6,7 +6,7 @@
 // layout="bento" — the first principle as a large lead tile with a line drawing of one point
 //                  of contact linked to everything around it, the fourth as a wide tile, the
 //                  other two beside them; `stats` adds a strip of proof points underneath. On
-//                  phones the tiles become one swipeable row.
+//                  phones the tiles stack in reading order.
 //
 // `icons` names one icon per item, in order (see ICONS); an item without one shows its number.
 import { useId } from 'vue';
@@ -110,8 +110,8 @@ const ICONS = {
 
 .hpr.is-light {
     --hpr-tile: var(--paper-2);
-    --hpr-feature: radial-gradient(90% 70% at 50% 30%, rgba(47, 158, 121, 0.13), transparent 70%), var(--paper-2);
-    --hpr-chip: color-mix(in srgb, var(--em-600) 8%, var(--paper));
+    --hpr-feature: linear-gradient(160deg, #fff, var(--paper-2));
+    --hpr-chip: var(--paper);
     --hpr-accent: var(--em-700);
     --hpr-diagram-gold: var(--gold-700);
     --hpr-title: var(--ink);
@@ -162,35 +162,6 @@ const ICONS = {
     }
     .hpr.is-bento .is-feature {
         grid-row: span 2;
-    }
-}
-
-/* Phones: the bento becomes one swipeable row. The row scrolls sideways only; the deep bottom
-   padding leaves room for tiles rising in (v-reveal, 28px) and the negative margin returns it. */
-@media (max-width: 639px) {
-    .hpr.is-bento .hpr-scroller {
-        margin-inline: calc(var(--gutter) * -1);
-        margin-bottom: -32px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        overscroll-behavior-x: contain;
-        scroll-snap-type: x mandatory;
-        scroll-padding-inline: var(--gutter);
-        scrollbar-width: none;
-    }
-    .hpr.is-bento .hpr-scroller::-webkit-scrollbar {
-        display: none;
-    }
-    .hpr.is-bento .hpr-grid {
-        display: flex;
-        width: max-content;
-        padding-inline: var(--gutter);
-        padding-bottom: 32px;
-    }
-    .hpr.is-bento .hpr-tile {
-        width: min(82vw, 320px);
-        min-height: 380px;
-        scroll-snap-align: start;
     }
 }
 
@@ -364,5 +335,34 @@ html[lang='ar'] .hpr-text {
     font-size: clamp(0.8125rem, 1vw, 0.95rem);
     font-weight: 500;
     color: var(--hpr-text, var(--on-dark-2));
+}
+
+@media (max-width: 639px) {
+    .hpr.is-bento .hpr-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hpr.is-bento .hpr-tile {
+        min-height: 0;
+        padding: 20px;
+        border-radius: 22px;
+    }
+
+    .hpr.is-bento .hpr-copy {
+        padding-top: 16px;
+    }
+
+    .hpr.is-bento .hpr-visual {
+        min-height: 0;
+    }
+
+    .hpr.is-bento .hpr-visual svg {
+        max-inline-size: 16rem;
+    }
+
+    .hpr-stat {
+        padding-inline: 6px;
+        overflow-wrap: anywhere;
+    }
 }
 </style>

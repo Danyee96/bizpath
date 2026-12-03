@@ -841,14 +841,18 @@ export default {
                     items: [
                         { key: 'IRS', name: 'Internal Revenue Service (IRS)' },
                         { key: 'WYSOS', name: 'Wyoming Secretary of State', caption: 'Wyoming Secretary of State' },
-                        { key: 'FinCEN', name: 'Financial Crimes Enforcement Network (FinCEN)', caption: 'FinCEN' }
+                        { key: 'FinCEN', name: 'Financial Crimes Enforcement Network (FinCEN)', caption: 'FinCEN' },
+                        { key: 'DEDOC', name: 'Delaware Division of Corporations', caption: 'Delaware Division of Corporations' },
+                        { key: 'USCIS', name: 'ABD Vatandaşlık ve Göçmenlik Hizmetleri (USCIS)' }
                     ]
                 },
                 'united-kingdom': {
                     title: 'Birleşik Krallık kamu kurumlarıyla çalışıyoruz',
                     items: [
                         { key: 'CH', name: 'Companies House', caption: 'Companies House' },
-                        { key: 'HMRC', name: 'HM Revenue & Customs (HMRC)' }
+                        { key: 'HMRC', name: 'HM Revenue & Customs (HMRC)' },
+                        { key: 'ICO', name: 'Information Commissioner’s Office (ICO)' },
+                        { key: 'FCA', name: 'Financial Conduct Authority (FCA)' }
                     ]
                 },
                 turkiye: {
@@ -856,7 +860,10 @@ export default {
                     items: [
                         { key: 'MERSIS', name: 'Ticaret Bakanlığı (MERSİS)', caption: 'Ticaret Bakanlığı · MERSİS' },
                         { key: 'GIB', name: 'Gelir İdaresi Başkanlığı (GİB)', caption: 'Gelir İdaresi Başkanlığı' },
-                        { key: 'SGK', name: 'Sosyal Güvenlik Kurumu (SGK)', caption: 'Sosyal Güvenlik Kurumu' }
+                        { key: 'SGK', name: 'Sosyal Güvenlik Kurumu (SGK)', caption: 'Sosyal Güvenlik Kurumu' },
+                        { key: 'CSGB', name: 'Çalışma ve Sosyal Güvenlik Bakanlığı', caption: 'Çalışma ve Sosyal Güvenlik Bakanlığı' },
+                        { key: 'YO', name: 'Cumhurbaşkanlığı Yatırım Ofisi' },
+                        { key: 'GOC', name: 'Göç İdaresi Başkanlığı', caption: 'Göç İdaresi Başkanlığı' }
                     ]
                 },
                 pakistan: {
@@ -864,14 +871,17 @@ export default {
                     items: [
                         { key: 'SECP', name: 'Pakistan Sermaye Piyasası Kurulu (SECP)', caption: 'SECP' },
                         { key: 'FBR', name: 'Federal Gelir İdaresi (FBR)' },
-                        { key: 'BOI', name: 'Yatırım Kurulu (BOI)' }
+                        { key: 'BOI', name: 'Yatırım Kurulu (BOI)' },
+                        { key: 'SBP', name: 'Pakistan Devlet Bankası (SBP)', caption: 'Pakistan Devlet Bankası' },
+                        { key: 'TDAP', name: 'Pakistan Ticareti Geliştirme Kurumu (TDAP)', caption: 'Ticareti Geliştirme Kurumu' }
                     ]
                 },
                 'british-virgin-islands': {
                     title: 'BVI kamu kurumlarıyla çalışıyoruz',
                     items: [
                         { key: 'FSC', name: 'BVI Finansal Hizmetler Komisyonu (FSC)', caption: 'Financial Services Commission' },
-                        { key: 'ROCA', name: 'Şirketler Sicili (ROCA)', caption: 'Registry of Corporate Affairs' }
+                        { key: 'ROCA', name: 'Şirketler Sicili (ROCA)', caption: 'Registry of Corporate Affairs' },
+                        { key: 'GVI', name: 'Virgin Adaları Hükümeti', caption: 'Virgin Adaları Hükümeti' }
                     ]
                 }
             }
@@ -893,6 +903,8 @@ export default {
             title: 'Altı ülke. *Tek* bir özen standardı.',
             lead: 'Her pazarın kendi kuralları, sicilleri ve ritmi vardır. Nasıl işlediklerini — ve birlikte nasıl işletileceklerini — biliyoruz.',
             cardCta: 'Keşfedin',
+            previous: 'Önceki ülke',
+            next: 'Sonraki ülke',
             helpTitle: 'Nerede kuracağınızdan emin değil misiniz?',
             helpText: 'Seçenekleri sizinle karşılaştırırız — sahiplik kuralları, bankacılık, vergi durumu ve ulaşmak istediğiniz pazarlar.',
             helpCta: 'Öneri alın'

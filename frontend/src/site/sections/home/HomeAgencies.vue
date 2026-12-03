@@ -31,20 +31,31 @@ const LOGOS = {
     IRS: { src: A + 'irs.svg', h: 52, tonal: true },
     WYSOS: { src: A + 'wyoming-seal.png', h: 76 },
     FinCEN: { src: A + 'fincen-seal.png', h: 76 },
+    DEDOC: { src: A + 'delaware-seal.svg', h: 76 },
+    USCIS: { src: A + 'uscis.svg', h: 52 },
     CH: { src: A + 'companies-house.svg', h: 76 },
     HMRC: { src: A + 'hmrc.svg', h: 66 },
+    ICO: { src: A + 'ico.svg', h: 54 },
+    FCA: { src: A + 'fca.svg', h: 44 },
     MERSIS: { src: A + 'mersis.svg', h: 76 },
     GIB: { src: A + 'gib.svg', h: 46 },
     SGK: { src: A + 'sgk.svg', h: 60 },
+    CSGB: { src: A + 'csgb.svg', h: 76 },
+    YO: { src: A + 'invest-turkiye.svg', h: 50 },
+    GOC: { src: A + 'goc-idaresi.png', h: 76 },
     SECP: { src: A + 'secp.png', h: 76 },
     FBR: { src: A + 'fbr-mark.png', h: 60 },
     BOI: { src: A + 'boi.png', h: 72, tonal: true },
+    SBP: { src: A + 'sbp.svg', h: 76 },
+    TDAP: { src: A + 'tdap.png', h: 76 },
     FSC: { src: A + 'fsc.png', h: 76 },
-    ROCA: { src: A + 'roca.png', h: 76, tonal: true }
+    ROCA: { src: A + 'roca.png', h: 76, tonal: true },
+    GVI: { src: A + 'bvi-government.svg', h: 76 }
 };
 
 // A mark whose file fails to load drops out of its row instead of showing a broken image.
 const failed = reactive(new Set());
+const SCROLL_MIN = 6;
 
 const sets = computed(() =>
     JURISDICTIONS.map(({ slug }) => {
@@ -54,7 +65,12 @@ const sets = computed(() =>
         const items = set.items
             .filter((i) => !failed.has(i.key))
             .map((i) => (LOGOS[i.key] ? { ...i, ...LOGOS[i.key] } : { ...i, wordmark: i.name.match(/\(([^)]+)\)/)?.[1] || i.key }));
-        return { slug, title: set.title, items, captioned: items.some((i) => i.caption) };
+        // Long lists drift as a ribbon (repeated to fill it); short ones sit still, centred, each mark
+        // shown once, so a market with a few agencies never shows the same logo twice in a row.
+        const scrolls = items.length >= SCROLL_MIN;
+        const repeats = scrolls ? Math.max(1, Math.ceil(8 / items.length)) : 1;
+        const marqueeItems = Array.from({ length: repeats }, (_, repeat) => items.map((item) => ({ ...item, repeat }))).flat();
+        return { slug, title: set.title, items, marqueeItems, scrolls, captioned: items.some((i) => i.caption) };
     }).filter(Boolean)
 );
 const active = computed(() => (sets.value.some((s) => s.slug === props.market) ? props.market : sets.value[0]?.slug));
@@ -92,25 +108,35 @@ const active = computed(() => (sets.value.some((s) => s.slug === props.market) ?
                     :class="{ 'is-active': set.slug === active, 'is-few': set.items.length < 4, 'is-captioned': set.captioned }"
                     :aria-hidden="set.slug === active ? undefined : 'true'"
                 >
-                    <ul class="hag-list" role="list">
-                        <li v-for="(item, i) in set.items" :key="item.key" class="hag-item" :style="{ '--i': i }">
-                            <span class="hag-mark">
-                                <span v-if="item.wordmark" class="hag-wordmark" :title="item.name">{{ item.wordmark }}</span>
-                                <img
-                                    v-else
-                                    :src="item.src"
-                                    :alt="item.caption ? '' : item.name"
-                                    :title="item.name"
-                                    :class="{ 'is-tonal': item.tonal }"
-                                    :style="{ '--h': item.h }"
-                                    loading="lazy"
-                                    decoding="async"
-                                    @error="failed.add(item.key)"
-                                />
-                            </span>
-                            <span v-if="item.caption" class="hag-caption">{{ item.caption }}</span>
-                        </li>
-                    </ul>
+                    <div class="hag-marquee" :class="{ 'is-static': !set.scrolls }">
+                        <div class="hag-track" :style="{ '--duration': `${Math.max(34, set.marqueeItems.length * 4.5)}s` }">
+                            <ul v-for="group in set.scrolls ? 2 : 1" :key="group" class="hag-list" role="list" :aria-hidden="group === 2 ? 'true' : undefined">
+                                <li
+                                    v-for="(item, i) in set.marqueeItems"
+                                    :key="`${item.key}-${item.repeat}`"
+                                    class="hag-item"
+                                    :style="{ '--i': i }"
+                                    :aria-hidden="group === 2 || item.repeat > 0 ? 'true' : undefined"
+                                >
+                                    <span class="hag-mark">
+                                        <span v-if="item.wordmark" class="hag-wordmark" :title="item.name">{{ item.wordmark }}</span>
+                                        <img
+                                            v-else
+                                            :src="item.src"
+                                            :alt="item.caption ? '' : item.name"
+                                            :title="item.name"
+                                            :class="{ 'is-tonal': item.tonal }"
+                                            :style="{ '--h': item.h }"
+                                            loading="lazy"
+                                            decoding="async"
+                                            @error="failed.add(item.key)"
+                                        />
+                                    </span>
+                                    <span v-if="item.caption" class="hag-caption">{{ item.caption }}</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -161,6 +187,7 @@ const active = computed(() => (sets.value.some((s) => s.slug === props.market) ?
 /* A set shorter than the tallest (no captions) sits in the middle of the band, not at its top */
 .hag-stage > div.hag-set {
     align-self: center;
+    min-width: 0;
 }
 
 .hag-title {
@@ -179,36 +206,39 @@ html[lang='ar'] .hag-title {
     font-size: clamp(1rem, 1.4vw, 1.2rem);
 }
 
-/* Phones and tablets: logo-only sets wrap in centred rows, so wide lockups and compact emblems
-   share lines; captioned sets keep two columns so captions line up. Wider screens: one row,
-   spread edge to edge for a full set, gathered in the middle for a short one. */
+/* A masked viewport and two identical groups make one unbroken, softly fading logo ribbon. */
+.hag-marquee {
+    --edge-fade: clamp(18px, 5vw, 72px);
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    margin-top: clamp(24px, 2.6vw, 40px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--edge-fade), #000 calc(100% - var(--edge-fade)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--edge-fade), #000 calc(100% - var(--edge-fade)), transparent);
+}
+
+.hag-track {
+    display: flex;
+    width: max-content;
+    animation: hag-drift var(--duration) linear infinite;
+    will-change: transform;
+}
+
+html[dir='rtl'] .hag-track {
+    animation-direction: reverse;
+}
+
+.hag-marquee:hover .hag-track,
+.hag-marquee:focus-within .hag-track {
+    animation-play-state: paused;
+}
+
 .hag-list {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex: none;
     align-items: start;
-    gap: 28px 20px;
-    margin-top: clamp(24px, 2.6vw, 40px);
-}
-
-.hag-set.is-captioned .hag-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    justify-items: center;
-}
-
-@media (min-width: 1024px) {
-    .hag-list,
-    .hag-set.is-captioned .hag-list {
-        display: flex;
-        flex-wrap: nowrap;
-        justify-content: space-between;
-        gap: clamp(16px, 1.8vw, 32px);
-    }
-    .hag-set.is-few .hag-list {
-        justify-content: center;
-        gap: clamp(56px, 8vw, 120px);
-    }
+    gap: clamp(38px, 5vw, 80px);
+    padding-inline-end: clamp(38px, 5vw, 80px);
 }
 
 /* Marks rise in one after another as their set arrives */
@@ -216,6 +246,7 @@ html[lang='ar'] .hag-title {
     display: grid;
     justify-items: center;
     gap: 12px;
+    flex: none;
     min-width: 0;
     max-width: 100%;
     transform: translateY(10px);
@@ -309,11 +340,45 @@ html[lang='ar'] .hag-title {
     transform: translateX(calc(3px * var(--dir))) scaleX(var(--dir));
 }
 
+/* A short list: one still, centred row that wraps on narrow screens */
+.hag-marquee.is-static {
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+.hag-marquee.is-static .hag-track {
+    width: 100%;
+    animation: none;
+    justify-content: center;
+}
+
+.hag-marquee.is-static .hag-list {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 28px;
+    padding-inline-end: 0;
+}
+
+@keyframes hag-drift {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .hag-set,
     .hag-set.is-active,
     .hag-item {
         transition: none;
+    }
+
+    .hag-track {
+        animation: none;
+        transform: none;
     }
 }
 </style>

@@ -215,18 +215,18 @@ html[dir='rtl'] .ha-filter {
 
 /* Same selected state as the other filter chips (button.bp-chip in styles/site.css). */
 .ha-filter:hover {
-    border-color: var(--em-600);
-    color: var(--em-600);
+    border-color: var(--button-brand-outline);
+    color: var(--button-brand-outline);
 }
 
 .ha-filter[aria-pressed='true'] {
-    background: var(--em-600);
-    border-color: var(--em-600);
-    color: #fff;
+    background: var(--button-brand-bg);
+    border-color: var(--button-brand-bg);
+    color: var(--button-brand-text);
 }
 
 .ha-filter:focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--button-brand-focus);
     outline-offset: 3px;
 }
 
@@ -248,8 +248,8 @@ html[dir='rtl'] .ha-filter {
 }
 
 .ha-filter[aria-pressed='true'] .ha-filter__count {
-    background: rgba(250, 248, 243, 0.16);
-    color: var(--paper);
+    background: color-mix(in srgb, var(--button-brand-text) 10%, transparent);
+    color: var(--button-brand-text);
 }
 
 /* ---------- Directory ---------- */

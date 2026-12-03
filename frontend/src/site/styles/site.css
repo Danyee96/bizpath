@@ -26,6 +26,14 @@
     --gold: #c89b48;
     --gold-300: #ddbe82;
     --gold-700: #8a6524;
+
+    /* Brand action palette. All branded button treatments consume these
+       semantic tokens so a future rebrand only needs to change this block. */
+    --button-brand-bg: var(--gold);
+    --button-brand-bg-hover: var(--gold-300);
+    --button-brand-text: var(--ink);
+    --button-brand-outline: var(--gold-700);
+    --button-brand-focus: var(--gold);
     --on-dark: #f6f3ec;
     --on-dark-2: rgba(246, 243, 236, 0.72);
     --on-dark-3: rgba(246, 243, 236, 0.5);
@@ -98,7 +106,7 @@ html[data-surface='site'] body {
 }
 
 :focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--button-brand-focus);
     outline-offset: 3px;
     border-radius: 6px;
 }
@@ -376,9 +384,9 @@ html[lang='ar'] .bp-split > div {
    Buttons
    ========================================================================== */
 .bp-btn {
-    --btn-bg: var(--em-600);
-    --btn-fg: #fff;
-    --btn-fill: var(--em-800);
+    --btn-bg: var(--button-brand-bg);
+    --btn-fg: var(--button-brand-text);
+    --btn-fill: var(--button-brand-bg-hover);
     --btn-border: transparent;
     position: relative;
     display: inline-flex;
@@ -447,39 +455,39 @@ html[lang='ar'] .bp-split > div {
 }
 
 .bp-btn--gold {
-    --btn-bg: var(--gold);
-    --btn-fg: var(--ink);
-    --btn-fill: var(--gold-300);
+    --btn-bg: var(--button-brand-bg);
+    --btn-fg: var(--button-brand-text);
+    --btn-fill: var(--button-brand-bg-hover);
 }
 
 .bp-btn--light {
-    --btn-bg: var(--on-dark);
-    --btn-fg: var(--ink);
-    --btn-fill: #fff;
+    --btn-bg: var(--button-brand-bg);
+    --btn-fg: var(--button-brand-text);
+    --btn-fill: var(--button-brand-bg-hover);
 }
 
 .bp-btn--outline-light {
     --btn-bg: transparent;
-    --btn-fg: var(--on-dark);
-    --btn-fill: var(--on-dark);
-    --btn-border: rgba(246, 243, 236, 0.32);
+    --btn-fg: var(--button-brand-bg);
+    --btn-fill: var(--button-brand-bg);
+    --btn-border: var(--button-brand-bg);
 }
 
 .bp-btn--outline-light:hover {
-    --btn-fg: var(--ink);
-    --btn-border: var(--on-dark);
+    --btn-fg: var(--button-brand-text);
+    --btn-border: var(--button-brand-bg);
 }
 
 .bp-btn--outline {
     --btn-bg: transparent;
-    --btn-fg: var(--ink);
-    --btn-fill: var(--ink);
-    --btn-border: var(--line-strong);
+    --btn-fg: var(--button-brand-outline);
+    --btn-fill: var(--button-brand-bg);
+    --btn-border: var(--button-brand-outline);
 }
 
 .bp-btn--outline:hover {
-    --btn-fg: var(--paper);
-    --btn-border: var(--ink);
+    --btn-fg: var(--button-brand-text);
+    --btn-border: var(--button-brand-bg);
 }
 
 .bp-btn[disabled] {
@@ -562,18 +570,18 @@ button.bp-chip {
 }
 
 button.bp-chip:hover {
-    border-color: var(--em-600);
-    color: var(--em-600);
+    border-color: var(--button-brand-outline);
+    color: var(--button-brand-outline);
 }
 
 button.bp-chip[aria-pressed='true'] {
-    background: var(--em-600);
-    border-color: var(--em-600);
-    color: #fff;
+    background: var(--button-brand-bg);
+    border-color: var(--button-brand-bg);
+    color: var(--button-brand-text);
 }
 
 button.bp-chip:focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--button-brand-focus);
     outline-offset: 3px;
 }
 

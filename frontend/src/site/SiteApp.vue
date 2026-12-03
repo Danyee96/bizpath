@@ -8,7 +8,6 @@ import SiteHeader from './layout/SiteHeader.vue';
 import SiteFooter from './layout/SiteFooter.vue';
 import BpLoader from './components/BpLoader.vue';
 import BpWhatsApp from './components/BpWhatsApp.vue';
-import BpAnalyticsConsent from './components/BpAnalyticsConsent.vue';
 
 const { c } = useSite();
 const router = useRouter();
@@ -175,7 +174,6 @@ onBeforeUnmount(() => {
         </div>
     </div>
     <BpWhatsApp />
-    <BpAnalyticsConsent />
     <div ref="curtain" class="bp-curtain" aria-hidden="true">
         <div ref="loader" class="bp-curtain__loader">
             <BpLoader :key="loaderRun" />

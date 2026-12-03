@@ -4,6 +4,7 @@ import { useSite } from '../i18n';
 import { CONTACT, JURISDICTIONS, SERVICE_GROUPS, whatsappUrl } from '../config';
 import { formatHours } from '../contactDetails';
 import { scrollToY } from '../motion';
+import BpAnalyticsConsent from '../components/BpAnalyticsConsent.vue';
 import BpButton from '../components/BpButton.vue';
 import BpLangSwitch from '../components/BpLangSwitch.vue';
 import BpLogo from '../components/BpLogo.vue';
@@ -89,6 +90,7 @@ const wa = computed(() => whatsappUrl(c.value.ui.whatsappMessage));
                 <div class="bp-footer__tools">
                     <BpLangSwitch placement="up" />
                     <button type="button" class="bp-footer__top-btn" @click="scrollToY(0, true)">{{ c.footer.backToTop }} ↑</button>
+                    <BpAnalyticsConsent />
                 </div>
             </div>
         </div>
@@ -213,6 +215,7 @@ html[lang='ar'] .bp-footer__title {
 
 .bp-footer__tools {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     color: var(--on-dark-2);
@@ -223,5 +226,69 @@ html[lang='ar'] .bp-footer__title {
     padding-inline: 12px;
     font-size: 0.86rem;
     transition: color 0.3s;
+}
+
+@media (max-width: 639px) {
+    .bp-footer {
+        padding-top: 48px;
+    }
+
+    .bp-footer__top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding-bottom: 32px;
+    }
+
+    .bp-footer__brand {
+        gap: 16px;
+    }
+
+    .bp-footer__actions :deep(.bp-btn) {
+        min-height: 48px;
+        height: auto;
+        padding-block: 8px;
+        white-space: normal;
+    }
+
+    .bp-footer__cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 14px;
+        padding-block: 32px;
+    }
+
+    .bp-footer__cols > :last-child {
+        grid-column: 1 / -1;
+        padding-top: 24px;
+        border-block-start: 1px solid var(--line-dark);
+    }
+
+    .bp-footer__title {
+        margin-bottom: 10px;
+        letter-spacing: 0.08em;
+    }
+
+    .bp-footer__cols ul {
+        gap: 0;
+    }
+
+    .bp-footer__cols a,
+    .bp-footer__legal a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding-block: 5px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .bp-footer__bottom {
+        gap: 8px;
+        padding-block-end: calc(64px + env(safe-area-inset-bottom));
+    }
+
+    .bp-footer__legal {
+        gap: 0 16px;
+    }
 }
 </style>

@@ -21,8 +21,7 @@ const track = ref(null);
 const tab = computed(() => copy.value.tabs[active.value]);
 const glyphOf = (slug) => SERVICES.find((s) => s.slug === slug)?.glyph;
 
-// Thumb of the segmented control: measured from the active segment, so labels keep their
-// natural widths in both languages.
+// The desktop thumb follows the natural width of the active segment.
 const thumb = reactive({ x: 0, w: 0, ready: false });
 function measure() {
     const el = tabs.value[active.value];
@@ -109,18 +108,15 @@ function leave(el, done) {
                         </div>
                         <div class="ha-path">
                             <p data-a class="ha-path__label">{{ copy.pathLabel }}</p>
-                            <ol class="ha-rows">
-                                <li v-for="(slug, i) in tab.services" :key="slug" data-a>
+                            <ul class="ha-rows">
+                                <li v-for="slug in tab.services" :key="slug" data-a>
                                     <RouterLink :to="lp(`services/${slug}`)" class="ha-row">
                                         <span class="ha-row__art" aria-hidden="true"><BpGlyph :name="glyphOf(slug)" :animate="false" /></span>
-                                        <span class="ha-row__copy">
-                                            <span class="ha-row__num bp-num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
-                                            <span class="ha-row__title">{{ c.services[slug].title }}</span>
-                                        </span>
+                                        <span class="ha-row__title">{{ c.services[slug].title }}</span>
                                         <svg class="ha-row__chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
                                     </RouterLink>
                                 </li>
-                            </ol>
+                            </ul>
                         </div>
                     </div>
                 </Transition>
@@ -175,7 +171,7 @@ function leave(el, done) {
 .ha-seg__btn {
     position: relative;
     z-index: 1;
-    height: 40px;
+    min-height: 44px;
     padding-inline: clamp(12px, 2.2vw, 22px);
     border-radius: 999px;
     font-size: clamp(0.8125rem, 1.1vw, 0.94rem);
@@ -283,17 +279,6 @@ html[lang='ar'] .ha-text {
     color: var(--ink);
 }
 
-.ha-row__copy {
-    display: grid;
-    gap: 2px;
-}
-
-.ha-row__num {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--em-600);
-}
-
 .ha-row__title {
     font-size: 1.0625rem;
     font-weight: 600;
@@ -322,6 +307,71 @@ html[lang='ar'] .ha-text {
 .ha-row:focus-visible .ha-row__chev {
     stroke: var(--em-600);
     transform: translateX(calc(3px * var(--dir))) scaleX(var(--dir));
+}
+
+@media (max-width: 639px) {
+    .ha-seg-wrap {
+        margin-top: 24px;
+        overflow: visible;
+    }
+
+    .ha-seg {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.12fr) minmax(0, 1fr);
+        gap: 2px;
+        border-radius: 18px;
+    }
+
+    .ha-seg__thumb {
+        display: none;
+    }
+
+    .ha-seg__btn {
+        padding: 8px 4px;
+        border-radius: 14px;
+        line-height: 1.2;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .ha-seg__btn.is-active {
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(15, 21, 18, 0.12);
+    }
+
+    .ha-tile {
+        padding: 18px;
+        border-radius: 22px;
+    }
+
+    .ha-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .ha-cta {
+        margin-top: 20px;
+    }
+
+    .ha-cta :deep(.bp-btn) {
+        white-space: normal;
+        height: auto;
+        min-height: 48px;
+        padding-block: 8px;
+    }
+
+    .ha-row {
+        grid-template-columns: 40px minmax(0, 1fr) auto;
+        gap: 10px;
+        padding-block: 10px;
+    }
+
+    .ha-row__art {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        padding: 4px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

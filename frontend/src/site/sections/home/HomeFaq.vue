@@ -36,6 +36,23 @@ const items = computed(() => homeFaqs(c.value, props.market));
     margin-top: 20px;
 }
 
+@media (max-width: 639px) {
+    .hf :deep(.bp-faq__q) {
+        gap: 12px;
+        padding-block: 18px;
+    }
+
+    .hf :deep(.bp-faq__icon) {
+        width: 30px;
+        height: 30px;
+    }
+
+    .hf :deep(.bp-faq__a p) {
+        padding-inline-end: 18px;
+        padding-block-end: 20px;
+    }
+}
+
 @media (min-width: 1024px) {
     .hf {
         grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);

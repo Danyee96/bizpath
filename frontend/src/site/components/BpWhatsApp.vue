@@ -88,15 +88,24 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
 }
 
 /* Open (hover or keyboard focus): the circle widens into a pill and the label slides out */
-.bp-wa:hover,
 .bp-wa:focus-visible {
     padding-inline-end: 20px;
 }
 
-.bp-wa:hover .bp-wa__label,
 .bp-wa:focus-visible .bp-wa__label {
     max-width: 200px;
     margin-inline-start: 10px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .bp-wa:hover {
+        padding-inline-end: 20px;
+    }
+
+    .bp-wa:hover .bp-wa__label {
+        max-width: 200px;
+        margin-inline-start: 10px;
+    }
 }
 
 @media print {

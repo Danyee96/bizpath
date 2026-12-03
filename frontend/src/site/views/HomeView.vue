@@ -56,7 +56,7 @@ useSeo(() => {
 </script>
 
 <template>
-    <div>
+    <div class="bp-home">
         <HomeHero :market="market" :contact-target="contactTarget" />
         <HomeAgencies :market="market" />
         <HomeServices :market="serviceMarket" @select-market="chosenMarket = $event || null" />
@@ -80,3 +80,22 @@ useSeo(() => {
         <HomeFaq :market="market" />
     </div>
 </template>
+
+<style scoped>
+.bp-home {
+    --paper: #fbfaf7;
+    --paper-2: #f3f1ed;
+    background: var(--paper);
+}
+
+@media (max-width: 639px) {
+    .bp-home :deep(.bp-section),
+    .bp-home :deep(.bp-section--tight) {
+        padding-block: 56px;
+    }
+
+    .bp-home :deep(.bp-head) {
+        gap: 16px;
+    }
+}
+</style>

@@ -168,14 +168,14 @@ useSeo(() =>
 }
 
 .rl-chip:hover {
-    border-color: var(--em-600);
-    color: var(--em-600);
+    border-color: var(--button-brand-outline);
+    color: var(--button-brand-outline);
 }
 
 .rl-chip[aria-pressed='true'] {
-    background: var(--em-600);
-    border-color: var(--em-600);
-    color: #fff;
+    background: var(--button-brand-bg);
+    border-color: var(--button-brand-bg);
+    color: var(--button-brand-text);
 }
 
 .rl-search {

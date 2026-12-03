@@ -660,8 +660,8 @@ html[lang='ar'] .hh-lead {
 }
 
 .hh-actions :deep(.bp-btn--gold) {
-    --btn-bg: var(--gold-300);
-    --btn-fill: #f2dbad;
+    --btn-bg: var(--button-brand-bg);
+    --btn-fill: var(--button-brand-bg-hover);
 }
 
 .hh-actions :deep(.bp-btn::before) {
@@ -715,14 +715,23 @@ html[lang='ar'] .hh-lead {
 
 .hh-actions :deep(.bp-btn:focus-visible),
 .hh-carousel a:focus-visible {
-    outline: 2px solid var(--gold-300);
+    outline: 2px solid var(--button-brand-focus);
     outline-offset: 3px;
 }
 
 @media (max-width: 579px) {
     .hh-body {
-        padding-top: calc(var(--header-h) + 32px);
-        padding-bottom: 28px;
+        padding-top: calc(var(--header-h) + 28px);
+        padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+
+    .hh-title {
+        max-inline-size: 100%;
+        font-size: clamp(2rem, 9.5vw, 2.75rem);
+    }
+
+    html[lang='ar'] .hh-title {
+        font-size: clamp(1.875rem, 8vw, 2.5rem);
     }
 
     .hh-lead {
@@ -730,14 +739,23 @@ html[lang='ar'] .hh-lead {
     }
 
     .hh-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
         width: 100%;
-        margin-top: 22px;
+        margin-top: 20px;
         gap: 10px;
     }
 
     .hh-actions :deep(.bp-btn) {
-        min-height: 44px;
+        height: auto;
+        min-height: 48px;
         padding-block: 10px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .hh-carousel {
+        justify-self: center;
     }
 }
 

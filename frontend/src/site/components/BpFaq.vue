@@ -73,7 +73,7 @@ html[lang='ar'] .bp-faq__q {
 }
 
 .bp-faq__q:hover {
-    color: var(--em-600);
+    color: var(--button-brand-outline);
 }
 
 .bp-faq__icon {
@@ -106,9 +106,9 @@ html[lang='ar'] .bp-faq__q {
 }
 
 .is-open .bp-faq__icon {
-    background: var(--em-600);
-    border-color: var(--em-600);
-    color: #fff;
+    background: var(--button-brand-bg);
+    border-color: var(--button-brand-bg);
+    color: var(--button-brand-text);
 }
 
 .is-open .bp-faq__icon::after {
@@ -135,7 +135,7 @@ html[lang='ar'] .bp-faq__q {
 }
 
 .bp-faq--dark .bp-faq__q:hover {
-    color: var(--gold);
+    color: var(--button-brand-bg);
 }
 
 .bp-faq--dark .bp-faq__icon {
@@ -143,9 +143,9 @@ html[lang='ar'] .bp-faq__q {
 }
 
 .bp-faq--dark .is-open .bp-faq__icon {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: var(--ink);
+    background: var(--button-brand-bg);
+    border-color: var(--button-brand-bg);
+    color: var(--button-brand-text);
 }
 
 .bp-faq--dark .bp-faq__a p {

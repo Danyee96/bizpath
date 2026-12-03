@@ -3,7 +3,7 @@
 // BpStatementHead), then the steps as large rounded tiles
 // in one horizontal row that snaps card by card. The row lines up with the page container and
 // runs off the far edge, so the next step always peeks in; round paddles below page through it.
-// The last step, the outcome, is the one dark tile. Swipe, trackpad and keyboard all scroll it.
+// The last step, the outcome, gets a white tile. Swipe, trackpad and keyboard all scroll the row.
 //
 // Motion: a path runs through the steps — a node and a line on each tile, reaching into the next.
 // When the section scrolls into view, the tiles in view rise in turn and the path draws from step
@@ -215,7 +215,7 @@ onBeforeUnmount(() => {
     --hp-pad: clamp(28px, 2.6vw, 36px);
     /* Positioned so tiles always paint in order: each tile covers the path reaching in from the one before */
     position: relative;
-    width: clamp(280px, 80vw, 372px);
+    width: min(80vw, 372px);
     min-height: clamp(440px, 36vw, 500px);
     padding: var(--hp-pad);
     border-radius: 28px;
@@ -306,22 +306,27 @@ html[lang='ar'] .hp-card__text {
     }
 }
 
-/* The outcome: the one dark tile at the end of the row */
+@media (max-width: 639px) {
+    .hp-card {
+        --hp-pad: 22px;
+        min-height: 340px;
+        border-radius: 22px;
+    }
+
+    .hp-card__art {
+        width: 105px;
+        padding-top: 18px;
+    }
+}
+
+/* Set the outcome apart with a white surface and a subtle emerald rule. */
 .hp-card.is-final {
-    background: linear-gradient(160deg, var(--em-900), var(--em-950) 70%);
-    color: var(--on-dark);
-}
-
-.hp-card.is-final .hp-card__step {
-    color: var(--gold);
-}
-
-.hp-card.is-final .hp-card__text {
-    color: var(--on-dark-2);
+    background: #fff;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--em-600) 24%, transparent);
 }
 
 .hp-card.is-final .hp-card__art {
-    color: var(--on-dark);
+    color: var(--em-700);
 }
 
 /* Paddles: on the start edge, under the first tile and the heading (the WhatsApp button holds

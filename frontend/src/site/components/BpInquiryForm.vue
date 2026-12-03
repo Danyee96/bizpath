@@ -587,14 +587,14 @@ html[lang='ar'] .bf-subgroup__title {
 }
 
 .bf-chip:hover span {
-    border-color: var(--em-600);
+    border-color: var(--button-brand-outline);
 }
 
 .bf-chip .p-checkbox-checked + span,
 .bf-chip .p-radiobutton-checked + span {
-    background: var(--em-600);
-    border-color: var(--em-600);
-    color: #fff;
+    background: var(--button-brand-bg);
+    border-color: var(--button-brand-bg);
+    color: var(--button-brand-text);
 }
 
 .bf-chip .p-checkbox-checked + span::before,
@@ -615,7 +615,7 @@ html[dir='rtl'] .bf-chip .p-radiobutton-checked + span::before {
 .bf-chip .bf-choice-control:focus-within + span,
 .bf-seg__opt .bf-choice-control:focus-within + span,
 .bf-consent .bf-choice-control:focus-within + span::before {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--button-brand-focus);
     outline-offset: 3px;
 }
 
@@ -655,8 +655,8 @@ html[dir='rtl'] .bf-chip .p-radiobutton-checked + span::before {
 }
 
 .bf-seg__opt .p-radiobutton-checked + span {
-    background: var(--em-950);
-    color: var(--on-dark);
+    background: var(--button-brand-bg);
+    color: var(--button-brand-text);
 }
 
 .bf-hp {
@@ -695,9 +695,9 @@ html[dir='rtl'] .bf-chip .p-radiobutton-checked + span::before {
 }
 
 .bf-consent .p-checkbox-checked + span::before {
-    background-color: var(--em-600);
-    border-color: var(--em-600);
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'><path d='m1 5 3.5 3.5L11 1.5' fill='none' stroke='white' stroke-width='1.8'/></svg>");
+    background-color: var(--button-brand-bg);
+    border-color: var(--button-brand-bg);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'><path d='m1 5 3.5 3.5L11 1.5' fill='none' stroke='%230f1512' stroke-width='1.8'/></svg>");
 }
 
 .bf-consent .p-invalid + span::before {
@@ -1022,17 +1022,17 @@ html[dir='rtl'] .bf-progress__bar::after {
 }
 
 .bf-tile:hover .bf-tile__body {
-    border-color: var(--em-600);
+    border-color: var(--button-brand-outline);
 }
 
 .bf-tile .p-checkbox-checked + .bf-tile__body {
-    border-color: var(--em-600);
-    background: color-mix(in srgb, var(--em-600) 6%, #fff);
-    box-shadow: inset 0 0 0 1px var(--em-600);
+    border-color: var(--button-brand-outline);
+    background: color-mix(in srgb, var(--button-brand-bg) 10%, #fff);
+    box-shadow: inset 0 0 0 1px var(--button-brand-outline);
 }
 
 .bf-tile .bf-choice-control:focus-within + .bf-tile__body {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--button-brand-focus);
     outline-offset: 3px;
 }
 
