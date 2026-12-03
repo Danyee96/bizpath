@@ -99,6 +99,8 @@ const SERVICE_META = {
     'process-ipo-readiness': { glyph: 'ipo', group: 'finance', regions: ALL }
 };
 
+
+
 function jurisdictionImage(city, cardPosition) {
     const path = `/media/jurisdiction-${city}`;
     return {
