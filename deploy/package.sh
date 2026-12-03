@@ -6,10 +6,12 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 
 if [[ -f frontend/package.json ]]; then
+    python3 -m venv "$stage/python"
+    "$stage/python/bin/python3" -m pip install --disable-pip-version-check 'Pillow==12.3.0'
     (
         cd frontend
         npm ci
-        VITE_API_BASE_URL=/api VITE_SITE_URL=https://bizpath.org npm run build
+        PATH="$stage/python/bin:$PATH" VITE_API_BASE_URL=/api VITE_SITE_URL=https://bizpath.org npm run build
     )
     cp -R frontend/dist "$stage/web"
 else
