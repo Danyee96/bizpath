@@ -1,7 +1,9 @@
 import { localResources } from './editorial.js';
+import saudiZones from './saudi-zones.tr.js';
 import { saudiGuides } from './saudi-2027.tr.js';
 
 export default localResources({
+    ...saudiZones,
     ...saudiGuides,
     'branch-vs-subsidiary-market-entry': {
         title: 'Yeni bir pazara girerken şube mi, bağlı şirket mi?',

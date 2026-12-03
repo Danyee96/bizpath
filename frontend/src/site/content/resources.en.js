@@ -567,61 +567,6 @@ export default {
             services: ['company-formation', 'market-entry-consulting', 'licences-registrations']
         },
 
-        'saudi-arabia-special-economic-zones': {
-            title: 'Saudi Arabia special economic zones: what each zone offers and how to enter',
-            description: 'Saudi Arabia\'s special economic zones offer reduced tax rates, customs exemptions and flexible rules for qualifying businesses. An overview of KAEC, Jazan, Ras Al-Khair, the cloud computing zone and how they compare to a mainland company.',
-            category: 'opportunities',
-            type: 'guide',
-            updated: '2026-12-03',
-            featured: true,
-            keyPoints: [
-                'Saudi Arabia\'s Special Economic Zones Authority (SEZA) oversees a set of zones with their own tax, customs and operational rules.',
-                'Key zones include KAEC, Jazan, Ras Al-Khair and the Cloud Computing SEZ — each targeting different sectors.',
-                'SEZ entities typically benefit from a 5% flat corporate income tax rate and customs duty exemptions on imports used in production.',
-                'NEOM operates under its own authority and is not a traditional SEZ, though it offers a distinct regulatory environment.'
-            ],
-            sections: [
-                {
-                    h: 'What SEZs offer',
-                    p: [
-                        'Saudi Arabia established its Special Economic Zones Authority (SEZA) to create designated areas with investment conditions different from the mainland. The core benefits for qualifying entities within these zones typically include a 5% flat corporate income tax rate (compared to 20% for foreign shareholders on the mainland), customs duty exemptions on goods imported for use in zone activities, and streamlined licensing.',
-                        'As with any zone structure, the benefits attach to the entity inside the zone, and moving goods or services between the zone and the Saudi mainland triggers customs and tax consequences. The right structure depends on what the business actually does and where its customers are.'
-                    ]
-                },
-                {
-                    h: 'King Abdullah Economic City (KAEC)',
-                    p: ['KAEC, located on the Red Sea coast north of Jeddah, is Saudi Arabia\'s most established special economic zone. It has a functioning industrial valley, a seaport, logistics facilities and a growing residential community. It is best suited to light manufacturing, logistics, distribution and businesses that benefit from port access. The zone has its own Saudi Ports Authority terminal and direct access to global shipping lanes.']
-                },
-                {
-                    h: 'Jazan Special Economic Zone',
-                    p: ['The Jazan zone in the southwest focuses on downstream industries — particularly metals, food processing and chemicals. It is linked to the Jazan City for Primary and Downstream Industries and the adjacent power and desalination infrastructure. Companies processing or manufacturing from imported commodities, or serving the regional agri-food market, are the primary target.']
-                },
-                {
-                    h: 'Ras Al-Khair Special Economic Zone',
-                    p: ['Ras Al-Khair on the Arabian Gulf coast is focused on mining downstream and maritime industries. It sits adjacent to the Ras Al-Khair Industrial City and benefits from proximity to phosphate and bauxite mining operations and to the King Fahd Industrial Port. It is designed for companies that process minerals or manufacture using them.']
-                },
-                {
-                    h: 'Cloud Computing Special Economic Zone',
-                    p: ['Saudi Arabia has established a dedicated SEZ for cloud computing infrastructure, intended to attract global technology companies to build data centres and deliver cloud services inside the Kingdom. This responds to data localisation rules and the digital infrastructure requirements of Saudi Vision 2030. The zone offers an environment designed specifically for hyperscalers and cloud service providers.']
-                },
-                {
-                    h: 'NEOM',
-                    p: ['NEOM is not a traditional SEZ. It is a development zone established under its own authority and operating framework, with its own planning, permitting and investment rules. It encompasses several sub-projects — The Line, Oxagon, Trojena, Sindalah and others. For businesses, the main routes in are as a direct investor, as a supplier to NEOM\'s procurement pipeline, or through vendor registration with NEOM\'s contracting entities.']
-                },
-                {
-                    h: 'SEZ or mainland company?',
-                    p: ['A mainland company can operate anywhere in the Kingdom and supply both government and private customers without customs complications. An SEZ entity carries lower tax rates and customs advantages but is better suited to businesses with a clear physical footprint inside the zone — manufacturing, logistics, data infrastructure — rather than service businesses whose clients are spread across the country.'],
-                    list: [
-                        'Who are your customers, and where are they?',
-                        'Does your activity benefit from port access, industrial infrastructure or specific zone facilities?',
-                        'How much of your production or service delivery happens inside the zone vs. the broader Kingdom?',
-                        'What is the tax difference after considering compliance and zone-specific operating costs?'
-                    ]
-                }
-            ],
-            services: ['market-entry-consulting', 'company-formation', 'corporate-structuring']
-        },
-
         'vision-2030-investment-sectors': {
             title: 'Vision 2030 investment sectors: where Saudi Arabia is open to foreign business',
             description: 'The sectors Saudi Arabia is developing under Vision 2030, the government programmes behind each one, and what foreign companies need to understand before entering.',

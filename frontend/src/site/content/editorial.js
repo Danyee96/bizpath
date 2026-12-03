@@ -85,6 +85,32 @@ const news = {
 };
 
 const resources = {
+    'saudi-arabia-special-economic-zones': {
+        jurisdictions: ['saudi-arabia'], category: 'opportunities', type: 'guide', updated: '2026-12-03', featured: true, services: ['free-zones', 'market-entry-consulting', 'company-formation'],
+        urls: [
+            'https://ecza.gov.sa/en/special-economic-zones',
+            'https://ecza.gov.sa/en/regulations/guide-controls-conditions-exemptions-incentives-sez',
+            'https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Economics/TheIntegratedLogisticsBondedZoneLawEnglish-1.pdf?as=0&hash=48D8CE7330F38A181CFE270C3DE8AC32#page=2',
+            'https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/SEZ-Tax%26Customs-Procedures.pdf#page=3'
+        ]
+    },
+    'saudi-special-economic-zone-licence-checklist': {
+        jurisdictions: ['saudi-arabia'], category: 'licensing', type: 'guide', updated: '2026-12-03', services: ['free-zones', 'licences-registrations', 'company-formation'],
+        urls: [
+            'https://ecza.gov.sa/en/page/investor-journey?type=zone',
+            'https://ecza.gov.sa/en/regulations/guide-controls-conditions-exemptions-incentives-sez',
+            'https://ecza.gov.sa/en/e-services'
+        ]
+    },
+    'saudi-special-economic-zone-vat-customs': {
+        jurisdictions: ['saudi-arabia'], category: 'tax', type: 'guide', updated: '2026-12-03', services: ['free-zones', 'accounting', 'corporate-structuring'],
+        urls: [
+            'https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/SEZ-Tax%26Customs-Procedures.pdf#page=3',
+            'https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/SEZ-Tax%26Customs-Procedures.pdf#page=12',
+            'https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/SEZ-Tax%26Customs-Procedures.pdf#page=17',
+            'https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/SEZ-Tax%26Customs-Procedures.pdf#page=20'
+        ]
+    },
     'saudi-arabia-business-changes-2027': {
         jurisdictions: ['saudi-arabia'], category: 'compliance', type: 'guide', updated: '2026-12-03', services: ['accounting', 'payroll-hr', 'gro-pro-services'],
         urls: [

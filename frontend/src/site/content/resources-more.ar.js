@@ -1,7 +1,9 @@
 import { localResources } from './editorial.js';
+import saudiZones from './saudi-zones.ar.js';
 import { saudiGuides } from './saudi-2027.ar.js';
 
 export default localResources({
+    ...saudiZones,
     ...saudiGuides,
     'branch-vs-subsidiary-market-entry': {
         title: 'الفرع أم الشركة التابعة: كيف تختار عند دخول سوق جديدة؟',

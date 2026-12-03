@@ -1,7 +1,9 @@
 import { localResources } from './editorial.js';
+import saudiZones from './saudi-zones.en.js';
 import { saudiGuides } from './saudi-2027.en.js';
 
 export default localResources({
+    ...saudiZones,
     ...saudiGuides,
     'branch-vs-subsidiary-market-entry': {
         title: 'Branch vs. subsidiary: how to choose for a new market',
