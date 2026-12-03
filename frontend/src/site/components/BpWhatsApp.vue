@@ -2,21 +2,31 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useSite } from '../i18n';
 import { whatsappUrl } from '../config';
+import { afterLayout } from '../motion';
 
 const { c } = useSite();
 const href = computed(() => whatsappUrl(c.value.ui.whatsappMessage));
 const visible = ref(false);
 
 let raf = 0;
+let mounted = false;
+const update = () => mounted && (visible.value = window.scrollY > 480);
 function onScroll() {
     cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => (visible.value = window.scrollY > 480));
+    raf = requestAnimationFrame(update);
 }
 onMounted(() => {
+    mounted = true;
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    // The first reading waits for the page to be laid out: read while it mounts, the scroll
+    // position would make the browser lay the whole page out early.
+    afterLayout(update);
 });
-onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
+onBeforeUnmount(() => {
+    mounted = false;
+    cancelAnimationFrame(raf);
+    window.removeEventListener('scroll', onScroll);
+});
 </script>
 
 <template>

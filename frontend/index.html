@@ -35,6 +35,28 @@
                 var saved = get('app-language');
                 var browser = (String(navigator.language || '').match(/^(en|ar|tr)\b/i) || [])[1];
                 var lang = (m ? m[1] : /^(en|ar|tr)$/.test(saved || '') ? saved : browser || 'en').toLowerCase();
+                // The visitor's market, as the app chooses it (jurisdictionFromPath in src/site/siteUrl.js):
+                // URL market, the remembered entry market, time zone, browser language; '' when none.
+                var markets = { ksa: 'sa', sa: 'sa', uk: 'gb', gb: 'gb', us: 'us', tr: 'tr', pk: 'pk', bvi: 'vg', vg: 'vg' };
+                var market = function (code) { code = String(code || '').trim().toLowerCase(); return markets.hasOwnProperty(code) ? markets[code] : ''; };
+                var tz = '';
+                try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+                var inUrl = (p.match(/^\/(?:en|ar|tr)\/([a-z]{2,3})(?=\/|$)/i) || p.match(/^\/([a-z]{2,3})\/(?:en|ar|tr)(?=\/|$)/i) || [])[1];
+                var detected = market(inUrl) || market(get('bp-market')) ||
+                    (/^Asia\/Riyadh$/i.test(tz) ? 'sa' : /^Europe\/London$/i.test(tz) ? 'gb' : /^Europe\/Istanbul$/i.test(tz) ? 'tr' : /^Asia\/Karachi$/i.test(tz) ? 'pk' :
+                        /^America\/Tortola$/i.test(tz) ? 'vg' : /^America\//i.test(tz) ? 'us' : '') ||
+                    market(String(navigator.language || '').split('-')[1]);
+                if (!m) {
+                    // bizpath.org and /landing go to the visitor's home page (siteHomePath in src/site/siteUrl.js,
+                    // as the router would), now rather than after the whole app has loaded: that page is
+                    // pre-rendered and paints its hero straight away. src/main.js loads nothing meanwhile.
+                    var codes = { sa: 'sa', us: 'us', gb: 'uk', tr: 'tr', pk: 'pk', vg: 'bvi' };
+                    h.setAttribute('data-redirect', '');
+                    location.replace('/' + lang + '/' + (detected ? codes[detected] + '/' : '') + location.search + location.hash);
+                    return;
+                }
+                // Read by a language home's static hero to open on the same market as the app.
+                h.setAttribute('data-boot-region', detected);
                 h.lang = lang;
                 h.dir = lang === 'ar' ? 'rtl' : 'ltr';
                 var preload = function (href, as, attrs) {
@@ -52,18 +74,16 @@
                     preload('/fonts/instrument-serif-latin-italic-400.woff2', 'font');
                 }
                 if (lang === 'tr') {
-                    // ş, ğ, İ... live in the Latin Extended subsets.
-                    preload('/fonts/inter-latin-ext-normal-300-700.woff2', 'font');
-                    preload('/fonts/instrument-serif-latin-ext-italic-400.woff2', 'font');
+                    // Ğ ğ İ Ş ş come from small Turkish cuts of the fonts (see fonts.css).
+                    preload('/fonts/inter-turkish-normal-300-700.woff2', 'font');
+                    preload('/fonts/instrument-serif-turkish-italic-400.woff2', 'font');
                 }
                 // Home pages: /en/, a country home (/en/sa/) or an earlier country-first URL (/sa/en).
                 var home = /^\/(?:en|ar|tr)(?:\/(?:sa|ksa|us|uk|gb|tr|pk|bvi|vg))?\/?$/i.test(p) || /^\/[a-z]{2,3}\/(?:en|ar|tr)\/?$/i.test(p);
-                if (!m || home) {
-                    // Preload the hero photograph of the visitor's jurisdiction, chosen the way the hero
-                    // chooses it (jurisdictionFromPath in src/site/siteUrl.js): URL market, the remembered
-                    // entry market, time zone, browser language. Scenes keep in step with HERO_SCENES in
-                    // src/site/config.js: [file name, wide sizes in svh, wide widths, portrait widths].
-                    var markets = { ksa: 'sa', sa: 'sa', uk: 'gb', gb: 'gb', us: 'us', tr: 'tr', pk: 'pk', bvi: 'vg', vg: 'vg' };
+                if (home) {
+                    // Preload the hero photograph of the visitor's market (the first scene, Saudi Arabia,
+                    // when there is none). Scenes keep in step with HERO_SCENES in src/site/config.js:
+                    // [file name, wide sizes in svh, wide widths, portrait widths].
                     var scenes = {
                         sa: ['hero-kingdom', 255, [1280, 1920, 2560, 3600, 4800], [640, 960, 1280, 1800]],
                         us: ['hero-new-york', 255, [1280, 1920, 2560, 3600, 4800], [640, 960, 1280, 1800]],
@@ -72,16 +92,7 @@
                         pk: ['hero-islamabad', 240, [1280, 1920, 2560, 3600, 4000], [640, 960, 1280, 1350]],
                         vg: ['hero-tortola', 200, [1280, 1920, 2560, 3600, 3944], [640, 960, 1280, 1775]]
                     };
-                    var market = function (code) { code = String(code || '').trim().toLowerCase(); return markets.hasOwnProperty(code) ? markets[code] : ''; };
-                    var tz = '', stored = '';
-                    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-                    try { stored = localStorage.getItem('bp-market'); } catch (e) {}
-                    var inUrl = (p.match(/^\/(?:en|ar|tr)\/([a-z]{2,3})(?=\/|$)/i) || p.match(/^\/([a-z]{2,3})\/(?:en|ar|tr)(?=\/|$)/i) || [])[1];
-                    var region = market(inUrl) || market(stored) ||
-                        (/^Asia\/Riyadh$/i.test(tz) ? 'sa' : /^Europe\/London$/i.test(tz) ? 'gb' : /^Europe\/Istanbul$/i.test(tz) ? 'tr' : /^Asia\/Karachi$/i.test(tz) ? 'pk' :
-                            /^America\/Tortola$/i.test(tz) ? 'vg' : /^America\//i.test(tz) ? 'us' : '') ||
-                        market(String(navigator.language || '').split('-')[1]) || 'sa';
-                    var scene = scenes[region];
+                    var scene = scenes[detected || 'sa'];
                     var srcset = function (name, widths) {
                         return widths.map(function (w) { return '/media/' + name + '-' + w + '.webp ' + w + 'w'; }).join(', ');
                     };
@@ -126,7 +137,13 @@
         }
         .loader-container { transition: opacity 0.5s ease; }
         .loader-container.is-done { opacity: 0; pointer-events: none; }
+        /* The site stylesheet turns the page paper-coloured as the app arrives; keep the static
+           fallback on its dark ground until the app replaces it. */
+        html[data-surface='site'] #app:has(> .bp-prerender) { background: #021A14; }
         .bp-prerender {
+            /* Below a home page's hero it is off screen: skip laying it out for the first frame. */
+            content-visibility: auto;
+            contain-intrinsic-size: auto 2400px;
             box-sizing: border-box;
             min-height: 100vh;
             max-width: 920px;

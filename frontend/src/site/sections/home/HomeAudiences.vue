@@ -34,10 +34,10 @@ watch(active, () => nextTick(measure));
 
 let ro;
 onMounted(() => {
-    measure();
-    document.fonts?.ready.then(measure);
+    // The observer reports once as soon as it observes, after layout, and again whenever a tab
+    // changes width (web fonts arriving, resizes), so nothing is measured while the page mounts.
     ro = new ResizeObserver(measure);
-    if (track.value) ro.observe(track.value);
+    [track.value, ...tabs.value].forEach((el) => el && ro.observe(el));
 });
 onBeforeUnmount(() => ro?.disconnect());
 

@@ -16,22 +16,25 @@ const copy = computed(() => c.value.home.agencies);
 // Artwork per agency. `h` is the mark's height in px at full size: it evens out the optical
 // weight of wide bilingual lockups, seals and compact marks so each row reads as one line.
 // `tonal` marks artwork drawn on a white ground, which is blended into the paper
-// (see .hag-mark img.is-tonal).
+// (see .hag-mark img.is-tonal). Raster marks come as a 76px and a 152px WebP (the tallest a mark
+// is drawn is 76 units, under 66px); the Delaware seal is a raster of its 340 KB SVG.
 const A = '/media/authorities/';
+// A raster mark as a 76px file for standard screens and a 152px one for high-density screens.
+const raster = (name) => ({ src: `${A}${name}-76.webp`, srcset: `${A}${name}-76.webp 1x, ${A}${name}.webp 2x` });
 const LOGOS = {
     MISA: { src: A + 'misa-logo.svg', h: 74 },
     MC: { src: A + 'mc-emblem.svg', h: 54 },
     ZATCA: { src: A + 'zatca-logo.svg', h: 54 },
     SBC: { src: A + 'sbc-logo.svg', h: 46 },
-    HRSD: { src: A + 'hrsd.png', h: 70 },
+    HRSD: { ...raster('hrsd'), h: 70 },
     Qiwa: { src: A + 'qiwa.svg', h: 58 },
     GOSI: { src: A + 'gosi.svg', h: 40 },
     Muqeem: { src: A + 'muqeem.svg', h: 46 },
     SPL: { src: A + 'spl.svg', h: 56 },
     IRS: { src: A + 'irs.svg', h: 52, tonal: true },
-    WYSOS: { src: A + 'wyoming-seal.png', h: 76 },
-    FinCEN: { src: A + 'fincen-seal.png', h: 76 },
-    DEDOC: { src: A + 'delaware-seal.svg', h: 76 },
+    WYSOS: { ...raster('wyoming-seal'), h: 76 },
+    FinCEN: { ...raster('fincen-seal'), h: 76 },
+    DEDOC: { ...raster('delaware-seal'), h: 76 },
     USCIS: { src: A + 'uscis.svg', h: 52 },
     CH: { src: A + 'companies-house.svg', h: 76 },
     HMRC: { src: A + 'hmrc.svg', h: 66 },
@@ -42,14 +45,14 @@ const LOGOS = {
     SGK: { src: A + 'sgk.svg', h: 60 },
     CSGB: { src: A + 'csgb.svg', h: 76 },
     YO: { src: A + 'invest-turkiye.svg', h: 50 },
-    GOC: { src: A + 'goc-idaresi.png', h: 76 },
-    SECP: { src: A + 'secp.png', h: 76 },
-    FBR: { src: A + 'fbr-mark.png', h: 60 },
-    BOI: { src: A + 'boi.png', h: 72, tonal: true },
+    GOC: { ...raster('goc-idaresi'), h: 76 },
+    SECP: { ...raster('secp'), h: 76 },
+    FBR: { src: A + 'fbr-mark.webp', h: 60 },
+    BOI: { ...raster('boi'), h: 72, tonal: true },
     SBP: { src: A + 'sbp.svg', h: 76 },
-    TDAP: { src: A + 'tdap.png', h: 76 },
-    FSC: { src: A + 'fsc.png', h: 76 },
-    ROCA: { src: A + 'roca.png', h: 76, tonal: true },
+    TDAP: { ...raster('tdap'), h: 76 },
+    FSC: { ...raster('fsc'), h: 76 },
+    ROCA: { ...raster('roca'), h: 76, tonal: true },
     GVI: { src: A + 'bvi-government.svg', h: 76 }
 };
 
@@ -123,6 +126,7 @@ const active = computed(() => (sets.value.some((s) => s.slug === props.market) ?
                                         <img
                                             v-else
                                             :src="item.src"
+                                            :srcset="item.srcset"
                                             :alt="item.caption ? '' : item.name"
                                             :title="item.name"
                                             :class="{ 'is-tonal': item.tonal }"

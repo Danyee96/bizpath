@@ -79,15 +79,36 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_URI} !\.[^/]+$
 RewriteRule ^ index.html [END]
 
-# Pages revalidate on every visit so a release reaches visitors at once; hashed assets stay cacheable.
+# Pages revalidate on every visit so a release reaches visitors at once. Fonts, photos and icons
+# are cached for a year: when one changes, give the new file a new name (hero-london-v2-2560.webp),
+# or returning visitors keep the old one. Vite's /assets are content-hashed and immutable
+# (assets/.htaccess); social cards are regenerated in place, so they refresh daily (media/og/.htaccess).
 AddCharset UTF-8 .txt .xml
 
 <IfModule mod_headers.c>
     <FilesMatch "\.html$">
         Header set Cache-Control "no-cache"
     </FilesMatch>
+    <FilesMatch "\.(?:woff2|webp|avif|png|jpe?g|gif|svg|ico)$">
+        Header set Cache-Control "public, max-age=31536000"
+        Header unset Expires
+    </FilesMatch>
 </IfModule>
 APACHE
+cat > "$web/assets/.htaccess" <<'APACHE'
+<IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=31536000, immutable"
+    Header unset Expires
+</IfModule>
+APACHE
+if [[ -d "$web/media/og" ]]; then
+    cat > "$web/media/og/.htaccess" <<'APACHE'
+<IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=86400"
+    Header unset Expires
+</IfModule>
+APACHE
+fi
 chmod -R a+rX "$web"
 
 # Back up the live SQLite database using its online backup API before migrating.

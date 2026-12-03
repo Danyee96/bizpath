@@ -123,7 +123,9 @@ test('localized home HTML preloads its route and assets without loading the port
             assert.ok(styles.includes(manifest['src/site/views/HomeView.vue'].css[0]), path);
             for (const other of SITE_LOCALES.filter((item) => item !== lang)) assert.ok(!modules.includes(manifest[`src/site/content/${other}.js`].file), path);
             for (const file of [...modules, ...styles]) await access(join(dist, file));
-            assert.match(source, /<h1>[^<]+<\/h1>/, path);
+            // The static hero's headline, its accent set in the serif as on the live page.
+            assert.match(source, /<h1>(?:[^<]|<em class="bpb-accent">[^<]+<\/em>)+<\/h1>/, path);
+            assert.doesNotMatch(source, /class="loader-container"/, `${path} paints its hero instead of the loader`);
             assert.doesNotMatch(source, /bp-home-opening|googletagmanager\.com|clarity\.ms/, path);
         }
     }

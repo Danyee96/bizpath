@@ -6,9 +6,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
 
-gsap.registerPlugin(ScrollTrigger, SplitText, ScrollSmoother);
+// ScrollTrigger measures the page when it registers, so it (and ScrollSmoother, which needs it)
+// registers in initSmoother, once the page has been laid out. Nothing uses either before then.
+gsap.registerPlugin(SplitText);
 gsap.config({ nullTargetWarn: false });
-ScrollTrigger.config({ ignoreMobileResize: true });
 
 const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 export const reducedMotion = () => reduceQuery.matches;
@@ -27,18 +28,54 @@ export const motionReady = new Promise((resolve) => (markReady = resolve));
 
 export let smoother = null;
 
+/**
+ * Runs `fn` just after the browser next lays the page out, when reading the layout costs nothing:
+ * a ResizeObserver reports right after layout. (A requestAnimationFrame callback runs before
+ * layout, so measuring there makes the browser lay the page out early, on the spot.)
+ */
+export function afterLayout(fn) {
+    const observer = new ResizeObserver(() => {
+        observer.disconnect();
+        fn();
+    });
+    observer.observe(document.documentElement);
+}
+
+/**
+ * Sets up scrolling once the page has first painted: registers ScrollTrigger, creates the
+ * smoother (on desktops with a mouse) and lets scroll effects build. All of it measures the page,
+ * so it runs just after a layout; done while the page mounts, it would make the browser lay the
+ * page out early and hold up the first paint.
+ */
 export function initSmoother() {
-    const fine = window.matchMedia('(pointer: fine)').matches;
-    if (!reducedMotion() && fine && isDesktop()) {
-        smoother = ScrollSmoother.create({
-            wrapper: '#bp-smooth-wrapper',
-            content: '#bp-smooth-content',
-            smooth: 0.45,
-            effects: false,
-            smoothTouch: false
-        });
-    }
-    markReady();
+    requestAnimationFrame(() =>
+        setTimeout(() =>
+            afterLayout(() => {
+                // Web fonts change line lengths: measure again once they have all arrived.
+                document.fonts?.ready.then(refreshTriggers);
+                gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+                ScrollTrigger.config({ ignoreMobileResize: true });
+                const fine = window.matchMedia('(pointer: fine)').matches;
+                if (!reducedMotion() && fine && isDesktop()) {
+                    smoother = ScrollSmoother.create({
+                        wrapper: '#bp-smooth-wrapper',
+                        content: '#bp-smooth-content',
+                        smooth: 0.45,
+                        effects: false,
+                        smoothTouch: false
+                    });
+                }
+                // The smoother measures the page again in the next animation frame, before that
+                // frame's layout, so scroll effects build after the layout, not before it: built
+                // first, they would leave that measurement a page to lay out.
+                afterLayout(() => {
+                    markReady();
+                    // Scroll effects build in the promise's callbacks, so this runs after them.
+                    refreshTriggers();
+                });
+            })
+        )
+    );
 }
 
 export function scrollToY(y, smooth = false) {
@@ -61,13 +98,34 @@ export function pauseScroll(paused) {
     document.documentElement.classList.toggle('bp-scroll-locked', paused);
 }
 
+/** Measures every ScrollTrigger again, just after the next layout. */
 export function refreshTriggers() {
-    requestAnimationFrame(() => ScrollTrigger.refresh());
+    afterLayout(() => ScrollTrigger.refresh());
 }
 
 function opts(value) {
     return typeof value === 'number' ? { delay: value } : value || {};
 }
+
+/**
+ * Puts elements in their state before an entrance with inline styles, and returns the undo:
+ * return it from a gsap.context function and the context runs it on revert. gsap.set would read
+ * each element's computed style first, and while a page mounts that read forces the browser to
+ * style and lay out the whole new page before it paints. Offsets use the CSS `translate` and
+ * `scale` properties: when the entrance plays, GSAP folds them into the transform it animates,
+ * keeping any transform the element already has. (So a target must not set `translate` or
+ * `scale` in its own CSS: the inline value would replace it.)
+ */
+export function presetStyles(targets, styles) {
+    const list = Array.from(targets).filter(Boolean);
+    const props = Object.keys(styles);
+    const saved = list.map((el) => props.map((prop) => [prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]));
+    list.forEach((el) => props.forEach((prop) => el.style.setProperty(prop, styles[prop])));
+    return () => list.forEach((el, i) => saved[i].forEach(([prop, value, priority]) => (value ? el.style.setProperty(prop, value, priority) : el.style.removeProperty(prop))));
+}
+
+/** What an entrance clears when it finishes, so the element is left as its own CSS draws it. */
+export const ENTRANCE_PROPS = 'opacity,transform,translate';
 
 function later(el, build) {
     const ctx = gsap.context(() => {});
@@ -119,7 +177,7 @@ export const vReveal = {
         const instant = modifiers.now || o.now;
         const touch = window.matchMedia('(pointer: coarse)').matches;
         const distance = o.y ?? 20;
-        const ctx = gsap.context(() => gsap.set(targets, { opacity: 0, y: touch ? distance * 0.6 : distance }));
+        const ctx = gsap.context(() => presetStyles(targets, { opacity: '0', translate: `0px ${touch ? distance * 0.6 : distance}px` }));
         const animations = new Map();
 
         function reveal(visible) {
@@ -137,7 +195,7 @@ export const vReveal = {
                         duration: o.duration ?? 0.65,
                         ease: 'power3.out',
                         delay: (o.delay ?? 0) + stagger,
-                        clearProps: 'opacity,transform',
+                        clearProps: ENTRANCE_PROPS,
                         onComplete: () => animations.delete(target)
                     });
                     animations.set(target, tween);
@@ -151,7 +209,7 @@ export const vReveal = {
             stopObservingReveal(target);
             animations.get(target)?.kill();
             animations.delete(target);
-            ctx.add(() => gsap.set(target, { clearProps: 'opacity,transform' }));
+            ctx.add(() => gsap.set(target, { clearProps: ENTRANCE_PROPS }));
         }
 
         if (instant) reveal(targets);
@@ -253,8 +311,8 @@ export const vClip = {
         if (reducedMotion()) return;
         const o = opts(value);
         const img = el.querySelector('img');
-        gsap.set(el, { clipPath: 'inset(14% 12% 14% 12% round 28px)' });
-        if (img) gsap.set(img, { scale: 1.25 });
+        presetStyles([el], { 'clip-path': 'inset(14% 12% 14% 12% round 28px)' });
+        if (img) presetStyles([img], { scale: '1.25' });
         later(el, () => {
             const st = { trigger: el, start: o.start ?? 'top 85%', once: true };
             gsap.to(el, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.6, ease: 'expo.out', delay: o.delay ?? 0, scrollTrigger: st });
@@ -291,9 +349,14 @@ function strokeLength(p) {
     return Math.ceil(len * 1.04 + 2);
 }
 
-/** Hides strokes until drawStrokes plays them (no dash yet: round caps would leave dots). */
+/**
+ * Hides strokes until drawStrokes plays them (no dash yet: round caps would leave dots). An inline
+ * style rather than gsap.set, which reads each path's computed style first and, while a page
+ * mounts, forces the browser to style the whole new page before it paints. Returns the undo:
+ * return it from a gsap.context function and the context runs it on revert.
+ */
 export function hideStrokes(paths) {
-    gsap.set(paths, { visibility: 'hidden' });
+    return presetStyles(paths, { visibility: 'hidden' });
 }
 
 /** Measures each stroke and draws it on; returns the tween (add it to a timeline if needed). */

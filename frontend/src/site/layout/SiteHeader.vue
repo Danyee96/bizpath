@@ -30,11 +30,24 @@ let lastY = 0;
 let raf = 0;
 let closeTimer = 0;
 let openTimer = 0;
+let heroObserver = null;
+
+// The header is drawn for a dark background while the page's hero is still under it (the hero's
+// bottom below the header's 72px). An observer reports that without measuring the page, so
+// neither the first render nor scrolling forces a layout.
+function watchHero() {
+    heroObserver?.disconnect();
+    const hero = document.querySelector('[data-hero]');
+    if (!hero) {
+        overHero.value = false;
+        return;
+    }
+    heroObserver = new IntersectionObserver(([entry]) => (overHero.value = entry.isIntersecting), { rootMargin: '-72px 0px 0px 0px' });
+    heroObserver.observe(hero);
+}
 
 function measure() {
     const y = window.scrollY;
-    const hero = document.querySelector('[data-hero]');
-    overHero.value = hero ? hero.getBoundingClientRect().bottom > 72 : false;
     if (panel.value || menuOpen.value || y < 160) hidden.value = false;
     else if (y > lastY + 6) hidden.value = true;
     else if (y < lastY - 6) hidden.value = false;
@@ -178,16 +191,19 @@ watch(menuOpen, (isOpen) => {
 function onPageEnter() {
     lastY = window.scrollY;
     hidden.value = false;
-    measure();
+    watchHero();
 }
 
 onMounted(() => {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('bp:page-enter', onPageEnter);
     document.addEventListener('keydown', onKeydown);
-    measure();
+    // The header starts shown; scrolling decides when it hides (reading scrollY now would lay out
+    // the page before its first paint).
+    watchHero();
 });
 onBeforeUnmount(() => {
+    heroObserver?.disconnect();
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('bp:page-enter', onPageEnter);
     document.removeEventListener('keydown', onKeydown);

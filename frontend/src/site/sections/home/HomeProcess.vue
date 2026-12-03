@@ -12,7 +12,7 @@
 // through the steps the row is. With reduced motion everything is static.
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useSite } from '../../i18n';
-import { drawStrokes, gsap, hideStrokes, reducedMotion } from '../../motion';
+import { ENTRANCE_PROPS, drawStrokes, gsap, hideStrokes, presetStyles, reducedMotion } from '../../motion';
 import BpGlyph from '../../components/BpGlyph.vue';
 import BpStatementHead from '../../components/BpStatementHead.vue';
 
@@ -55,25 +55,29 @@ const parts = (card) => ({
     strokes: card.querySelectorAll('.hp-card__art .bp-draw')
 });
 
+// Inline styles, not gsap.set, so hiding the cards on mount reads nothing (presetStyles in motion.js).
+// Returns the undos.
 function hide(card) {
     const p = parts(card);
-    gsap.set(card, { opacity: 0, y: 20 });
-    gsap.set(p.node, { scale: 0 });
-    gsap.set([p.label, ...p.copy], { opacity: 0, y: 8 });
-    if (p.line) gsap.set(p.line, { scaleX: 0 });
-    if (p.art) gsap.set(p.art, { opacity: 0, y: 10 });
-    hideStrokes(p.strokes);
+    return [
+        presetStyles([card], { opacity: '0', translate: '0px 20px' }),
+        presetStyles([p.node], { scale: '0' }),
+        presetStyles([p.label, ...p.copy], { opacity: '0', translate: '0px 8px' }),
+        presetStyles([p.line], { scale: '0 1' }),
+        presetStyles([p.art], { opacity: '0', translate: '0px 10px' }),
+        hideStrokes(p.strokes)
+    ];
 }
 
 function play(card, delay) {
     const p = parts(card);
     const tl = gsap.timeline({ delay });
-    tl.to(card, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', clearProps: 'opacity,transform' })
+    tl.to(card, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', clearProps: ENTRANCE_PROPS })
         .to(p.node, { scale: 1, duration: 0.35, ease: 'power3.out' }, 0.1)
         .to(p.label, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.12);
     if (p.line) tl.to(p.line, { scaleX: 1, duration: 0.55, ease: 'power2.inOut' }, 0.16);
     tl.to(p.copy, { opacity: 1, y: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out' }, 0.16);
-    if (p.art) tl.to(p.art, { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out', clearProps: 'opacity,transform' }, 0.2);
+    if (p.art) tl.to(p.art, { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out', clearProps: ENTRANCE_PROPS }, 0.2);
     // Measured when it plays (the tile is laid out by then), so the strokes draw cleanly at any size.
     tl.add(() => ctx?.add(() => drawStrokes(p.strokes, { duration: 1.1, stagger: 0.06 })), 0.26);
 }
@@ -81,7 +85,10 @@ function play(card, delay) {
 function setupMotion() {
     if (still) return;
     const cards = Array.from(track.value.querySelectorAll('.hp-card'));
-    ctx = gsap.context(() => cards.forEach(hide), root.value);
+    ctx = gsap.context(() => {
+        const undo = cards.flatMap(hide);
+        return () => undo.forEach((show) => show());
+    }, root.value);
     // The viewport observer accounts for both page scroll and clipping by the horizontal gallery.
     io = new IntersectionObserver(
         (entries) => {
@@ -111,8 +118,9 @@ function page(dir) {
 
 let ro;
 onMounted(() => {
-    update();
     track.value?.addEventListener('scroll', update, { passive: true });
+    // A ResizeObserver reports once as soon as it observes, after layout, so it also takes the
+    // first measurement without forcing a layout while the page mounts.
     ro = new ResizeObserver(update);
     if (track.value) ro.observe(track.value);
     setupMotion();

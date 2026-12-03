@@ -16,9 +16,10 @@ function choose(value) {
     <template v-if="analyticsConfigured">
         <Teleport to="body">
             <Transition name="bp-consent">
-                <aside v-if="open" class="bp-consent" role="dialog" aria-modal="false" :aria-label="c.analyticsConsent.title">
+                <!-- A non-modal dialog. <aside> may not take role="dialog" (ARIA in HTML), so it is a <div>. -->
+                <div v-if="open" class="bp-consent" role="dialog" aria-modal="false" aria-labelledby="bp-consent-title">
                     <div>
-                        <h2>{{ c.analyticsConsent.title }}</h2>
+                        <h2 id="bp-consent-title">{{ c.analyticsConsent.title }}</h2>
                         <p>
                             {{ c.analyticsConsent.text }}
                             <RouterLink :to="lp('legal/privacy')">{{ c.analyticsConsent.privacy }}</RouterLink>
@@ -28,7 +29,7 @@ function choose(value) {
                         <button type="button" class="bp-consent__decline" @click="choose('denied')">{{ c.analyticsConsent.decline }}</button>
                         <button type="button" class="bp-consent__accept" @click="choose('granted')">{{ c.analyticsConsent.accept }}</button>
                     </div>
-                </aside>
+                </div>
             </Transition>
         </Teleport>
         <button v-if="!open" type="button" class="bp-consent__settings" @click="open = true">{{ c.analyticsConsent.settings }}</button>

@@ -126,11 +126,10 @@ function uncoverFailedNavigation() {
 }
 
 onMounted(() => {
+    // Sets scrolling up after the first paint, and measures ScrollTriggers again when fonts
+    // arrive. (Reading document.fonts.ready here, while the page mounts, would lay it out early.)
     initSmoother();
-    refreshTriggers();
     window.addEventListener('bp:hash', onHash);
-    // Fonts change line lengths; re-measure scroll positions once they settle.
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
     if (pendingScroll.hash) setTimeout(applyScroll, 300);
 
     // Only raise the curtain if navigation takes longer than NAV_DELAY. Fast cached routes

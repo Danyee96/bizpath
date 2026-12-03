@@ -10,34 +10,37 @@ import BpSectionHead from '../components/BpSectionHead.vue';
 const { c, isRtl } = useSite();
 const a = computed(() => c.value.authoritiesPage);
 
+// A raster mark as a 76px file for standard screens and a 152px one for high-density screens.
+const raster = (name) => ({ src: `/media/authorities/${name}-76.webp`, srcset: `/media/authorities/${name}-76.webp 1x, /media/authorities/${name}.webp 2x` });
+
 // Keyed by the authority's English abbreviation. The English content stores it in `mark` and the
 // Arabic content in `name`, so lookups try both. `wide` gives horizontal wordmarks a wider badge;
 // `src: null` means no official artwork is on file yet and a monogram is shown instead.
 const LOGOS = {
-    MISA: { src: '/media/authorities/misa.png' },
+    MISA: raster('misa'),
     MC: { src: '/media/authorities/mc-emblem.svg' },
     SBC: { src: '/media/authorities/sbc-emblem.svg' },
-    ZATCA: { src: '/media/authorities/zatca.png' },
-    HRSD: { src: '/media/authorities/hrsd.png' },
+    ZATCA: raster('zatca'),
+    HRSD: raster('hrsd'),
     Qiwa: { src: '/media/authorities/qiwa.svg' },
     GOSI: { src: '/media/authorities/gosi.svg', wide: true },
     Muqeem: { src: '/media/authorities/muqeem.svg', wide: true },
     SPL: { src: '/media/authorities/spl.svg' },
     IRS: { src: '/media/authorities/irs.svg', wide: true },
-    'Secretary of State': { src: '/media/authorities/wyoming-seal.png' },
-    FinCEN: { src: '/media/authorities/fincen-seal.png' },
+    'Secretary of State': raster('wyoming-seal'),
+    FinCEN: raster('fincen-seal'),
     'Companies House': { src: '/media/authorities/companies-house.svg' },
     HMRC: { src: '/media/authorities/hmrc.svg', wide: true },
     MERSİS: { src: '/media/authorities/mersis.svg' },
     GİB: { src: '/media/authorities/gib.svg', wide: true },
     SGK: { src: '/media/authorities/sgk.svg', wide: true },
     ÇSGB: { src: '/media/authorities/csgb.svg' },
-    SECP: { src: '/media/authorities/secp.png' },
-    FBR: { src: '/media/authorities/fbr-mark.png', wide: true },
-    BOI: { src: '/media/authorities/boi.png' },
+    SECP: raster('secp'),
+    FBR: { src: '/media/authorities/fbr-mark.webp', wide: true },
+    BOI: raster('boi'),
     SBP: { src: '/media/authorities/sbp.svg' },
-    FSC: { src: '/media/authorities/fsc.png' },
-    ROCA: { src: '/media/authorities/roca.png' }
+    FSC: raster('fsc'),
+    ROCA: raster('roca')
 };
 
 // Logos that failed to load fall back to their monogram instead of a broken image.
@@ -54,6 +57,7 @@ const items = computed(() =>
             title: isRtl.value ? item.mark : item.name,
             role: item.role,
             logo: failed.has(key) ? null : logo.src,
+            logoSrcset: logo.srcset,
             wide: Boolean(logo.wide)
         };
     })
@@ -111,7 +115,7 @@ async function choose(code) {
                 <li v-for="item in items" v-show="!active || item.code === active" :key="item.key" class="ha-card">
                     <div class="ha-card__top">
                         <span class="ha-badge" :class="{ 'is-wide': item.wide }" aria-hidden="true">
-                            <img v-if="item.logo" :src="item.logo" alt="" loading="lazy" decoding="async" draggable="false" @error="failed.add(item.key)" />
+                            <img v-if="item.logo" :src="item.logo" :srcset="item.logoSrcset" alt="" loading="lazy" decoding="async" draggable="false" @error="failed.add(item.key)" />
                             <span v-else class="ha-badge__monogram">{{ item.abbr }}</span>
                         </span>
                         <span class="ha-card__code">{{ item.code }}</span>

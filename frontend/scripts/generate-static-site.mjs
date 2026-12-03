@@ -17,6 +17,7 @@ import { SPEAKABLE, faqLd, localizedCountryLd, organizationLd, websiteLd } from 
 import { LOCALE_META, MARKETS, SAUDI_ELIGIBILITY_SLUG, SITE_LOCALES, SITE_PATHS, alternatesFor, marketHomePath, sitePath } from '../src/site/slugs.js';
 import { writeLlmsFiles } from './llms-txt.mjs';
 import { productionOrigin, writeDiscoveryFiles } from './site-discovery.mjs';
+import { STATIC_HERO_CSS, renderStaticHero } from './static-home-hero.mjs';
 import { html, plain, renderStaticBody } from './static-page-content.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -63,6 +64,19 @@ function seoDesc(desc, source) {
     }
     return raw;
 }
+
+/** The light wordmark files the site header picks from over the hero (BpLogo.vue), as Vite emitted them. */
+const emittedAssets = Object.values(manifest).flatMap((chunk) => chunk.assets || []);
+const heroLogo = Object.fromEntries(
+    Object.entries({ 180: /\/bizpath-logo-light-180w-[^/]+\.webp$/, 360: /\/bizpath-logo-light-360w-[^/]+\.webp$/, 720: /\/bizpath-logo-light-[\w-]{8}\.webp$/ }).map(([width, pattern]) => {
+        const file = emittedAssets.find((asset) => pattern.test(asset));
+        if (!file) throw new Error(`Missing the ${width}w light BizPath logo in the Vite manifest`);
+        return [width, `/${file}`];
+    })
+);
+/** index.html's loader, which covers a page until the app mounts. Home pages paint their hero instead. */
+const LOADER = /\s*<div class="loader-container"[\s\S]*?<\/svg>\s*<\/div>\s*<\/div>/;
+if (!LOADER.test(template)) throw new Error('index.html loader markup changed: update LOADER in generate-static-site.mjs');
 
 /** Start the public app, home route and its language download together from the HTML. */
 function homePreloads(lang) {
@@ -279,14 +293,19 @@ function render(page) {
     <meta property="article:section" content="${page.article === 'NewsArticle' ? 'News' : 'Resources'}" data-bp-seo="property:article:section" />` : ''}
     <script type="application/ld+json" data-bp-seo="jsonld">${structuredData(page, url)}</script>`;
 
-    const staticBody = renderStaticBody(lang, path, page, locales[lang], libraries[lang]);
+    // Home pages open on the hero, painted from this HTML rather than behind the loader.
+    const isHome = !path;
+    const hero = isHome ? renderStaticHero({ lang, c: locales[lang], market: page.market, logo: heroLogo }) : '';
+    const staticBody = renderStaticBody(lang, path, page, locales[lang], libraries[lang], { intro: !isHome });
+    const head = isHome ? `\n    ${homePreloads(lang)}\n    <style>${STATIC_HERO_CSS}</style>` : '';
     return template
         .replace('<html lang="en">', `<html lang="${lang}" dir="${LOCALE_META[lang].dir}" data-surface="site">`)
         .replace(/<title>.*?<\/title>/s, () => `<title>${html(metaTitle)}</title>`)
         .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${html(metaDesc)}" data-bp-seo="name:description" />`)
-        .replace('</head>', () => `${tags}${path ? '' : `\n    ${homePreloads(lang)}`}\n</head>`)
+        .replace('</head>', () => `${tags}${head}\n</head>`)
         .replace(/\s*<noscript>[\s\S]*?<\/noscript>/, '')
-        .replace('<div id="app">', () => `<div id="app">${staticBody}`);
+        .replace(LOADER, isHome ? '' : '$&')
+        .replace('<div id="app">', () => `<div id="app">${hero}${staticBody}`);
 }
 
 const pages = [];

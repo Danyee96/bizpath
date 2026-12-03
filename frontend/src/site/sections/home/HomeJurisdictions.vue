@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useSite } from '../../i18n';
 import { JURISDICTIONS } from '../../config';
-import { gsap, motionReady, reducedMotion, refreshTriggers } from '../../motion';
+import { gsap, motionReady, reducedMotion, refreshTriggers, scrollToY } from '../../motion';
 import BpArrow from '../../components/BpArrow.vue';
 import BpButton from '../../components/BpButton.vue';
 import BpClock from '../../components/BpClock.vue';
@@ -19,30 +19,60 @@ const viewport = ref(null);
 const track = ref(null);
 const atStart = ref(true);
 const atEnd = ref(false);
+const scrollable = ref(false);
+const progress = ref(1);
 let resizeObserver;
 let mm;
+// The pinned gallery's ScrollTrigger, while the desktop layout moves the row with the page.
+let pin = null;
+
+// How far the pinned row travels from its first card to its last.
+const distance = () => Math.max(0, track.value.scrollWidth - viewport.value.clientWidth);
+
+// Paddle state and the progress bar, the same as How it works.
+function setState(offset, max, view) {
+    scrollable.value = max > 2;
+    atStart.value = offset <= 2;
+    atEnd.value = offset >= max - 2;
+    progress.value = max > 0 ? Math.min(1, (offset + view) / (max + view)) : 1;
+}
 
 function measureGallery() {
     const el = viewport.value;
-    if (!el) return;
-    const offset = Math.abs(el.scrollLeft);
-    atStart.value = offset <= 2;
-    atEnd.value = offset >= el.scrollWidth - el.clientWidth - 2;
+    if (!el || pin) return;
+    setState(Math.abs(el.scrollLeft), el.scrollWidth - el.clientWidth, el.clientWidth);
 }
 
+function measurePin(st) {
+    const max = distance();
+    setState(st.progress * max, max, viewport.value.clientWidth);
+}
+
+// Page by however many whole cards fit in view, as How it works does.
 function stepGallery(direction) {
     const el = viewport.value;
     const card = track.value?.firstElementChild;
     if (!el || !card) return;
-    const gap = parseFloat(getComputedStyle(track.value).columnGap) || 0;
+    const step = card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track.value).columnGap) || 0);
+    const inView = Math.max(1, Math.floor((el.clientWidth - (parseFloat(getComputedStyle(el).paddingInlineStart) || 0)) / step));
+    if (pin) {
+        // The pinned row is moved by the page scroll, so scroll the page to where the row has
+        // moved on by those cards.
+        const max = distance();
+        const at = Math.round((pin.progress * max) / step);
+        const offset = Math.min(max, Math.max(0, (at + direction * inView) * step));
+        scrollToY(pin.start + (max ? offset / max : 0) * (pin.end - pin.start), true);
+        return;
+    }
     el.scrollBy({
-        left: direction * (isRtl.value ? -1 : 1) * (card.offsetWidth + gap),
+        left: direction * (isRtl.value ? -1 : 1) * inView * step,
         behavior: reducedMotion() ? 'instant' : 'smooth'
     });
 }
 
 onMounted(() => {
-    measureGallery();
+    // A ResizeObserver reports once as soon as it observes, after layout, so it also takes the
+    // first measurement without forcing a layout while the page mounts.
     resizeObserver = new ResizeObserver(measureGallery);
     resizeObserver.observe(viewport.value);
     motionReady.then(() => {
@@ -50,13 +80,10 @@ onMounted(() => {
         mm = gsap.matchMedia();
         mm.add('(min-width: 1024px) and (min-height: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
             const section = root.value;
-            const gallery = viewport.value;
-            const cards = track.value;
             // Apply the pinned layout before ScrollTrigger measures the gallery and its spacer.
             section.classList.add('is-pinned');
-            const distance = () => Math.max(0, cards.scrollWidth - gallery.clientWidth);
             const dir = isRtl.value ? 1 : -1;
-            gsap.to(cards, {
+            const tween = gsap.to(track.value, {
                 x: () => dir * distance(),
                 ease: 'none',
                 scrollTrigger: {
@@ -66,11 +93,16 @@ onMounted(() => {
                     end: () => `+=${Math.max(1, distance() * 0.85)}`,
                     scrub: true,
                     refreshPriority: 1,
-                    invalidateOnRefresh: true
+                    invalidateOnRefresh: true,
+                    onUpdate: measurePin,
+                    onRefresh: measurePin
                 }
             });
+            pin = tween.scrollTrigger;
             return () => {
+                pin = null;
                 section.classList.remove('is-pinned');
+                requestAnimationFrame(measureGallery);
             };
         });
         refreshTriggers();
@@ -95,7 +127,7 @@ onBeforeUnmount(() => {
                             <img
                                 class="hj-card__img"
                                 :src="j.image.src"
-                                :srcset="j.image.srcset"
+                                :srcset="j.image.tileSrcset"
                                 sizes="auto, (min-width: 535px) 500px, 86vw"
                                 :width="j.image.width"
                                 :height="j.image.height"
@@ -128,13 +160,14 @@ onBeforeUnmount(() => {
                 </li>
             </ul>
         </div>
-        <div class="bp-container hj-controls" v-if="!atStart || !atEnd">
-            <button type="button" :aria-label="c.home.jurisdictions.previous" aria-controls="home-markets-gallery" :disabled="atStart" @click="stepGallery(-1)">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="m10 3-5 5 5 5" /></svg>
+        <div v-if="scrollable" class="bp-container hj-controls">
+            <button type="button" class="hj-paddle" :aria-label="c.home.jurisdictions.previous" aria-controls="home-markets-gallery" :disabled="atStart" @click="stepGallery(-1)">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" /></svg>
             </button>
-            <button type="button" :aria-label="c.home.jurisdictions.next" aria-controls="home-markets-gallery" :disabled="atEnd" @click="stepGallery(1)">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" /></svg>
+            <button type="button" class="hj-paddle" :aria-label="c.home.jurisdictions.next" aria-controls="home-markets-gallery" :disabled="atEnd" @click="stepGallery(1)">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
             </button>
+            <span class="hj-progress" aria-hidden="true"><span class="hj-progress__fill" :style="{ transform: `scaleX(${progress})` }"></span></span>
         </div>
     </section>
 </template>
@@ -296,8 +329,83 @@ a.hj-card__link:focus-visible {
     white-space: normal;
 }
 
+/* Paddles and progress, as in How it works: on the start edge, under the heading (the WhatsApp
+   button holds the far corner) */
 .hj-controls {
-    display: none;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-start;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.hj-paddle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(15, 21, 18, 0.07);
+    color: rgba(15, 21, 18, 0.62);
+    cursor: pointer;
+    transition:
+        background-color 0.3s var(--ease-out),
+        color 0.3s var(--ease-out),
+        opacity 0.3s var(--ease-out);
+}
+
+.hj-paddle svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: scaleX(var(--dir));
+}
+
+.hj-paddle:hover:not(:disabled) {
+    background: rgba(15, 21, 18, 0.12);
+    color: var(--ink);
+}
+
+.hj-paddle:focus-visible {
+    outline: 2px solid var(--em-600);
+    outline-offset: 3px;
+}
+
+.hj-paddle:disabled {
+    opacity: 0.36;
+    cursor: default;
+}
+
+/* How far through the countries the row is */
+.hj-progress {
+    align-self: center;
+    flex: 0 1 180px;
+    height: 3px;
+    margin-inline-start: 10px;
+    border-radius: 3px;
+    background: rgba(15, 21, 18, 0.1);
+    overflow: hidden;
+}
+
+.hj-progress__fill {
+    display: block;
+    height: 100%;
+    background: var(--em-600);
+    transform-origin: 0 50%;
+}
+
+html[dir='rtl'] .hj-progress__fill {
+    transform-origin: 100% 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hj-progress__fill {
+        transition: transform 0.5s var(--ease-out);
+    }
 }
 
 @media (max-width: 639px) {
@@ -310,33 +418,7 @@ a.hj-card__link:focus-visible {
     }
 
     .hj-controls {
-        display: flex;
-        gap: 12px;
-        margin-top: 8px;
-    }
-
-    .hj-controls button {
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        border: 1px solid var(--line);
-        border-radius: 50%;
-        background: #fff;
-        color: var(--ink);
-    }
-
-    .hj-controls button:disabled {
-        opacity: 0.45;
-    }
-
-    .hj-controls svg {
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.5;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        transform: scaleX(var(--dir));
+        margin-top: 12px;
     }
 }
 
@@ -350,7 +432,7 @@ a.hj-card__link:focus-visible {
 }
 
 .is-pinned .hj-head {
-    margin-bottom: 40px;
+    margin-bottom: 32px;
 }
 
 .is-pinned .hj-head :deep(.bp-head) {
@@ -377,7 +459,12 @@ a.hj-card__link:focus-visible {
     width: clamp(380px, 34vw, 500px);
 }
 
+/* Leaves room under the row for the paddles */
 .is-pinned .hj-card__media {
-    height: clamp(145px, calc(100svh - 700px), 214px);
+    height: clamp(145px, calc(100svh - 740px), 214px);
+}
+
+.is-pinned .hj-controls {
+    margin-top: 16px;
 }
 </style>

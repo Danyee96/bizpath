@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { setLocale } from './i18n';
 import { loadLazyContent } from './lazyContent';
+import { withPrimeVue } from './primevue';
 import { preferredSiteLocale, rememberMarket, rememberedMarket, siteHomePath, syncRegionOnDocument } from './siteUrl';
 import { activeMarket } from './i18n';
 import { MARKET_ALIASES, MARKET_CODES, SAUDI_ELIGIBILITY_SLUG, SITE_LOCALES, marketHomePath, sitePath } from './slugs';
@@ -57,18 +58,18 @@ const routes = [
     {
         path: `/${L}/jurisdictions/saudi-arabia/${SAUDI_ELIGIBILITY_SLUG}`,
         name: 'saudi-eligibility',
-        component: () => import('./views/EligibilityView.vue'),
+        component: withPrimeVue(() => import('./views/EligibilityView.vue')),
         meta: { content: ['saudi'] }
     },
     { path: `/${L}/jurisdictions/saudi-arabia/:guide`, name: 'saudi-guide', component: () => import('./views/SaudiGuideView.vue'), meta: { content: ['saudi'] } },
     { path: `/${L}/authorities`, name: 'authorities', component: () => import('./views/AuthoritiesView.vue') },
-    { path: `/${L}/resources`, name: 'resources', component: () => import('./views/ResourcesView.vue'), meta: { content: ['resources', 'news'] } },
+    { path: `/${L}/resources`, name: 'resources', component: withPrimeVue(() => import('./views/ResourcesView.vue')), meta: { content: ['resources', 'news'] } },
     { path: `/${L}/resources/:slug`, name: 'resource', component: () => import('./views/ResourceDetailView.vue'), meta: { content: ['resources'] } },
-    { path: `/${L}/news`, name: 'news', component: () => import('./views/NewsView.vue'), meta: { content: ['news'] } },
+    { path: `/${L}/news`, name: 'news', component: withPrimeVue(() => import('./views/NewsView.vue')), meta: { content: ['news'] } },
     { path: `/${L}/news/:slug`, name: 'news-article', component: () => import('./views/NewsArticleView.vue'), meta: { content: ['news'] } },
     { path: `/${L}/why-bizpath`, name: 'why', component: () => import('./views/WhyView.vue') },
     { path: `/${L}/about`, name: 'about', component: () => import('./views/AboutView.vue') },
-    { path: `/${L}/contact`, name: 'contact', component: () => import('./views/ContactView.vue') },
+    { path: `/${L}/contact`, name: 'contact', component: withPrimeVue(() => import('./views/ContactView.vue')) },
     { path: `/${L}/faq`, name: 'faq', component: () => import('./views/FaqView.vue') },
     { path: `/${L}/legal/:doc(privacy|terms|disclaimer)`, name: 'legal', component: () => import('./views/LegalView.vue') },
     { path: `/${L}/:rest(.*)*`, name: 'not-found', component: () => import('./views/NotFoundView.vue') },

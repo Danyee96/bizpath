@@ -105,7 +105,11 @@ function jurisdictionImage(city, cardPosition) {
     const path = `/media/jurisdiction-${city}`;
     return {
         src: `${path}-1280.webp`,
+        // A jurisdiction page's hero covers a box much taller than 16:9, so a phone needs the
+        // 1280px file there, though its sizes says 100vw. Home cards and the services photo are
+        // drawn close to 16:9, so they also offer a 960px file, which is what most phones take.
         srcset: `${path}-640.webp 640w, ${path}-1280.webp 1280w`,
+        tileSrcset: `${path}-640.webp 640w, ${path}-960.webp 960w, ${path}-1280.webp 1280w`,
         width: 1280,
         height: 720,
         cardPosition

@@ -109,8 +109,11 @@ function bodyFor(lang, path, page, c, lib) {
     return '';
 }
 
-/** Visible fallback for users and crawlers. Copy comes from the same locale data as Vue. */
-export function renderStaticBody(lang, path, page, c, lib) {
+/**
+ * Visible fallback for users and crawlers. Copy comes from the same locale data as Vue. Home pages
+ * pass `intro: false`: their heading and lead are in the static hero above (static-home-hero.mjs).
+ */
+export function renderStaticBody(lang, path, page, c, lib, { intro = true } = {}) {
     const siteNav = list([
         ...['services', 'jurisdictions', 'resources', 'news', 'why-bizpath', 'about', 'faq', 'contact'].map((target) => anchor(sitePath(lang, target), c.nav[target])),
         anchor(sitePath(lang, 'authorities'), c.authoritiesPage.eyebrow)
@@ -122,7 +125,7 @@ export function renderStaticBody(lang, path, page, c, lib) {
         return `<a lang="${locale}" hreflang="${code}" href="${href}">${html(LOCALE_META[locale].name)}</a>`;
     }));
     return `<main class="bp-prerender" lang="${lang}" dir="${LOCALE_META[lang].dir}">
-        <p>${BRAND}</p><h1>${html(page.heading)}</h1>${paragraph(page.lead)}
+        ${intro ? `<p>${BRAND}</p><h1>${html(page.heading)}</h1>${paragraph(page.lead)}` : ''}
         ${bodyFor(lang, path, page, c, lib)}
         <p>${anchor(CONTACT.phoneHref, CONTACT.phoneDisplay)} · ${anchor(`mailto:${CONTACT.email}`, CONTACT.email)}</p>
         <nav aria-label="${html(c.ui.mainNav)}">${siteNav}</nav>

@@ -92,18 +92,49 @@ watch(scene, drawMark);
 // (gold a beat after emerald), a glint travels up the finished mark, and it rests until the
 // visitor advances to another slide. One progress value per blade
 // (0 hidden, 1 drawn, 2 gone through the tip) drives both its reveal mask and its light, so the
-// light always sits on the growing edge.
+// light always sits on the growing edge. Each rail is measured once, here, on a path outside the
+// page (the same user space: the RTL flip is on the parent group), so measuring never lays the
+// page out; the drawn rail is the fallback where a detached path cannot be measured.
+const RAIL_SAMPLES = 120;
+
+function sampleRail(d, drawn) {
+    let rail = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    rail.setAttribute('d', d);
+    let len = 0;
+    try {
+        len = rail.getTotalLength();
+    } catch {
+        len = 0;
+    }
+    if (!len) {
+        rail = drawn;
+        len = rail.getTotalLength();
+    }
+    return Array.from({ length: RAIL_SAMPLES + 1 }, (_, i) => {
+        const pt = rail.getPointAtLength((i / RAIL_SAMPLES) * len);
+        return [pt.x, pt.y];
+    });
+}
+
+function pointOnRail(points, p) {
+    const at = Math.min(Math.max(p, 0), 1) * RAIL_SAMPLES;
+    const i = Math.min(Math.floor(at), RAIL_SAMPLES - 1);
+    const t = at - i;
+    const [x0, y0] = points[i];
+    const [x1, y1] = points[i + 1];
+    return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t];
+}
+
 function setupMark(q) {
     blades = ['em', 'gold'].map((k) => {
         const reveal = q(`.hh-draw.is-${k}`)[0];
-        const rail = q(`.hh-rail.is-${k}`)[0];
+        const points = sampleRail(RAIL[k], q(`.hh-rail.is-${k}`)[0]);
         const light = q(`.hh-comet.is-${k}`)[0];
-        const len = rail.getTotalLength();
         const s = { p: 0 };
         const render = () => {
             reveal.style.strokeDashoffset = (1 - s.p).toFixed(4);
-            const pt = rail.getPointAtLength(Math.min(s.p, 1) * len);
-            light.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+            const [x, y] = pointOnRail(points, s.p);
+            light.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
         };
         render();
         return { s, render, light };

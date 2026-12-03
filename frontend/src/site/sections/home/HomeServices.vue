@@ -51,14 +51,16 @@ const serviceTarget = (slug) => ({ path: lp('services/' + slug), query: { jurisd
 const RIYADH = {
     src: '/media/services-feature-riyadh-1200.webp',
     srcset: '/media/services-feature-riyadh-800.webp 800w, /media/services-feature-riyadh-1200.webp 1200w, /media/services-feature-riyadh-1600.webp 1600w',
-    sizes: '(min-width: 1024px) 50vw, 100vw',
+    // The feature card spans two of four columns from 1024px (half the container, at most 660px)
+    // and the whole row below that. `auto` lets browsers that support it use the laid-out width.
+    sizes: 'auto, (min-width: 1448px) 660px, (min-width: 1024px) calc(50vw - 64px), 90vw',
     width: 1600,
     height: 1143
 };
 const photo = computed(() => {
     if (!props.market || props.market === 'saudi-arabia') return RIYADH;
-    const { src, srcset, width, height } = jurisdictionBySlug(props.market).image;
-    return { src, srcset, sizes: RIYADH.sizes, width, height };
+    const { src, tileSrcset, width, height } = jurisdictionBySlug(props.market).image;
+    return { src, srcset: tileSrcset, sizes: RIYADH.sizes, width, height };
 });
 </script>
 
