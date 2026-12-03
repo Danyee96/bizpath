@@ -5,7 +5,7 @@ import { useSite } from '../i18n';
 import { useLazyContent } from '../lazyContent';
 import { useNews } from '../news';
 import { RESOURCE_SLUGS } from '../slugs';
-import { formatMonth, readingMinutes } from '../articles';
+import { formatArticleDate, readingMinutes } from '../articles';
 import { breadcrumbLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpPageHero from '../components/BpPageHero.vue';
@@ -24,7 +24,7 @@ const guides = computed(() =>
               path: `resources/${a.slug}`,
               label: `${lib.value.categories[a.category]} · ${lib.value.types[a.type]}`,
               minutes: readingMinutes(a, locale.value),
-              date: formatMonth(a.updated, locale.value)
+              date: formatArticleDate(a.updated, locale.value)
           }))
         : []
 );

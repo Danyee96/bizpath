@@ -2,8 +2,9 @@
 // يجب أن يطابق ./news.en.js في البنية والمصادر والأرقام.
 
 import additionalArticles from './news-more.ar.js';
+import { NEWS_PUBLICATION_DATES, withPublicationDates } from './publication-dates.js';
 
-export default {
+const content = {
     page: {
         meta: {
             title: 'الأخبار',
@@ -435,3 +436,5 @@ export default {
         }
     }
 };
+
+export default withPublicationDates(content, 'date', NEWS_PUBLICATION_DATES);

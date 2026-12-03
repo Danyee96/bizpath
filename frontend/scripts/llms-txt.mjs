@@ -83,7 +83,7 @@ export async function writeLlmsFiles(dist, origin, locales, libraries) {
     };
     const article = (title, path, a) => block(
         `## ${text(title)}`,
-        `Source: ${url(path)}${a.updated ? ` (updated ${a.updated})` : ''}`,
+        `Source: ${url(path)}${a.updated ? ` (published ${a.updated})` : ''}`,
         a.keyPoints?.length && bullets(a.keyPoints),
         a.facts?.length && bullets(a.facts.map(({ label, value }) => `${label}: ${value}`)),
         ...(a.sections || []).map(({ h, p = [], list = [], note }) => block(`### ${text(h)}`, ...p.map(text), list.length && bullets(list), note && text(note))),

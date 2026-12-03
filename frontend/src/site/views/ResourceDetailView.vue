@@ -5,7 +5,7 @@ import { useSite } from '../i18n';
 import { SITE_URL } from '../config';
 import { useLazyContent } from '../lazyContent';
 import { RESOURCE_SLUGS } from '../slugs';
-import { formatMonth, readingMinutes } from '../articles';
+import { formatArticleDate, readingMinutes } from '../articles';
 import { breadcrumbLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpArticleBody from '../components/BpArticleBody.vue';
@@ -20,7 +20,7 @@ const p = computed(() => lib.value?.page);
 const slug = computed(() => route.params.slug);
 const a = computed(() => (RESOURCE_SLUGS.includes(slug.value) ? lib.value?.articles[slug.value] : null));
 const minutes = computed(() => (a.value ? readingMinutes(a.value, locale.value) : 0));
-const date = computed(() => (a.value ? formatMonth(a.value.updated, locale.value) : ''));
+const date = computed(() => (a.value ? formatArticleDate(a.value.updated, locale.value) : ''));
 
 // Three more articles: same topic first, then the rest in library order.
 const more = computed(() => {
@@ -52,6 +52,7 @@ useSeo(() =>
                       '@type': 'Article',
                       headline: a.value.title,
                       description: a.value.description,
+                      datePublished: a.value.updated,
                       dateModified: a.value.updated,
                       inLanguage: locale.value,
                       url: pageUrl(path.value),

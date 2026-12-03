@@ -4,8 +4,9 @@
 // sources disagree. Story order and slugs live in NEWS_SLUGS (../slugs.js).
 
 import additionalArticles from './news-more.en.js';
+import { NEWS_PUBLICATION_DATES, withPublicationDates } from './publication-dates.js';
 
-export default {
+const content = {
     page: {
         meta: {
             title: 'News',
@@ -437,3 +438,5 @@ export default {
         }
     }
 };
+
+export default withPublicationDates(content, 'date', NEWS_PUBLICATION_DATES);

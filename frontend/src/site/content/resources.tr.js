@@ -10,8 +10,9 @@ import finance from './playbook/finance.tr.js';
 import compliance from './playbook/compliance.tr.js';
 import people from './playbook/people.tr.js';
 import sales from './playbook/sales.tr.js';
+import { RESOURCE_PUBLICATION_DATES, withPublicationDates } from './publication-dates.js';
 
-export default {
+const content = {
     page: {
         meta: {
             title: 'Makale kütüphanesi',
@@ -33,7 +34,7 @@ export default {
         showFewer: 'Daha az göster',
         featured: 'Öne çıkan',
         minRead: 'dk okuma',
-        updated: 'Güncellendi',
+        updated: 'Yayınlandı',
         read: 'Makaleyi okuyun',
         contents: 'Bu sayfada',
         keyPoints: 'Önemli noktalar',
@@ -510,3 +511,5 @@ export default {
         }
     }
 };
+
+export default withPublicationDates(content, 'updated', RESOURCE_PUBLICATION_DATES);

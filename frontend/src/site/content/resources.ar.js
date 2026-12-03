@@ -10,8 +10,9 @@ import finance from './playbook/finance.ar.js';
 import compliance from './playbook/compliance.ar.js';
 import people from './playbook/people.ar.js';
 import sales from './playbook/sales.ar.js';
+import { RESOURCE_PUBLICATION_DATES, withPublicationDates } from './publication-dates.js';
 
-export default {
+const content = {
     page: {
         meta: {
             title: 'مكتبة المقالات',
@@ -33,7 +34,7 @@ export default {
         showFewer: 'اعرض عدداً أقل',
         featured: 'مختارات',
         minRead: 'دقائق قراءة',
-        updated: 'آخر تحديث',
+        updated: 'تاريخ النشر',
         read: 'اقرأ المقال',
         contents: 'في هذه الصفحة',
         keyPoints: 'أبرز النقاط',
@@ -510,3 +511,5 @@ export default {
         }
     }
 };
+
+export default withPublicationDates(content, 'updated', RESOURCE_PUBLICATION_DATES);

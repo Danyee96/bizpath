@@ -10,8 +10,9 @@ import finance from './playbook/finance.en.js';
 import compliance from './playbook/compliance.en.js';
 import people from './playbook/people.en.js';
 import sales from './playbook/sales.en.js';
+import { RESOURCE_PUBLICATION_DATES, withPublicationDates } from './publication-dates.js';
 
-export default {
+const content = {
     page: {
         meta: {
             title: 'Article library',
@@ -33,7 +34,7 @@ export default {
         showFewer: 'Show fewer',
         featured: 'Featured',
         minRead: 'min read',
-        updated: 'Updated',
+        updated: 'Published',
         read: 'Read the article',
         contents: 'On this page',
         keyPoints: 'Key points',
@@ -945,3 +946,5 @@ export default {
         }
     }
 };
+
+export default withPublicationDates(content, 'updated', RESOURCE_PUBLICATION_DATES);

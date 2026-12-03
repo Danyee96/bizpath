@@ -8,7 +8,7 @@ export function readingMinutes(a, lang) {
     return Math.max(2, Math.round(words / LOCALE_META[lang].wpm));
 }
 
-/** "November 2026" / "نوفمبر 2026" (Gregorian calendar, Latin digits, to match the rest of the site). */
-export function formatMonth(iso, lang) {
-    return new Intl.DateTimeFormat(LOCALE_META[lang].intl, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+/** "24 November 2026" / "24 نوفمبر 2026" (Gregorian calendar, Latin digits). */
+export function formatArticleDate(iso, lang) {
+    return new Intl.DateTimeFormat(LOCALE_META[lang].intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 }

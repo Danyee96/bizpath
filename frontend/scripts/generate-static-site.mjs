@@ -175,7 +175,7 @@ function structuredData({ lang, path, ...page }, url) {
         speakable: SPEAKABLE,
         spatialCoverage: jurisdictions,
         ...(page.lastmod && { dateModified: page.lastmod }),
-        ...(page.source?.date && { datePublished: page.source.date })
+        ...(page.lastmod && { datePublished: page.source?.date || page.lastmod })
     };
     if (path === 'faq' || (!path && page.faqs?.length)) webPageNode.mainEntity = { '@type': 'FAQPage' };
     const graph = [organizationLd(origin, copy), websiteLd(origin), webPageNode];
@@ -189,7 +189,7 @@ function structuredData({ lang, path, ...page }, url) {
             url,
             mainEntityOfPage: { '@id': webPageId },
             inLanguage: lang,
-            datePublished: page.source.date,
+            datePublished: page.source.date || page.lastmod,
             dateModified: page.lastmod,
             author: publisher,
             publisher,

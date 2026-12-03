@@ -4,8 +4,9 @@
 // dillerinde bırakılmıştır. Haber sırası ve slug’lar NEWS_SLUGS’ta (../slugs.js) tutulur.
 
 import additionalArticles from './news-more.tr.js';
+import { NEWS_PUBLICATION_DATES, withPublicationDates } from './publication-dates.js';
 
-export default {
+const content = {
     page: {
         meta: {
             title: 'Haberler',
@@ -437,3 +438,5 @@ export default {
         }
     }
 };
+
+export default withPublicationDates(content, 'date', NEWS_PUBLICATION_DATES);
