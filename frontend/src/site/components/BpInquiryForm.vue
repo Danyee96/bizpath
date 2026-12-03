@@ -297,14 +297,14 @@ const aria = (k) => ({ 'aria-invalid': err(k) ? 'true' : 'false', 'aria-describe
                         <legend class="bf-legend">{{ f.jurisdictionsLabel }}</legend>
                         <div class="bf-tiles">
                             <label v-for="j in JURISDICTIONS" :key="j.slug" class="bf-tile" :style="{ '--country': j.accent }">
-                                <input v-model="form.jurisdictions" type="checkbox" name="jurisdictions" :value="j.slug" />
+                                <Checkbox v-model="form.jurisdictions" class="bf-choice-control" name="jurisdictions" :value="j.slug" />
                                 <span class="bf-tile__body">
                                     <span class="bf-tile__code">{{ j.code }}</span>
                                     <span class="bf-tile__name">{{ c.jurisdictions[j.slug].name }}</span>
                                 </span>
                             </label>
                             <label class="bf-tile is-unsure">
-                                <input v-model="form.jurisdictions" type="checkbox" name="jurisdictions" value="not-sure" />
+                                <Checkbox v-model="form.jurisdictions" class="bf-choice-control" name="jurisdictions" value="not-sure" />
                                 <span class="bf-tile__body">
                                     <span class="bf-tile__code">?</span>
                                     <span class="bf-tile__name">{{ f.notSure }}</span>
@@ -317,7 +317,7 @@ const aria = (k) => ({ 'aria-invalid': err(k) ? 'true' : 'false', 'aria-describe
                         <legend class="bf-legend" aria-live="polite">{{ servicesLegend }}</legend>
                         <div v-if="listInFull || !showAllServices" class="bf-chips">
                             <label v-for="s in listInFull ? availableServices : popularServices" :key="s.slug" class="bf-chip">
-                                <input v-model="form.services" type="checkbox" name="services" :value="s.slug" />
+                                <Checkbox v-model="form.services" class="bf-choice-control" name="services" :value="s.slug" />
                                 <span>{{ c.services[s.slug].title }}<em v-if="s.soon" class="bf-chip__soon">{{ c.ui.soon }}</em></span>
                             </label>
                         </div>
@@ -327,7 +327,7 @@ const aria = (k) => ({ 'aria-invalid': err(k) ? 'true' : 'false', 'aria-describe
                                     <p :id="`${uid}-group-${g}`" class="bf-subgroup__title">{{ c.serviceGroups[g].title }}</p>
                                     <div class="bf-chips" role="group" :aria-labelledby="`${uid}-group-${g}`">
                                         <label v-for="s in servicesInGroupHere(g)" :key="s.slug" class="bf-chip">
-                                            <input v-model="form.services" type="checkbox" name="services" :value="s.slug" />
+                                            <Checkbox v-model="form.services" class="bf-choice-control" name="services" :value="s.slug" />
                                             <span>{{ c.services[s.slug].title }}<em v-if="s.soon" class="bf-chip__soon">{{ c.ui.soon }}</em></span>
                                         </label>
                                     </div>
@@ -344,7 +344,13 @@ const aria = (k) => ({ 'aria-invalid': err(k) ? 'true' : 'false', 'aria-describe
                         <legend class="bf-legend">{{ f.timeline }} <small>({{ f.optional }})</small></legend>
                         <div class="bf-chips">
                             <label v-for="o in f.timelineOptions" :key="o.value" class="bf-chip is-radio">
-                                <input v-model="form.timeline" type="radio" name="timeline" :value="o.value" @click="form.timeline === o.value && (form.timeline = '')" />
+                                <RadioButton
+                                    v-model="form.timeline"
+                                    class="bf-choice-control"
+                                    name="timeline"
+                                    :value="o.value"
+                                    @click="form.timeline === o.value && (form.timeline = '')"
+                                />
                                 <span>{{ o.label }}</span>
                             </label>
                         </div>
@@ -370,17 +376,17 @@ const aria = (k) => ({ 'aria-invalid': err(k) ? 'true' : 'false', 'aria-describe
                     <div class="bf-grid">
                         <div class="bp-field">
                             <label class="bp-label" :for="`${uid}-name`">{{ f.name }} *</label>
-                            <input :id="`${uid}-name`" v-model="form.name" name="name" class="bp-input" autocomplete="name" maxlength="120" v-bind="aria('name')" @blur="blur('name')" />
+                            <InputText :id="`${uid}-name`" v-model="form.name" name="name" class="bp-input" autocomplete="name" dir="auto" maxlength="120" v-bind="aria('name')" @blur="blur('name')" />
                             <p v-if="err('name')" :id="`${uid}-name-err`" class="bp-error">{{ err('name') }}</p>
                         </div>
                         <div class="bp-field">
                             <label class="bp-label" :for="`${uid}-email`">{{ f.email }} *</label>
-                            <input :id="`${uid}-email`" v-model="form.email" name="email" type="email" class="bp-input" autocomplete="email" maxlength="190" dir="ltr" v-bind="aria('email')" @blur="blur('email')" />
+                            <InputText :id="`${uid}-email`" v-model="form.email" name="email" type="email" class="bp-input" autocomplete="email" maxlength="190" dir="ltr" v-bind="aria('email')" @blur="blur('email')" />
                             <p v-if="err('email')" :id="`${uid}-email-err`" class="bp-error">{{ err('email') }}</p>
                         </div>
                         <div class="bp-field">
                             <label class="bp-label" :for="`${uid}-phone`">{{ f.phone }} * <small>— {{ f.phoneHint }}</small></label>
-                            <input
+                            <InputText
                                 :id="`${uid}-phone`"
                                 v-model="form.phone"
                                 name="phone"
@@ -398,14 +404,24 @@ const aria = (k) => ({ 'aria-invalid': err(k) ? 'true' : 'false', 'aria-describe
                         </div>
                         <div class="bp-field">
                             <label class="bp-label" :for="`${uid}-company`">{{ f.company }} <small>({{ f.optional }})</small></label>
-                            <input :id="`${uid}-company`" v-model="form.company" name="company" class="bp-input" autocomplete="organization" maxlength="160" />
+                            <InputText :id="`${uid}-company`" v-model="form.company" name="company" class="bp-input" autocomplete="organization" dir="auto" maxlength="160" />
                         </div>
                         <div class="bp-field">
                             <label class="bp-label" :for="`${uid}-country`">{{ f.country }} *</label>
-                            <select :id="`${uid}-country`" v-model="form.country" name="country" class="bp-input" autocomplete="country" v-bind="aria('country')" @blur="blur('country')" @change="blur('country')">
-                                <option value="" disabled>{{ f.countryPlaceholder }}</option>
-                                <option v-for="co in countries" :key="co.code" :value="co.code">{{ co.name }}</option>
-                            </select>
+                            <Select
+                                :input-id="`${uid}-country`"
+                                v-model="form.country"
+                                :options="countries"
+                                option-label="name"
+                                option-value="code"
+                                name="country"
+                                class="bp-select"
+                                autocomplete="country"
+                                :placeholder="f.countryPlaceholder"
+                                :invalid="Boolean(err('country'))"
+                                @blur="blur('country')"
+                                @change="blur('country')"
+                            />
                             <p v-if="err('country')" :id="`${uid}-country-err`" class="bp-error">{{ err('country') }}</p>
                         </div>
                     </div>
@@ -414,7 +430,7 @@ const aria = (k) => ({ 'aria-invalid': err(k) ? 'true' : 'false', 'aria-describe
                         <legend class="bp-label">{{ f.contactMethod }}</legend>
                         <div class="bf-seg">
                             <label v-for="m in f.methods" :key="m.value" class="bf-seg__opt">
-                                <input v-model="form.contact_method" type="radio" name="contact_method" :value="m.value" />
+                                <RadioButton v-model="form.contact_method" class="bf-choice-control" name="contact_method" :value="m.value" />
                                 <span>{{ m.label }}</span>
                             </label>
                         </div>
@@ -422,17 +438,24 @@ const aria = (k) => ({ 'aria-invalid': err(k) ? 'true' : 'false', 'aria-describe
 
                     <div class="bp-field">
                         <label class="bp-label" :for="`${uid}-message`">{{ f.message }} <small>({{ f.optional }})</small></label>
-                        <textarea :id="`${uid}-message`" v-model="form.message" name="message" class="bp-input" rows="4" maxlength="4000" :placeholder="f.messagePlaceholder"></textarea>
+                        <Textarea :id="`${uid}-message`" v-model="form.message" name="message" class="bp-input" dir="auto" rows="4" maxlength="4000" :placeholder="f.messagePlaceholder" />
                     </div>
 
                     <div class="bf-hp" aria-hidden="true">
                         <label :for="`${uid}-website`">Website</label>
-                        <input :id="`${uid}-website`" v-model="form.website" name="website" tabindex="-1" autocomplete="off" />
+                        <InputText :id="`${uid}-website`" v-model="form.website" name="website" tabindex="-1" autocomplete="off" />
                     </div>
 
                     <div class="bp-field">
                         <label class="bf-consent">
-                            <input v-model="form.consent" type="checkbox" name="consent" v-bind="aria('consent')" @change="blur('consent')" />
+                            <Checkbox
+                                v-model="form.consent"
+                                class="bf-choice-control"
+                                name="consent"
+                                binary
+                                :invalid="Boolean(err('consent'))"
+                                @change="blur('consent')"
+                            />
                             <span>
                                 {{ f.consent }} <RouterLink :to="lp('legal/privacy')" class="bf-consent__link">{{ f.privacy }}</RouterLink>.
                             </span>
@@ -538,9 +561,7 @@ html[lang='ar'] .bf-subgroup__title {
     cursor: pointer;
 }
 
-.bf-chip input,
-.bf-seg__opt input,
-.bf-consent input {
+.bf-choice-control {
     position: absolute;
     opacity: 0;
     width: 1px;
@@ -569,13 +590,15 @@ html[lang='ar'] .bf-subgroup__title {
     border-color: var(--em-600);
 }
 
-.bf-chip input:checked + span {
+.bf-chip .p-checkbox-checked + span,
+.bf-chip .p-radiobutton-checked + span {
     background: var(--em-600);
     border-color: var(--em-600);
     color: #fff;
 }
 
-.bf-chip input:checked + span::before {
+.bf-chip .p-checkbox-checked + span::before,
+.bf-chip .p-radiobutton-checked + span::before {
     content: '';
     width: 10px;
     height: 6px;
@@ -584,13 +607,14 @@ html[lang='ar'] .bf-subgroup__title {
     transform: translateY(-2px) rotate(-45deg);
 }
 
-html[dir='rtl'] .bf-chip input:checked + span::before {
+html[dir='rtl'] .bf-chip .p-checkbox-checked + span::before,
+html[dir='rtl'] .bf-chip .p-radiobutton-checked + span::before {
     transform: translateY(-2px) rotate(45deg);
 }
 
-.bf-chip input:focus-visible + span,
-.bf-seg__opt input:focus-visible + span,
-.bf-consent input:focus-visible + span::before {
+.bf-chip .bf-choice-control:focus-within + span,
+.bf-seg__opt .bf-choice-control:focus-within + span,
+.bf-consent .bf-choice-control:focus-within + span::before {
     outline: 2px solid var(--gold);
     outline-offset: 3px;
 }
@@ -630,7 +654,7 @@ html[dir='rtl'] .bf-chip input:checked + span::before {
         color 0.3s var(--ease-out);
 }
 
-.bf-seg__opt input:checked + span {
+.bf-seg__opt .p-radiobutton-checked + span {
     background: var(--em-950);
     color: var(--on-dark);
 }
@@ -670,13 +694,13 @@ html[dir='rtl'] .bf-chip input:checked + span::before {
         border-color 0.25s;
 }
 
-.bf-consent input:checked + span::before {
+.bf-consent .p-checkbox-checked + span::before {
     background-color: var(--em-600);
     border-color: var(--em-600);
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'><path d='m1 5 3.5 3.5L11 1.5' fill='none' stroke='white' stroke-width='1.8'/></svg>");
 }
 
-.bf-consent input[aria-invalid='true'] + span::before {
+.bf-consent .p-invalid + span::before {
     border-color: #b42318;
 }
 
@@ -899,7 +923,8 @@ html[dir='rtl'] .bf-progress__bar::after {
     color: var(--gold-700);
 }
 
-.bf-chip input:checked + span .bf-chip__soon {
+.bf-chip .p-checkbox-checked + span .bf-chip__soon,
+.bf-chip .p-radiobutton-checked + span .bf-chip__soon {
     color: inherit;
     opacity: 0.8;
 }
@@ -944,7 +969,7 @@ html[dir='rtl'] .bf-progress__bar::after {
     cursor: pointer;
 }
 
-.bf-tile input {
+.bf-tile .bf-choice-control {
     position: absolute;
     opacity: 0;
     width: 1px;
@@ -1000,13 +1025,13 @@ html[dir='rtl'] .bf-progress__bar::after {
     border-color: var(--em-600);
 }
 
-.bf-tile input:checked + .bf-tile__body {
+.bf-tile .p-checkbox-checked + .bf-tile__body {
     border-color: var(--em-600);
     background: color-mix(in srgb, var(--em-600) 6%, #fff);
     box-shadow: inset 0 0 0 1px var(--em-600);
 }
 
-.bf-tile input:focus-visible + .bf-tile__body {
+.bf-tile .bf-choice-control:focus-within + .bf-tile__body {
     outline: 2px solid var(--gold);
     outline-offset: 3px;
 }

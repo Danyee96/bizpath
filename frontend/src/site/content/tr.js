@@ -803,7 +803,7 @@ export default {
         hero: {
             eyebrow: 'Uluslararası iş kuruluşu',
             title: '*Küresel* bir işe giden net yol.',
-            lead: 'Altı ülkede şirket kuruluşu, lisanslama, bankacılık ve şirket yapılandırma — ilk fikirden tam faaliyete kadar tek bir özel ekip tarafından yürütülür.',
+            lead: 'Altı pazarda şirket kuruluşu, lisanslama, bankacılık ve yapılandırma için tek ekip.',
             // Her kahraman fotoğrafı için alternatif metin.
             sceneAlts: {
                 'saudi-arabia': 'Akşam vakti Kingdom Centre kulesi ve Riyad silueti',
@@ -813,9 +813,9 @@ export default {
                 pakistan: 'Mavi saatte ışıklandırılmış İslamabad’daki Faysal Camii',
                 'british-virgin-islands': 'Altın saatte Tortola’da bir plajın üzerindeki yamaç evleri, Britanya Virjin Adaları'
             },
-            where: 'Şirket kurduğumuz ülkeler',
-            pauseBackgrounds: 'Arka plan slayt gösterisini duraklat',
-            resumeBackgrounds: 'Arka plan slayt gösterisini sürdür'
+            markets: 'Pazarları keşfedin',
+            previousMarket: 'Önceki pazar: {country}',
+            nextMarket: 'Sonraki pazar: {country}'
         },
         // Kahraman alanının altındaki kamu kurumları şeridi. Kahramanın gösterdiği ülkeyi izler.
         agencies: {
@@ -885,7 +885,8 @@ export default {
             featuredCta: 'Kuruluşu keşfedin',
             start: 'Buradan başlayın',
             allTitle: 'Tüm hizmetler',
-            allText: 'Kuruluş, operasyon, insan kaynakları ve finans alanlarında {n} hizmet daha — tasdik ve vizelerden serbest bölgelere ve halka arza hazırlığa kadar.'
+            allText: 'Kuruluş, operasyon, insan kaynakları ve finans alanlarında {n} hizmet daha — tasdik ve vizelerden serbest bölgelere ve halka arza hazırlığa kadar.',
+            marketText: 'Bu pazarda sunulan tüm hizmetleri görün.'
         },
         jurisdictions: {
             eyebrow: 'Nerede çalışıyoruz',
@@ -1000,6 +1001,8 @@ export default {
         checkCta: 'Uygunluk kontrolünü başlatın'
     },
     servicesPage: {
+        marketFilter: 'Pazara göre hizmetler',
+        allMarkets: 'Tüm pazarlar',
         meta: {
             title: 'Hizmetler',
             description:

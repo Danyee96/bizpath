@@ -1,16 +1,34 @@
 <script setup>
 import { computed } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { useSite } from '../i18n';
-import { SERVICE_GROUPS, SERVICES, serviceNumber, servicesInGroup } from '../config';
+import { JURISDICTIONS, SERVICE_GROUPS, SERVICES, serviceNumber, servicesInGroup } from '../config';
 import { breadcrumbLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpButton from '../components/BpButton.vue';
 import BpGlyph from '../components/BpGlyph.vue';
+import BpMarketSelect from '../components/BpMarketSelect.vue';
 import BpPageHero from '../components/BpPageHero.vue';
 import BpSectionHead from '../components/BpSectionHead.vue';
 
 const { c, lp } = useSite();
 const p = computed(() => c.value.servicesPage);
+const route = useRoute();
+const router = useRouter();
+const market = computed({
+    get: () => JURISDICTIONS.find(({ slug }) => slug === route.query.in)?.slug ?? '',
+    set: (slug) => router.replace({ query: { ...route.query, in: slug || undefined } })
+});
+const groups = computed(() =>
+    SERVICE_GROUPS.map((key, index) => ({
+        key,
+        number: String(index + 1).padStart(2, '0'),
+        services: servicesInGroup(key).filter((service) => !market.value || service.regions.includes(market.value))
+    })).filter((group) => group.services.length)
+);
+const contactTarget = computed(() =>
+    market.value ? { path: lp('contact'), query: { jurisdiction: market.value } } : lp('contact')
+);
 const crumbs = computed(() => [
     { name: c.value.ui.home, path: '' },
     { name: c.value.nav.services, path: '/services' }
@@ -34,27 +52,28 @@ useSeo(() => ({
     <div>
         <BpPageHero :eyebrow="p.hero.eyebrow" :title="p.hero.title" :lead="p.hero.lead" :crumbs="crumbs">
             <template #actions>
-                <BpButton :to="lp('contact')" variant="gold">{{ c.cta.book }}</BpButton>
+                <BpButton :to="contactTarget" variant="gold">{{ c.cta.book }}</BpButton>
             </template>
         </BpPageHero>
 
         <section class="bp-section sv">
             <div class="bp-container">
+                <BpMarketSelect v-model="market" class="sv-market" />
                 <nav class="sv-jump" :aria-label="p.hero.eyebrow">
-                    <RouterLink v-for="(g, gi) in SERVICE_GROUPS" :key="g" :to="{ hash: `#${g}` }" class="bp-chip">
-                        <span class="bp-num">{{ String(gi + 1).padStart(2, '0') }}</span> {{ c.serviceGroups[g].title }}
+                    <RouterLink v-for="g in groups" :key="g.key" :to="{ hash: `#${g.key}` }" class="bp-chip">
+                        <span class="bp-num">{{ g.number }}</span> {{ c.serviceGroups[g.key].title }}
                     </RouterLink>
                 </nav>
 
-                <section v-for="(g, gi) in SERVICE_GROUPS" :id="g" :key="g" class="sv-group" :aria-labelledby="`sv-group-${g}`">
+                <section v-for="g in groups" :id="g.key" :key="g.key" class="sv-group" :aria-labelledby="`sv-group-${g.key}`">
                     <header v-reveal class="sv-group__head">
-                        <span class="sv-group__num">{{ String(gi + 1).padStart(2, '0') }}</span>
-                        <h2 :id="`sv-group-${g}`" class="bp-h3">{{ c.serviceGroups[g].title }}</h2>
-                        <p class="sv-group__lead">{{ c.serviceGroups[g].lead }}</p>
+                        <span class="sv-group__num">{{ g.number }}</span>
+                        <h2 :id="`sv-group-${g.key}`" class="bp-h3">{{ c.serviceGroups[g.key].title }}</h2>
+                        <p class="sv-group__lead">{{ c.serviceGroups[g.key].lead }}</p>
                     </header>
                     <ol class="sv-list">
-                        <li v-for="s in servicesInGroup(g)" :key="s.slug" v-reveal="{ y: 30 }">
-                            <RouterLink :to="lp(`services/${s.slug}`)" class="sv-row">
+                        <li v-for="s in g.services" :key="s.slug" v-reveal="{ y: 30 }">
+                            <RouterLink :to="{ path: lp(`services/${s.slug}`), query: { jurisdiction: market || undefined } }" class="sv-row">
                                 <span class="sv-row__num bp-num">{{ serviceNumber(s.slug) }}</span>
                                 <span class="sv-row__main">
                                     <span class="sv-row__title">{{ c.services[s.slug].title }}<span v-if="s.soon" class="bp-soon">{{ c.ui.soon }}</span></span>
@@ -86,6 +105,10 @@ useSeo(() => ({
 </template>
 
 <style scoped>
+.sv-market {
+    margin-block-end: 24px;
+}
+
 .sv-jump {
     display: flex;
     flex-wrap: wrap;

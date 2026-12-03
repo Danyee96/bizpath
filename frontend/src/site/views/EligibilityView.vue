@@ -75,7 +75,7 @@ function restart() {
                                 <p :id="`${uid}-help`" class="el-help">{{ current.help }}</p>
                                 <div class="el-options">
                                     <label v-for="o in current.options" :key="o.value" class="el-option" :class="{ 'is-on': answers[current.id] === o.value }">
-                                        <input v-model="answers[current.id]" type="radio" :name="current.id" :value="o.value" />
+                                        <RadioButton v-model="answers[current.id]" class="el-option__control" :name="current.id" :value="o.value" />
                                         <span class="el-option__label">{{ o.label }}</span>
                                         <span class="el-option__mark" aria-hidden="true">
                                             <svg viewBox="0 0 14 14" width="12" height="12" fill="none"><path d="m3 7.4 2.6 2.6L11 4.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -269,7 +269,7 @@ html[dir='rtl'] .el-progress__seg::after {
     box-shadow: inset 0 0 0 1px var(--em-600);
 }
 
-.el-option input {
+.el-option__control {
     position: absolute;
     opacity: 0;
     inset: 0;
@@ -277,7 +277,7 @@ html[dir='rtl'] .el-progress__seg::after {
     cursor: pointer;
 }
 
-.el-option:has(input:focus-visible) {
+.el-option:has(.el-option__control:focus-within) {
     outline: 2px solid var(--gold);
     outline-offset: 3px;
 }

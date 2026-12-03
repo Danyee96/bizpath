@@ -7,6 +7,7 @@ import { after, before, test } from 'node:test';
 import { promisify } from 'node:util';
 import { chromium, devices } from 'playwright-core';
 import { preview } from 'vite';
+import { NEWS_PUBLICATION_DATES } from '../src/site/content/publication-dates.js';
 import { MARKETS, NEWS_SLUGS, RESOURCE_SLUGS, SITE_LOCALES, marketHomePath, sitePath } from '../src/site/slugs.js';
 
 const root = resolve(import.meta.dirname, '..');
@@ -90,6 +91,11 @@ async function expectFocused(locator) {
     await locator.and(locator.page().locator(':focus')).waitFor();
 }
 
+async function chooseOption(picker, name) {
+    await picker.click();
+    await picker.page().getByRole('option', { name, exact: true }).click();
+}
+
 function heroPhotoRequests(page) {
     const photos = [];
     page.on('request', (request) => {
@@ -149,6 +155,12 @@ test('the bare and legacy landing URLs resolve to the preferred market home', ti
     await home(page, '/landing/');
     await waitForUrl(page, '/en/sa/');
     assert.equal(await page.locator('html').getAttribute('data-market'), 'sa');
+
+    const tr = await openPage(t, { locale: 'tr-TR', timezoneId: 'Europe/Istanbul' });
+    await home(tr, '/');
+    await waitForUrl(tr, '/tr/tr/');
+    assert.equal(await tr.locator('.hh-carousel__current').innerText(), 'Türkiye');
+    await tr.locator('.hh-scene.is-active img[src*="hero-istanbul"]').waitFor();
 });
 
 test('localized FAQ answers and article sources remain visible without JavaScript', timeout, async (t) => {
@@ -181,7 +193,7 @@ test('new localized news and guides are reachable from their listings and expose
         await waitForUrl(page, news);
         const tradeSource = page.locator('#main #sources a[href^="https://ticaret.gov.tr/"]');
         await tradeSource.waitFor();
-        assert.equal(await page.locator('#main time').first().getAttribute('datetime'), '2026-02-02');
+        assert.equal(await page.locator('#main time').first().getAttribute('datetime'), NEWS_PUBLICATION_DATES['turkiye-january-2026-trade-figures']);
 
         const guide = `/${lang}/resources/us-ein-for-founders-outside-the-us/`;
         await page.goto(`${origin}/${lang}/resources/`);
@@ -278,7 +290,8 @@ test('hero and navigation can be used before the first photo and fonts finish', 
         await home(page, '/en/sa/');
         await page.locator('.hh-actions a[href^="/en/contact/"]').waitFor();
         assert.equal(await page.locator('.hh-title').evaluate((el) => getComputedStyle(el).opacity), '1');
-        assert.equal(await page.locator('.hh-place:enabled').count(), MARKETS.length);
+        assert.equal(await page.locator('.hh [role="combobox"]').count(), 0);
+        assert.equal(await page.locator('.hsv-market [role="combobox"]').innerText(), 'Saudi Arabia');
         assert.equal(await page.locator('.hh-scene.is-active img').evaluate((img) => img.complete), false);
         const burger = page.locator('.bp-burger');
         await burger.click();
@@ -312,8 +325,19 @@ test('desktop, square and mobile homes load the matching crop with no horizontal
         assert.equal(await page.locator('html').getAttribute('dir'), dir);
         assert.equal(await page.locator('head link[rel="canonical"]').getAttribute('href'), `https://bizpath.org${path}`);
         assert.equal(await page.locator('h1').count(), 1);
-        assert.equal(await page.locator('.hh-carousel-toggle').count(), 0);
-        assert.equal(await page.locator('.hh-place[aria-pressed="true"]').count(), 1);
+        assert.equal(await page.locator('.hh-actions > .bp-btn').count(), 1);
+        assert.equal(await page.locator('.hh-actions > .hh-carousel a').count(), 2);
+        if (path === '/en/uk/') {
+            const [button, slider] = await Promise.all([
+                page.locator('.hh-actions > .bp-btn').boundingBox(),
+                page.locator('.hh-carousel').boundingBox()
+            ]);
+            assert.ok(button.x + button.width < slider.x);
+            assert.ok(Math.abs(button.y + button.height / 2 - (slider.y + slider.height / 2)) < 1);
+        }
+        const { default: copy } = await import(`../src/site/content/${lang}.js`);
+        const { jurisdiction } = MARKETS.find(({ code }) => code === path.split('/')[2]);
+        assert.equal(await page.locator('.hsv-market [role="combobox"]').innerText(), copy.jurisdictions[jurisdiction].name);
         assert.ok(await page.locator('.hh-scene.is-active img').getAttribute('alt'));
         assert.deepEqual(photos, [await page.locator('.hh-scene img').evaluate((img) => new URL(img.currentSrc).pathname)], path);
         assert.match(photos[0], photo);
@@ -372,53 +396,107 @@ test('legacy country links, desktop menu and language switches preserve navigati
     await page.waitForFunction(() => document.documentElement.dir === 'ltr');
 });
 
-test('carousel keeps its current photo on errors and applies only the latest selection', timeout, async (t) => {
+test('changing the services market keeps the country hero and consultation intact', timeout, async (t) => {
     const page = await openPage(t, mobile);
     const photos = heroPhotoRequests(page);
-    let release;
-    const londonGate = new Promise((done) => (release = done));
-    await page.route(/\/media\/hero-london-.*\.webp$/, async (route) => {
-        await londonGate;
-        await route.continue();
-    });
-    await page.route(/\/media\/hero-istanbul-.*\.webp$/, (route) => route.abort());
-
-    try {
-        await home(page, '/en/sa/');
-        const country = (name) => page.locator('.hh-place').filter({ hasText: name });
-        const active = page.locator('.hh-place[aria-pressed="true"]');
-        await country('Türkiye').click();
-        await page.waitForFunction(() => document.querySelectorAll('.hh-scene img').length === 1);
-        assert.match(await active.innerText(), /Saudi Arabia/);
-        await country('United Kingdom').click();
-        await country('Pakistan').click();
-        await active.filter({ hasText: 'Pakistan' }).waitFor();
-        release();
-        await page.waitForFunction(() => Array.from(document.querySelectorAll('.hh-scene img')).some((img) => img.currentSrc.includes('hero-london') && img.naturalWidth));
-        assert.match(await active.innerText(), /Pakistan/);
-        assert.match(await page.locator('.hh-actions a').first().getAttribute('href'), /jurisdiction=pakistan/);
-        assert.match(await page.locator('#home-agencies-title').innerText(), /Pakistan/i);
-        assert.equal(await page.locator('.hh-carousel-toggle').count(), 0);
-        assert.ok(photos.every((path) => /hero-(kingdom|istanbul|london|islamabad)-/.test(path)));
-    } finally {
-        release();
-    }
+    await home(page, '/en/sa/');
+    const picker = page.locator('.hsv-market [role="combobox"]');
+    const heroHeading = await page.locator('.hh-title').innerText();
+    assert.equal(await picker.innerText(), 'Saudi Arabia');
+    await page.locator('.bp-consent__decline').click();
+    await chooseOption(picker, 'Pakistan');
+    assert.equal(await page.locator('.hsv-card--all').getAttribute('href'), '/en/services/?in=pakistan');
+    assert.equal(await page.locator('.hh-title').innerText(), heroHeading);
+    assert.match(await page.locator('.hh-actions a').first().getAttribute('href'), /jurisdiction=saudi-arabia/);
+    assert.equal(await page.locator('.hh-carousel__current').innerText(), 'Saudi Arabia');
+    assert.ok(photos.every((path) => /hero-kingdom-/.test(path)));
+    await chooseOption(picker, 'All markets');
+    assert.equal(await page.locator('.hsv-card--all').getAttribute('href'), '/en/services/');
 });
 
-test('global home delays secondary photos and carousel pause and resume work', timeout, async (t) => {
-    const page = await openPage(t, { reducedMotion: 'no-preference' });
-    await page.clock.install();
+test('country slides start in the visitor’s market and update the whole landing page', timeout, async (t) => {
+    const page = await openPage(t, { timezoneId: 'Europe/Istanbul', reducedMotion: 'no-preference' });
+    const { default: copy } = await import('../src/site/content/en.js');
     const photos = heroPhotoRequests(page);
-    await home(page);
-    const toggle = page.locator('.hh-carousel-toggle');
-    await toggle.click();
-    await page.clock.fastForward(8000);
-    assert.equal(photos.length, 1, 'paused carousel issues no secondary photo requests');
-    assert.match(await toggle.getAttribute('aria-label'), /resume/i);
-    await toggle.click();
-    await page.clock.fastForward(8000);
-    await page.locator('.hh-place[aria-pressed="true"]').filter({ hasText: 'United States' }).waitFor();
-    assert.equal(photos.length, 2, 'only the next carousel photo loads');
+    await home(page, '/en/?campaign=slider');
+    await page.locator('.bp-consent__decline').click();
+    await page.locator('.hh-scene.is-active img[src*="hero-istanbul"]').waitFor();
+    assert.equal(await page.locator('.hh-carousel__current').innerText(), 'Türkiye');
+    assert.equal(await page.locator('.hsv-market [role="combobox"]').innerText(), 'Türkiye');
+    assert.equal(photos.length, 1, 'only the opening photograph loads initially');
+    await chooseOption(page.locator('.hsv-market [role="combobox"]'), copy.servicesPage.allMarkets);
+
+    const next = page.locator('.hh-carousel__next');
+    for (const [code, photo] of [['pk', 'islamabad'], ['bvi', 'tortola'], ['sa', 'kingdom'], ['us', 'new-york'], ['uk', 'london'], ['tr', 'istanbul']]) {
+        const { jurisdiction } = MARKETS.find((market) => market.code === code);
+        const country = copy.jurisdictions[jurisdiction];
+        // Scroll back from the services filter before focusing the hero.
+        await next.scrollIntoViewIfNeeded();
+        await next.press('Enter');
+        await waitForUrl(page, `/en/${code}/?campaign=slider`);
+        await page.locator(`.hh-scene.is-active img[src*="hero-${photo}"]`).waitFor();
+        await expectFocused(next);
+        assert.equal(await page.locator('.hh-carousel__current').innerText(), country.name);
+        assert.ok((await page.locator('.hh-title').innerText()).includes(country.name));
+        assert.equal(await page.locator('.hsv-market [role="combobox"]').innerText(), country.name);
+        assert.equal(await page.locator('#home-agencies-title').textContent(), copy.home.agencies.sets[jurisdiction].title);
+        assert.equal(await page.locator('.hf .bp-faq__q').first().innerText(), country.faqs[0].q);
+        assert.equal(await page.locator('.hh-actions a').first().getAttribute('href'), `/en/contact/?jurisdiction=${jurisdiction}`);
+        assert.equal(await page.locator('.hsv-card--all').getAttribute('href'), `/en/services/?in=${jurisdiction}`);
+        assert.equal(await page.locator('head link[rel="canonical"]').getAttribute('href'), `https://bizpath.org/en/${code}/`);
+    }
+    await page.locator('.hh-carousel__prev').click();
+    await waitForUrl(page, '/en/uk/?campaign=slider');
+    await page.goBack();
+    await waitForUrl(page, '/en/tr/?campaign=slider');
+    assert.equal(await page.locator('.hh-carousel__current').innerText(), 'Türkiye');
+});
+
+test('market choices fit on small screens and carry through services to the consultation in every language', timeout, async (t) => {
+    const page = await openPage(t, { ...mobile, viewport: { width: 320, height: 720 } });
+    for (const lang of SITE_LOCALES) {
+        const { default: copy } = await import(`../src/site/content/${lang}.js`);
+        await home(page, `/${lang}/`);
+        const consent = page.locator('.bp-consent__decline');
+        if (await consent.isVisible()) await consent.click();
+        const picker = page.getByRole('combobox', { name: copy.servicesPage.marketFilter, exact: true });
+        assert.ok(await page.locator('.hsv-market .bp-market-select__field').evaluate((field) => {
+            const { left, right, height } = field.getBoundingClientRect();
+            return left >= 0 && right <= document.documentElement.clientWidth && height >= 44;
+        }), 'the market filter fits without horizontal scrolling and has a full touch target');
+        const country = copy.jurisdictions['united-states'].name;
+        await picker.click();
+        const markets = page.getByRole('listbox');
+        await markets.waitFor();
+        assert.equal(await markets.getByRole('option').count(), MARKETS.length + 1);
+        await markets.getByRole('option', { name: country, exact: true }).click();
+        assert.equal(await picker.innerText(), country);
+        assert.equal(await page.locator('.hsv-grid a[href*="premium-residency"]').count(), 0);
+        await page.locator('.hsv-card--all').click();
+        await waitForUrl(page, `/${lang}/services/?in=united-states`);
+
+        const filter = page.locator('.sv-market [role="combobox"]');
+        await filter.waitFor();
+        assert.equal(await filter.innerText(), country);
+        assert.equal(await page.locator('.sv-list a[href*="premium-residency"]').count(), 0);
+        await chooseOption(filter, copy.servicesPage.allMarkets);
+        await waitForUrl(page, `/${lang}/services/`);
+        await page.locator('.sv-list a[href*="premium-residency"]').waitFor();
+        await chooseOption(filter, country);
+        await waitForUrl(page, `/${lang}/services/?in=united-states`);
+        await page.reload();
+        await filter.waitFor();
+        assert.equal(await filter.innerText(), country);
+
+        await page.locator('.sv-list a[href*="company-formation/"]').click();
+        await waitForUrl(page, `/${lang}/services/company-formation/?jurisdiction=united-states`);
+        await page.locator('#main .bp-phero a[href*="/contact/"]').click();
+        await waitForUrl(page, `/${lang}/contact/?service=company-formation&jurisdiction=united-states`);
+        const jurisdiction = page.locator('input[name="jurisdictions"][value="united-states"]');
+        await jurisdiction.waitFor({ state: 'attached' });
+        assert.equal(await jurisdiction.isChecked(), true);
+        assert.equal(await page.locator('input[name="services"][value="company-formation"]').isChecked(), true);
+    }
 });
 
 test('landing sections, keyboard tabs, process controls and contact links work on mobile', timeout, async (t) => {
@@ -451,9 +529,80 @@ test('landing sections, keyboard tabs, process controls and contact links work o
     }
     assert.ok(await page.locator('a[href^="https://wa.me/"]').count());
     assert.ok(await page.locator('footer a[href^="mailto:"]').count());
-    await page.locator('.hh-actions a[href="/en/services/"]').click();
-    await waitForUrl(page, '/en/services/');
+    await page.locator('.hsv-card--all').click();
+    await waitForUrl(page, '/en/services/?in=saudi-arabia');
     await page.locator('#main h1').waitFor();
+});
+
+test('Arabic and English mirror mobile navigation and directional controls', timeout, async (t) => {
+    const page = await openPage(t, { ...mobile, viewport: { width: 320, height: 720 } });
+    await home(page, '/en/sa/?campaign=direction');
+    await page.locator('.bp-consent__decline').click();
+
+    for (const [lang, target, direction] of [['en', 'ar', 1], ['ar', 'en', -1]]) {
+        assert.equal(await page.locator('html').getAttribute('lang'), lang);
+        assert.equal(await page.locator('html').getAttribute('dir'), direction === 1 ? 'ltr' : 'rtl');
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        assert.equal(await page.locator('.hsv-market [role="combobox"]').evaluate((el) => getComputedStyle(el).direction), direction === 1 ? 'ltr' : 'rtl');
+        const buttonArrow = page.locator('.hh-actions .bp-btn__icon').first();
+        assert.equal(await buttonArrow.evaluate((arrow) => new DOMMatrixReadOnly(getComputedStyle(arrow).transform).a), direction);
+
+        const tabs = page.locator('.ha-seg [role="tab"]');
+        await tabs.first().press(direction === 1 ? 'ArrowRight' : 'ArrowLeft');
+        await expectFocused(tabs.nth(1));
+        assert.equal(await tabs.nth(1).getAttribute('aria-selected'), 'true');
+        await tabs.nth(1).press(direction === 1 ? 'ArrowLeft' : 'ArrowRight');
+        await expectFocused(tabs.first());
+
+        const next = page.locator('.hp-paddle').last();
+        const previous = page.locator('.hp-paddle').first();
+        assert.equal(await previous.isDisabled(), true);
+        await next.click();
+        await page.waitForFunction((sign) => sign * document.querySelector('.hp-track').scrollLeft > 4, direction);
+        await previous.click();
+        await page.waitForFunction(() => Math.abs(document.querySelector('.hp-track').scrollLeft) <= 2);
+
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.locator('.bp-header:not(.is-hidden) .bp-burger').click();
+        const menu = page.locator('#bp-mobile-menu');
+        const language = menu.locator('.bp-lang__btn');
+        await language.press('ArrowDown');
+        const active = menu.locator('.bp-lang__opt[aria-current="true"]');
+        await expectFocused(active);
+        const languageMenu = menu.locator('.bp-lang__menu');
+        assert.ok(await languageMenu.evaluate((element) => {
+            const { left, right, top } = element.getBoundingClientRect();
+            return left >= 0 && right <= innerWidth && top >= 0;
+        }), 'the language options fit inside the narrow viewport');
+        await active.press('Escape');
+        await expectFocused(language);
+        await menu.waitFor({ state: 'visible' });
+
+        await language.press('ArrowDown');
+        await menu.locator(`.bp-lang__opt[lang="${target}"]`).click();
+        await waitForUrl(page, `/${target}/sa/?campaign=direction`);
+        await menu.waitFor({ state: 'hidden' });
+        await page.waitForFunction((code) => document.documentElement.lang === code, target);
+    }
+});
+
+test('Arabic consultation keeps phone and email LTR and follows the language typed in text fields', timeout, async (t) => {
+    const page = await openPage(t, mobile);
+    await page.goto(`${origin}/ar/contact/?jurisdiction=saudi-arabia&service=company-formation`);
+    await page.locator('.bp-consent__decline').click();
+    await page.locator('.bf-step button[type="submit"]').click();
+    const form = page.locator('.bf-step');
+    const direction = (input) => input.evaluate((element) => getComputedStyle(element).direction);
+    for (const field of ['phone', 'email']) {
+        assert.equal(await direction(form.locator(`[name="${field}"]`)), 'ltr');
+    }
+    for (const field of ['name', 'company', 'message']) {
+        const input = form.locator(`[name="${field}"]`);
+        await input.fill('شركة BizPath');
+        assert.equal(await direction(input), 'rtl');
+        await input.fill('BizPath شركة');
+        assert.equal(await direction(input), 'ltr');
+    }
 });
 
 test('analytics stays off until consent, records the current page and honors withdrawal', timeout, async (t) => {
@@ -481,14 +630,14 @@ test('analytics stays off until consent, records the current page and honors wit
         await page.evaluate(() => window.clarity.q.slice(-2).map((entry) => [entry[0], entry[1]?.analytics_Storage])),
         [['consentv2', 'denied'], ['stop', undefined]]
     );
-    await page.locator('.hh-actions a[href="/en/services/"]').click();
-    await waitForUrl(page, '/en/services/');
+    await page.locator('.hsv-card--all').click();
+    await waitForUrl(page, '/en/services/?in=saudi-arabia');
     assert.equal(await page.evaluate(() => window.dataLayer.filter((item) => item.event === 'page_view').length), 1);
 
     await page.locator('.bp-consent__settings').click();
     await page.locator('.bp-consent__accept').click();
     assert.deepEqual(await page.evaluate(() => window.clarity.q.slice(-2).map((entry) => entry[0])), ['start', 'consentv2']);
-    assert.equal(await page.evaluate(() => window.dataLayer.filter((item) => item.event === 'page_view').at(-1).page_path), '/en/services/');
+    assert.equal(await page.evaluate(() => window.dataLayer.filter((item) => item.event === 'page_view').at(-1).page_path), '/en/services/?in=saudi-arabia');
     await page.locator('.bp-consent__settings').click();
     await page.locator('.bp-consent__decline').click();
     await page.reload({ waitUntil: 'domcontentloaded' });
@@ -507,8 +656,8 @@ async function fillInquiry(page) {
     await form.locator('[name="name"]').fill('Landing Test');
     await form.locator('[name="email"]').fill('landing@example.test');
     await form.locator('[name="phone"]').fill('+1 202 555 0194');
-    await form.locator('[name="country"]').selectOption('GB');
-    await form.locator('[name="consent"]').check();
+    await chooseOption(form.locator('[name="country"]'), 'United Kingdom');
+    await form.locator('[name="consent"]').press('Space');
     return form.locator('button[type="submit"]');
 }
 

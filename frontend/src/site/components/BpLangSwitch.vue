@@ -47,8 +47,10 @@ function onMenuKey(event) {
     else if (event.key === 'ArrowUp') list[(i - 1 + list.length) % list.length]?.focus();
     else if (event.key === 'Home') list[0]?.focus();
     else if (event.key === 'End') list.at(-1)?.focus();
-    else if (event.key === 'Escape') close(true);
-    else if (event.key === 'Tab') close();
+    else if (event.key === 'Escape') {
+        event.stopPropagation();
+        close(true);
+    }
     else return;
     event.preventDefault();
 }
@@ -57,7 +59,15 @@ function onButtonKey(event) {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
         if (!open.value) toggle(true);
+    } else if (event.key === 'Escape' && open.value) {
+        event.preventDefault();
+        event.stopPropagation();
+        close(true);
     }
+}
+
+function onFocusOut(event) {
+    if (!event.currentTarget.contains(event.relatedTarget)) close();
 }
 
 const onOutside = (event) => root.value && !root.value.contains(event.target) && close();
@@ -67,7 +77,7 @@ watch(() => route.fullPath, () => close());
 </script>
 
 <template>
-    <div ref="root" class="bp-lang" :class="[`is-${props.placement}`, { 'is-open': open }]" @keydown.esc="close(true)">
+    <div ref="root" class="bp-lang" :class="[`is-${props.placement}`, { 'is-open': open }]" @focusout="onFocusOut">
         <button
             ref="button"
             type="button"
@@ -83,7 +93,7 @@ watch(() => route.fullPath, () => close());
                 <circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.2" />
                 <path d="M1.6 8h12.8M8 1.4c1.9 1.8 2.9 4 2.9 6.6S9.9 12.8 8 14.6M8 1.4C6.1 3.2 5.1 5.4 5.1 8s1 4.8 2.9 6.6" stroke="currentColor" stroke-width="1.2" />
             </svg>
-            <span class="bp-lang__current" :lang="current.code">{{ current.name }}</span>
+            <bdi class="bp-lang__current" :lang="current.code">{{ current.name }}</bdi>
             <svg class="bp-lang__chev" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
                 <path d="M2 3.75 5 6.75l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -99,7 +109,7 @@ watch(() => route.fullPath, () => close());
                         :aria-current="l.current ? 'true' : undefined"
                         @click="close()"
                     >
-                        <span>{{ l.name }}</span>
+                        <bdi class="bp-lang__name">{{ l.name }}</bdi>
                         <span class="bp-lang__code" aria-hidden="true">{{ l.code }}</span>
                         <svg v-if="l.current" class="bp-lang__check" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                             <path d="m3 7.4 2.6 2.6L11 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -205,6 +215,10 @@ watch(() => route.fullPath, () => close());
 
 .bp-lang__opt[aria-current] {
     font-weight: 600;
+}
+
+.bp-lang__name {
+    justify-self: start;
 }
 
 .bp-lang__code {

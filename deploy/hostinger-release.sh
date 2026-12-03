@@ -64,6 +64,10 @@ RewriteRule ^pk/(en|ar|tr)/?$ /$1/pk/ [R=301,L]
 RewriteRule ^(?:bvi|vg)/(en|ar|tr)/?$ /$1/bvi/ [R=301,L]
 # Inner pages are shared by every market: /en/uk/services/ → /en/services/.
 RewriteRule ^(en|ar|tr)/(?:sa|ksa|us|uk|gb|tr|pk|bvi|vg)/(.+)$ /$1/$2 [R=301,L]
+# Earlier unprefixed URLs (/services, /about...) that Google still holds 301 to the English page
+# built for the same path, so they stop serving the app shell as a duplicate of the home page.
+RewriteCond %{DOCUMENT_ROOT}/en/$1/index.html -f
+RewriteRule ^((?!(?:en|ar|tr|api)(?:/|$))[a-z0-9][a-z0-9/-]*?)/?$ /en/$1/ [R=301,L]
 # Every public page is built as /<lang>/<path>/index.html for en, ar and tr (the slashless
 # URL gets the server's 301 to the slash form). Anything else under /en, /ar or /tr is a real 404,
 # not a soft 404 served by the app shell.

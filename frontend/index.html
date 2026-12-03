@@ -31,6 +31,7 @@
             h.setAttribute('data-surface', site ? 'site' : 'app');
 
             if (site) {
+                h.setAttribute('data-site-loading', '');
                 var saved = get('app-language');
                 var browser = (String(navigator.language || '').match(/^(en|ar|tr)\b/i) || [])[1];
                 var lang = (m ? m[1] : /^(en|ar|tr)$/.test(saved || '') ? saved : browser || 'en').toLowerCase();
@@ -113,7 +114,8 @@
     <style>
         html[data-surface='site'],
         html[data-surface='site'] body { margin: 0; background: #021A14; }
-        html[data-surface='site'] .loader-container {
+        html[data-surface='site'] .loader-container { display: none; }
+        html[data-surface='site'][data-site-loading] .loader-container {
             position: fixed;
             inset: 0;
             z-index: 100;

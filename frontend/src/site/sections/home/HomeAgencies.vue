@@ -1,16 +1,15 @@
 <script setup>
 // A quiet band of trust right after the hero: the government agencies BizPath files with on
 // clients' behalf, as a row of marks in their original colours on the same paper as the services below.
-// It follows the hero:
-// as the hero's photograph moves to another jurisdiction, the heading and marks crossfade to
-// that jurisdiction's agencies. All the sets share one grid cell, so the band keeps the height
+// The heading and marks follow the market selected in the hero.
+// All the sets share one grid cell, so the band keeps the height
 // of the tallest and the page below never shifts. The full list lives on the authorities page.
 import { computed, reactive } from 'vue';
 import { useSite } from '../../i18n';
 import { JURISDICTIONS } from '../../config';
-import { heroJurisdiction } from '../../heroScene';
 import BpArrow from '../../components/BpArrow.vue';
 
+const props = defineProps({ market: { type: String, default: null } });
 const { c, lp } = useSite();
 const copy = computed(() => c.value.home.agencies);
 
@@ -58,7 +57,7 @@ const sets = computed(() =>
         return { slug, title: set.title, items, captioned: items.some((i) => i.caption) };
     }).filter(Boolean)
 );
-const active = computed(() => (sets.value.some((s) => s.slug === heroJurisdiction.value) ? heroJurisdiction.value : sets.value[0]?.slug));
+const active = computed(() => (sets.value.some((s) => s.slug === props.market) ? props.market : sets.value[0]?.slug));
 </script>
 
 <template>

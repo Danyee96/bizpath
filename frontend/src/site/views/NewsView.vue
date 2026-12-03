@@ -30,6 +30,10 @@ const query = ref('');
 const sortOrder = ref('newest');
 const showMedia = ref(true);
 const visibleCount = ref(PAGE_SIZE);
+const sortOptions = computed(() => [
+    { label: p.value.newest, value: 'newest' },
+    { label: p.value.oldest, value: 'oldest' }
+]);
 
 function setQuery(next) {
     const q = { ...route.query, ...next };
@@ -121,22 +125,26 @@ useSeo(() =>
                             <path d="m12.2 12.2 3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
                         </svg>
                         <span class="sr-only">{{ p.search }}</span>
-                        <input v-model="query" type="search" :placeholder="p.search" />
+                        <InputText v-model="query" type="search" :placeholder="p.search" />
                     </label>
 
                     <div class="nv-actions">
                         <label class="nv-sort">
                             <span>{{ p.sort }}</span>
-                            <select v-model="sortOrder" :aria-label="p.sortLabel">
-                                <option value="newest">{{ p.newest }}</option>
-                                <option value="oldest">{{ p.oldest }}</option>
-                            </select>
+                            <Select
+                                v-model="sortOrder"
+                                :options="sortOptions"
+                                option-label="label"
+                                option-value="value"
+                                :aria-label="p.sortLabel"
+                                class="nv-sort__select"
+                            />
                         </label>
 
-                        <button type="button" class="nv-media" :aria-pressed="showMedia" :aria-label="p.mediaLabel" @click="showMedia = !showMedia">
-                            <span aria-hidden="true">{{ p.media }}</span>
-                            <span class="nv-switch" aria-hidden="true"><span /></span>
-                        </button>
+                        <label class="nv-media" for="news-media-toggle">
+                            <span>{{ p.media }}</span>
+                            <ToggleSwitch input-id="news-media-toggle" v-model="showMedia" />
+                        </label>
                     </div>
                 </div>
 
@@ -288,14 +296,11 @@ useSeo(() =>
     font-size: 0.88rem;
 }
 
-.nv-sort select {
-    appearance: none;
+.nv-sort__select {
     min-height: 40px;
-    padding-block: 6px;
-    padding-inline: 14px 34px;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
-    background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%235F6863' stroke-width='1.6'/></svg>") no-repeat right 14px center;
+    background: #fff;
     color: var(--ink);
     font: inherit;
     font-size: 0.88rem;
@@ -303,12 +308,7 @@ useSeo(() =>
     cursor: pointer;
 }
 
-html[dir='rtl'] .nv-sort select {
-    padding-inline: 34px 14px;
-    background-position: left 14px center;
-}
-
-.nv-sort select:focus-visible {
+.nv-sort__select:focus-within {
     outline: 2px solid var(--gold);
     outline-offset: 2px;
 }
@@ -324,35 +324,6 @@ html[dir='rtl'] .nv-sort select {
     font: inherit;
     font-size: 0.88rem;
     cursor: pointer;
-}
-
-.nv-switch {
-    position: relative;
-    width: 38px;
-    height: 22px;
-    border-radius: 999px;
-    background: var(--paper-3);
-    transition: background-color 0.3s var(--ease-out);
-}
-
-.nv-switch span {
-    position: absolute;
-    top: 3px;
-    inset-inline-start: 3px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 1px 3px rgba(15, 21, 18, 0.25);
-    transition: transform 0.3s var(--ease-out);
-}
-
-.nv-media[aria-pressed='true'] .nv-switch {
-    background: var(--em-600);
-}
-
-.nv-media[aria-pressed='true'] .nv-switch span {
-    transform: translateX(calc(16px * var(--dir)));
 }
 
 /* An explicit column on phones too: an implicit one grows to the cover's no-wrap figure. */

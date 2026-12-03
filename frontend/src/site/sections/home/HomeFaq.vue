@@ -5,15 +5,14 @@
 import { computed } from 'vue';
 import { homeFaqs } from '../../config';
 import { useSite } from '../../i18n';
-import { usePageMarket } from '../../market';
 import BpArrow from '../../components/BpArrow.vue';
 import BpFaq from '../../components/BpFaq.vue';
 import BpSectionHead from '../../components/BpSectionHead.vue';
 
+const props = defineProps({ market: { type: String, default: null } });
 const { c, lp } = useSite();
-const market = usePageMarket();
 const section = computed(() => c.value.home.faq);
-const items = computed(() => homeFaqs(c.value, market.value));
+const items = computed(() => homeFaqs(c.value, props.market));
 </script>
 
 <template>
@@ -22,7 +21,7 @@ const items = computed(() => homeFaqs(c.value, market.value));
             <BpSectionHead title-id="home-faq-title" :eyebrow="section.eyebrow" :title="section.title" :lead="section.lead">
                 <RouterLink v-reveal="0.2" :to="lp('faq')" class="bp-link hf-all">{{ section.all }} <BpArrow :size="16" /></RouterLink>
             </BpSectionHead>
-            <BpFaq v-reveal :items="items" />
+            <BpFaq :key="market" v-reveal :items="items" />
         </div>
     </section>
 </template>

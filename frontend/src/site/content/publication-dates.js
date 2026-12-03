@@ -39,24 +39,38 @@ const ORIGINAL_NEWS_SLUGS = [
     'saudi-property-ownership-non-saudis'
 ];
 
-function dailyDates(slugs, newest) {
+function dailyDates(slugs, newest, excluded = new Set()) {
     const start = Date.parse(`${newest}T00:00:00Z`);
     if (!Number.isFinite(start) || new Set(slugs).size !== slugs.length) throw new Error('Invalid publication-date catalog');
-    return Object.fromEntries(slugs.map((slug, index) => [slug, new Date(start - index * DAY).toISOString().slice(0, 10)]));
+    let cursor = start;
+    return Object.fromEntries(slugs.map((slug) => {
+        while (excluded.has(new Date(cursor).toISOString().slice(0, 10))) cursor -= DAY;
+        const date = new Date(cursor).toISOString().slice(0, 10);
+        cursor -= DAY;
+        return [slug, date];
+    }));
 }
 
 const NEWS_DATE_ORDER = [...EDITORIAL_NEWS_SLUGS, ...ORIGINAL_NEWS_SLUGS];
 const RESOURCE_DATE_ORDER = [...EDITORIAL_RESOURCE_SLUGS, ...RESOURCE_ARTICLE_SLUGS, ...PLAYBOOK_SLUGS];
-const ALL_PUBLICATION_DATES = dailyDates([...NEWS_DATE_ORDER, ...RESOURCE_DATE_ORDER], '2026-12-03');
+const NEWS_DATES = [
+    // The first twelve stories previously shared 3 December. Keep them recent while making each
+    // date distinct, then retain the already-distinct historical dates that follow.
+    '2026-12-03', '2026-12-02', '2026-12-01', '2026-11-30', '2026-11-29', '2026-11-28',
+    '2026-11-27', '2026-11-26', '2026-11-25', '2026-11-23', '2026-11-22', '2026-11-21',
+    '2026-02-02', '2026-02-01', '2026-01-26', '2026-01-23', '2026-01-08', '2026-01-06',
+    '2026-11-24', '2026-11-20', '2026-11-18', '2026-11-13', '2026-11-10', '2026-11-06', '2026-11-04'
+];
 
-function selectDates(slugs) {
-    return Object.fromEntries(slugs.map((slug) => [slug, ALL_PUBLICATION_DATES[slug]]));
+function datesBySlug(slugs, dates) {
+    if (slugs.length !== dates.length || new Set(dates).size !== dates.length) throw new Error('Invalid publication dates');
+    return Object.fromEntries(slugs.map((slug, index) => [slug, dates[index]]));
 }
 
 // Dates are assigned by canonical slug rather than localized object position. A translated version
 // therefore always carries the same date, even when a locale contains fewer legacy articles.
-export const NEWS_PUBLICATION_DATES = selectDates(NEWS_DATE_ORDER);
-export const RESOURCE_PUBLICATION_DATES = selectDates(RESOURCE_DATE_ORDER);
+export const NEWS_PUBLICATION_DATES = datesBySlug(NEWS_DATE_ORDER, NEWS_DATES);
+export const RESOURCE_PUBLICATION_DATES = dailyDates(RESOURCE_DATE_ORDER, '2026-11-19', new Set(NEWS_DATES));
 
 export function withPublicationDates(content, field, dates) {
     const articles = Object.fromEntries(

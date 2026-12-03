@@ -6,10 +6,11 @@ import BpArrow from '../../components/BpArrow.vue';
 import BpGlyph from '../../components/BpGlyph.vue';
 import BpSectionHead from '../../components/BpSectionHead.vue';
 
+const props = defineProps({ market: { type: String, default: null } });
 const { c, lp } = useSite();
 const section = computed(() => c.value.home.guides);
 const topics = ['company-formation', 'banking-payments', 'legal-support'];
-const guides = SERVICES.filter(({ slug }) => topics.includes(slug));
+const guides = computed(() => SERVICES.filter(({ slug, regions }) => topics.includes(slug) && (!props.market || regions.includes(props.market))));
 </script>
 
 <template>
@@ -23,7 +24,7 @@ const guides = SERVICES.filter(({ slug }) => topics.includes(slug));
                     <div class="hg-glyph"><BpGlyph :name="glyph" :animate="false" /></div>
                     <h3 class="bp-h4">{{ section.items[slug].title }}</h3>
                     <p class="bp-body">{{ section.items[slug].text }}</p>
-                    <RouterLink :to="lp(`services/${slug}`)" class="bp-link hg-link">
+                    <RouterLink :to="{ path: lp(`services/${slug}`), query: { jurisdiction: market ?? undefined } }" class="bp-link hg-link">
                         {{ section.items[slug].cta }} <BpArrow :size="16" />
                     </RouterLink>
                 </article>

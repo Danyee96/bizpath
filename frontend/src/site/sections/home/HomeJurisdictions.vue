@@ -2,17 +2,18 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useSite } from '../../i18n';
 import { JURISDICTIONS } from '../../config';
-import { usePageMarket } from '../../market';
 import { gsap, motionReady, refreshTriggers } from '../../motion';
 import BpArrow from '../../components/BpArrow.vue';
 import BpButton from '../../components/BpButton.vue';
 import BpClock from '../../components/BpClock.vue';
 import BpSectionHead from '../../components/BpSectionHead.vue';
 
+const props = defineProps({
+    market: { type: String, default: null },
+    contactTarget: { type: Object, required: true }
+});
 const { c, lp, isRtl } = useSite();
-// A country home (/uk/en/ ...) lists its own jurisdiction first.
-const market = usePageMarket();
-const ordered = computed(() => (market.value ? [...JURISDICTIONS].sort((a, b) => (b.slug === market.value) - (a.slug === market.value)) : JURISDICTIONS));
+const ordered = computed(() => (props.market ? [...JURISDICTIONS].sort((a, b) => (b.slug === props.market) - (a.slug === props.market)) : JURISDICTIONS));
 const root = ref(null);
 const viewport = ref(null);
 const track = ref(null);
@@ -91,7 +92,7 @@ onBeforeUnmount(() => mm?.revert());
                         <div class="hj-card__body">
                             <h3 class="bp-h3">{{ c.home.jurisdictions.helpTitle }}</h3>
                             <p class="hj-card__text">{{ c.home.jurisdictions.helpText }}</p>
-                            <BpButton :to="lp('contact')" variant="gold">{{ c.home.jurisdictions.helpCta }}</BpButton>
+                            <BpButton :to="contactTarget" variant="gold">{{ c.home.jurisdictions.helpCta }}</BpButton>
                         </div>
                     </div>
                 </li>

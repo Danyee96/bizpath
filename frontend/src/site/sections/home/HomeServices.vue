@@ -6,27 +6,30 @@
 import { computed } from 'vue';
 import { SERVICES, jurisdictionBySlug } from '../../config';
 import { useSite } from '../../i18n';
-import { usePageMarket } from '../../market';
 import BpArrow from '../../components/BpArrow.vue';
 import BpGlyph from '../../components/BpGlyph.vue';
+import BpMarketSelect from '../../components/BpMarketSelect.vue';
 import BpSectionHead from '../../components/BpSectionHead.vue';
 
+const props = defineProps({ market: { type: String, default: null } });
+const emit = defineEmits(['select-market']);
 const { c, lp } = useSite();
 const copy = computed(() => c.value.home.services);
+const selectedMarket = computed({
+    get: () => props.market ?? '',
+    set: (value) => emit('select-market', value)
+});
 
 const FEATURED = 'company-formation';
 // Beside the featured card (2 × 2), then along the bottom row before "All services".
 const HIGHLIGHTS = ['premium-residency', 'vendor-registration', 'accounting', 'zakat-tax', 'payroll-hr', 'gro-pro-services', 'iso-certification'];
 
 const bySlug = Object.fromEntries(SERVICES.map((s) => [s.slug, s]));
-// On a country home (/uk/en/ ...) only services offered there, topped up in catalogue order.
-const market = usePageMarket();
+const catalogue = computed(() => (props.market ? SERVICES.filter((service) => service.regions.includes(props.market)) : SERVICES));
 const highlights = computed(() => {
-    if (!market.value) return HIGHLIGHTS;
-    const offered = (slug) => slug !== FEATURED && !bySlug[slug]?.soon && bySlug[slug]?.regions.includes(market.value);
-    const picks = HIGHLIGHTS.filter(offered);
-    for (const s of SERVICES) if (picks.length < HIGHLIGHTS.length && offered(s.slug) && !picks.includes(s.slug)) picks.push(s.slug);
-    return picks;
+    if (!props.market) return HIGHLIGHTS;
+    const offered = catalogue.value.filter((service) => service.slug !== FEATURED && !service.soon).map(({ slug }) => slug);
+    return [...new Set([...HIGHLIGHTS.filter((slug) => offered.includes(slug)), ...offered])].slice(0, HIGHLIGHTS.length);
 });
 const featured = computed(() => {
     const s = bySlug[FEATURED];
@@ -38,7 +41,12 @@ const cells = computed(() =>
         return { ...s, title: c.value.services[slug].title, short: c.value.services[slug].short, group: c.value.serviceGroups?.[s.group]?.title };
     })
 );
-const allText = computed(() => copy.value.allText.replace('{n}', String(SERVICES.length - 1 - cells.value.length)));
+const remaining = computed(() => catalogue.value.length - 1 - cells.value.length);
+const allText = computed(() => (props.market
+    ? copy.value.marketText
+    : copy.value.allText.replace('{n}', String(remaining.value))));
+const catalogueTarget = computed(() => ({ path: lp('services'), query: { in: props.market ?? undefined } }));
+const serviceTarget = (slug) => ({ path: lp('services/' + slug), query: { jurisdiction: props.market ?? undefined } });
 
 const RIYADH = {
     src: '/media/services-feature-riyadh-1200.webp',
@@ -47,10 +55,9 @@ const RIYADH = {
     width: 1600,
     height: 1143
 };
-// A country home other than Saudi Arabia shows that country's city instead of Riyadh.
 const photo = computed(() => {
-    if (!market.value || market.value === 'saudi-arabia') return RIYADH;
-    const { src, srcset, width, height } = jurisdictionBySlug(market.value).image;
+    if (!props.market || props.market === 'saudi-arabia') return RIYADH;
+    const { src, srcset, width, height } = jurisdictionBySlug(props.market).image;
     return { src, srcset, sizes: RIYADH.sizes, width, height };
 });
 </script>
@@ -59,13 +66,14 @@ const photo = computed(() => {
     <section class="bp-section hsv" aria-labelledby="home-services-title">
         <div class="bp-container">
             <header class="hsv-header">
-                <BpSectionHead title-id="home-services-title" :eyebrow="copy.eyebrow" :title="copy.title" :lead="copy.lead" />
+                <BpSectionHead title-id="home-services-title" :eyebrow="market ? c.jurisdictions[market].name : copy.eyebrow" :title="copy.title" :lead="copy.lead" />
+                <BpMarketSelect v-model="selectedMarket" class="hsv-market" />
             </header>
 
             <ul v-reveal.children="{ y: 24, stagger: 0.06 }" class="hsv-grid" role="list">
                 <!-- Start here: company formation -->
                 <li class="hsv-cell hsv-cell--feature">
-                    <RouterLink :to="lp('services/' + featured.slug)" class="hsv-feature" :aria-label="featured.title">
+                    <RouterLink :to="serviceTarget(featured.slug)" class="hsv-feature" :aria-label="featured.title">
                         <img
                             class="hsv-feature__photo"
                             :src="photo.src"
@@ -91,7 +99,7 @@ const photo = computed(() => {
 
                 <!-- Highlights -->
                 <li v-for="s in cells" :key="s.slug" class="hsv-cell">
-                    <RouterLink :to="lp('services/' + s.slug)" class="hsv-card">
+                    <RouterLink :to="serviceTarget(s.slug)" class="hsv-card">
                         <span class="hsv-top">
                             <span class="hsv-icon" aria-hidden="true"><BpGlyph :name="s.glyph" :duration="1.15" :stagger="0.07" :delay="0.2" /></span>
                             <BpArrow class="hsv-arrow" :size="16" />
@@ -106,7 +114,7 @@ const photo = computed(() => {
 
                 <!-- The rest of the catalogue -->
                 <li class="hsv-cell">
-                    <RouterLink :to="lp('services')" class="hsv-card hsv-card--all">
+                    <RouterLink :to="catalogueTarget" class="hsv-card hsv-card--all">
                         <span class="hsv-card__copy">
                             <span class="hsv-card__title">{{ copy.allTitle }}</span>
                             <span class="hsv-card__text">{{ allText }}</span>
@@ -127,6 +135,10 @@ const photo = computed(() => {
 /* Header: title on the start side, lead on the end side ------------------- */
 .hsv-header {
     margin-block-end: clamp(40px, 5vw, 72px);
+}
+
+.hsv-market {
+    margin-block-start: 24px;
 }
 
 @media (min-width: 1024px) {

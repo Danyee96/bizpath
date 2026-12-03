@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useSite } from '../i18n';
 import { CONTACT, whatsappUrl } from '../config';
 import { gsap, pauseScroll, reducedMotion } from '../motion';
+import BpArrow from '../components/BpArrow.vue';
 import BpButton from '../components/BpButton.vue';
 import BpLangSwitch from '../components/BpLangSwitch.vue';
 import BpLogo from '../components/BpLogo.vue';
@@ -23,7 +24,7 @@ function close() {
 function trap(e) {
     if (e.key === 'Escape') return close();
     if (e.key !== 'Tab' || !root.value) return;
-    const items = root.value.querySelectorAll('a[href], button:not([disabled])');
+    const items = [...root.value.querySelectorAll('a[href], button:not([disabled])')].filter((item) => item.getClientRects().length);
     const first = items[0];
     const last = items[items.length - 1];
     if (e.shiftKey && document.activeElement === first) {
@@ -70,9 +71,12 @@ function leave(el, done) {
         <div v-if="open" id="bp-mobile-menu" ref="root" class="bp-mmenu bp-dark" role="dialog" aria-modal="true" :aria-label="c.ui.menu">
             <div class="bp-container bp-mmenu__bar">
                 <RouterLink :to="home" :aria-label="c.ui.homeLabel"><BpLogo tone="light" :height="26" /></RouterLink>
-                <button ref="closeBtn" type="button" class="bp-mmenu__close" :aria-label="c.ui.closeMenu" @click="close">
-                    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6" /></svg>
-                </button>
+                <div class="bp-mmenu__actions">
+                    <BpLangSwitch />
+                    <button ref="closeBtn" type="button" class="bp-mmenu__close" :aria-label="c.ui.closeMenu" @click="close">
+                        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6" /></svg>
+                    </button>
+                </div>
             </div>
 
             <nav class="bp-container bp-mmenu__nav" :aria-label="c.ui.mainNav">
@@ -114,6 +118,11 @@ function leave(el, done) {
                             </li>
                         </ul>
                     </li>
+                    <li data-stagger>
+                        <RouterLink :to="lp('resources')" class="bp-mmenu__link">
+                            {{ c.nav.resources }} <BpArrow :size="20" />
+                        </RouterLink>
+                    </li>
                 </ul>
             </nav>
 
@@ -122,9 +131,6 @@ function leave(el, done) {
                 <div class="bp-mmenu__row">
                     <a :href="wa" target="_blank" rel="noopener">{{ c.cta.whatsapp }}</a>
                     <a :href="CONTACT.phoneHref" class="bp-ltr">{{ CONTACT.phoneDisplay }}</a>
-                </div>
-                <div class="bp-mmenu__row">
-                    <BpLangSwitch placement="up" />
                 </div>
             </div>
         </div>
@@ -149,6 +155,16 @@ function leave(el, done) {
     justify-content: space-between;
     height: var(--header-h);
     flex: none;
+}
+
+.bp-mmenu__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.bp-mmenu__actions :deep(.bp-lang__btn) {
+    padding-inline: 8px;
 }
 
 .bp-mmenu__close {

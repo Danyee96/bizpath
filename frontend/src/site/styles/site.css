@@ -665,6 +665,34 @@ a.bp-chip:hover {
     box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.1);
 }
 
+.bp-select {
+    width: 100%;
+    min-height: 54px;
+    border-radius: 14px;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    transition:
+        border-color 0.25s var(--ease-out),
+        box-shadow 0.25s var(--ease-out);
+}
+
+.bp-select:hover {
+    border-color: rgba(15, 21, 18, 0.36);
+}
+
+.bp-select:focus-within {
+    border-color: var(--em-600);
+    box-shadow: 0 0 0 4px rgba(0, 107, 79, 0.14);
+}
+
+.bp-select.p-invalid {
+    border-color: #b42318;
+    box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.1);
+}
+
 textarea.bp-input {
     min-height: 140px;
     resize: vertical;

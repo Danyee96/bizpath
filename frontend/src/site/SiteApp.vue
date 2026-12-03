@@ -75,8 +75,9 @@ function lowerCurtain(onDone) {
         .to(curtain.value, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.3, ease: 'power2.inOut' }, 0);
 }
 
-/** A navigation that will swap the page: a new path within the site (not a hash or query change, not the first load). */
-const swapsPage = (to, from) => from.matched.length > 0 && to.path !== from.path && to.name !== 'portal';
+// Country slides share the home view so the carousel can keep focus and crossfade in place.
+const viewKey = (route) => (route.name === 'home' || route.name === 'market-home' ? `home:${route.params.lang}` : route.path);
+const swapsPage = (to, from) => from.matched.length > 0 && viewKey(to) !== viewKey(from) && to.name !== 'portal';
 
 function onLeave(el, done) {
     if (reducedMotion() || !curtain.value || !cover) {
@@ -166,7 +167,7 @@ onBeforeUnmount(() => {
             <main id="main" ref="main" tabindex="-1">
                 <RouterView v-slot="{ Component, route }">
                     <Transition :css="false" mode="out-in" @leave="onLeave" @after-leave="onAfterLeave" @enter="onEnter">
-                        <component :is="Component" :key="route.path" />
+                        <component :is="Component" :key="viewKey(route)" />
                     </Transition>
                 </RouterView>
             </main>

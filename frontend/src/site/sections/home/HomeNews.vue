@@ -1,5 +1,5 @@
 <script setup>
-// Latest news on the home page: the four most recent stories, linking to /news.
+// Up to four stories, with the selected market's latest stories first.
 import { computed } from 'vue';
 import { useSite } from '../../i18n';
 import { useNews } from '../../news';
@@ -7,10 +7,16 @@ import BpArrow from '../../components/BpArrow.vue';
 import BpNewsCover from '../../components/BpNewsCover.vue';
 import BpSectionHead from '../../components/BpSectionHead.vue';
 
+const props = defineProps({ market: { type: String, default: null } });
 const { lp } = useSite();
 const { lib, stories } = useNews();
 const p = computed(() => lib.value?.page.home);
-const latest = computed(() => stories.value.slice(0, 4));
+const latest = computed(() => {
+    if (!props.market) return stories.value.slice(0, 4);
+    const local = stories.value.filter((story) => story.jurisdiction === props.market);
+    const other = stories.value.filter((story) => story.jurisdiction !== props.market);
+    return [...local, ...other].slice(0, 4);
+});
 </script>
 
 <template>

@@ -102,7 +102,7 @@ useSeo(() =>
                 </div>
                 <label class="rl-search">
                     <span class="sr-only">{{ p.search }}</span>
-                    <input v-model="search" type="search" :placeholder="p.search" />
+                    <InputText v-model="search" type="search" :placeholder="p.search" />
                 </label>
 
                 <div class="rl-results">

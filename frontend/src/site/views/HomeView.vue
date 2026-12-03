@@ -1,11 +1,13 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { JURISDICTIONS, SERVICES, homeFaqs, marketHomeCopy } from '../config';
 import { useSite } from '../i18n';
 import { usePageMarket } from '../market';
+import { refreshTriggers } from '../motion';
 import { faqLd, useSeo } from '../seo';
-import { marketHomePath } from '../slugs';
+import { preferredMarket } from '../siteUrl';
+import { marketByCode, marketHomePath } from '../slugs';
 import HomeAgencies from '../sections/home/HomeAgencies.vue';
 import HomeFaq from '../sections/home/HomeFaq.vue';
 import HomeAudiences from '../sections/home/HomeAudiences.vue';
@@ -17,7 +19,7 @@ import HomePrinciples from '../sections/home/HomePrinciples.vue';
 import HomeProcess from '../sections/home/HomeProcess.vue';
 import HomeServices from '../sections/home/HomeServices.vue';
 
-const { c, locale } = useSite();
+const { c, locale, lp } = useSite();
 
 // Proof points under "Our approach", counted from the site's own data (services launching soon
 // are listed but not counted).
@@ -27,19 +29,27 @@ const principleStats = computed(() => [
     { value: '1', label: c.value.home.principles.stats.contact }
 ]);
 
-// A country home (/en/sa/ ...) has its own title, description and URL; the global home is /en/ or /ar/.
-const market = usePageMarket();
+// An explicit country URL takes priority. A language-only home starts with the visitor's market.
+const routeMarket = usePageMarket();
+const entryMarket = marketByCode(preferredMarket())?.jurisdiction ?? null;
+const market = computed(() => routeMarket.value ?? entryMarket);
+const contactTarget = computed(() => ({ path: lp('contact'), query: { jurisdiction: market.value ?? undefined } }));
+// The services filter can be changed independently until the visitor moves to another slide.
+const chosenMarket = ref(undefined);
+const serviceMarket = computed(() => (chosenMarket.value === undefined ? market.value : chosenMarket.value));
+watch(market, () => { chosenMarket.value = undefined; }, { flush: 'sync' });
+watch(market, () => refreshTriggers(), { flush: 'post' });
 const route = useRoute();
 useSeo(() => {
     const jsonLd = [faqLd(homeFaqs(c.value, market.value))];
-    if (!market.value) return { title: c.value.home.meta.title, description: c.value.home.meta.description, path: '', jsonLd };
-    const copy = marketHomeCopy(c.value, market.value);
+    if (!routeMarket.value) return { title: c.value.home.meta.title, description: c.value.home.meta.description, path: '', jsonLd };
+    const copy = marketHomeCopy(c.value, routeMarket.value);
     return {
         title: copy.title,
         description: copy.description,
         path: '',
         href: marketHomePath(route.params.market, locale.value),
-        jurisdictions: [market.value],
+        jurisdictions: [routeMarket.value],
         jsonLd
     };
 });
@@ -47,12 +57,12 @@ useSeo(() => {
 
 <template>
     <div>
-        <HomeHero />
-        <HomeAgencies />
-        <HomeServices />
-        <HomeJurisdictions />
+        <HomeHero :market="market" :contact-target="contactTarget" />
+        <HomeAgencies :market="market" />
+        <HomeServices :market="serviceMarket" @select-market="chosenMarket = $event || null" />
+        <HomeJurisdictions :market="market" :contact-target="contactTarget" />
         <HomeProcess />
-        <HomeAudiences />
+        <HomeAudiences :contact-target="contactTarget" />
         <HomePrinciples
             layout="bento"
             tone="light"
@@ -64,9 +74,9 @@ useSeo(() => {
             :stats="principleStats"
         />
         <div class="bp-sand">
-            <HomeGuides />
-            <HomeNews />
+            <HomeGuides :market="market" />
+            <HomeNews :market="market" />
         </div>
-        <HomeFaq />
+        <HomeFaq :market="market" />
     </div>
 </template>

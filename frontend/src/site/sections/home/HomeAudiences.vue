@@ -11,6 +11,7 @@ import BpButton from '../../components/BpButton.vue';
 import BpGlyph from '../../components/BpGlyph.vue';
 import BpStatementHead from '../../components/BpStatementHead.vue';
 
+defineProps({ contactTarget: { type: Object, required: true } });
 const { c, lp } = useSite();
 const copy = computed(() => c.value.home.audiences);
 const uid = useId();
@@ -104,7 +105,7 @@ function leave(el, done) {
                         <div class="ha-copy">
                             <h3 data-a class="ha-title">{{ tab.title }}</h3>
                             <p data-a class="ha-text">{{ tab.text }}</p>
-                            <div data-a class="ha-cta"><BpButton :to="lp('contact')" variant="primary">{{ copy.cta }}</BpButton></div>
+                            <div data-a class="ha-cta"><BpButton :to="contactTarget" variant="primary">{{ copy.cta }}</BpButton></div>
                         </div>
                         <div class="ha-path">
                             <p data-a class="ha-path__label">{{ copy.pathLabel }}</p>

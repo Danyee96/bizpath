@@ -16,7 +16,7 @@ import { drawStrokes, gsap, hideStrokes, reducedMotion } from '../../motion';
 import BpGlyph from '../../components/BpGlyph.vue';
 import BpStatementHead from '../../components/BpStatementHead.vue';
 
-const { c } = useSite();
+const { c, isRtl } = useSite();
 const copy = computed(() => c.value.home.process);
 const steps = computed(() => copy.value.steps);
 
@@ -35,7 +35,7 @@ function update() {
     const el = track.value;
     if (!el) return;
     const max = el.scrollWidth - el.clientWidth;
-    const x = Math.abs(el.scrollLeft); // scrollLeft runs negative in right-to-left layouts
+    const x = Math.max(0, isRtl.value ? -el.scrollLeft : el.scrollLeft);
     scrollable.value = max > 2;
     atStart.value = x <= 2;
     atEnd.value = x >= max - 2;
@@ -106,8 +106,7 @@ function page(dir) {
     const style = getComputedStyle(el);
     const step = card.getBoundingClientRect().width + (parseFloat(style.columnGap) || 0);
     const inView = Math.max(1, Math.floor((el.clientWidth - (parseFloat(style.paddingInlineStart) || 0)) / step));
-    const rtl = style.direction === 'rtl' ? -1 : 1;
-    el.scrollBy({ left: dir * rtl * inView * step, behavior: still ? 'auto' : 'smooth' });
+    el.scrollBy({ left: dir * (isRtl.value ? -1 : 1) * inView * step, behavior: still ? 'auto' : 'smooth' });
 }
 
 let ro;

@@ -796,7 +796,7 @@ export default {
         hero: {
             eyebrow: 'International business formation',
             title: 'The clear path to a *global* business.',
-            lead: 'Company formation, licensing, banking and corporate structuring in six jurisdictions — handled by one dedicated team, from first idea to fully operational.',
+            lead: 'One team for company formation, licensing, banking and corporate structuring across six markets.',
             // Alt text for each hero photograph.
             sceneAlts: {
                 'saudi-arabia': 'The Kingdom Centre tower and the Riyadh skyline at dusk',
@@ -806,9 +806,9 @@ export default {
                 pakistan: 'The Faisal Mosque in Islamabad, lit at blue hour',
                 'british-virgin-islands': 'Hillside homes above a beach on Tortola, British Virgin Islands, at golden hour'
             },
-            where: 'Where we set up companies',
-            pauseBackgrounds: 'Pause background slideshow',
-            resumeBackgrounds: 'Resume background slideshow'
+            markets: 'Browse markets',
+            previousMarket: 'Previous market: {country}',
+            nextMarket: 'Next market: {country}'
         },
         // Government agencies strip under the hero. It follows the jurisdiction the hero is showing.
         agencies: {
@@ -878,7 +878,8 @@ export default {
             featuredCta: 'Explore formation',
             start: 'Start here',
             allTitle: 'All services',
-            allText: '{n} more across formation, operations, people and finance — from attestation and visas to free zones and IPO readiness.'
+            allText: '{n} more across formation, operations, people and finance — from attestation and visas to free zones and IPO readiness.',
+            marketText: 'See the full list of services available in this market.'
         },
         jurisdictions: {
             eyebrow: 'Where we work',
@@ -993,6 +994,8 @@ export default {
         checkCta: 'Start the eligibility check'
     },
     servicesPage: {
+        marketFilter: 'Show services for',
+        allMarkets: 'All markets',
         meta: {
             title: 'Services',
             description:

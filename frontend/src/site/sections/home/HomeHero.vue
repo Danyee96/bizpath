@@ -1,70 +1,50 @@
 <script setup>
-// The photo, copy and controls are visible immediately. The decorative mark plays after paint,
-// and backgrounds crossfade while the hero is visible. Reduced motion keeps manual selection.
-import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
-import { accent, useSite } from '../../i18n';
+// The first photo is preloaded. Subsequent country photos load as visitors browse the slides.
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { accent, plain, useSite } from '../../i18n';
 import { HERO_SCENES, JURISDICTIONS, marketHomeCopy } from '../../config';
-import { heroJurisdiction } from '../../heroScene';
-import { jurisdictionFromPath } from '../../siteUrl';
-import { usePageMarket } from '../../market';
+import { marketFromJurisdiction } from '../../siteUrl';
+import { marketHomePath } from '../../slugs';
 import { gsap, reducedMotion } from '../../motion';
 import BpButton from '../../components/BpButton.vue';
 
-const { c, lp } = useSite();
-const market = usePageMarket();
-// The copy follows the jurisdiction on screen. The page opens on the shared headline (or, on a
-// country home such as /ksa/en/, that country's), which is what search engines index; once the
-// jurisdiction changes — by the carousel or a tab — eyebrow, headline and lead switch to that
-// country's copy.
-const shownSlug = ref(null);
+const props = defineProps({
+    market: { type: String, default: null },
+    contactTarget: { type: Object, required: true }
+});
+const { c, locale, isRtl } = useSite();
+const route = useRoute();
 const hero = computed(() => {
     const base = c.value.home.hero;
-    const slug = shownSlug.value ?? market.value;
+    const slug = props.market;
     if (!slug) return base;
     const copy = marketHomeCopy(c.value, slug);
-    const lead = shownSlug.value ? (c.value.jurisdictions[slug]?.chosenFor ?? base.lead).replaceAll('*', '') : base.lead;
-    return { ...base, eyebrow: copy.eyebrow, title: copy.heading, lead };
-});
-// The consultation button carries the jurisdiction on screen once the visitor has moved to one.
-const contactTarget = computed(() => {
-    const slug = shownSlug.value ?? market.value;
-    return slug ? { path: lp('contact'), query: { jurisdiction: slug } } : lp('contact');
+    return { ...base, eyebrow: copy.eyebrow, title: copy.heading, lead: plain(c.value.jurisdictions[slug].chosenFor) };
 });
 
 const root = ref(null);
 const still = reducedMotion();
 
 const scenes = JURISDICTIONS.map((j) => ({ slug: j.slug, ...HERO_SCENES[j.slug] }));
-// Long enough to read a headline and its line of copy before the next country.
-const SCENE_INTERVAL = 7500;
-
-// Open on the visitor's jurisdiction (entry market, then time zone and browser language). The
-// headline and copy are the same for everyone, so search engines see one page; index.html
-// preloads this same photograph (keep its pick in step with siteUrl.js).
-function initialSceneIndex() {
-    const idx = scenes.findIndex((s) => s.slug === jurisdictionFromPath());
-    return idx >= 0 ? idx : 0;
-}
-
-const firstScene = initialSceneIndex();
+const selected = computed(() => scenes.findIndex((s) => s.slug === props.market));
+const activeScene = computed(() => Math.max(0, selected.value));
+const firstScene = activeScene.value;
 const scene = ref(firstScene);
-const pendingScene = ref(null);
 const requestedScenes = reactive(new Set([firstScene]));
-const failedScenes = new Set();
-// Share the jurisdiction on screen with the sections that follow it (the agencies strip).
-watch(scene, (i) => (heroJurisdiction.value = scenes[i].slug), { immediate: true });
+const readyScenes = new Set();
+const failedScenes = reactive(new Set());
+const countryName = (slug) => c.value.jurisdictions[slug].name;
+const adjacentSlide = (offset) => {
+    const index = selected.value < 0 ? (offset > 0 ? 0 : scenes.length - 1) : (selected.value + offset + scenes.length) % scenes.length;
+    const slug = scenes[index].slug;
+    return { name: countryName(slug), to: { path: marketHomePath(marketFromJurisdiction(slug), locale.value), query: route.query } };
+};
+const previous = computed(() => adjacentSlide(-1));
+const next = computed(() => adjacentSlide(1));
 const inView = ref(true);
 const pageVisible = ref(!document.hidden);
-const paused = ref(false);
 const live = computed(() => inView.value && pageVisible.value);
-// The carousel runs on the shared home only; a country home keeps its own photograph.
-const autoplay = computed(() => !market.value && !still);
-const rotating = computed(() => autoplay.value && live.value && !paused.value && pendingScene.value === null);
-// Bumped whenever the timer (re)starts, so the progress line on the active tab restarts with it.
-const cycle = ref(0);
-// Starts the slow push-in on the first photograph (later ones start as they become active).
-const zoom = ref(false);
-
 const sceneStyle = (s) => ({ '--pos-ltr': s.ltr, '--pos-rtl': s.rtl });
 const sceneAlt = (slug) => hero.value.sceneAlts?.[slug] ?? '';
 
@@ -79,17 +59,12 @@ const RAIL = {
     em: 'M308 948L326 902C435 620 700 400 1003 346L1023 342',
     gold: 'M629 931L635 902C681 665 850 460 1071 348L1089 339'
 };
-// Seconds within one pass of the mark. A scene change crossfades the photographs over 1.2s
-// (.hh-scene) and comes every SCENE_INTERVAL, so the old mark leaves during the crossfade and
-// the new one has grown and been glinted well before the next change.
+// Seconds within one pass of the mark. The old mark leaves during the photo crossfade.
 const MARK_TIMING = { exit: 0.6, exitStagger: 0.1, regrowAt: 0.75, grow: 2.4, stagger: 0.4, glint: 1.5 };
 
 let ctx;
-let unbindPointer;
 let observer;
-let rotationTimer;
 let decorationFrame;
-let selection = 0;
 let blades = [];
 let glint = null;
 let markTl = null;
@@ -98,47 +73,16 @@ function updateVisibility() {
     pageVisible.value = !document.hidden;
 }
 
-function advanceScene() {
-    for (let offset = 1; offset < scenes.length; offset++) {
-        const next = (scene.value + offset) % scenes.length;
-        if (!failedScenes.has(next)) return selectScene(next, true);
-    }
-    updateRotation();
+function photoSettled(index, loaded) {
+    if (loaded) readyScenes.add(index);
+    else failedScenes.add(index);
+    if (index === activeScene.value) scene.value = index;
 }
 
-async function selectScene(index, automatic = false) {
-    const run = ++selection;
-    if (index === scene.value) {
-        pendingScene.value = null;
-        return;
-    }
-    pendingScene.value = index;
+watch(activeScene, (index) => {
     requestedScenes.add(index);
-    await nextTick();
-    const img = root.value?.querySelector(`[data-scene="${index}"] img`);
-    if (img && !(img.complete && img.naturalWidth)) await img.decode().catch(() => {});
-    if (run !== selection || !root.value) return;
-    if (img?.naturalWidth) {
-        failedScenes.delete(index);
-        if (!automatic || (live.value && !paused.value)) {
-            scene.value = index;
-            shownSlug.value = scenes[index].slug;
-        }
-    } else {
-        failedScenes.add(index);
-        requestedScenes.delete(index);
-    }
-    pendingScene.value = null;
-}
-
-function updateRotation() {
-    clearTimeout(rotationTimer);
-    if (!rotating.value) return;
-    cycle.value++;
-    rotationTimer = setTimeout(advanceScene, SCENE_INTERVAL);
-}
-
-watch(rotating, updateRotation);
+    if (readyScenes.has(index) || failedScenes.has(index) || still) scene.value = index;
+});
 watch(live, (on) => markTl && (on ? markTl.resume() : markTl.pause()));
 watch(scene, drawMark);
 
@@ -146,7 +90,7 @@ watch(scene, drawMark);
 // hero pace. If a mark is showing it first leaves through its tips while the photographs
 // crossfade; then each blade grows from the city, base to tip, behind a soft point of light
 // (gold a beat after emerald), a glint travels up the finished mark, and it rests until the
-// carousel moves on (so a paused carousel keeps a finished mark). One progress value per blade
+// visitor advances to another slide. One progress value per blade
 // (0 hidden, 1 drawn, 2 gone through the tip) drives both its reveal mask and its light, so the
 // light always sits on the growing edge.
 function setupMark(q) {
@@ -197,48 +141,26 @@ function drawMark() {
     if (!live.value) markTl.pause();
 }
 
-function bindPointer(q) {
-    if (!window.matchMedia('(pointer: fine)').matches) return undefined;
-    const mark = q('.hh-mark')[0];
-    const x = gsap.quickTo(mark, 'x', { duration: 1.6, ease: 'power3' });
-    const y = gsap.quickTo(mark, 'y', { duration: 1.6, ease: 'power3' });
-    const onMove = (e) => {
-        if (!live.value) return;
-        const nx = e.clientX / window.innerWidth - 0.5;
-        const ny = e.clientY / window.innerHeight - 0.5;
-        x(nx * -30);
-        y(ny * -30);
-    };
-    window.addEventListener('pointermove', onMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onMove);
-}
-
 onMounted(() => {
     if (still) return;
     decorationFrame = requestAnimationFrame(() => {
         decorationFrame = requestAnimationFrame(() => {
             const q = gsap.utils.selector(root.value);
-            zoom.value = true;
             ctx = gsap.context(() => {
                 setupMark(q);
                 drawMark();
-                unbindPointer = bindPointer(q);
             }, root.value);
         });
     });
     observer = new IntersectionObserver(([entry]) => (inView.value = entry.isIntersecting));
     observer.observe(root.value);
     document.addEventListener('visibilitychange', updateVisibility);
-    updateRotation();
 });
 
 onBeforeUnmount(() => {
-    selection++;
     cancelAnimationFrame(decorationFrame);
-    clearTimeout(rotationTimer);
     observer?.disconnect();
     document.removeEventListener('visibilitychange', updateVisibility);
-    unbindPointer?.();
     ctx?.revert();
 });
 </script>
@@ -247,14 +169,14 @@ onBeforeUnmount(() => {
     <section
         ref="root"
         class="hh"
-        :class="{ 'is-paused': !live, 'is-still': still, 'is-auto': autoplay, 'is-rotating': rotating, 'is-zoom': zoom }"
-        :style="{ '--country': JURISDICTIONS[scene].accent, '--interval': `${SCENE_INTERVAL}ms` }"
+        :class="{ 'is-still': still }"
+        :style="{ '--country': JURISDICTIONS[activeScene].accent }"
         data-hero
     >
         <div class="hh-frame bp-dark">
             <!-- Scene -->
             <div class="hh-reveal">
-                <div v-parallax="5" class="hh-media">
+                <div class="hh-media">
                     <div class="hh-media__inner">
                         <!-- Keep previously loaded photos for crossfades and revisits. -->
                         <picture
@@ -262,10 +184,9 @@ onBeforeUnmount(() => {
                             :key="s.slug"
                             class="hh-scene"
                             :class="{ 'is-active': i === scene }"
-                            :data-scene="i"
                             :style="sceneStyle(s)"
                         >
-                            <template v-if="requestedScenes.has(i)">
+                            <template v-if="requestedScenes.has(i) && !failedScenes.has(i)">
                                 <source
                                     :media="s.portrait.media"
                                     :srcset="s.portrait.srcset"
@@ -279,9 +200,11 @@ onBeforeUnmount(() => {
                                     :sizes="s.sizes"
                                     :width="s.width"
                                     :height="s.height"
-                                    :alt="i === scene ? sceneAlt(s.slug) : ''"
+                                    :alt="i === scene && i === activeScene ? sceneAlt(s.slug) : ''"
                                     :fetchpriority="i === firstScene ? 'high' : 'low'"
                                     decoding="async"
+                                    @load="photoSettled(i, true)"
+                                    @error="photoSettled(i, false)"
                                 />
                             </template>
                         </picture>
@@ -373,51 +296,21 @@ onBeforeUnmount(() => {
             <!-- Copy -->
             <div class="bp-container hh-body">
                 <div class="hh-copy">
-                    <!-- Changes with the jurisdiction; not announced, as it rotates on its own (the bar below says which is shown). -->
                     <p class="hh-eyebrow"><i class="hh-eyebrow__rule" aria-hidden="true"></i><span>{{ hero.eyebrow }}</span></p>
                     <h1 class="bp-display hh-title" v-html="accent(hero.title)" />
                     <p class="bp-lead hh-lead">{{ hero.lead }}</p>
                     <div class="hh-actions">
                         <BpButton :to="contactTarget" variant="gold">{{ c.cta.book }}</BpButton>
-                        <BpButton :to="lp('services')" variant="outline-light">{{ c.cta.exploreServices }}</BpButton>
+                        <nav class="hh-carousel" :aria-label="hero.markets">
+                            <RouterLink :to="previous.to" class="hh-carousel__prev" :aria-label="hero.previousMarket.replace('{country}', previous.name)">
+                                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m10 3-5 5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </RouterLink>
+                            <span class="hh-carousel__current" aria-live="polite">{{ market ? countryName(market) : c.servicesPage.allMarkets }}</span>
+                            <RouterLink :to="next.to" class="hh-carousel__next" :aria-label="hero.nextMarket.replace('{country}', next.name)">
+                                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </RouterLink>
+                        </nav>
                     </div>
-                </div>
-                <button
-                    v-if="!still && !market"
-                    class="hh-carousel-toggle"
-                    type="button"
-                    :aria-label="paused ? hero.resumeBackgrounds : hero.pauseBackgrounds"
-                    @click="paused = !paused"
-                >
-                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                        <path v-if="paused" d="M5 2.5 13 8l-8 5.5z" />
-                        <path v-else d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z" />
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Where we set up companies, and the entities commonly formed in each -->
-            <div class="hh-where" role="group" :aria-label="hero.where">
-                <div class="bp-container">
-                    <ul class="hh-where__list">
-                        <li v-for="(j, i) in JURISDICTIONS" :key="j.slug" :style="{ '--place': j.accent }">
-                            <button
-                                type="button"
-                                class="hh-place"
-                                :class="{ 'is-active': i === scene }"
-                                :aria-pressed="i === scene"
-                                @click="selectScene(i)"
-                            >
-                                <span class="hh-place__head">
-                                    <span class="hh-place__code">{{ j.code }}</span>
-                                    <span class="hh-place__name">{{ c.jurisdictions[j.slug].name }}</span>
-                                </span>
-                                <span class="hh-place__entities">{{ c.jurisdictionsPage.glance.rows[j.slug][0] }}</span>
-                                <!-- Time until the carousel moves on; restarts with each country and each resume -->
-                                <span v-if="autoplay && i === scene" :key="cycle" class="hh-place__progress" aria-hidden="true"></span>
-                            </button>
-                        </li>
-                    </ul>
                 </div>
             </div>
         </div>
@@ -438,7 +331,7 @@ onBeforeUnmount(() => {
     min-height: 100svh;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 1fr auto;
+    grid-template-rows: 1fr;
     overflow: hidden;
 }
 
@@ -491,18 +384,6 @@ html[dir='rtl'] .hh-media img {
     object-position: var(--pos-rtl, 49% 40%);
 }
 
-/* A slow push-in while each city is on screen. The outgoing photo holds its framing while it
-   fades (the reset waits out the 1.2s crossfade), so nothing jumps. */
-.hh-scene img {
-    transform: scale(1.07);
-    transition: transform 0s linear 1.3s;
-}
-
-.hh.is-zoom .hh-scene.is-active img {
-    transform: scale(1);
-    transition: transform calc(var(--interval, 7500ms) + 2.5s) cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
 /* Tall crops for portrait screens: landmark centred, crown above the headline */
 @media (max-aspect-ratio: 1/1) {
     .hh-media img,
@@ -541,7 +422,6 @@ html[dir='rtl'] .hh-shade {
     inset-inline-end: -16%;
     width: min(70vw, 1100px);
     aspect-ratio: 1;
-    animation: hh-drift 18s var(--ease-in-out) infinite alternate;
     pointer-events: none;
 }
 
@@ -564,12 +444,6 @@ html[dir='rtl'] .hh-shade {
 @media (prefers-reduced-motion: no-preference) {
     .hh-glow__wash {
         transition: opacity var(--hh-crossfade) var(--ease-in-out);
-    }
-}
-
-@keyframes hh-drift {
-    to {
-        transform: translate3d(calc(-6% * var(--dir)), 10%, 0) scale(1.12);
     }
 }
 
@@ -604,7 +478,7 @@ html[dir='rtl'] .hh-shade {
     stroke: #e3c68c;
 }
 
-/* The rim light, comet halos and glint follow the same accent as the active tab. */
+/* The rim light, comet halos and glint follow the accent of the scene. */
 .hh-rim {
     stroke: var(--country, var(--gold));
     stroke-width: 4;
@@ -673,7 +547,6 @@ html[dir='rtl'] .hh-shade {
     align-self: end;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
     align-items: end;
     padding-top: calc(var(--header-h) + 72px);
     padding-bottom: clamp(44px, 5.5vw, 80px);
@@ -744,9 +617,8 @@ html[dir='rtl'] .hh-eyebrow__rule {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Instrument Serif's italic sits small beside Inter: lift it to the same optical size. No shadow:
-   the gold is painted through the glyphs, and a shadow behind them would muddy it. */
 .hh-title :deep(.bp-accent) {
+    color: var(--gold-300);
     text-shadow: none;
     font-size: 1.07em;
     letter-spacing: -0.01em;
@@ -761,54 +633,6 @@ html[lang='ar'] .hh-title {
 html[lang='ar'] .hh-title :deep(.bp-accent) {
     font-size: 1em;
     letter-spacing: 0;
-    color: var(--gold);
-    text-decoration: underline var(--gold);
-    text-decoration-thickness: 0.025em;
-    text-underline-offset: 0.16em;
-}
-
-/* Accent word: gold with a passing sheen and a brushstroke underline.
-   The gold is painted with background-clip: text, so any part of a glyph outside this box
-   is invisible: the italic g's descender drops below the tight line box and its tail swings
-   left of it. Padding gives the glyphs room; matching negative margins keep the layout. */
-html:not([dir='rtl']) .hh-title :deep(.bp-accent) {
-    --pad-t: 0.06em;
-    --pad-b: 0.3em;
-    --pad-s: 0.14em;
-    --pad-e: 0.08em;
-    position: relative;
-    display: inline-block;
-    padding: var(--pad-t) 0 var(--pad-b);
-    padding-inline: var(--pad-s) var(--pad-e);
-    margin-block: calc(-1 * var(--pad-t)) calc(-1 * var(--pad-b));
-    /* end margin nets out to the 0.04em the base .bp-accent style adds */
-    margin-inline: calc(-1 * var(--pad-s)) calc(0.04em - var(--pad-e));
-    color: transparent;
-    background: linear-gradient(105deg, #c89b48 0%, #c89b48 40%, #f6e4b8 50%, #c89b48 60%, #c89b48 100%) 100% 0 / 300% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    animation: hh-sheen 8s var(--ease-in-out) 3.4s infinite;
-}
-
-@keyframes hh-sheen {
-    0% {
-        background-position: 100% 0;
-    }
-    30%,
-    100% {
-        background-position: 0% 0;
-    }
-}
-
-/* Brushstroke sits below the descenders (offsets undo the accent's paint padding) */
-html:not([dir='rtl']) .hh-title :deep(.bp-accent)::after {
-    content: '';
-    position: absolute;
-    inset-inline: calc(var(--pad-s) - 2%) calc(var(--pad-e) - 0.04em);
-    bottom: calc(var(--pad-b) - 0.2em);
-    height: 0.16em;
-    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M3 15C48 7 118 3 197 6' fill='none' stroke='%23C89B48' stroke-width='3' stroke-linecap='round'/></svg>")
-        no-repeat center / 100% 100%;
 }
 
 .hh-lead {
@@ -830,289 +654,91 @@ html[lang='ar'] .hh-lead {
 .hh-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    align-items: center;
+    gap: 12px 16px;
     margin-top: clamp(28px, 2.8vw, 40px);
 }
 
-/* Buttons, hero only: a metallic gold with a lit top edge and a warm glow, and a frosted-glass
-   partner. Hover lifts with `translate`, so the shared press-in (transform) still works. */
-.hh-actions :deep(.bp-btn) {
-    transition:
-        color 0.45s var(--ease-out),
-        border-color 0.45s var(--ease-out),
-        box-shadow 0.5s var(--ease-out),
-        translate 0.5s var(--ease-out),
-        transform 0.45s var(--ease-out);
-}
-
 .hh-actions :deep(.bp-btn--gold) {
-    --btn-bg: linear-gradient(180deg, #e6c88a 0%, #c89b48 58%, #b68737 100%);
-    --btn-fill: linear-gradient(180deg, #f1dcab 0%, #dcb66c 100%);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 248, 230, 0.55),
-        inset 0 -1px 0 rgba(90, 60, 10, 0.18),
-        0 12px 32px -12px rgba(200, 155, 72, 0.6);
+    --btn-bg: var(--gold-300);
+    --btn-fill: #f2dbad;
 }
 
-/* A band of light crosses the gold on hover */
-.hh-actions :deep(.bp-btn--gold)::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(105deg, transparent 30%, rgba(255, 250, 235, 0.55) 50%, transparent 70%);
-    transform: translateX(-120%);
-    pointer-events: none;
+.hh-actions :deep(.bp-btn::before) {
+    opacity: 0;
+    transform: none;
+    transition: opacity 0.18s var(--ease-out);
 }
 
-.hh-actions :deep(.bp-btn--outline-light) {
-    --btn-bg: rgba(246, 243, 236, 0.06);
-    --btn-border: rgba(246, 243, 236, 0.26);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    backdrop-filter: blur(14px) saturate(140%);
-    box-shadow: inset 0 1px 0 rgba(246, 243, 236, 0.08);
+.hh-actions :deep(.bp-btn:hover::before) {
+    opacity: 1;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .hh-actions :deep(.bp-btn:hover) {
-        translate: 0 -2px;
-    }
-
-    .hh-actions :deep(.bp-btn--gold:hover) {
-        box-shadow:
-            inset 0 1px 0 rgba(255, 248, 230, 0.6),
-            inset 0 -1px 0 rgba(90, 60, 10, 0.18),
-            0 18px 40px -12px rgba(200, 155, 72, 0.8);
-    }
-
-    .hh-actions :deep(.bp-btn--gold:hover)::after {
-        transform: translateX(120%);
-        transition: transform 0.9s var(--ease-out);
-    }
-
-    .hh-actions :deep(.bp-btn--outline-light:hover) {
-        box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.5);
-    }
+.hh-carousel {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px;
+    max-inline-size: 100%;
+    padding: 3px;
+    border: 1px solid var(--line-dark);
+    border-radius: 999px;
+    background: rgba(2, 26, 20, 0.5);
+    color: var(--on-dark);
 }
 
-html[dir='rtl'] .hh-actions :deep(.bp-btn--gold)::after {
-    background: linear-gradient(-105deg, transparent 30%, rgba(255, 250, 235, 0.55) 50%, transparent 70%);
-    transform: translateX(120%);
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    html[dir='rtl'] .hh-actions :deep(.bp-btn--gold:hover)::after {
-        transform: translateX(-120%);
-    }
-}
-
-.hh-carousel-toggle {
-    position: absolute;
-    inset-inline-end: var(--gutter);
-    inset-block-end: 4px;
+.hh-carousel a {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--line-dark);
+    inline-size: 44px;
+    block-size: 44px;
     border-radius: 50%;
-    background: var(--em-950);
-    color: var(--on-dark);
-    cursor: pointer;
+    transition: background-color 0.2s var(--ease-out);
 }
 
-.hh-carousel-toggle:hover {
-    border-color: var(--gold);
+.hh-carousel a:hover {
+    background: rgba(246, 243, 236, 0.12);
     color: var(--gold);
 }
 
-/* ---------- Jurisdiction bar ---------- */
-.hh-where {
-    position: relative;
-    z-index: 1;
-    border-top: 1px solid rgba(246, 243, 236, 0.12);
-    background: linear-gradient(180deg, rgba(2, 26, 20, 0.28), rgba(2, 26, 20, 0.62));
-    box-shadow: inset 0 1px 0 rgba(246, 243, 236, 0.05);
+.hh-carousel svg {
+    transform: scaleX(var(--dir));
 }
 
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .hh-where {
-        background: linear-gradient(180deg, rgba(2, 26, 20, 0.18), rgba(2, 26, 20, 0.5));
-        -webkit-backdrop-filter: blur(22px) saturate(150%);
-        backdrop-filter: blur(22px) saturate(150%);
-    }
-}
-
-.hh-where__list {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(208px, 1fr);
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-}
-
-.hh-where__list::-webkit-scrollbar {
-    display: none;
-}
-
-@media (min-width: 1024px) {
-    .hh-where__list {
-        grid-auto-columns: minmax(0, 1fr);
-        overflow: visible;
-        margin-inline: 0;
-        padding-inline: 0;
-    }
-}
-
-.hh-where__list > li + li {
-    border-inline-start: 1px solid var(--line-dark);
-}
-
-.hh-place {
-    position: relative;
-    display: grid;
-    align-content: start;
-    gap: 6px;
-    width: 100%;
-    height: 100%;
-    padding: 20px 24px 22px;
-    border: 0;
-    background: transparent;
-    color: var(--on-dark-2);
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-}
-
-.hh-where__list > li:first-child .hh-place {
-    padding-inline-start: 0;
-}
-
-/* A rule in the jurisdiction's own colour draws across the top of the cell on hover and while it is on screen */
-.hh-place::before {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    top: -1px;
-    height: 2px;
-    background: var(--place, var(--gold));
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.6s var(--ease-out);
-}
-
-html[dir='rtl'] .hh-place::before {
-    transform-origin: right center;
-}
-
-.hh-place:hover::before,
-.hh-place:focus-visible::before {
-    transform: scaleX(1);
-}
-
-/* Highlight the jurisdiction shown in the carousel without moving the navigation bar. */
-.hh-place__name,
-.hh-place__code {
-    transition:
-        color 0.5s var(--ease-out),
-        opacity 0.5s var(--ease-out);
-}
-
-.hh-place:not(.is-active):not(:hover):not(:focus-visible) .hh-place__name {
-    color: var(--on-dark-2);
-}
-
-.hh-place:not(.is-active):not(:hover):not(:focus-visible) .hh-place__code {
-    opacity: 0.55;
-}
-
-.hh-place.is-active::before {
-    transform: scaleX(1);
-}
-
-/* While the carousel runs, the active tab's rule is a timer instead: it fills over the interval
-   and stops where it is when the carousel is paused or scrolled away. */
-.hh.is-auto .hh-place.is-active::before {
-    opacity: 0.22;
-}
-
-.hh-place__progress {
-    position: absolute;
-    inset-inline: 0;
-    top: -1px;
-    height: 2px;
-    background: var(--place, var(--gold));
-    box-shadow: 0 0 12px color-mix(in srgb, var(--place, var(--gold)) 60%, transparent);
-    transform: scaleX(0);
-    transform-origin: left center;
-    animation: hh-progress var(--interval, 7500ms) linear forwards;
-    animation-play-state: paused;
-    pointer-events: none;
-}
-
-html[dir='rtl'] .hh-place__progress {
-    transform-origin: right center;
-}
-
-.hh.is-rotating .hh-place__progress {
-    animation-play-state: running;
-}
-
-@keyframes hh-progress {
-    to {
-        transform: scaleX(1);
-    }
-}
-
-.hh-place.is-active .hh-place__code {
-    color: var(--place, var(--gold));
-}
-
-.hh-place.is-active .hh-place__entities {
-    color: var(--on-dark-2);
-}
-
-.hh-place__head {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    min-width: 0;
-}
-
-.hh-place__code {
-    flex: none;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-}
-
-.hh-place__name {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 0.95rem;
+.hh-carousel__current {
+    padding-inline: 6px;
+    font-size: 0.9rem;
     font-weight: 600;
-    color: var(--on-dark);
+    line-height: 1.3;
+    text-align: center;
 }
 
-.hh-place__entities {
-    font-size: 0.82rem;
-    line-height: 1.45;
-    color: var(--on-dark-3);
-    transition: color 0.4s var(--ease-out);
+.hh-actions :deep(.bp-btn:focus-visible),
+.hh-carousel a:focus-visible {
+    outline: 2px solid var(--gold-300);
+    outline-offset: 3px;
 }
 
-.hh-place:hover .hh-place__entities {
-    color: var(--on-dark-2);
-}
+@media (max-width: 579px) {
+    .hh-body {
+        padding-top: calc(var(--header-h) + 32px);
+        padding-bottom: 28px;
+    }
 
-html[lang='ar'] .hh-place__entities {
-    font-size: 0.88rem;
+    .hh-lead {
+        margin-top: 16px;
+    }
+
+    .hh-actions {
+        width: 100%;
+        margin-top: 22px;
+        gap: 10px;
+    }
+
+    .hh-actions :deep(.bp-btn) {
+        min-height: 44px;
+        padding-block: 10px;
+    }
 }
 
 /* ---------- Mark placement per screen size ---------- */
@@ -1141,7 +767,7 @@ html[lang='ar'] .hh-place__entities {
     }
 }
 
-/* Short laptop screens: tighten vertical rhythm so the jurisdiction bar stays above the fold */
+/* Short laptop screens: tighten vertical rhythm so the primary actions stay above the fold. */
 @media (min-width: 1024px) and (max-height: 760px) {
     .hh-body {
         padding-top: calc(var(--header-h) + 40px);
@@ -1155,21 +781,9 @@ html[lang='ar'] .hh-place__entities {
     }
 }
 
-/* ---------- Paused (off screen) and still (reduced motion) ---------- */
-.hh.is-paused .hh-glow,
-.hh.is-paused .hh-title :deep(.bp-accent) {
-    animation-play-state: paused;
-}
-
-.hh.is-still .hh-glow,
-.hh.is-still .hh-title :deep(.bp-accent) {
-    animation: none;
-}
-
-.hh.is-still .hh-scene,
-.hh.is-still .hh-scene img {
+/* Reduced motion swaps backgrounds immediately. */
+.hh.is-still .hh-scene {
     transition: none;
-    transform: none;
 }
 
 .hh.is-still .hh-comet {

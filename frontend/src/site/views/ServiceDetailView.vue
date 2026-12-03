@@ -19,6 +19,13 @@ const index = computed(() => serviceIndex(slug.value));
 const s = computed(() => c.value.services[slug.value]);
 const meta = computed(() => SERVICES[index.value]);
 const regions = computed(() => JURISDICTIONS.filter((j) => meta.value?.regions.includes(j.slug)));
+const contactTarget = computed(() => ({
+    path: lp('contact'),
+    query: {
+        service: slug.value,
+        jurisdiction: regions.value.find(({ slug: region }) => region === route.query.jurisdiction)?.slug
+    }
+}));
 const num = (i) => String(i + 1).padStart(2, '0');
 
 const crumbs = computed(() => [
@@ -60,7 +67,7 @@ useSeo(() =>
             :crumbs="crumbs"
         >
             <template #actions>
-                <BpButton :to="{ path: lp('contact'), query: { service: slug } }" variant="gold">{{ c.cta.book }}</BpButton>
+                <BpButton :to="contactTarget" variant="gold">{{ c.cta.book }}</BpButton>
             </template>
         </BpPageHero>
 
