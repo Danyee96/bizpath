@@ -165,27 +165,26 @@ html[lang='ar'] .ab-lead {
 
 .ab-hub {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    translate: -50% -50%;
+    inset: 33%;
     display: grid;
     place-items: center;
-    gap: 8px;
-    width: 34%;
-    aspect-ratio: 1;
+    align-content: center;
+    gap: clamp(4px, 1vw, 8px);
     border-radius: 50%;
     background: var(--em-950);
     color: var(--on-dark);
     text-align: center;
+    text-wrap: balance;
     font-weight: 600;
     font-size: clamp(0.78rem, 1.4vw, 1rem);
-    padding: 12%;
+    line-height: 1.25;
+    padding: 4%;
     box-shadow: 0 0 0 12px rgba(0, 107, 79, 0.08);
-    align-content: center;
 }
 
 .ab-hub__mark {
-    width: 40%;
+    width: 26%;
+    max-width: 32px;
 }
 
 .ab-you {
