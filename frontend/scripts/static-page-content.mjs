@@ -40,6 +40,8 @@ function bodyFor(lang, path, page, c, lib) {
     const faq = () => section(c.ui.commonQuestions, answers(page.faqs));
     const homeFaq = () => section(plain(c.home.faq.title), answers(page.faqs) + `<p>${link('faq', c.home.faq.all)}</p>`);
     const disclaimer = () => `${paragraph(c.ui.disclaimerShort)}<p>${link('legal/disclaimer', c.ui.readDisclaimer)}</p>`;
+    const deliveryModel = () => section(c.delivery.model.eyebrow,
+        `<h3>${html(c.delivery.model.title)}</h3>` + paragraph(c.delivery.model.text));
 
     if (!path) {
         if (page.market) {
@@ -53,7 +55,7 @@ function bodyFor(lang, path, page, c, lib) {
             + section(c.home.guides.title, paragraph(c.home.guides.lead) + entries(Object.values(c.home.guides.items)))
             + homeFaq();
     }
-    if (path === 'services') return section(c.nav.allServices, services(SERVICE_SLUGS));
+    if (path === 'services') return deliveryModel() + section(c.nav.allServices, services(SERVICE_SLUGS));
     if (path === 'jurisdictions') return section(c.nav.allJurisdictions, regions(JURISDICTION_SLUGS));
     if (path === 'resources') {
         return section(c.nav.allResources, list(RESOURCE_SLUGS.map((key) => link(`resources/${key}`, lib.resources.articles[key].title))))
@@ -67,7 +69,9 @@ function bodyFor(lang, path, page, c, lib) {
     if (path === 'faq') return p.groups.map((item) => section(item.title, answers(item.items))).join('\n');
 
     if (group === 'services' && slug) {
-        return section(c.ui.overview, paragraphs(p.overview))
+        const delivery = c.delivery.services[slug];
+        return section(c.ui.overview, paragraphs(p.overview)
+            + (delivery ? `<h3>${html(c.delivery.label)}</h3>${paragraph(delivery)}` : ''))
             + section(c.ui.idealFor, list(p.idealFor.map(html)))
             + section(c.ui.included, entries(p.includes))
             + section(c.ui.howItWorks, indexedList(p.steps.map(({ title, text }) => `<h3>${html(title)}</h3>${paragraph(text)}`), 'step'))
@@ -76,7 +80,8 @@ function bodyFor(lang, path, page, c, lib) {
             + faq();
     }
     if (group === 'jurisdictions' && slug && !guide) {
-        return section(`${c.ui.why} ${p.name}`, paragraph(p.chosenFor) + paragraphs(p.overview) + entries(p.reasons))
+        return deliveryModel()
+            + section(`${c.ui.why} ${p.name}`, paragraph(p.chosenFor) + paragraphs(p.overview) + entries(p.reasons))
             + section(c.ui.structuresTitle, entries(p.structures.map(({ name, text }) => ({ title: name, text }))), ' id="company-structures"')
             + section(c.ui.authorities, list(p.authorities.map(({ name, role }) => `<strong>${html(name)}</strong> — ${html(role)}`)))
             + section(c.ui.considerations, list(p.considerations?.map(html)))
@@ -131,5 +136,6 @@ export function renderStaticBody(lang, path, page, c, lib, { intro = true } = {}
         <nav aria-label="${html(c.ui.mainNav)}">${siteNav}</nav>
         <nav aria-label="${html(c.ui.language)}">${languageLinks}</nav>
         <nav aria-label="${html(c.ui.footerNav)}">${legalLinks}</nav>
+        ${paragraph(c.footer.regulatory)}
     </main>`;
 }

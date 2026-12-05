@@ -80,6 +80,8 @@ const wa = computed(() => whatsappUrl(c.value.ui.whatsappMessage));
                 </div>
             </nav>
 
+            <p class="bp-footer__regulatory">{{ c.footer.regulatory }}</p>
+
             <div class="bp-footer__bottom">
                 <p>© {{ year }} BizPath. {{ c.footer.rights }}</p>
                 <ul class="bp-footer__legal">
@@ -200,6 +202,15 @@ html[lang='ar'] .bp-footer__title {
     border-top: 1px solid var(--line-dark);
     font-size: 0.86rem;
     color: var(--on-dark-3);
+}
+
+.bp-footer__regulatory {
+    max-width: 72rem;
+    padding-block: 28px;
+    border-top: 1px solid var(--line-dark);
+    color: var(--on-dark-2);
+    font-size: 0.9rem;
+    line-height: 1.7;
 }
 
 .bp-footer__legal {

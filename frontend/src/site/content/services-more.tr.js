@@ -92,7 +92,7 @@ export default {
             'Tanıştırmalar iyi niyetle yapılır. Ortaklık kararı ve ticari şartlar size aittir.'
         ],
         faqs: [
-            { q: 'Krallık’ta kurulmak için Suudi bir ortağa ihtiyacım var mı?', a: 'Pek çok faaliyette hayır. Bir yatırım lisansıyla yabancı bir yatırımcı şirketin tamamına sahip olabilir. Bazı faaliyetler hâlâ Suudi katılımı gerektirir; bu yüzden bir yol önermeden önce sizinkini kontrol ederiz.' },
+            { q: 'Krallık’ta kurulmak için Suudi bir ortağa ihtiyacım var mı?', a: 'Pek çok faaliyette hayır. Faaliyet yabancı yatırıma açıksa yabancı yatırımcı MISA yatırımcı kaydından sonra şirketin tamamına sahip olabilir. Bazı faaliyetler hâlâ Suudi katılımı gerektirir; bu yüzden bir yol önermeden önce sizinkini kontrol ederiz.' },
             { q: 'Tasattur nedir?', a: 'Bir Suudi vatandaşının, işin gerçek sahibi veya işleteni olan bir yabancı adına işi kâğıt üzerinde tutması uygulamasıdır. Yasaktır ve ağır yaptırımlara tabidir. Düzgün yapılandırılmış bir ortaklık veya lisanslı yabancı sermayeli bir şirket hukuka uygun yoldur.' },
             { q: 'Suudi bir ortak azınlık payına sahip olabilir mi?', a: 'Evet, faaliyetin izin verdiği durumlarda. Pay dağılımı, kontrol hakları ve kâr payı, faaliyetinize uygulanan kurallar çerçevesinde üzerinde anlaştığınız ticari şartlardır.' }
         ],
@@ -201,15 +201,15 @@ export default {
         meta: {
             title: 'Suudi Arabistan’da GRO ve PRO hizmetleri',
             description:
-                'Suudi Arabistan’da kamu ilişkileri (GRO) ve PRO hizmetleri: Qiwa, Muqeem, GOSI, ZATCA, Balady ve Ticaret Odası işlemleri ile yenilemeler BizPath tarafından yürütülür.'
+                'Suudi Arabistan’da kamu ilişkileri (GRO) ve PRO hizmetleri: Qiwa, Muqeem, GOSI, ZATCA, Balady ve Ticaret Odası işlemleri ile yenilemeler BizPath tarafından koordine edilir ve lisanslı yerel iş ortaklarınca yürütülür.'
         },
         hero: {
             title: 'Kamu işlemleri artık *masanızda değil*.',
-            lead: 'Suudi Arabistan’da şirket işletmek, kesintisiz bir kamu işlemleri akışı demektir. GRO ve PRO ekibimiz bunları yürütür, her son tarihi takip eder ve dosyalarınızı düzenli tutar.'
+            lead: 'Suudi Arabistan’da şirket işletmek, kesintisiz bir kamu işlemleri akışı demektir. İşlemleri lisanslı kamu hizmetleri sağlayıcılarıyla koordine eder, son tarihleri izler ve dosyalarınızı düzenli tutarız.'
         },
         overview: [
             'Bir şirket faaliyete geçtiğinde kamu platformlarıyla sürekli muhatap olur: Qiwa’da çalışma izinleri ve sözleşmeler, Muqeem’de ikamet, GOSI’de sosyal sigorta, ZATCA’da vergi, Balady’de belediye ruhsatları ve Ticaret Bakanlığı ile Ticaret Odası nezdinde yıllık yükümlülükler. Her birinin kendi erişimi, belgeleri ve son tarihleri vardır.',
-            'Kamu ilişkileri hizmetimiz bu işi sizin için üstlenir. İşlemleri sunar ve takip eder, şirket ve çalışan kayıtlarınızı platformlar arasında tutarlı tutar ve izinlerin, ikametlerin ve ruhsatların zamanında yenilenmesi için her bitiş tarihini izleriz.'
+            'BizPath işlemleri hazırlar ve takip eder; lisanslı kamu hizmetleri iş ortakları ise yetkilendirmenizle başvuruları sunar. Şirket ve çalışan kayıtlarını platformlar arasında tutarlı tutar ve bitiş tarihlerini izleriz.'
         ],
         idealFor: [
             'Kamu hesaplarını kuran yeni tescilli şirketler',
@@ -237,7 +237,7 @@ export default {
         ],
         faqs: [
             { q: 'GRO ile PRO arasındaki fark nedir?', a: 'Körfez’de bu terimler neredeyse birbirinin yerine kullanılır. Her ikisi de bir şirketin kamu kurumlarıyla işlemlerini yürüten kişiyi veya ekibi tanımlar.' },
-            { q: 'Kamu hesap şifrelerimizi paylaşmamız gerekir mi?', a: 'Hayır. Normalde ilgili platformlara yetkili kullanıcı veya vekil olarak ekleniriz; böylece her işlem izlenebilir olur ve hesaplarınızın kontrolü sizde kalır.' },
+            { q: 'Kamu hesap şifrelerimizi paylaşmamız gerekir mi?', a: 'Hayır. Hesapların kontrolü sizde kalır. İlgili platform izin veriyorsa lisanslı sağlayıcıya yetki verebilirsiniz.' },
             { q: 'Çalışanların aileleri için işlem yapabilir misiniz?', a: 'Mevzuatın izin verdiği durumlarda evet — örneğin bir çalışanın dosyasına bağlı bakmakla yükümlü olunan kişilerin ikamet işlemleri.' }
         ],
         related: ['work-visas', 'payroll-hr', 'licences-registrations']
@@ -489,15 +489,15 @@ export default {
         meta: {
             title: 'Suudi çalışma vizeleri, çalışma izinleri ve iqama',
             description:
-                'Çalışanlar, şirket sahipleri ve yöneticiler için Suudi çalışma vizeleri, çalışma izinleri ve ikamet (iqama): vize tahsisi, Qiwa ve Muqeem işlemleri, yenilemeler ve transferler — BizPath tarafından yürütülür.'
+                'Çalışanlar, şirket sahipleri ve yöneticiler için Suudi çalışma vizeleri, çalışma izinleri ve ikamet (iqama): BizPath tarafından koordine edilir ve işveren hesaplarından veya lisanslı sağlayıcılar aracılığıyla sunulur.'
         },
         hero: {
             title: 'Krallık’taki ekibiniz, *eksiksiz* belgelenmiş.',
-            lead: 'Suudi Arabistan’a insan getirmek; vize tahsisi, çalışma izinleri, giriş, sağlık kontrolleri ve ikameti içerir. Her kişiyi bu sıra boyunca yönlendirir ve her izni güncel tutarız.'
+            lead: 'Suudi Arabistan’a insan getirmek; vize tahsisi, çalışma izinleri, giriş, sağlık kontrolleri ve ikameti içerir. Süreci planlar ve koordine ederiz; başvurular işveren hesaplarından veya lisanslı sağlayıcılar aracılığıyla sunulur.'
         },
         overview: [
             'Suudi Arabistan’daki yabancı çalışanların giriş için çalışma vizesine, vardıktan sonra da çalışma izni ve ikamet iznine (iqama) ihtiyacı vardır. Bir şirketin alabileceği vize sayısı çalışma dosyasına ve Suudileştirme durumuna bağlıdır ve her adım farklı bir platformdan yürür — Qiwa, Dışişleri Bakanlığı, Muqeem ve diğerleri.',
-            'Vize taleplerini sizinle planlar, her başvuruyu hazırlayıp sunar, sağlık kontrollerini ve biyometrik işlemleri koordine eder, varıştan sonra ikamet ve izin adımlarını tamamlarız. Bundan sonra yenilemeleri, çıkış ve yeniden giriş vizelerini, transferleri ve bakmakla yükümlü olunan kişilerin dosyalarını takip ederiz.'
+            'Vize taleplerini sizinle planlar, başvuru dosyalarını hazırlar ve sağlık kontrollerini, biyometrik işlemleri ve varıştan sonraki adımları koordine ederiz. Yenilemeleri, transferleri ve aile bireylerinin başvurularını da takip ederiz.'
         ],
         idealFor: [
             'İlk yöneticilerini ve personelini getiren yeni tescilli şirketler',
@@ -526,7 +526,7 @@ export default {
         faqs: [
             { q: 'Yeni bir şirket kaç çalışma vizesi alabilir?', a: 'Şirketin faaliyetine, büyüklüğüne, Suudileştirme bandına ve yürürlükteki tahsis kurallarına bağlıdır. Yeni şirketler çoğu zaman işle birlikte büyüyen küçük bir tahsisle başlar. Gerçekçi plan yapmanıza yardımcı oluruz.' },
             { q: 'Şirket sahibi ikamet alabilir mi?', a: 'Yabancı yatırımcılar ve yöneticiler genellikle şirket aracılığıyla ikamet alabilir. Premium İkamet, uygun kişiler için başka bir yoldur.' },
-            { q: 'Bir çalışan ayrıldığında ne olur?', a: 'Duruma göre çalışan yeni bir işverene transfer olur veya kesin çıkış vizesiyle Krallık’tan ayrılır. İşlemi yürütür ve şirketin kayıtlarını güncelleriz.' }
+            { q: 'Bir çalışan ayrıldığında ne olur?', a: 'Duruma göre çalışan yeni bir işverene transfer olur veya kesin çıkış vizesiyle Krallık’tan ayrılır. İşlemi işveren veya lisanslı sağlayıcıyla koordine ederiz.' }
         ],
         related: ['gro-pro-services', 'premium-residency', 'payroll-hr']
     },
@@ -545,7 +545,7 @@ export default {
         },
         overview: [
             'Suudi Arabistan birkaç ziyaret yolu sunar: uygun uyruklar için turist e-vizeleri, çoğu zaman bir Suudi şirketinin davetiyesiyle desteklenen iş ziyareti vizeleri ve belirli amaçlar için diğer kategoriler. Doğru olanı; ziyaretçinin uyruğuna, seyahatin amacına ve Krallık’ta ne yapmayı planladığına bağlıdır.',
-            'Ziyaretçilerin uygun vizeyi seçmesine yardımcı olur, gerektiğinde Suudi şirketinizden davetiyeler hazırlar, belgeleri toplar ve başvuruyu sunarız; böylece toplantılar, saha ziyaretleri ve imza seyahatleri planlandığı gibi gerçekleşir.'
+            'Ziyaretçilerin uygun vizeyi seçmesine yardımcı olur, gerektiğinde Suudi şirketinizden davetiyeler hazırlar ve belgeleri toplarız. Başvuru, rehberliğimizle başvuru sahibi veya davet eden şirket tarafından resmi platformda sunulur.'
         ],
         idealFor: [
             'Şirket kuruluşundan önce veya kuruluş sırasında ziyaret eden yatırımcılar',
@@ -585,15 +585,15 @@ export default {
         meta: {
             title: 'Suudi Premium İkamet başvuruları',
             description:
-                'Yatırımcılar, girişimciler, yetenekler ve gayrimenkul sahipleri için Suudi Premium İkamet: uygunluk, belgeler, başvuru ve takip — BizPath tarafından yönetilir.'
+                'Yatırımcılar, girişimciler, yetenekler ve gayrimenkul sahipleri için Suudi Premium İkamet: uygunluk ve dosya hazırlığı BizPath tarafından koordine edilir; başvuru sahibinin adına sunulur.'
         },
         hero: {
             title: 'Krallık’ta *kendi şartlarınızla* yaşayın ve yatırım yapın.',
-            lead: 'Premium İkamet, uygun yabancıların bir işveren sponsoru olmadan Suudi Arabistan’da yaşamasını, çalışmasını ve yatırım yapmasını sağlar. Uygunluğunuzu değerlendirir ve başvuruyu baştan sona yönetiriz.'
+            lead: 'Premium İkamet, uygun yabancıların bir işveren sponsoru olmadan Suudi Arabistan’da yaşamasını, çalışmasını ve yatırım yapmasını sağlar. Uygunluğu değerlendirir ve dosyayı hazırlarız; başvuru sahibinin adına sunulur.'
         },
         overview: [
             'Suudi Arabistan’ın Premium İkamet programı bir işverene bağlı olmayan ikamet sunar. Yatırımcılar, girişimciler, olağanüstü yetenekler, gayrimenkul sahipleri ve diğerleri için kategoriler içerir; her birinin kendi kriterleri, ücretleri ve avantajları vardır — gayrimenkul sahibi olma, iş yapma ve aile bireylerine sponsor olma gibi.',
-            'Profilinize hangi kategorinin uyduğunu inceler, kriterleri ve maliyetleri açıklar, eksiksiz bir dosya hazırlar ve başvuruyu Premium İkamet Merkezi üzerinden sunarak karar verilene kadar takip ederiz. Aynı zamanda bir şirket de kuruyorsanız ikisini birlikte planlarız.'
+            'Profilinize hangi kategorinin uyduğunu inceler, kriterleri ve maliyetleri açıklar ve eksiksiz bir dosya hazırlarız. Başvuru, Premium İkamet Merkezi’nin resmi platformunda sizin adınıza sunulur; takibi ve ilgili şirket kuruluşunu koordine ederiz.'
         ],
         idealFor: [
             'Bir işverenden bağımsız ikamet isteyen yatırımcılar ve işletme sahipleri',
@@ -637,11 +637,11 @@ export default {
         },
         hero: {
             title: 'Doğru bordro, *her ay*.',
-            lead: 'Suudi bordrosu maaşları sosyal sigortaya, Ücret Koruma Sistemi’ne ve Suudileştirme durumunuza bağlar. Bordroyu doğru şekilde yürütür ve personel kayıtlarınızı uyumlu tutarız.'
+            lead: 'Suudi bordrosu maaşları sosyal sigortaya, Ücret Koruma Sistemi’ne ve Suudileştirme durumunuza bağlar. Şirketinizin kendi hesaplarında doğru bir aylık süreç koordine ederiz.'
         },
         overview: [
             'Suudi Arabistan’daki işverenler maaşları Ücret Koruma Sistemi üzerinden ödemeli, çalışanları GOSI’ye kaydettirip prim ödemeli, sözleşmeleri Qiwa’da kayda almalı ve kıdem tazminatı karşılığı ayırmalıdır. Hatalar Suudileştirme bandınızı etkileyebilir, kamu işlemlerini engelleyebilir veya cezalara yol açabilir.',
-            'Aylık bordronuzu yürütür, ücret koruma dosyalarını hazırlar, GOSI primlerini hesaplayıp mutabakatını yapar, sözleşmeleri ve kayıtları platformlar arasında tutarlı tutar ve size net raporlar veririz — böylece ekibiniz doğru ödenir ve şirketiniz iyi durumda kalır.'
+            'BizPath aylık bordro sürecini ve raporlamayı koordine eder. Bordro, şirketin kendi GOSI ve Mudad hesaplarında şirket veya lisanslı bir bordro iş ortağı tarafından yürütülür.'
         ],
         idealFor: [
             'Krallık’ta ilk çalışanlarını işe alan yeni şirketler',
@@ -685,11 +685,11 @@ export default {
         },
         hero: {
             title: 'Temiz defterler. *Net* rakamlar.',
-            lead: 'Doğru hesaplar sizi uyumlu, bankacılık açısından güvenilir ve kontrol sahibi tutar. Defterlerinizi yerel standartlara göre tutar ve yönetebileceğiniz rakamlar sunarız.'
+            lead: 'Doğru hesaplar sizi uyumlu, bankacılık açısından güvenilir ve kontrol sahibi tutar. Defterlerinizi nitelikli muhasebeciler yerel standartlara göre tutar. BizPath çalışmayı koordine eder.'
         },
         overview: [
             'Her şirketin güvenilir defterlere ihtiyacı vardır — vergi ve yasal beyannamelerini vermek, bankaları ve denetçileri tatmin etmek ve kendi performansını anlamak için. Her ülke kendi gerekliliklerini ekler; Suudi e-fatura ve UFRS raporlamasından ABD ve Birleşik Krallık vergi yılı kurallarına kadar.',
-            'Defterlerinizi aylık tutar, hesaplarınızın mutabakatını yapar, borç ve alacak kayıtlarını tutar ve yönetim raporlarını hazırlarız. Yıl sonunda denetçilerinizin ve vergi danışmanlarınızın ihtiyaç duyduğu kayıtları ve tabloları hazırlar, yasal bildirimleri koordine ederiz.'
+            'Nitelikli muhasebeciler her ay defterleri tutar, hesap mutabakatını yapar, borç ve alacak kayıtlarını izler ve yönetim raporlarını hazırlar. BizPath çalışmayı ve yıl sonunda kayıtların teslimini koordine eder.'
         ],
         idealFor: [
             'Finans fonksiyonunu kuran yeni şirketler',
@@ -712,7 +712,7 @@ export default {
             { title: 'Yıl sonu', text: 'Denetim ve bildirimler desteklenir.' }
         ],
         notes: [
-            'Yasal denetimler lisanslı denetçiler tarafından yapılmalıdır. Defterlerinizi onlar için hazırlar ve denetimi koordine ederiz.',
+            'Yasal denetimler lisanslı denetçiler tarafından yapılmalıdır. Defterlerin muhasebeciden denetçiye teslim edilmesini koordine ederiz.',
             'Muhasebe ve raporlama standartları ülkeye ve şirket büyüklüğüne göre farklılık gösterir. Şirketinize uygulanan standartları uygularız.'
         ],
         faqs: [
@@ -729,15 +729,15 @@ export default {
         meta: {
             title: 'Suudi Arabistan’da zekât, KDV ve kurumlar vergisi uyumu',
             description:
-                'Suudi Arabistan’da zekât, kurumlar gelir vergisi, KDV, stopaj ve e-fatura uyumu — kayıt, beyannameler ve ZATCA yazışmaları BizPath tarafından yönetilir.'
+                'Suudi Arabistan’da zekât, kurumlar gelir vergisi, KDV, stopaj ve e-fatura uyumu — BizPath tarafından lisanslı vergi ve denetim iş ortaklarıyla koordine edilir.'
         },
         hero: {
             title: 'Vergi beyanları, özenle *yürütülür*.',
-            lead: 'Suudi Arabistan’ın vergi sistemi zekât, kurumlar gelir vergisi, KDV ve stopajı bir araya getirir. Sizi doğru şekilde kaydettirir, zamanında beyan verir ve ZATCA’nın sorularına hazır tutarız.'
+            lead: 'Suudi Arabistan’ın vergi sistemi zekât, kurumlar gelir vergisi, KDV ve stopajı bir araya getirir. Kayıtları, zamanında beyanı ve ZATCA yanıtlarını uygun lisanslı iş ortaklarıyla koordine ederiz.'
         },
         overview: [
             'Suudi Arabistan’daki şirketler, sahiplerine bağlı olarak zekât, kurumlar gelir vergisi veya her ikisini öder: genel olarak Suudi ve KİK’li pay sahiplerine ait kısım zekâta, diğer yabancı pay sahiplerine ait kısım ise kurumlar gelir vergisine tabidir. Bunların üzerine KDV, yurt dışına yapılan belirli ödemelerde stopaj ve e-fatura gereklilikleri gelir.',
-            'Şirketinizi ZATCA’ya kaydettirir, KDV, zekât, gelir vergisi ve stopaj beyannamelerini hazırlayıp verir, ZATCA’nın sorularına ve incelemelerine yanıt veririz. Uzman vergi danışmanlığı gerektiğinde — örneğin yapılandırma veya transfer fiyatlandırması konusunda — nitelikli vergi danışmanlarıyla çalışırız.'
+            'ZATCA kaydını ve KDV, zekât, gelir vergisi ve stopaj beyannamelerinin kayıtlarınızdan hazırlanmasını koordine ederiz. Beyannameleri şirketiniz veya atanmış bir vergi temsilcisi sunar; uzman konular nitelikli vergi danışmanlarınca desteklenir.'
         ],
         idealFor: [
             'Suudi vergi sistemine yeni giren yabancı sermayeli şirketler',
@@ -765,7 +765,7 @@ export default {
         ],
         faqs: [
             { q: 'Şirketim zekât mı yoksa kurumlar vergisi mi öder?', a: 'Ortaklık yapısına bağlıdır. Genel olarak Suudi ve KİK’li pay sahiplerine ait kısım zekâta, diğer yabancı pay sahiplerine ait kısım kurumlar gelir vergisine tabidir. Karma ortaklı şirketler her ikisini de ödeyebilir.' },
-            { q: 'Bir şirketin KDV’ye ne zaman kaydolması gerekir?', a: 'Vergiye tabi teslimler bir eşiği aştığında kayıt zorunlu hale gelir; eşiğin altında gönüllü kayıt mümkündür. Durumunuzu kontrol eder ve sizi doğru zamanda kaydettiririz.' },
+            { q: 'Bir şirketin KDV’ye ne zaman kaydolması gerekir?', a: 'Vergiye tabi teslimler bir eşiği aştığında kayıt zorunlu hale gelir; eşiğin altında gönüllü kayıt mümkündür. Ne zaman kayıt yaptırmanız gerektiğini belirlemenize yardımcı olur ve başvuruyu şirketiniz veya atanmış vergi temsilcinizle koordine ederiz.' },
             { q: 'Fatoora nedir?', a: 'ZATCA’nın e-fatura programıdır. İşletmeler belirli bir formatta elektronik fatura düzenler ve sonraki aşamalarda faturalama sistemlerini ZATCA’ya bağlar. Aşamalar şirketlere dalgalar hâlinde uygulanır.' }
         ],
         related: ['accounting', 'payroll-hr', 'corporate-structuring']

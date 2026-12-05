@@ -17,6 +17,7 @@ const { c, lp } = useSite();
 const slug = computed(() => route.params.slug);
 const index = computed(() => serviceIndex(slug.value));
 const s = computed(() => c.value.services[slug.value]);
+const delivery = computed(() => c.value.delivery.services[slug.value]);
 const meta = computed(() => SERVICES[index.value]);
 const regions = computed(() => JURISDICTIONS.filter((j) => meta.value?.regions.includes(j.slug)));
 const contactTarget = computed(() => ({
@@ -78,6 +79,10 @@ useSeo(() =>
                     <p v-reveal class="bp-eyebrow">{{ c.ui.overview }}</p>
                     <div class="sd-overview__text">
                         <p v-for="(para, i) in s.overview" :key="i" v-reveal="i * 0.1" :class="i === 0 ? 'sd-lead-para' : 'bp-body'">{{ para }}</p>
+                    </div>
+                    <div v-if="delivery" v-reveal class="sd-delivery">
+                        <p class="sd-delivery__label">{{ c.delivery.label }}</p>
+                        <p>{{ delivery }}</p>
                     </div>
                 </div>
                 <aside v-reveal="0.15" class="sd-ideal">
@@ -186,6 +191,31 @@ useSeo(() =>
     gap: 24px;
     margin-top: 28px;
     max-width: 46rem;
+}
+
+.sd-delivery {
+    display: grid;
+    gap: 8px;
+    max-width: 46rem;
+    margin-top: 28px;
+    padding: 22px 24px;
+    border-inline-start: 3px solid var(--gold);
+    background: var(--paper-2);
+    color: var(--ink-2);
+    line-height: 1.65;
+}
+
+.sd-delivery__label {
+    color: var(--em-700);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+html[lang='ar'] .sd-delivery__label {
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .sd-lead-para {

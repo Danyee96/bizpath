@@ -7,6 +7,7 @@ import { breadcrumbLd, countryLd, faqLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpButton from '../components/BpButton.vue';
 import BpClock from '../components/BpClock.vue';
+import BpDeliveryModel from '../components/BpDeliveryModel.vue';
 import BpFaq from '../components/BpFaq.vue';
 import BpPageHero from '../components/BpPageHero.vue';
 import BpSectionHead from '../components/BpSectionHead.vue';
@@ -85,6 +86,8 @@ useSeo(() =>
                 </dl>
             </template>
         </BpPageHero>
+
+        <BpDeliveryModel />
 
         <!-- Overview + reasons -->
         <section class="bp-section">

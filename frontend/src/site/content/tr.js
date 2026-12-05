@@ -11,15 +11,15 @@ const services = {
         meta: {
             title: 'Uluslararası şirket kuruluşu',
             description:
-                'Suudi Arabistan, Amerika Birleşik Devletleri, Birleşik Krallık, Türkiye, Pakistan veya Britanya Virjin Adaları’nda şirket kurun. BizPath; ülke seçimini, belgeleri, başvuruları ve teslimi sizin için yürütür.'
+                'Suudi Arabistan, Amerika Birleşik Devletleri, Birleşik Krallık, Türkiye, Pakistan veya Britanya Virjin Adaları’nda şirket kurun. BizPath ülke seçiminde size yol gösterir, belgeleri, başvuruları ve teslim sürecini koordine eder.'
         },
         hero: {
             title: 'Şirketiniz, ait olduğu yerde *kuruluyor*.',
-            lead: 'Planlarınıza uygun ülkeyi ve hukuki yapıyı seçmenize yardımcı oluyor, ardından şirketiniz tescil edilip faaliyete hazır hale gelene kadar hazırlık, başvuru ve takip süreçlerini yürütüyoruz.'
+            lead: 'Planlarınıza uygun ülkeyi ve hukuki yapıyı seçmenize yardımcı oluyor, ardından belgeleri hazırlıyor ve başvuruları yetkili temsilcileriniz veya lisanslı yerel sağlayıcılarla koordine ediyoruz.'
         },
         overview: [
             'Şirketi nerede kurduğunuz, sonrasında gelen hemen her şeyi belirler: şirkete kimin sahip olabileceğini, nasıl vergilendirileceğini, hangi bankaların sizinle çalışacağını ve ne kadar kolay sermaye bulup büyüyebileceğini. Temeli baştan doğru atmak, sonradan düzeltmekten çok daha ucuzdur.',
-            'BizPath seçenekleri sizinle birlikte karşılaştırır, artı ve eksileri sade bir dille açıklar, ardından kuruluşu baştan sona yönetir — belgeler, başvurular, sicil yazışmaları ve yeni şirketinizin ihtiyaç duyduğu her şeyin teslimi.'
+            'BizPath seçenekleri sizinle birlikte karşılaştırır, artı ve eksileri sade bir dille açıklar, ardından belge hazırlığından teslime kadar kuruluşu yönetir. Başvuruları ve sicil yazışmalarını yetkili temsilcileriniz veya yerel sağlayıcılar yürütür.'
         ],
         idealFor: [
             'Yurt dışında ilk şirketini kuran girişimciler',
@@ -60,15 +60,15 @@ const services = {
         meta: {
             title: 'İşletme lisansları, kayıtlar ve vergi numaraları',
             description:
-                'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan ve Britanya Virjin Adaları’nda ticari ve yatırım lisansları, vergi kayıtları ve işveren kayıtları — BizPath tarafından belirlenir, başvurulur ve takip edilir.'
+                'BizPath altı ülkede ticari izinleri, yatırımcı kaydını, vergi ve işveren kayıtlarını koordine eder. Başvuruları yetkili temsilciler veya lisanslı yerel sağlayıcılar sunar.'
         },
         hero: {
             title: 'Lisanslı, kayıtlı ve faaliyete *hazır*.',
-            lead: 'Tescil edilmiş bir şirket henüz faaliyette olan bir şirket değildir. Faaliyetinizin gerektirdiği her lisansı, kaydı ve vergi numarasını belirler, doğru sırayla alırız.'
+            lead: 'Tescil edilmiş bir şirket henüz faaliyette olan bir şirket değildir. Faaliyetinizin gerektirdiği her lisansı, kaydı ve vergi numarasını belirler ve başvuruları doğru sırayla koordine ederiz.'
         },
         overview: [
             'Her ülke, kuruluşun üzerine kendi gerekliliklerini ekler: yatırım ve ticari lisanslar, vergi ve KDV kayıtları, sektör izinleri ve işveren hesapları. Birinin eksik olması bankacılığı, sözleşmeleri veya ilk faturanızı geciktirebilir.',
-            'Faaliyetinize neyin uygulandığını belirler, başvuruları hazırlar, kurumlarla yazışmaları yürütür ve hiçbir şeyin sessizce sona ermemesi için bir yenileme takvimi tutarız.'
+            'Faaliyetinize hangi kuralların uygulandığını belirler, başvuru dosyalarını hazırlar ve yenilemeleri takip ederiz. Başvuruları ve kurumlarla yazışmaları yetkili temsilcileriniz veya lisanslı yerel sağlayıcılar yürütür.'
         ],
         idealFor: [
             'Faaliyete başlamaya hazırlanan yeni şirketler',
@@ -77,7 +77,7 @@ const services = {
         ],
         includes: [
             { title: 'Faaliyet ve lisans haritası', text: 'Faaliyetinizin ihtiyaç duyduğu lisans ve kayıtların, gerekli oldukları sırayla net bir listesi.' },
-            { title: 'Ticari ve yatırım lisansları', text: 'Örneğin Suudi Arabistan için yabancı yatırım lisansı ve ticaret sicil kaydı.' },
+            { title: 'Yatırımcı ve ticaret sicili kayıtları', text: 'Örneğin Suudi Arabistan’da MISA yatırımcı kaydı ve ticaret sicili kaydı.' },
             { title: 'Vergi kayıtları', text: 'ABD’de EIN, Birleşik Krallık’ta HMRC nezdinde Kurumlar Vergisi ve KDV veya Pakistan’da NTN gibi.' },
             { title: 'Sektöre özel izinler', text: 'Faaliyetiniz ek onay gerektirdiğinde ilgili düzenleyici kurumla koordine edilir.' },
             { title: 'İşveren kayıtları', text: 'İşe alıma hazır olduğunuzda bordro, sosyal sigorta ve çalışma kayıtları.' },
@@ -160,11 +160,11 @@ const services = {
         },
         hero: {
             title: 'Kurduğunuzu *koruyan* yapılar.',
-            lead: 'Doğru yapı sahipliği netleştirir, kararları öngörülebilir kılar ve büyümeyi kolaylaştırır. Yapıyı hedeflerinize göre tasarlar ve düzgün biçimde belgeleriz.'
+            lead: 'Doğru yapı sahipliği netleştirir, kararları öngörülebilir kılar ve büyümeyi kolaylaştırır. Yapıyı hedeflerinize göre tasarlamanıza yardımcı olur, belgeleri lisanslı yerel avukatlarla koordine ederiz.'
         },
         overview: [
             'Birden fazla ortak, birden fazla şirket veya birden fazla ülke devreye girdiği anda yapı önem kazanır. Kontrolü, değerin nasıl aktığını, riskin nasıl sınırlandığını ve yatırımcı almanın ya da çıkış yapmanın ne kadar kolay olduğunu belirler.',
-            'Grup, holding ve ortaklık yapılarını tasarlamanıza ve bunları yöneten sözleşmeleri hazırlamanıza yardımcı oluruz — böylece herkes, haklarını ve yükümlülüklerini bunlar sınanmadan önce bilir.'
+            'Grup, holding ve ortaklık yapılarını tasarlamanıza yardımcı olur ve ilgili sözleşmeler için lisanslı yerel avukatlarla koordinasyonu sağlarız.'
         ],
         idealFor: [
             'Ortaklıklarını resmileştiren kurucu ortaklar',
@@ -260,7 +260,7 @@ const services = {
         },
         overview: [
             'Her yatırım, ortaklık ve sözleşme hukuki risk taşır. Durum tespiti bu riski taahhütte bulunmadan önce görünür kılar; iyi bir şirket düzeni ise başkaları şirketinizi incelediğinde savunulabilir olmasını sağlar.',
-            'Hedef şirketleri ve ortakları inceler, şirket kayıtlarınızı ve bildirimlerinizi düzenli tutar, sözleşme ve işlemlerde size destek oluruz. Bir konu belirli bir ülkede lisanslı bir avukat gerektirdiğinde nitelikli yerel avukatlarla çalışırız.'
+            'İncelemenin kapsamını belirler, kayıtları düzenler ve çalışmayı koordine ederiz. Hukuki durum tespiti, sözleşme hazırlığı, hukuki görüşler ve lisans gerektiren diğer hukuki işler yerel lisanslı avukatlar tarafından yürütülür.'
         ],
         idealFor: [
             'Bir şirketi veya ortağı değerlendiren yatırımcılar',
@@ -287,7 +287,7 @@ const services = {
             'Durum tespiti, sunulan bilgilere dayanır. Her raporda kapsamı ve sınırlarını açıkça belirtiriz.'
         ],
         faqs: [
-            { q: 'Bir hukuk bürosu musunuz?', a: 'BizPath bir kurumsal hizmetler firmasıdır. Kurumsal, sekreterlik ve işlem odaklı işleri doğrudan yürütür, bir konu lisanslı avukat gerektirdiğinde nitelikli yerel avukatlarla koordinasyon sağlarız.' },
+            { q: 'Bir hukuk bürosu musunuz?', a: 'BizPath ABD merkezli bir kurumsal danışmanlık şirketidir. Sözleşme taslaklarını, hukuki görüşleri ve lisans gerektiren diğer hukuki işleri lisanslı yerel avukatlar yürütür. BizPath kapsamı belirler ve çalışmayı koordine eder.' },
             { q: 'Durum tespiti raporu neleri kapsar?', a: 'Genellikle şirketin hukuki durumu ve ortaklık yapısı, önemli sözleşmeler, lisans ve izinler, uyum, uyuşmazlıklar ve diğer yükümlülükler — işlemin büyüklüğüne ve niteliğine göre kapsamlandırılır.' },
             { q: 'Şirket sekreterimiz olarak görev yapabilir misiniz?', a: 'Şirket sekreterliği desteği verebiliriz: tutanaklar, defterler, kararlar ve yasal bildirimler. Resmi atama şartları ülkeye göre değişir; seçenekleri size açıklarız.' }
         ],
@@ -318,7 +318,7 @@ const jurisdictions = {
         meta: {
             title: 'Suudi Arabistan’da şirket kuruluşu',
             description:
-                'BizPath ile Suudi Arabistan’da şirket kurun: yabancı yatırımcılar için yatırım lisansı, ticaret sicil kaydı, vergi kaydı, bankacılık ve sürekli destek.'
+                'BizPath, MISA yatırımcı kaydı, ticaret sicili, vergi kaydı ve bankacılık desteği dahil Suudi Arabistan’da şirket kuruluşunu lisanslı yerel iş ortaklarıyla koordine eder.'
         },
         hero: {
             title: '*Suudi Arabistan*’da inşa edin.',
@@ -326,11 +326,11 @@ const jurisdictions = {
         },
         overview: [
             'Suudi Arabistan Körfez’in en büyük ekonomisidir ve Vizyon 2030 kapsamında iddialı bir çeşitlendirme programının tam ortasındadır. Teknoloji ve turizmden lojistik, imalat ve eğlenceye kadar pek çok sektör açılıyor; hükümet de yabancı şirketlerin yatırım yapmasını ve faaliyet göstermesini kolaylaştırdı.',
-            'Kuruluş, sırayla çalışan birkaç kurumu içerir — yatırım lisansı, ticaret sicili, vergi, çalışma ve ikamet. Tüm bu sırayı koordine ederiz; böylece şirketiniz yalnızca tescil edilmekle kalmaz, faaliyet gösterebilir hale gelir.'
+            'Kuruluş, sırayla çalışan birkaç kurumu içerir — MISA yatırımcı kaydı, ticaret sicili, vergi, çalışma ve ikamet. Tüm bu sırayı koordine ederiz; böylece şirketiniz yalnızca tescil edilmekle kalmaz, faaliyet gösterebilir hale gelir.'
         ],
         reasons: [
             { title: 'Dönüşen bir pazar', text: 'Vizyon 2030 kapsamındaki büyük ölçekli yatırımlar ve reformlar pek çok sektörde fırsatlar yaratıyor.' },
-            { title: 'Yabancı sahipliğe açık', text: 'Pek çok faaliyet artık uygun yatırım lisansıyla tamamen yabancı sahipliğe izin veriyor.' },
+            { title: 'Yabancı sahipliğe açık', text: 'Pek çok faaliyet, ilgili koşullara ve gerekli onaylara tabi olarak MISA yatırımcı kaydından sonra tamamen yabancı sahipliğe izin verir.' },
             { title: 'Bölgesel erişim', text: 'Körfez ve daha geniş Orta Doğu’daki müşterilere hizmet vermek için bir üs.' }
         ],
         structures: [
@@ -342,7 +342,7 @@ const jurisdictions = {
             { name: 'Mesleki şirket', text: 'Mühendislik, muhasebe veya hukuk hizmetleri gibi lisanslı mesleki faaliyetler için; ortakların genellikle ilgili mesleki lisansa sahip olması gerekir.' }
         ],
         authorities: [
-            { name: 'Yatırım Bakanlığı (MISA)', role: 'Yabancı yatırımcılar için yatırım lisansları' },
+            { name: 'Yatırım Bakanlığı (MISA)', role: 'Yabancı yatırımcıların kaydı' },
             { name: 'Ticaret Bakanlığı', role: 'Ticaret sicil kaydı ve şirket işlemleri' },
             { name: 'Suudi İş Merkezi', role: 'Pek çok şirket tescil hizmeti için tek erişim noktası' },
             { name: 'Zekât, Vergi ve Gümrük Kurumu (ZATCA)', role: 'Zekât, vergi ve KDV kaydı ile e-fatura' },
@@ -362,9 +362,9 @@ const jurisdictions = {
             'Banka hesabı açılışı genellikle ticaret sicil kaydından sonra gelir ve yüz yüze ziyaret gerektirebilir.'
         ],
         faqs: [
-            { q: 'Yabancı bir yatırımcı Suudi şirketinin %100’üne sahip olabilir mi?', a: 'Pek çok faaliyette evet; Suudi ortak veya sponsor olmadan, Yatırım Bakanlığı’ndan yatırım lisansı alınması şartıyla. Bazı faaliyetler hâlâ kısıtlıdır veya ek koşullar taşır. Faaliyetinize özel durumu teyit ederiz.' },
+            { q: 'Yabancı bir yatırımcı Suudi şirketinin %100’üne sahip olabilir mi?', a: 'Pek çok faaliyette evet. Yabancı yatırımcılar yatırımlarını Yatırım Bakanlığına (MISA) kaydettirir. Bazı faaliyetler yabancı yatırımcılara kapalı veya kısıtlıdır; bazıları da sektör düzenleyicisinin onayını gerektirir. Taahhütte bulunmadan önce faaliyetinizin durumunu teyit ederiz.' },
             { q: 'Kuruluş için Suudi Arabistan’da bulunmam gerekir mi?', a: 'Pek çok adım sizin adınıza yürütülebilir; ancak banka hesabı açılışı veya bazı kayıtlar gibi bazı adımlar ziyaret gerektirebilir. Süreci seyahati en aza indirecek şekilde planlarız.' },
-            { q: 'Ticaret sicil kaydından sonra ne olur?', a: 'Şirket, faaliyet için ihtiyaç duyduğu devlet platformlarında tanımlanır — genellikle Ulusal Adres, zekât ve vergi için ZATCA, GOSI, çalışma hizmetleri için Qiwa ve ikamet için Muqeem — ardından banka hesabı açılır. Bu adımları, şirketin ticaret yapabilmesi, işe alım yapabilmesi ve fatura kesebilmesi için koordine ederiz.' },
+            { q: 'Ticaret sicil kaydından sonra ne olur?', a: 'Ticaret sicili kaydının ardından, faaliyet için gereken kayıtları şirketin yetkili temsilcileri veya lisanslı yerel iş ortakları tamamlar. Bunlar Ulusal Adres, ZATCA, GOSI, Qiwa, Muqeem, Balady ve Ticaret Odası kayıtlarını içerebilir. Banka hesabı başvurularını da koordine ederiz.' },
             { q: 'Kârlar Suudi Arabistan dışına transfer edilebilir mi?', a: 'Genel olarak evet. Suudi Arabistan kâr veya sermayenin yurt dışına transferini kısıtlamaz. Yerleşik olmayan pay sahiplerine yapılan ödemeler stopaja tabi olabilir ve bankalar şirketin bildirimlerinin ve kayıtlarının düzenli olmasını bekler. Yapınıza neyin uygulandığını açıklarız.' },
             { q: 'Bölgesel Genel Merkez programı nedir?', a: 'Bölgesel operasyonlarını Suudi Arabistan’dan yürüten çok uluslu şirketler için bir programdır. Kendine özgü uygunluk kriterleri ve yükümlülükleri vardır; bunları size adım adım anlatabiliriz.' }
         ]
@@ -431,7 +431,7 @@ const jurisdictions = {
         },
         overview: [
             'Bir Birleşik Krallık şirketi, dünya genelindeki müşteriler, ortaklar ve yatırımcılar nezdinde güvenilirlik taşır. Companies House üzerinden kuruluş verimlidir, İngiliz hukuku uluslararası sözleşmelerde yaygın olarak kullanılır ve Londra dünyanın önde gelen finans merkezlerinden biri olmayı sürdürür.',
-            'Kuruluşu, kayıtlı adresi, HMRC kayıtlarını ve her Birleşik Krallık şirketinin yapması gereken düzenli bildirimleri — yeni getirilen kimlik doğrulama ve şeffaflık şartları dahil — yürütürüz.'
+            'Kuruluşu, kayıtlı adresi, HMRC kayıtlarını ve düzenli bildirimleri koordine ederiz. Düzenlemeye tabi işlemleri yetkili temsilcileriniz veya lisanslı yerel sağlayıcılar tamamlar.'
         ],
         reasons: [
             { title: 'Güvenilirlik', text: 'Müşteriler, ortaklar ve yatırımcılar için tanıdık ve saygın bir ülke.' },
@@ -609,7 +609,7 @@ export default {
     meta: {
         tagline: 'Küresel işe giden yolunuz',
         description:
-            'BizPath; Suudi Arabistan, Amerika Birleşik Devletleri, Birleşik Krallık, Türkiye, Pakistan ve Britanya Virjin Adaları’nda şirket kurar, lisans alır, banka hesabı açar ve yapılandırır — ilk fikirden tam faaliyete kadar tek bir özel ekiple.',
+            'BizPath, ABD merkezli bir şirket kuruluşu ve kurumsal danışmanlıktır. Altı ülkede şirket kuruluşunu, lisanslamayı, bankacılığı ve kurumsal desteği lisanslı yerel iş ortaklarıyla planlar ve koordine ederiz.',
         ogImageAlt: 'Akşam vakti Riyad finans bölgesinin üzerinde BizPath logosu'
     },
 
@@ -646,7 +646,7 @@ export default {
         authorities: 'Muhatap olabileceğiniz kurumlar',
         authoritiesNote: 'BizPath bağımsızdır ve herhangi bir devlet kurumuyla bağlantılı değildir.',
         considerations: 'Dikkate alınması gerekenler',
-        whatWeHandle: 'Burada üstlendiklerimiz',
+        whatWeHandle: 'Burada nasıl destek oluyoruz',
         disclaimerShort: 'Yalnızca genel bilgidir — hukuki veya vergisel danışmanlık değildir. Gereklilikler değişir ve koşullarınıza bağlıdır; dosyanız için güncel durumu teyit ederiz.',
         readDisclaimer: 'Sorumluluk reddini okuyun',
         globeLabel: 'BizPath’in altı ülkesini gösteren küre: Suudi Arabistan, Amerika Birleşik Devletleri, Birleşik Krallık, Türkiye, Pakistan ve Britanya Virjin Adaları.',
@@ -744,13 +744,13 @@ export default {
 
     authoritiesPage: {
         eyebrow: 'Kurumlar ve siciller',
-        title: 'Sizin için *yürüttüğümüz* kurumlar.',
-        lead: 'Başvurular, kayıtlar ve bildirimler — her kurum nezdinde sizin adınıza hazırlanır, sunulur ve takip edilir; böylece pek çok ofis yerine tek bir ekiple çalışırsınız.',
+        title: 'İşlem yapabileceğiniz *kurumlar ve siciller*.',
+        lead: 'BizPath başvuruları, kayıtları ve bildirimleri hazırlamanıza yardımcı olur. Gerektiğinde bunları yetkili temsilcileriniz veya lisanslı yerel iş ortakları sunar.',
         filterLabel: 'Ülkeye göre filtrele',
         all: 'Tümü',
         note: 'İsimler yalnızca tanımlama amacıyla gösterilmiştir. BizPath bağımsızdır ve herhangi bir devlet kurumuyla bağlantılı değildir.',
         items: [
-            { mark: 'MISA', name: 'Yatırım Bakanlığı', code: 'KSA', role: 'Yabancı yatırımcılar için yatırım lisansları' },
+            { mark: 'MISA', name: 'Yatırım Bakanlığı', code: 'KSA', role: 'Yabancı yatırımcıların kaydı' },
             { mark: 'MC', name: 'Ticaret Bakanlığı', code: 'KSA', role: 'Ticaret sicil kaydı ve şirket işlemleri' },
             { mark: 'SBC', name: 'Suudi İş Merkezi', code: 'KSA', role: 'Şirket tescili için tek erişim noktası' },
             { mark: 'ZATCA', name: 'Zekât, Vergi ve Gümrük Kurumu', code: 'KSA', role: 'Zekât, vergi ve KDV kaydı, e-fatura' },
@@ -891,7 +891,7 @@ export default {
             title: 'Kurun, işletin ve *büyüyün*.',
             lead: 'İhtiyacınız olan hizmeti seçin ya da şirket kuruluşundan sürekli operasyonlara kadar tek bir ekiple çalışın.',
             all: 'Tüm hizmetleri görün',
-            featuredLead: 'Planlarınıza uyan ülkeyi ve hukuki yapıyı seçin. Belgelerinizi hazırlar, tescile kadar tüm başvuruları yürütürüz.',
+            featuredLead: 'Planlarınıza uyan ülkeyi ve hukuki yapıyı seçin. Belgelerinizi hazırlar ve başvuruları yetkili temsilcileriniz veya lisanslı yerel sağlayıcılarla koordine ederiz.',
             featuredCta: 'Kuruluşu keşfedin',
             start: 'Buradan başlayın',
             allTitle: 'Tüm hizmetler',
@@ -920,7 +920,7 @@ export default {
                 { title: 'Görüşme', text: 'İşinizi, nerede faaliyet göstermek istediğinizi, kime ait olduğunu ve başarının sizin için ne anlama geldiğini anlayarak başlarız.' },
                 { title: 'Yol haritanız', text: 'Ülkeyi, yapıyı ve adımların sırasını önerir; taahhüt vermeden önce kapsamı, belgeleri ve ücretleri ortaya koyarız.' },
                 { title: 'Hazırlık', text: 'Belgelerinizi hazırlar, gerekli onay veya tasdik işlemlerini koordine eder ve kimlik kontrollerini sizinle tamamlarız.' },
-                { title: 'Tescil', text: 'İlgili kurumlara başvurur, faaliyetinizin gerektirdiği lisansları, kayıtları ve vergi numaralarını alırız.' },
+                { title: 'Tescil', text: 'Faaliyetinizin gerektirdiği başvuruları koordine ederiz. Başvuruları ilgili kurumlara yetkili temsilciler veya lisanslı sağlayıcılar sunar.' },
                 { title: 'Bankacılık', text: 'Banka başvurunuzu hazırlar, ticaret yapmanız için gereken hesapları ve ödeme araçlarını kurmanıza yardımcı oluruz.' },
                 { title: 'Faaliyette — ve sonrası', text: 'Eksiksiz bir teslim alırsınız. Uyum, yapılandırma, yönetişim ve büyüme için yanınızda kalırız.' }
             ]
@@ -935,7 +935,7 @@ export default {
                     key: 'entrepreneurs',
                     label: 'Girişimciler',
                     title: 'İlk uluslararası şirketiniz, kolaylaştırıldı.',
-                    text: 'Fikriniz ve azminiz var. Ülke seçimini, başvuruları, lisansları ve bankayı biz üstlenelim — siz ilk müşterilerinize odaklanın.',
+                    text: 'Ülke seçiminize yardımcı olur, başvuruları, lisansları ve bankacılık desteğini temsilcileriniz veya lisanslı yerel iş ortaklarıyla koordine ederiz. Siz de ilk müşterilerinize odaklanabilirsiniz.',
                     services: ['company-formation', 'licences-registrations', 'banking-payments']
                 },
                 {
@@ -998,6 +998,36 @@ export default {
     },
 
     services: { ...services, ...servicesMore },
+    delivery: {
+        model: {
+            eyebrow: 'Nasıl çalışıyoruz',
+            title: 'Lisanslı yerel iş ortaklarıyla çalışan bir ABD danışmanlık şirketi.',
+            text: 'BizPath, ABD’deki RGV Technologies LLC tarafından işletilen bir şirket kuruluşu ve kurumsal danışmanlık markasıdır. Projenize danışmanlık verir, süreci baştan sona planlar ve yönetiriz. Kamu başvuruları, vize işlemleri, yeminli tercüme, hukuki görüşler, vergi beyannameleri ve kayıtlı temsilci hizmetleri gibi düzenlemeye tabi işleri bağımsız ve lisanslı yerel iş ortakları yürütür. Yetkili temsilcileriniz başvuruları doğrudan sunabiliyorsa süreci onlarla koordine ederiz. BizPath tek iletişim noktanız olarak kalır.'
+        },
+        label: 'Hizmeti sunan',
+        services: {
+            'company-formation': 'Sicil başvurularını yetkili temsilcileriniz veya yerel sağlayıcılar sunar. Gerektiğinde kayıtlı temsilci hizmetlerini lisanslı yerel iş ortakları verir. BizPath süreci koordine eder.',
+            'licences-registrations': 'Kamu başvuruları, gerektiğinde şirketin yetkili temsilcileri veya lisanslı yerel sağlayıcılar tarafından sunulur. BizPath gereklilikleri belirler, dosyaları hazırlar ve koordine eder.',
+            'banking-payments': 'Bankalar ve ödeme sağlayıcıları kendi kararlarını verir ve kendi kontrollerini yürütür.',
+            'corporate-structuring': 'Hukuki belgeler ve hukuki görüşler, ilgili ülkede lisanslı nitelikli avukatlar tarafından sunulur. BizPath ticari kapsamı oluşturur ve hukuk danışmanını koordine eder.',
+            'process-ipo-readiness': 'Halka arz danışmanlığı, aracılık yüklenimi ve hukuki görüşler lisanslı finansal danışmanlar ve hukuk büroları tarafından sunulur. Biz hazırlık ve koordinasyonu destekleriz.',
+            'legal-support': 'Sözleşme taslağı ve her türlü hukuki görüş, ilgili ülkede lisanslı nitelikli avukatlar tarafından sunulur. BizPath işi kapsamlandırır, hukuk danışmanını yönetir ve işlemi koordine eder.',
+            'saudi-partners': 'Göstermelik hissedar veya yönetici sağlamayız.',
+            'free-zones': 'Başvurular, gerektiğinde müşterinin yetkili temsilcileri veya lisanslı yerel sağlayıcılar aracılığıyla sunulur. BizPath dosyayı hazırlar ve süreci koordine eder.',
+            'gro-pro-services': 'Suudi Arabistan’daki kamu ilişkileri işleri, müşterinin yetkilendirmesiyle lisanslı kamu hizmetleri iş ortakları tarafından yürütülür.',
+            'document-attestation': 'Tasdik ve apostil yetkili makamlarca düzenlenir. Belgeleri hazırlar, yetkili kanallardan sunar ve takip ederiz.',
+            'legal-translation': 'Yeminli tercümeler, teslim alan makamın kabul ettiği lisanslı tercüme büroları tarafından düzenlenir.',
+            'iso-certification': 'Kuruluşları belgelendirmeye hazırlarız. Belgeler yalnızca akredite belgelendirme kuruluşları tarafından verilir.',
+            'real-estate': 'Gayrimenkul işlemleri lisanslı emlak komisyoncuları tarafından yürütülür ve gerektiğinde kira sözleşmeleri Ejar’a kaydedilir.',
+            'work-visas': 'Başvurular işverenin kendi Qiwa ve Muqeem hesaplarından veya lisanslı bir kamu hizmetleri sağlayıcısı aracılığıyla sunulur. BizPath dosyayı hazırlar ve her adımı yönetir.',
+            'visit-visas': 'Başvurular, rehberliğimizle başvuru sahibi veya davet eden şirket tarafından resmi platformlarda sunulur.',
+            'premium-residency': 'Başvurular, Premium İkamet Merkezi’nin resmi platformunda başvuru sahibinin adına sunulur.',
+            'payroll-hr': 'Bordro, şirketin kendi GOSI ve Mudad hesaplarında şirket veya lisanslı bir bordro iş ortağı tarafından yürütülür.',
+            'job-applications': 'Bireylerin özgeçmiş, profil ve başvurularını hazırlamalarına yardımcı oluruz. İşe alım ajansı değiliz ve işe yerleştirme yapmayız.',
+            accounting: 'Defter tutma nitelikli muhasebeciler tarafından sunulur. Yasal denetimler yalnızca lisanslı denetim firmalarınca yapılır.',
+            'zakat-tax': 'Beyannameler kayıtlarınızdan hazırlanır ve şirketiniz veya ZATCA portalında atanmış bir vergi temsilcisi tarafından sunulur. Denetlenmiş finansal tablolar lisanslı bir denetçi tarafından hazırlanır.'
+        }
+    },
     serviceGroups: {
         establish: { title: 'Kuruluş', lead: 'Girişinizi planlayın, şirketi kurun, lisanslayın ve hesaplarını açın.' },
         operate: { title: 'İşletme', lead: 'Kamu işlemleri, belgeler, tedarikçiler, standartlar ve işyerleri.' },
@@ -1285,17 +1315,17 @@ export default {
             {
                 title: 'Suudi Arabistan',
                 items: [
-                    { q: 'Suudi bir ortağa veya sponsora ihtiyacım var mı?', a: 'Pek çok faaliyette hayır. Yatırım Bakanlığı’ndan alınan bir yatırım lisansıyla yabancı bir yatırımcı Suudi şirketinin tamamına sahip olabilir. Bazı faaliyetler hâlâ kısıtlıdır veya Suudi katılımı gerektirir; bu yüzden önce sizinkini kontrol ederiz.' },
+                    { q: 'Suudi bir ortağa veya sponsora ihtiyacım var mı?', a: 'Çoğu zaman hayır. Bir faaliyet yabancı yatırıma açıksa yabancı yatırımcı, MISA yatırımcı kaydından sonra şirketin tamamına sahip olabilir. Suudi bir ortak gerekli veya faydalıysa uygun adayları bulup incelemenize yardımcı oluruz. Her yapı gerçek sahipliği yansıtır; göstermelik ortaklık düzenlemeleri (tasattur) Suudi Arabistan’da yasaktır ve bunlara aracılık etmeyiz.' },
                     { q: 'Kârlar Suudi Arabistan dışına transfer edilebilir mi?', a: 'Genel olarak evet. Suudi Arabistan kâr veya sermayenin yurt dışına transferini kısıtlamaz. Yerleşik olmayan pay sahiplerine yapılan ödemeler stopaja tabi olabilir ve bankalar şirketin bildirimlerinin ve kayıtlarının düzenli olmasını bekler.' },
-                    { q: 'Ekibimizin vize ve ikamet işlemlerinde yardımcı olabilir misiniz?', a: 'Evet. Çalışanlar için çalışma vizelerini, çalışma izinlerini ve iqama’ları, misafirler için ziyaret vizelerini ve uygun kişiler için Premium İkamet başvurularını yürütürüz.' },
-                    { q: 'Kuruluştan sonra muhasebe, zekât ve vergiyi de üstleniyor musunuz?', a: 'Evet. Aylık defter tutma, bordro ve GOSI, KDV, zekât ve gelir vergisi beyannameleri ile kamu ilişkileri hizmetleri sunarız; böylece şirketiniz tescilden sonra da uyumlu kalır.' }
+                    { q: 'Ekibimizin vize ve ikamet işlemlerinde yardımcı olabilir misiniz?', a: 'Evet. Çalışma vizeleri, çalışma izinleri, iqama’lar, aile ve ziyaret vizeleri ile Premium İkamet başvurularını planlar ve koordine ederiz. İşverenler çalışma ve ikamet başvurularını kendi hesaplarından veya Suudi Arabistan’daki lisanslı sağlayıcılar aracılığıyla sunar. Ziyaret vizeleri ve Premium İkamet için ilgili resmî platformlar kullanılır. Nihai karar ilgili makama aittir.' },
+                    { q: 'Kuruluştan sonra muhasebe, zekât ve vergiyi de üstleniyor musunuz?', a: 'Defter tutma, bordro ve GOSI, KDV, zekât ve gelir vergisi uyumu ile kamu ilişkilerini koordine ederiz. Düzenlemeye tabi işler Krallık’taki lisanslı iş ortakları tarafından sunulur.' }
                 ]
             },
             {
                 title: 'BizPath ile çalışmak',
                 items: [
                     { q: 'Hizmetlerinizin ücreti nedir?', a: 'Ücretler ülkeye, yapıya ve iş kapsamına bağlıdır. Görüşmeden sonra yazılı bir teklif göndeririz; böylece taahhüt vermeden önce neyin dahil olduğunu bilirsiniz.' },
-                    { q: 'Hukuki veya vergisel danışmanlık veriyor musunuz?', a: 'Kurumsal hizmetler sunar ve uzman danışmanlığı koordine ederiz. Bir konu belirli bir ülkede lisanslı bir avukat veya vergi danışmanı gerektirdiğinde nitelikli uzmanlarla çalışırız.' },
+                    { q: 'Hukuki veya vergisel danışmanlık veriyor musunuz?', a: 'BizPath işletme ve kurumsal danışmanlık sunar. Hukuk ve vergi danışmanlığını lisanslı yerel avukatlar ve vergi danışmanları verir. Biz onların çalışmalarını koordine ederiz.' },
                     { q: 'Bilgilerim gizli tutuluyor mu?', a: 'Evet. Bilgilerinizi hizmetlerimizi sunmak için kullanır ve yalnızca dosyanızın gerektirdiği taraflarla — siciller, kayıtlı temsilciler, bankalar veya yerel avukatlar gibi — Gizlilik Politikamızda açıklandığı şekilde paylaşırız.' },
                     { q: 'Nasıl iletişim kuracağız?', a: 'Görüntülü görüşme, telefon, e-posta veya WhatsApp ile — size hangisi uygunsa. Size özel ekibiniz sizi her aşamada bilgilendirir.' }
                 ]
@@ -1371,6 +1401,7 @@ export default {
 
     footer: {
         statement: 'Küresel bir işe giden tek net yol.',
+        regulatory: 'BizPath, RGV Technologies LLC’nin markasıdır; adresi 30 N Gould St, Ste N, Sheridan, WY 82801, USA’dır. BizPath bir hukuk bürosu, muhasebe firması, banka veya devlet kurumu değildir ve herhangi bir kamu otoritesiyle bağlantılı değildir. Düzenlemeye tabi hizmetler lisanslı iş ortakları aracılığıyla sunulur.',
         servicesTitle: 'Hizmetler',
         jurisdictionsTitle: 'Ülkeler',
         companyTitle: 'Şirket',

@@ -92,7 +92,7 @@ export default {
             'Introductions are made in good faith. The decision to partner, and the commercial terms, remain yours.'
         ],
         faqs: [
-            { q: 'Do I need a Saudi partner to set up in the Kingdom?', a: 'In many activities, no. With an investment licence, a foreign investor can own the company outright. Some activities still require Saudi participation, so we check yours before recommending a route.' },
+            { q: 'Do I need a Saudi partner to set up in the Kingdom?', a: 'In many activities, no. Where the activity is open to foreign investment, a foreign investor can own the company outright after MISA investor registration. Some activities still require Saudi participation, so we check yours before recommending a route.' },
             { q: 'What is tasattur?', a: 'It is the practice of a Saudi national holding a business on paper for a foreigner who actually owns or runs it. It is prohibited and heavily penalised. A properly structured partnership or a licensed foreign-owned company is the lawful route.' },
             { q: 'Can a Saudi partner hold a minority stake?', a: 'Yes, where the activity allows it. The ownership split, control rights and profit share are commercial terms you agree, within the rules that apply to your activity.' }
         ],
@@ -197,19 +197,19 @@ export default {
 
     'gro-pro-services': {
         title: 'GRO and PRO services',
-        short: 'Government transactions handled — on every platform, every time.',
+        short: 'Government transactions coordinated — on every platform, every time.',
         meta: {
             title: 'GRO and PRO services in Saudi Arabia',
             description:
-                'Government relations (GRO) and PRO services in Saudi Arabia: Qiwa, Muqeem, GOSI, ZATCA, Balady, Chamber of Commerce transactions and renewals, handled by BizPath.'
+                'Government relations (GRO) and PRO services in Saudi Arabia: Qiwa, Muqeem, GOSI, ZATCA, Balady, Chamber of Commerce transactions and renewals, coordinated by BizPath and delivered through licensed local partners.'
         },
         hero: {
             title: 'Government transactions, *off your desk*.',
-            lead: 'Running a company in Saudi Arabia means a steady flow of government transactions. Our GRO and PRO team handles them, tracks every deadline and keeps your files in order.'
+            lead: 'Running a company in Saudi Arabia means a steady flow of government transactions. We coordinate the work through licensed government-services partners, track every deadline and keep your files in order.'
         },
         overview: [
             'Once a company is operating, it deals constantly with government platforms: work permits and contracts on Qiwa, residency on Muqeem, social insurance with GOSI, tax with ZATCA, municipal licences on Balady, and annual obligations with the Ministry of Commerce and the Chamber of Commerce. Each has its own access, documents and deadlines.',
-            'Our government relations service takes that work on for you. We submit and follow up transactions, keep your company and employee records consistent across platforms, and track every expiry date so permits, residencies and licences are renewed on time.'
+            'BizPath prepares and tracks the work while licensed government-services partners submit and follow up transactions under your authorisation. We keep company and employee records consistent across platforms and monitor every expiry date.'
         ],
         idealFor: [
             'Newly registered companies setting up their government accounts',
@@ -233,11 +233,11 @@ export default {
         ],
         notes: [
             'Government fees, levies and any fines are paid by the company and are separate from our fees.',
-            'Some transactions depend on the company’s standing — for example its Saudization band or outstanding obligations. We tell you early if something will block a request.'
+            'Some transactions depend on the company’s standing — for example its Saudization quotas under the Nitaqat programme or outstanding obligations. We tell you early if something will block a request.'
         ],
         faqs: [
             { q: 'What is the difference between GRO and PRO?', a: 'In the Gulf the terms are used almost interchangeably. Both describe the person or team that handles a company’s transactions with government authorities.' },
-            { q: 'Do we need to share our government account passwords?', a: 'No. We are normally added as an authorised user or delegate on the relevant platforms, so every transaction is traceable and you stay in control of your accounts.' },
+            { q: 'Do we need to share our government account passwords?', a: 'No. You keep control of your accounts and can grant the licensed provider delegated access where the platform allows it.' },
             { q: 'Can you handle transactions for employees’ families?', a: 'Where the regulations allow, yes — for example dependants’ residency transactions linked to an employee’s file.' }
         ],
         related: ['work-visas', 'payroll-hr', 'licences-registrations']
@@ -489,15 +489,15 @@ export default {
         meta: {
             title: 'Saudi work visas, work permits and iqama',
             description:
-                'Saudi work visas, work permits and residency (iqama) for employees, owners and managers: visa allocation, Qiwa and Muqeem transactions, renewals and transfers — handled by BizPath.'
+                'Saudi work visas, work permits and residency (iqama) for employees, owners and managers: applications coordinated by BizPath and submitted through employer accounts or licensed providers.'
         },
         hero: {
             title: 'Your team in the Kingdom, *properly* documented.',
-            lead: 'Bringing people to Saudi Arabia involves visa allocation, work permits, entry, medical checks and residency. We take each person through the sequence and keep every permit current.'
+            lead: 'Bringing people to Saudi Arabia involves visa allocation, work permits, entry, medical checks and residency. We plan and coordinate the sequence while applications are submitted through employer accounts or licensed providers.'
         },
         overview: [
             'Foreign employees in Saudi Arabia need a work visa to enter, then a work permit and a residency permit (iqama) once they arrive. The number of visas a company can obtain is linked to its labour file and Saudization status, and each step runs through a different platform — Qiwa, the Ministry of Foreign Affairs, Muqeem and others.',
-            'We plan visa requests with you, prepare and submit each application, coordinate medical checks and biometrics, and complete the residency and permit steps after arrival. From then on, we track renewals, exit and re-entry visas, transfers and dependants’ files.'
+            'We plan visa requests with you, prepare each file and coordinate medical checks, biometrics and post-arrival steps. We also track renewals, transfers and dependants’ applications.'
         ],
         idealFor: [
             'Newly registered companies bringing in their first managers and staff',
@@ -520,13 +520,13 @@ export default {
             { title: 'Maintenance', text: 'Renewals and changes tracked.' }
         ],
         notes: [
-            'Visa allocations depend on the company’s Saudization band, activity and history. A new company may need to meet certain conditions first.',
+            'Visa allocations depend on the company’s Saudization quotas under the Nitaqat programme, activity and history. A new company may need to meet certain conditions first.',
             'Government fees and the expatriate levy are paid by the employer and are separate from our fees.'
         ],
         faqs: [
-            { q: 'How many work visas can a new company get?', a: 'It depends on the company’s activity, size, Saudization band and the allocation rules in force. New companies often start with a small allocation that grows with the business. We help you plan realistically.' },
+            { q: 'How many work visas can a new company get?', a: 'It depends on the company’s activity, size, Saudization quotas under the Nitaqat programme and the allocation rules in force. New companies often start with a small allocation that grows with the business. We help you plan realistically.' },
             { q: 'Can the owner of the company get residency?', a: 'Foreign investors and managers can usually obtain residency through the company. Premium Residency is another route for eligible individuals.' },
-            { q: 'What happens when an employee leaves?', a: 'Depending on the case, the employee transfers to a new employer or leaves the Kingdom on a final exit visa. We handle the transaction and update the company’s records.' }
+            { q: 'What happens when an employee leaves?', a: 'Depending on the case, the employee transfers to a new employer or leaves the Kingdom on a final exit visa. We coordinate the transaction through the employer’s accounts or a licensed provider and keep the company’s records aligned.' }
         ],
         related: ['gro-pro-services', 'premium-residency', 'payroll-hr']
     },
@@ -545,7 +545,7 @@ export default {
         },
         overview: [
             'Saudi Arabia offers several ways to visit: tourist eVisas for eligible nationalities, business visit visas — often supported by an invitation from a Saudi company — and other categories for specific purposes. The right one depends on the visitor’s nationality, the purpose of the trip and what they plan to do while in the Kingdom.',
-            'We help visitors choose the appropriate visa, prepare invitations from your Saudi entity where needed, assemble the documents and submit the application, so meetings, site visits and signing trips go ahead as planned.'
+            'We help visitors choose the appropriate visa, prepare invitations from your Saudi entity where needed and assemble the documents. The applicant or inviting company submits the application on the official platform, with our guidance.'
         ],
         idealFor: [
             'Investors visiting before or during company setup',
@@ -585,15 +585,15 @@ export default {
         meta: {
             title: 'Saudi Premium Residency applications',
             description:
-                'Saudi Premium Residency for investors, entrepreneurs, talent and property owners: eligibility, documents, submission and follow-up — managed by BizPath.'
+                'Saudi Premium Residency for investors, entrepreneurs, talent and property owners: eligibility and file preparation coordinated by BizPath; applications submitted in the applicant’s name.'
         },
         hero: {
             title: 'Live and invest in the Kingdom, *on your own terms*.',
-            lead: 'Premium Residency lets eligible foreigners live, work and invest in Saudi Arabia without an employer sponsor. We assess your eligibility and manage the application from start to finish.'
+            lead: 'Premium Residency lets eligible foreigners live, work and invest in Saudi Arabia without an employer sponsor. We assess eligibility and prepare the file; the application is submitted in the applicant’s name.'
         },
         overview: [
             'Saudi Arabia’s Premium Residency programme offers residency that is not tied to an employer. It includes categories for investors, entrepreneurs, exceptional talent, property owners and others, each with its own criteria, fees and benefits — such as the ability to own property, do business and sponsor family members.',
-            'We review which category fits your profile, explain the criteria and costs, prepare a complete file and submit the application through the Premium Residency Center, following it up until a decision is made. If you are also setting up a company, we plan the two together.'
+            'We review which category fits your profile, explain the criteria and costs, and prepare a complete file. The application is submitted on the Premium Residency Center’s official platform in your name; we coordinate follow-up and any company setup alongside it.'
         ],
         idealFor: [
             'Investors and business owners who want residency independent of an employer',
@@ -637,11 +637,11 @@ export default {
         },
         hero: {
             title: 'Payroll that’s right, *every month*.',
-            lead: 'Saudi payroll links salaries to social insurance, the Wage Protection System and your Saudization standing. We run it accurately and keep your people records compliant.'
+            lead: 'Saudi payroll links salaries to social insurance, the Wage Protection System and your Saudization standing. We coordinate an accurate monthly process on your company’s own accounts.'
         },
         overview: [
-            'Employers in Saudi Arabia must pay salaries through the Wage Protection System, register employees and pay contributions to GOSI, document contracts on Qiwa and accrue end-of-service benefits. Mistakes can affect your Saudization band, block government transactions or lead to penalties.',
-            'We run your monthly payroll, prepare wage protection files, calculate and reconcile GOSI contributions, keep contracts and records consistent across platforms, and give you clear reports — so your team is paid correctly and your company stays in good standing.'
+            'Employers in Saudi Arabia must pay salaries through the Wage Protection System, register employees and pay contributions to GOSI, document contracts on Qiwa and accrue end-of-service benefits. Mistakes can affect your standing under the Nitaqat programme, block government transactions or lead to penalties.',
+            'BizPath coordinates the monthly payroll process and reporting. Payroll runs on your company’s own GOSI and Mudad accounts, either by the company or a licensed payroll partner.'
         ],
         idealFor: [
             'New companies hiring their first employees in the Kingdom',
@@ -665,12 +665,12 @@ export default {
         ],
         notes: [
             'Payroll is processed on your approval and paid from your company’s bank account.',
-            'Contribution rates and labour rules change from time to time. We apply the rules in force for each payroll period.'
+            'Contribution rates and labour rules change from time to time. The company or its payroll partner applies the rules in force for each payroll period.'
         ],
         faqs: [
             { q: 'What is the Wage Protection System?', a: 'A system that requires employers to pay salaries through banks and report the payments, so the authorities can confirm employees are paid in full and on time. Non-compliance can restrict a company’s government services.' },
-            { q: 'Do expatriate employees pay GOSI?', a: 'Contributions differ for Saudi and non-Saudi employees. For expatriates the employer pays an occupational hazards contribution; Saudi employees are also covered by pensions and unemployment insurance. We apply the current rates.' },
-            { q: 'Can you handle end-of-service settlements?', a: 'Yes. We calculate end-of-service benefits and final settlements in line with the Labour Law and the employment contract.' }
+            { q: 'Do expatriate employees pay GOSI?', a: 'Contributions differ for Saudi and non-Saudi employees. For expatriates the employer pays an occupational hazards contribution; Saudi employees are also covered by pensions and unemployment insurance. The company or its payroll partner applies the current rates.' },
+            { q: 'Can you handle end-of-service settlements?', a: 'Yes. We coordinate with your payroll team or a licensed payroll partner to calculate end-of-service benefits and final settlements.' }
         ],
         related: ['gro-pro-services', 'work-visas', 'accounting']
     },
@@ -685,11 +685,11 @@ export default {
         },
         hero: {
             title: 'Clean books. *Clear* numbers.',
-            lead: 'Accurate accounts keep you compliant, bankable and in control. We keep your books to local standards and give you numbers you can manage with.'
+            lead: 'Accurate accounts keep you compliant, bankable and in control. Qualified accountants keep your books to local standards, coordinated by BizPath.'
         },
         overview: [
             'Every company needs reliable books — to file its tax and statutory returns, satisfy banks and auditors, and understand its own performance. Each jurisdiction adds its own requirements, from Saudi e-invoicing and IFRS reporting to US and UK tax-year rules.',
-            'We keep your books monthly, reconcile your accounts, maintain payables and receivables records and prepare management accounts. At year end we prepare the records and schedules your auditors and tax advisers need, and coordinate the statutory filings.'
+            'Qualified accountants keep your books monthly, reconcile accounts, maintain payables and receivables records, and prepare management accounts. BizPath coordinates the work and year-end handover; statutory audits are performed only by licensed audit firms.'
         ],
         idealFor: [
             'Newly formed companies setting up their finance function',
@@ -712,13 +712,13 @@ export default {
             { title: 'Year end', text: 'Audit and filings supported.' }
         ],
         notes: [
-            'Statutory audits must be carried out by licensed auditors. We prepare your books for them and coordinate the audit.',
-            'Accounting and reporting standards differ by jurisdiction and company size. We apply the standards that apply to your company.'
+            'Statutory audits must be carried out by licensed auditors. We coordinate the handover from your bookkeeper to the auditor.',
+            'Accounting and reporting standards differ by jurisdiction and company size. Your accountant applies the standards relevant to your company.'
         ],
         faqs: [
             { q: 'Does my Saudi company need audited financial statements?', a: 'Most companies registered in Saudi Arabia must prepare annual financial statements, and many need them audited by a licensed auditor. Audited statements are also typically needed for zakat and tax filing. We confirm the requirement for your company.' },
             { q: 'Which accounting software do you use?', a: 'We work with leading cloud accounting platforms and can usually work in yours. For Saudi companies, the system must also support e-invoicing requirements.' },
-            { q: 'Can you report to our head office in their format?', a: 'Yes. We prepare monthly reporting packs in your group’s chart of accounts, format and currency.' }
+            { q: 'Can you report to our head office in their format?', a: 'Yes. We coordinate with your accountant to deliver monthly reports in your group’s format and currency.' }
         ],
         related: ['zakat-tax', 'payroll-hr', 'process-ipo-readiness']
     },
@@ -729,15 +729,15 @@ export default {
         meta: {
             title: 'Zakat, VAT and corporate tax compliance in Saudi Arabia',
             description:
-                'Zakat, corporate income tax, VAT, withholding tax and e-invoicing compliance in Saudi Arabia — registration, returns and ZATCA correspondence managed by BizPath.'
+                'Zakat, corporate income tax, VAT, withholding tax and e-invoicing compliance in Saudi Arabia — coordinated by BizPath through licensed tax and audit partners.'
         },
         hero: {
             title: 'Tax filings, *handled* with care.',
-            lead: 'Saudi Arabia’s tax system combines zakat, corporate income tax, VAT and withholding tax. We register you correctly, file on time and keep you ready for ZATCA’s questions.'
+            lead: 'Saudi Arabia’s tax system combines zakat, corporate income tax, VAT and withholding tax. We coordinate registration, timely filings and responses to ZATCA through the appropriate licensed partners.'
         },
         overview: [
             'Companies in Saudi Arabia pay zakat, corporate income tax or both, depending on who owns them: broadly, the share owned by Saudi and GCC shareholders is subject to zakat, and the share owned by other foreign shareholders is subject to corporate income tax. On top of that come VAT, withholding tax on certain payments abroad and e-invoicing requirements.',
-            'We register your company with ZATCA, prepare and file VAT, zakat, income tax and withholding tax returns, and respond to ZATCA queries and reviews. Where specialist tax advice is needed — for example on structuring or transfer pricing — we work with qualified tax advisers.'
+            'We coordinate ZATCA registration and the preparation of VAT, zakat, income tax and withholding tax returns from your records. Returns are filed by your company or an appointed tax agent; qualified tax advisers support specialist matters such as structuring or transfer pricing.'
         ],
         idealFor: [
             'Foreign-owned companies new to the Saudi tax system',
@@ -760,12 +760,12 @@ export default {
             { title: 'Support', text: 'Queries and reviews handled.' }
         ],
         notes: [
-            'Tax law and ZATCA practice change regularly. We apply the rules in force for each period and tell you about changes that affect you.',
+            'Tax law and ZATCA practice change regularly. Your company or tax agent applies the rules in force for each period. We help you track changes that affect you.',
             'Returns are filed on your approval, based on the records you provide.'
         ],
         faqs: [
             { q: 'Does my company pay zakat or corporate tax?', a: 'It depends on ownership. Broadly, the share owned by Saudi and GCC shareholders is subject to zakat, and the share owned by other foreign shareholders to corporate income tax. Companies with mixed ownership may pay both.' },
-            { q: 'When does a company need to register for VAT?', a: 'Registration becomes mandatory once taxable supplies pass a threshold, and voluntary registration is possible below it. We check your position and register you at the right time.' },
+            { q: 'When does a company need to register for VAT?', a: 'Registration becomes mandatory once taxable supplies pass a threshold, and voluntary registration is possible below it. We help you assess when to register and coordinate the application with your company or its appointed tax agent.' },
             { q: 'What is Fatoora?', a: 'ZATCA’s e-invoicing programme. Businesses issue electronic invoices in a set format and, in later phases, connect their invoicing systems to ZATCA. Phases are rolled out to companies in waves.' }
         ],
         related: ['accounting', 'payroll-hr', 'corporate-structuring']

@@ -3,14 +3,16 @@
    from the Latin Extended ones (fontTools subset, layout features kept). English and Arabic pages
    name Turkish agencies and company types (MERSİS, GİB, Ltd. Şti.) and Turkish pages use them
    throughout: without the cut, all of those pages would download all of Latin Extended (131 KB for
-   Inter). */
+   Inter). Characters the Latin files have (ı, and the combining macron and diaeresis) are also
+   left out of the Latin Extended ranges: while neither file has arrived, a browser fetches every
+   file whose range holds a character on the page, so Turkish ı fetched all of Latin Extended. */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 300 700;
   font-display: swap;
   src: url(/fonts/inter-latin-ext-normal-300-700.woff2) format('woff2');
-  unicode-range: U+0100-011D, U+0120-012F, U+0131-015D, U+0160-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0100-011D, U+0120-012F, U+0132-015D, U+0160-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: 'Inter';
@@ -36,7 +38,7 @@
   font-weight: 400;
   font-display: swap;
   src: url(/fonts/instrument-serif-latin-ext-italic-400.woff2) format('woff2');
-  unicode-range: U+0100-011D, U+0120-012F, U+0131-015D, U+0160-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0100-011D, U+0120-012F, U+0132-015D, U+0160-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 /* Turkish letters, cut from the Latin Extended file above. */
 @font-face {
@@ -54,7 +56,7 @@
   font-weight: 400;
   font-display: swap;
   src: url(/fonts/instrument-serif-latin-ext-normal-400.woff2) format('woff2');
-  unicode-range: U+0100-011D, U+0120-012F, U+0131-015D, U+0160-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0100-011D, U+0120-012F, U+0132-015D, U+0160-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 /* Turkish letters, cut from the Latin Extended file above. */
 @font-face {

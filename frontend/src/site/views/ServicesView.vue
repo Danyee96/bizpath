@@ -6,6 +6,7 @@ import { JURISDICTIONS, SERVICE_GROUPS, SERVICES, serviceNumber, servicesInGroup
 import { breadcrumbLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpButton from '../components/BpButton.vue';
+import BpDeliveryModel from '../components/BpDeliveryModel.vue';
 import BpGlyph from '../components/BpGlyph.vue';
 import BpMarketSelect from '../components/BpMarketSelect.vue';
 import BpPageHero from '../components/BpPageHero.vue';
@@ -55,6 +56,8 @@ useSeo(() => ({
                 <BpButton :to="contactTarget" variant="gold">{{ c.cta.book }}</BpButton>
             </template>
         </BpPageHero>
+
+        <BpDeliveryModel />
 
         <section class="bp-section sv">
             <div class="bp-container">
