@@ -7,9 +7,9 @@ export default {
         title: 'Pazara giriş danışmanlığı',
         short: 'Sermaye taahhüt etmeden önce yeni bir pazara giriş için açık gözle hazırlanmış bir plan.',
         meta: {
-            title: 'Pazara giriş danışmanlığı',
+            title: 'Pazara giriş danışmanlığı ve büyüme planı',
             description:
-                'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan ve BVI için pazara giriş planlaması: giriş yolu, yapı, maliyetler, takvim ve onaylar — taahhüt vermeden önce BizPath tarafından haritalanır.'
+                'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan veya BVI için yazılı pazara giriş planı: giriş yolu, yapı, maliyet, takvim ve onaylar.'
         },
         hero: {
             title: 'Yola çıkmadan *önce* rotayı bilin.',
@@ -46,7 +46,9 @@ export default {
         faqs: [
             { q: 'Bir görüşme yeterli mi, yoksa tam bir giriş planına mı ihtiyacımız var?', a: 'Basit bir kuruluş için bir görüşme genellikle temel soruları yanıtlar. Faaliyet düzenlemeye tabiyse, birden fazla şirket veya ülke söz konusuysa ya da bir yönetim kurulunun bütçeyi onaylaması gerekiyorsa yazılı bir plan değerlidir.' },
             { q: 'Talep ve rakip araştırması yapıyor musunuz?', a: 'Odağımız bir pazara giden hukuki, düzenleyici ve operasyonel yoldur. Ticari araştırma için kendi ekibinizle veya uzman bir araştırma firmasıyla birlikte çalışırız.' },
-            { q: 'Plan onaylandıktan sonra uygulayabilir misiniz?', a: 'Evet. Müşterilerin çoğu hazırladığımız planı uygulamamızı ister; böylece rotayı çizen ekip sizi o rotada yürütür.' }
+            { q: 'Plan onaylandıktan sonra uygulayabilir misiniz?', a: 'Evet. Müşterilerin çoğu hazırladığımız planı uygulamamızı ister; böylece rotayı çizen ekip sizi o rotada yürütür.' },
+            { q: 'Bir pazara giriş planı neleri içerir?', a: 'Gerçekçi giriş yolları, faaliyet ve ortaklık kontrolü, maliyet ve takvim modeli, bankacılık, vergi ve işe alım için işletme şartları, başlıca riskler ve adım adım yazılı bir plan.' },
+            { q: 'Hangi pazarlarda danışmanlık veriyorsunuz?', a: 'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan ve Britanya Virjin Adaları; bunların bir grup yapısı içinde birlikte nasıl çalıştığı da dahil.' }
         ],
         related: ['company-formation', 'licences-registrations', 'saudi-partners']
     },
@@ -57,7 +59,7 @@ export default {
         meta: {
             title: 'Suudi ortak arayışı ve ortaklık yapılandırma',
             description:
-                'Kısıtlı bir faaliyet, pazara erişim veya ortak girişim için Suudi bir ortak mantıklı olduğunda, BizPath ortaklığı değerlendirmenize, incelemenize, yapılandırmanıza ve belgelemenize yardımcı olur.'
+                'Kısıtlı faaliyet, pazara erişim veya ortak girişim için doğru Suudi ortağı bulun, inceleyin ve açık, mevzuata uygun sözleşmelerle yapılandırın.'
         },
         hero: {
             title: 'Yerel bir ortak, *doğru şartlarla*.',
@@ -94,7 +96,9 @@ export default {
         faqs: [
             { q: 'Krallık’ta kurulmak için Suudi bir ortağa ihtiyacım var mı?', a: 'Pek çok faaliyette hayır. Faaliyet yabancı yatırıma açıksa yabancı yatırımcı MISA yatırımcı kaydından sonra şirketin tamamına sahip olabilir. Bazı faaliyetler hâlâ Suudi katılımı gerektirir; bu yüzden bir yol önermeden önce sizinkini kontrol ederiz.' },
             { q: 'Tasattur nedir?', a: 'Bir Suudi vatandaşının, işin gerçek sahibi veya işleteni olan bir yabancı adına işi kâğıt üzerinde tutması uygulamasıdır. Yasaktır ve ağır yaptırımlara tabidir. Düzgün yapılandırılmış bir ortaklık veya lisanslı yabancı sermayeli bir şirket hukuka uygun yoldur.' },
-            { q: 'Suudi bir ortak azınlık payına sahip olabilir mi?', a: 'Evet, faaliyetin izin verdiği durumlarda. Pay dağılımı, kontrol hakları ve kâr payı, faaliyetinize uygulanan kurallar çerçevesinde üzerinde anlaştığınız ticari şartlardır.' }
+            { q: 'Suudi bir ortak azınlık payına sahip olabilir mi?', a: 'Evet, faaliyetin izin verdiği durumlarda. Pay dağılımı, kontrol hakları ve kâr payı, faaliyetinize uygulanan kurallar çerçevesinde üzerinde anlaştığınız ticari şartlardır.' },
+            { q: 'Potansiyel bir Suudi ortağı nasıl inceliyorsunuz?', a: 'Adayın ticaret sicilini, ortaklık yapısını, geçmiş performansını, mali durumunu ve itibarını inceler, çıkar çatışmalarını araştırırız. Resmî hukuki durum tespiti lisanslı avukatlarla yapılır.' },
+            { q: 'Suudi Arabistan’da bir ortaklık sözleşmesi neleri kapsamalı?', a: 'Ortaklık payları ve sermaye katkıları, yönetim ve kontrol, iki tarafın onayını gerektiren kararlar, kâr dağıtımı, kilitlenme durumları, pay devri ve çıkış. İmzadan önce nitelikli bir avukat tarafından incelenmelidir.' }
         ],
         related: ['market-entry-consulting', 'corporate-structuring', 'legal-support']
     },
@@ -103,9 +107,9 @@ export default {
         title: 'Serbest bölgeler ve özel ekonomik bölgeler',
         short: 'Modelinize uygun bölge — ve beraberinde gelen teşvikler.',
         meta: {
-            title: 'Suudi serbest bölgeleri ve özel ekonomik bölgeler',
+            title: 'Suudi özel ekonomik bölgeleri ve serbest bölgeler',
             description:
-                'Suudi Arabistan’ın özel ekonomik bölgelerini ve teşvik programlarını karşılaştırın. BizPath uygunluğu değerlendirir, başvuruları hazırlar ve bölge şirketinizi kurar.'
+                'Suudi Arabistan’ın özel ekonomik bölgelerini ve teşvik programlarını karşılaştırın. BizPath uygunluğu kontrol eder, başvurur ve bölge şirketinizi kurar.'
         },
         hero: {
             title: '*Teşviklerin* olduğu yerde kurulun.',
@@ -142,7 +146,9 @@ export default {
         faqs: [
             { q: 'Suudi özel ekonomik bölgeleri BAE tarzı serbest bölgelerle aynı mı?', a: 'Tam olarak değil. Suudi bölgeleri belirli sektörler etrafında, kendi düzenlemeleri ve teşvikleriyle kurulmuştur. Bir bölgenin standart kuruluştan daha avantajlı olup olmadığı faaliyetinize ve müşterilerinizin nerede olduğuna bağlıdır.' },
             { q: 'Bölgedeki bir şirket Suudi Arabistan’ın geri kalanına satış yapabilir mi?', a: 'Genel olarak evet; ancak bölgenin kurallarına tabidir ve bu kurallar geniş pazara yapılan satışları gümrük veya vergi açısından farklı değerlendirebilir. Bunun modelinizde nasıl işleyeceğini kontrol ederiz.' },
-            { q: 'Bölge her zaman daha mı ucuz?', a: 'Her zaman değil. Teşvikler değerli olabilir; ancak koşullarla birlikte gelir ve bazen daha yüksek kuruluş gereklilikleri taşır. Tüm tabloyu sizinle karşılaştırırız.' }
+            { q: 'Bölge her zaman daha mı ucuz?', a: 'Her zaman değil. Teşvikler değerli olabilir; ancak koşullarla birlikte gelir ve bazen daha yüksek kuruluş gereklilikleri taşır. Tüm tabloyu sizinle karşılaştırırız.' },
+            { q: 'Suudi Arabistan’da hangi özel ekonomik bölgeler var?', a: 'Suudi Arabistan 2023’te, King Abdullah Ekonomik Şehri, Ras Al-Khair ve Jazan’daki bölgeler ile bir Bulut Bilişim bölgesi dahil olmak üzere özel ekonomik bölgeler kurdu; bunlara lojistik bölgeler, ekonomik şehirler ve sanayi alanları da eşlik eder. Her bölgenin kendi hedef sektörleri ve teşvikleri vardır.' },
+            { q: 'Özel ekonomik bölgede kimler şirket kurabilir?', a: 'Her bölge otoritesi uygun faaliyetleri ve yatırım, istihdam ve faaliyet sınırları gibi koşulları belirler. Başvurmadan önce iş modelinizi bölgenin kriterlerine göre inceleriz.' }
         ],
         related: ['company-formation', 'market-entry-consulting', 'licences-registrations']
     },
@@ -151,9 +157,9 @@ export default {
         title: 'İş kuluçka merkezleri ve yumuşak iniş',
         short: 'Erken aşama şirketler için Krallık’a daha hafif bir ilk adım.',
         meta: {
-            title: 'Suudi Arabistan’da iş kuluçka merkezleri ve yumuşak iniş programları',
+            title: 'Suudi kuluçka merkezleri ve yumuşak iniş',
             description:
-                'Kuluçka merkezleri, hızlandırıcılar ve yumuşak iniş programlarıyla Suudi Arabistan’a erken aşama giriş — BizPath doğru programı bulmanıza, başvurmanıza ve kurulmanıza yardımcı olur.'
+                'Suudi Arabistan’a bir kuluçka merkezi, hızlandırıcı veya yumuşak iniş programıyla girin. Seçim, başvuru, şirket, lisans ve vizelerde yanınızdayız.'
         },
         hero: {
             title: 'Suudi Arabistan’a *yumuşak iniş*.',
@@ -190,7 +196,9 @@ export default {
         faqs: [
             { q: 'Suudi Arabistan’daki kuluçka merkezleri pay alıyor mu?', a: 'Bazıları alır, bazıları almaz. Kamu destekli programlar çoğu zaman pay almadan destek sunar; hızlandırıcılar ise pay karşılığında yatırım yapabilir. Şartları karşılaştırmanıza yardımcı oluruz.' },
             { q: 'Yine de bir şirkete ve lisansa ihtiyacım var mı?', a: 'Genellikle evet — en azından ticarete veya işe alıma başladığınızda. Bazı programlar lisanslamada yardımcı olur; kuruluşu programın takvimine uyacak şekilde koordine ederiz.' },
-            { q: 'Basit anonim şirket bir girişim için uygun mu?', a: 'Çoğu zaman. Esneklik düşünülerek tasarlanmıştır ve yatırımcı almayı planlayan şirketlere uygun olabilir. Durumunuz için LLC ile karşılaştırırız.' }
+            { q: 'Basit anonim şirket bir girişim için uygun mu?', a: 'Çoğu zaman. Esneklik düşünülerek tasarlanmıştır ve yatırımcı almayı planlayan şirketlere uygun olabilir. Durumunuz için LLC ile karşılaştırırız.' },
+            { q: 'Doğru kuluçka merkezini veya hızlandırıcıyı nasıl seçerim?', a: 'Programı aşamanıza, sektörünüze ve en çok neye ihtiyacınız olduğuna göre seçin: finansman, alıcılarla pilot projeler, çalışma alanı veya bağlantılar. Ardından olası pay alma dahil koşulları ve programın başarı geçmişini karşılaştırın.' },
+            { q: 'Kuluçka merkezleri vize ve lisans konusunda yardımcı olur mu?', a: 'Bazı programlar lisans desteği veya yumuşak iniş paketleri sunar; ancak genellikle yine de bir şirkete, lisanslara ve vizelere ihtiyacınız olur. Programdaki yerinizin gerçek bir varlığa dönüşmesi için bunları ayarlarız.' }
         ],
         related: ['company-formation', 'premium-residency', 'corporate-structuring']
     },
@@ -201,7 +209,7 @@ export default {
         meta: {
             title: 'Suudi Arabistan’da GRO ve PRO hizmetleri',
             description:
-                'Suudi Arabistan’da kamu ilişkileri (GRO) ve PRO hizmetleri: Qiwa, Muqeem, GOSI, ZATCA, Balady ve Ticaret Odası işlemleri ile yenilemeler BizPath tarafından koordine edilir ve lisanslı yerel iş ortaklarınca yürütülür.'
+                'Qiwa, Muqeem, GOSI, ZATCA, Balady ve Ticaret Odası işlemleri; yenilemeler ve süre takibi lisanslı iş ortakları aracılığıyla yürütülür.'
         },
         hero: {
             title: 'Kamu işlemleri artık *masanızda değil*.',
@@ -238,7 +246,9 @@ export default {
         faqs: [
             { q: 'GRO ile PRO arasındaki fark nedir?', a: 'Körfez’de bu terimler neredeyse birbirinin yerine kullanılır. Her ikisi de bir şirketin kamu kurumlarıyla işlemlerini yürüten kişiyi veya ekibi tanımlar.' },
             { q: 'Kamu hesap şifrelerimizi paylaşmamız gerekir mi?', a: 'Hayır. Hesapların kontrolü sizde kalır. İlgili platform izin veriyorsa lisanslı sağlayıcıya yetki verebilirsiniz.' },
-            { q: 'Çalışanların aileleri için işlem yapabilir misiniz?', a: 'Mevzuatın izin verdiği durumlarda evet — örneğin bir çalışanın dosyasına bağlı bakmakla yükümlü olunan kişilerin ikamet işlemleri.' }
+            { q: 'Çalışanların aileleri için işlem yapabilir misiniz?', a: 'Mevzuatın izin verdiği durumlarda evet — örneğin bir çalışanın dosyasına bağlı bakmakla yükümlü olunan kişilerin ikamet işlemleri.' },
+            { q: 'Hangi kamu platformlarıyla çalışıyorsunuz?', a: 'Qiwa, Muqeem, GOSI, ZATCA, Balady, Mudad, Ticaret Bakanlığı ve Ticaret Odası başta olmak üzere; sizin yetkilendirmenizle çalışan lisanslı kamu hizmetleri iş ortakları aracılığıyla.' },
+            { q: 'Mevcut GRO sağlayıcımızdan işleri devralabilir misiniz?', a: 'Evet. Hesaplarınızın durumunu, son kullanma tarihlerini ve bekleyen işlemleri inceler, devri düzenler ve yetkilendirmeleri güncelleriz; böylece geçişte hiçbir şey gözden kaçmaz.' }
         ],
         related: ['work-visas', 'payroll-hr', 'licences-registrations']
     },
@@ -247,9 +257,9 @@ export default {
         title: 'Belge tasdiki ve apostil',
         short: 'Yabancı belgeler, kurumların ve bankaların kabul edeceği şekilde hazırlanır.',
         meta: {
-            title: 'Belge tasdiki ve apostil',
+            title: 'Belge tasdiki ve apostil hizmetleri',
             description:
-                'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan ve BVI’da kullanılacak şirket ve kişisel belgelerin noter onayı, apostili ve tasdiki — BizPath tarafından baştan sona yönetilir.'
+                'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan ve BVI’da kullanılacak şirket ve kişisel belgelerin noter onayı, apostili ve konsolosluk tasdiki.'
         },
         hero: {
             title: 'Belgeler ilk seferde *kabul edilir*.',
@@ -286,7 +296,9 @@ export default {
         faqs: [
             { q: 'Apostil nedir?', a: 'Belgenin düzenlendiği ülkedeki yetkili bir makam tarafından verilen bir onay şerhidir. Apostil Sözleşmesi’ne taraf ülkeler arasında, daha uzun büyükelçilik tasdik zincirinin yerini alır.' },
             { q: 'Bir Suudi şirketi için genellikle hangi belgelerin onaylanması gerekir?', a: 'Genellikle pay sahibinin kuruluş belgesi, esas sözleşmesi, yatırımı onaylayan yönetim kurulu kararı ve varsa vekâletnameler — bireyler için ise pasaportlar ve bazen diplomalar.' },
-            { q: 'Birden fazla ülkede düzenlenmiş belgelerle ilgilenebilir misiniz?', a: 'Evet. Grupların çoğu zaman birden fazla ülkeden belgeleri olur. Belgelerin birlikte ulaşması için her yolu paralel yürütürüz.' }
+            { q: 'Birden fazla ülkede düzenlenmiş belgelerle ilgilenebilir misiniz?', a: 'Evet. Grupların çoğu zaman birden fazla ülkeden belgeleri olur. Belgelerin birlikte ulaşması için her yolu paralel yürütürüz.' },
+            { q: 'Tasdik işlemi ne kadar sürer?', a: 'Belgeyi düzenleyen ülkeye, apostil mi yoksa bir tasdik zinciri mi gerektiğine ve kargo sürelerine bağlıdır. Apostil genellikle daha hızlıdır. Hangi belgeler ve ülkelerin söz konusu olduğunu öğrendiğimizde size bir tahmin veririz.' },
+            { q: 'Orijinal belgeleri göndermem gerekir mi?', a: 'Çoğu zaman evet. Birçok kurum orijinal belgeleri veya noter onaylı suretleri tasdik eder. Her belge için neyin gerektiğini ve güvenli şekilde nasıl gönderileceğini açıkça belirtiriz.' }
         ],
         related: ['legal-translation', 'company-formation', 'work-visas']
     },
@@ -295,9 +307,9 @@ export default {
         title: 'Onaylı hukuki tercüme',
         short: 'Resmi kullanım için onaylı, doğru Arapça ve İngilizce tercümeler.',
         meta: {
-            title: 'Onaylı hukuki tercüme (Arapça–İngilizce)',
+            title: 'Onaylı hukuki tercüme: Arapça–İngilizce',
             description:
-                'Suudi kurumları, bankalar ve sözleşmeler için şirket, hukuki ve kişisel belgelerin Arapça ile İngilizce arasında onaylı tercümesi — BizPath tarafından koordine edilir.'
+                'Suudi kurumları, bankalar ve sözleşmeler için şirket, hukuki ve kişisel belgelerin tutarlı terminolojiyle onaylı Arapça–İngilizce tercümesi.'
         },
         hero: {
             title: 'Her kelimenin *hesabı verilir*.',
@@ -334,7 +346,9 @@ export default {
         faqs: [
             { q: 'Suudi kurumları İngilizce belge kabul ediyor mu?', a: 'Bazı platformlar belirli belgeler için İngilizce kabul eder; ancak pek çok başvuru, çoğu zaman onaylı bir Arapça tercüme gerektirir. Her belge için gerekliliği teyit ederiz.' },
             { q: 'Onaylı tercüme nedir?', a: 'Akredite bir tercüme bürosu tarafından yapılan ve aslının doğru tercümesi olduğunu teyit eden mühürlü bir tercümedir. Kurumlar aslının da onaylanmasını isteyebilir.' },
-            { q: 'İki dilli bir sözleşmede hangi dil geçerli olur?', a: 'Sözleşme bunu belirtmelidir. Suudi mahkemeleri ve kurumları nezdinde genellikle Arapça versiyona dayanılır; bu yüzden doğruluğu önemlidir.' }
+            { q: 'İki dilli bir sözleşmede hangi dil geçerli olur?', a: 'Sözleşme bunu belirtmelidir. Suudi mahkemeleri ve kurumları nezdinde genellikle Arapça versiyona dayanılır; bu yüzden doğruluğu önemlidir.' },
+            { q: 'Hangi belgeler genellikle onaylı Arapça tercüme gerektirir?', a: 'Genellikle esas sözleşmeler, kuruluş belgeleri, yönetim kurulu kararları, vekâletnameler, mali tablolar ve diploma ile evlilik cüzdanı gibi kişisel belgeler.' },
+            { q: 'Belgeler arasında isim ve terimlerin tutarlılığını nasıl sağlıyorsunuz?', a: 'Dosyanız için isimleri, şirket bilgilerini ve temel hukuki terimleri içeren bir sözlük tutar ve her tercümeyi pasaportlarınız ve kayıtlarınızla karşılaştırırız. Tutarsız yazımlar retlerin yaygın bir nedenidir.' }
         ],
         related: ['document-attestation', 'company-formation', 'legal-support']
     },
@@ -343,9 +357,9 @@ export default {
         title: 'Tedarikçi kaydı ve ön yeterlilik',
         short: 'Krallık’ın en büyük alıcılarında kayıtlı ve ön yeterliliği onaylanmış.',
         meta: {
-            title: 'Suudi Arabistan’da tedarikçi kaydı ve ön yeterlilik',
+            title: 'Suudi tedarikçi kaydı ve ön yeterlilik',
             description:
-                'Büyük Suudi alıcılarında — ulusal şirketler, dev projeler ve Etimad üzerinden kamu alımları — tedarikçi kaydı ve ön yeterlilik, BizPath desteğiyle.'
+                'Ulusal şirketlerden dev projelere ve Etimad üzerinden kamu alımlarına kadar büyük Suudi alıcılarda tedarikçi olarak kaydolun ve ön yeterlilik alın.'
         },
         hero: {
             title: 'Tedarikçi listesinde. Teklif vermeye *hazır*.',
@@ -382,7 +396,9 @@ export default {
         faqs: [
             { q: 'Tedarikçi olarak kaydolmak için Suudi şirketine ihtiyacım var mı?', a: 'Pek çok alıcı ve kategori için evet — ya da en azından şansınızı önemli ölçüde artırır. Bazı alıcılar belirli kategorilerde yabancı tedarikçileri de kaydeder. Hedefleriniz için durumu kontrol ederiz.' },
             { q: 'Yerel katkı nedir ve neden önemlidir?', a: 'Suudi alıcılar giderek Krallık’ta değer yaratan — yerel personel, harcama, üretim veya eğitim yoluyla — tedarikçileri tercih ediyor. Programlar bunu ölçer ve tekliflerin nasıl puanlandığını etkileyebilir.' },
-            { q: 'Ön yeterlilik ne kadar sürer?', a: 'Alıcıya ve kategoriye göre değişir; karmaşık kategorilerde birkaç haftadan birkaç aya kadar sürebilir. Hedefleriniz için gerçekçi bir tahmin veririz.' }
+            { q: 'Ön yeterlilik ne kadar sürer?', a: 'Alıcıya ve kategoriye göre değişir; karmaşık kategorilerde birkaç haftadan birkaç aya kadar sürebilir. Hedefleriniz için gerçekçi bir tahmin veririz.' },
+            { q: 'Hangi Suudi alıcılara kayıt olmamıza yardımcı olabilirsiniz?', a: 'Aramco ve SABIC gibi ulusal şirketler, dev projeler ve Etimad üzerinden alım yapan kamu kurumları başta olmak üzere. Sunduğunuz ürün ve hizmetlere uygun alıcıları ve kategorileri seçmenize yardımcı oluruz.' },
+            { q: 'Tedarikçi kaydı için genellikle hangi belgeler gerekir?', a: 'Genellikle ticaret siciliniz, zekât, KDV, GOSI ve Suudileştirme belgeleriniz, mali tablolar, ilgili ISO belgeleri, referans yazıları ve yerli katkı durumunuz.' }
         ],
         related: ['iso-certification', 'company-formation', 'gro-pro-services']
     },
@@ -391,9 +407,9 @@ export default {
         title: 'ISO belgelendirmeye hazırlık',
         short: 'Alıcıların istediği ISO standartları için eksiklik analizinden belgeye kadar.',
         meta: {
-            title: 'ISO belgelendirmeye hazırlık (ISO 9001, 14001, 45001, 27001)',
+            title: 'ISO 9001, 27001 ve diğer belgelere hazırlık',
             description:
-                'ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001 ve daha fazlası: eksiklik analizi, dokümantasyon, uygulama ve denetime hazırlık; belgelendirme akredite kuruluşlarca yapılır.'
+                'ISO 9001, 14001, 45001 ve ISO/IEC 27001 için hazırlanın: eksiklik analizi, dokümantasyon, eğitim ve belgelendirme öncesi iç denetim.'
         },
         hero: {
             title: '*Gerçekten* işleyen belgeli sistemler.',
@@ -430,7 +446,9 @@ export default {
         faqs: [
             { q: 'Hangi ISO standardına ihtiyacımız var?', a: 'Müşterilerinizin ve ihalelerin istediğiyle başlayın. ISO 9001 en yaygın olanıdır; ISO 14001, ISO 45001 ve ISO/IEC 27001 ise sanayi, inşaat ve teknoloji işlerinde sıklıkla istenir.' },
             { q: 'Aynı anda birden fazla standarda göre belge alabilir miyiz?', a: 'Evet. Entegre bir yönetim sistemi, ortak süreçler ve birleşik bir denetimle birden fazla standardı kapsayabilir; bu da zaman ve maliyet tasarrufu sağlar.' },
-            { q: 'Belgenin yenilenmesi gerekir mi?', a: 'Belgeler genellikle üç yıl geçerlidir ve arada gözetim denetimleri yapılır. Bu süreçlerde de size destek olabiliriz.' }
+            { q: 'Belgenin yenilenmesi gerekir mi?', a: 'Belgeler genellikle üç yıl geçerlidir ve arada gözetim denetimleri yapılır. Bu süreçlerde de size destek olabiliriz.' },
+            { q: 'ISO belgelendirmesi ne kadar sürer?', a: 'Çoğu zaman birkaç ay. Standarda, kuruluşunuzun büyüklüğüne ve sistemin ne kadarının hazır olduğuna bağlıdır. Eksiklik analizinden sonra size gerçekçi bir plan sunarız.' },
+            { q: 'Suudi alıcılar ISO belgesi istiyor mu?', a: 'Birçok büyük alıcı ve ön yeterlilik süreci ISO 9001 ve kategoriye göre ISO 45001 veya ISO/IEC 27001 gibi diğer standartları ister. Hedef alıcılarınızın beklentilerini kontrol ederiz.' }
         ],
         related: ['vendor-registration', 'process-ipo-readiness', 'gro-pro-services']
     },
@@ -439,9 +457,9 @@ export default {
         title: 'Ofis ve gayrimenkul arayışı',
         short: 'Krallık’ta doğru işyerini bulun, kiralayın veya satın alın.',
         meta: {
-            title: 'Suudi Arabistan’da ofis ve ticari gayrimenkul arayışı',
+            title: 'Suudi Arabistan’da ofis ve gayrimenkul arayışı',
             description:
-                'Suudi Arabistan’da ofis, depo ve ticari gayrimenkul arayışı: ihtiyaçlar, kısa liste, kira sözleşmesi incelemesi ve Ejar kaydı — gerektiğinde lisanslı emlak komisyoncularıyla.'
+                'Suudi Arabistan’da ofis, depo ve ticari alan bulun: ihtiyaç analizi, kısa liste, kira sözleşmesi incelemesi ve lisanslı emlakçılarla Ejar kaydı.'
         },
         hero: {
             title: 'Doğru işyeri, sizin için *bulunur*.',
@@ -478,7 +496,9 @@ export default {
         faqs: [
             { q: 'Suudi Arabistan’da şirket tescili için ofise ihtiyacım var mı?', a: 'Kayıtlı bir adrese ve çoğu faaliyet için yaptığınız işe uygun bir işyerine ihtiyacınız vardır. Gereklilikler faaliyete göre değişir; bazı işletmeler hazır veya paylaşımlı bir ofiste başlayabilir.' },
             { q: 'Ejar nedir?', a: 'Ejar, kira sözleşmelerinin tescil edildiği ulusal platformdur. Ticari kira sözleşmeleri genellikle burada kayıt altına alınır ve tescilli bir kira sözleşmesi lisanslama ve diğer kamu işlemleri için çoğu zaman gereklidir.' },
-            { q: 'Yabancı sermayeli bir şirket Suudi Arabistan’da gayrimenkul satın alabilir mi?', a: 'Pek çok durumda evet; iş amaçları için ve onaylara ve konum kurallarına tabi olarak. Taahhüt vermeden önce durumunuza neyin uygulandığını teyit ederiz.' }
+            { q: 'Yabancı sermayeli bir şirket Suudi Arabistan’da gayrimenkul satın alabilir mi?', a: 'Pek çok durumda evet; iş amaçları için ve onaylara ve konum kurallarına tabi olarak. Taahhüt vermeden önce durumunuza neyin uygulandığını teyit ederiz.' },
+            { q: 'Suudi Arabistan’da ticari kira sözleşmesi imzalamadan önce neleri kontrol etmeliyim?', a: 'İzin verilen kullanımın faaliyetinize ve belediye ruhsatına uygun olmasını, sözleşmenin Ejar’a kaydedilebilmesini, süre ve yenileme koşullarının planlarınıza uymasını ve mülkün tadilat ile sivil savunma şartlarını karşılayabilmesini.' },
+            { q: 'Depo ve sanayi tesisleri için de yardımcı oluyor musunuz?', a: 'Evet. Depo, sanayi birimi ve lojistik alanları arar; imar durumunu, teknik özellikleri ve faaliyetinizin gerektirdiği ruhsatları kontrol ederiz.' }
         ],
         related: ['company-formation', 'gro-pro-services', 'licences-registrations']
     },
@@ -487,9 +507,9 @@ export default {
         title: 'Çalışma vizeleri ve ikamet (iqama)',
         short: 'Ekibiniz için çalışma vizeleri, izinler ve iqama’lar, sürtünmesiz.',
         meta: {
-            title: 'Suudi çalışma vizeleri, çalışma izinleri ve iqama',
+            title: 'Suudi çalışma vizesi, çalışma izni ve iqama',
             description:
-                'Çalışanlar, şirket sahipleri ve yöneticiler için Suudi çalışma vizeleri, çalışma izinleri ve ikamet (iqama): BizPath tarafından koordine edilir ve işveren hesaplarından veya lisanslı sağlayıcılar aracılığıyla sunulur.'
+                'Suudi Arabistan’da çalışanlar, şirket sahipleri ve yöneticiler için çalışma vizesi, çalışma izni ve iqama; işveren hesapları veya lisanslı sağlayıcılarla.'
         },
         hero: {
             title: 'Krallık’taki ekibiniz, *eksiksiz* belgelenmiş.',
@@ -526,7 +546,9 @@ export default {
         faqs: [
             { q: 'Yeni bir şirket kaç çalışma vizesi alabilir?', a: 'Şirketin faaliyetine, büyüklüğüne, Suudileştirme bandına ve yürürlükteki tahsis kurallarına bağlıdır. Yeni şirketler çoğu zaman işle birlikte büyüyen küçük bir tahsisle başlar. Gerçekçi plan yapmanıza yardımcı oluruz.' },
             { q: 'Şirket sahibi ikamet alabilir mi?', a: 'Yabancı yatırımcılar ve yöneticiler genellikle şirket aracılığıyla ikamet alabilir. Premium İkamet, uygun kişiler için başka bir yoldur.' },
-            { q: 'Bir çalışan ayrıldığında ne olur?', a: 'Duruma göre çalışan yeni bir işverene transfer olur veya kesin çıkış vizesiyle Krallık’tan ayrılır. İşlemi işveren veya lisanslı sağlayıcıyla koordine ederiz.' }
+            { q: 'Bir çalışan ayrıldığında ne olur?', a: 'Duruma göre çalışan yeni bir işverene transfer olur veya kesin çıkış vizesiyle Krallık’tan ayrılır. İşlemi işveren veya lisanslı sağlayıcıyla koordine ederiz.' },
+            { q: 'Çalışma vizesi, çalışma izni ve iqama arasındaki fark nedir?', a: 'Çalışma vizesi, çalışanın çalışmak amacıyla Krallık’a girmesini sağlar. Qiwa üzerinden verilen çalışma izni, işveren için çalışmasına izin verir. Iqama ise Suudi Arabistan’da yaşadığı süre boyunca taşıdığı ikamet izni ve kimliktir.' },
+            { q: 'Çalışanlar ailelerini Suudi Arabistan’a getirebilir mi?', a: 'Birçoğu, meslek ve gelir gibi koşullara bağlı olarak getirebilir. Aile vizelerini ve aile üyelerinin iqamalarını çalışanın kendi dosyasıyla birlikte koordine ederiz.' }
         ],
         related: ['gro-pro-services', 'premium-residency', 'payroll-hr']
     },
@@ -537,7 +559,7 @@ export default {
         meta: {
             title: 'Suudi iş ve turist ziyaret vizeleri',
             description:
-                'Suudi Arabistan için iş ziyareti vizeleri, davetiyeler ve e-vizeler — BizPath yatırımcıların, ortakların ve müşterilerin doğru vizeyi seçmesine ve eksiksiz bir başvuru hazırlamasına yardımcı olur.'
+                'Turist e-vizesinden şirket davetiyeli iş ziyareti vizesine kadar doğru Suudi ziyaret vizesini seçin ve eksiksiz bir başvuru hazırlayın.'
         },
         hero: {
             title: 'Krallık’ı *doğru vizeyle* ziyaret edin.',
@@ -574,7 +596,9 @@ export default {
         faqs: [
             { q: 'Turist e-vizesiyle iş toplantılarına katılabilir miyim?', a: 'Turist vizeleri turizm ve ilgili faaliyetler için tasarlanmıştır. İş seyahatleri için genellikle iş ziyareti vizesi daha uygundur. Seyahatiniz için doğru kategoriyi seçmenize yardımcı oluruz.' },
             { q: 'Bir ziyaretçi Suudi Arabistan’da çalışabilir mi?', a: 'Hayır. Ziyaret vizeleri çalışmaya izin vermez. Bir Suudi şirketi için çalışacak herkesin çalışma vizesine, çalışma iznine ve ikamete ihtiyacı vardır.' },
-            { q: 'Gruplar için vize ayarlıyor musunuz?', a: 'Evet. Birlikte seyahat eden heyetler, proje ekipleri ve diğer ziyaretçiler için başvuruları koordine ederiz.' }
+            { q: 'Gruplar için vize ayarlıyor musunuz?', a: 'Evet. Birlikte seyahat eden heyetler, proje ekipleri ve diğer ziyaretçiler için başvuruları koordine ederiz.' },
+            { q: 'Suudi ziyaret vizesiyle ne kadar kalabilirim?', a: 'Vize türüne bağlıdır. Bazı vizeler geçerlilik süresi boyunca birden fazla girişe izin verir ve her kalış için bir üst sınır vardır. Seyahatten önce vizenizdeki geçerlilik süresini ve izin verilen kalış süresini mutlaka kontrol edin.' },
+            { q: 'Suudi iş ziyareti vizesi için hangi belgeler gerekir?', a: 'Genellikle en az altı ay geçerli bir pasaport, fotoğraf ve ziyaret ettiğiniz Suudi şirketten bir davetiye; ayrıca uyruğunuz için istenen diğer belgeler.' }
         ],
         related: ['work-visas', 'market-entry-consulting', 'gro-pro-services']
     },
@@ -585,7 +609,7 @@ export default {
         meta: {
             title: 'Suudi Premium İkamet başvuruları',
             description:
-                'Yatırımcılar, girişimciler, yetenekler ve gayrimenkul sahipleri için Suudi Premium İkamet: uygunluk ve dosya hazırlığı BizPath tarafından koordine edilir; başvuru sahibinin adına sunulur.'
+                'Yatırımcılar, girişimciler, yetenekler ve gayrimenkul sahipleri için Suudi Premium İkamet: uygunluk kontrolü, kategori seçimi ve eksiksiz başvuru dosyası.'
         },
         hero: {
             title: 'Krallık’ta *kendi şartlarınızla* yaşayın ve yatırım yapın.',
@@ -622,7 +646,9 @@ export default {
         faqs: [
             { q: 'Premium İkamet bana neler sağlar?', a: 'Kategoriye bağlı olarak avantajlar arasında işveren sponsoru olmadan Krallık’ta yaşamak, gayrimenkul sahibi olmak, iş yapmak ve aile bireylerine sponsor olmak bulunabilir. Her kategorinin avantajlarını durumunuz için açıklarız.' },
             { q: 'Premium İkamet, şirketim üzerinden alınan ikametten daha mı iyi?', a: 'Farklı ihtiyaçlara hizmet ederler. Şirkete bağlı ikamet şirketteki rolünüze bağlıdır; Premium İkamet ise kişiseldir ve şirketten bağımsızdır. Pek çok müşteri ikisini karşılaştırır; tartmanıza yardımcı oluruz.' },
-            { q: 'Bir başvuru ne kadar sürer?', a: 'İşlem süreleri kategoriye ve dosyanın ne kadar eksiksiz olduğuna göre değişir. İyi hazırlanmış bir başvuru gecikmelerin çoğunu önler.' }
+            { q: 'Bir başvuru ne kadar sürer?', a: 'İşlem süreleri kategoriye ve dosyanın ne kadar eksiksiz olduğuna göre değişir. İyi hazırlanmış bir başvuru gecikmelerin çoğunu önler.' },
+            { q: 'Hangi Premium İkamet kategorileri mevcut?', a: 'Kategoriler arasında üstün yetenek, üstün zekâlı bireyler, yatırımcılar, girişimciler ve gayrimenkul sahipleri ile süreli ve süresiz ikamet bulunur. Her kategorinin kendi kriterleri ve ücretleri vardır.' },
+            { q: 'Premium İkamet ile aileme sponsor olabilir miyim?', a: 'Evet. Premium İkamet, sahibinin programın kurallarına göre aile üyelerine sponsor olmasına izin verir. Onları da başvuru planınıza dahil ederiz.' }
         ],
         related: ['work-visas', 'company-formation', 'real-estate']
     },
@@ -633,7 +659,7 @@ export default {
         meta: {
             title: 'Suudi Arabistan’da bordro ve İK uyumu',
             description:
-                'Suudi bordro ve İK uyumu: aylık bordro, GOSI primleri, Mudad üzerinden Ücret Koruma Sistemi, Qiwa’da sözleşmeler, kıdem tazminatı ve Suudileştirme takibi.'
+                'Aylık bordro, GOSI primleri, Mudad üzerinden Ücret Koruma Sistemi, Qiwa sözleşmeleri, kıdem tazminatı ve Suudileştirme takibi.'
         },
         hero: {
             title: 'Doğru bordro, *her ay*.',
@@ -670,7 +696,9 @@ export default {
         faqs: [
             { q: 'Ücret Koruma Sistemi nedir?', a: 'İşverenlerin maaşları bankalar aracılığıyla ödemesini ve ödemeleri bildirmesini zorunlu kılan bir sistemdir; böylece kurumlar çalışanların tam ve zamanında ödendiğini teyit edebilir. Uyumsuzluk, şirketin kamu hizmetlerini kısıtlayabilir.' },
             { q: 'Yabancı çalışanlar GOSI primi öder mi?', a: 'Primler Suudi ve Suudi olmayan çalışanlar için farklıdır. Yabancılar için işveren iş kazası primi öder; Suudi çalışanlar ise emeklilik ve işsizlik sigortası kapsamındadır. Güncel oranları uygularız.' },
-            { q: 'Kıdem tazminatı hesaplaşmalarını yürütebilir misiniz?', a: 'Evet. Kıdem tazminatlarını ve nihai hesaplaşmaları İş Kanunu’na ve iş sözleşmesine uygun olarak hesaplarız.' }
+            { q: 'Kıdem tazminatı hesaplaşmalarını yürütebilir misiniz?', a: 'Evet. Kıdem tazminatlarını ve nihai hesaplaşmaları İş Kanunu’na ve iş sözleşmesine uygun olarak hesaplarız.' },
+            { q: 'Maaşlar Ücret Koruma Sistemi üzerinden ödenmezse ne olur?', a: 'Uyumsuzluk cezalara ve yeni çalışma vizesi gibi bazı kamu hizmetlerinin durdurulmasına yol açabilir. Bordroyu her ay Mudad üzerinden yürütmek şirketinizin durumunu sağlam tutar.' },
+            { q: 'Kıdem tazminatı nasıl hesaplanır?', a: 'Suudi İş Kanunu’na göre çalışanın son ücreti ve hizmet süresi esas alınır: genellikle ilk beş yılın her biri için yarım aylık ücret, sonraki her yıl için tam aylık ücret; bazı istifa durumlarında indirim uygulanır.' }
         ],
         related: ['gro-pro-services', 'work-visas', 'accounting']
     },
@@ -679,9 +707,9 @@ export default {
         title: 'Muhasebe ve defter tutma',
         short: 'Yerel standartlara göre tutulan defterler, her ay.',
         meta: {
-            title: 'Muhasebe ve defter tutma',
+            title: 'Muhasebe ve defter tutma hizmetleri',
             description:
-                'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan ve BVI’daki şirketler için defter tutma, aylık yönetim raporları, e-fatura ve yıl sonu desteği — BizPath’ten.'
+                'Suudi Arabistan, ABD, Birleşik Krallık ve diğer pazarlardaki şirketler için aylık defter tutma, mutabakat, yönetim raporları, e-fatura ve yıl sonu desteği.'
         },
         hero: {
             title: 'Temiz defterler. *Net* rakamlar.',
@@ -718,7 +746,9 @@ export default {
         faqs: [
             { q: 'Suudi şirketimin denetlenmiş finansal tablolara ihtiyacı var mı?', a: 'Suudi Arabistan’da tescilli çoğu şirket yıllık finansal tablo hazırlamak zorundadır ve pek çoğunun bunları lisanslı bir denetçiye denetletmesi gerekir. Denetlenmiş tablolar genellikle zekât ve vergi beyanı için de gereklidir. Şirketiniz için gerekliliği teyit ederiz.' },
             { q: 'Hangi muhasebe yazılımını kullanıyorsunuz?', a: 'Önde gelen bulut muhasebe platformlarıyla çalışırız ve genellikle sizinkinde de çalışabiliriz. Suudi şirketleri için sistemin e-fatura gerekliliklerini de desteklemesi gerekir.' },
-            { q: 'Genel merkezimize onların formatında raporlama yapabilir misiniz?', a: 'Evet. Aylık raporlama paketlerini grubunuzun hesap planında, formatında ve para biriminde hazırlarız.' }
+            { q: 'Genel merkezimize onların formatında raporlama yapabilir misiniz?', a: 'Evet. Aylık raporlama paketlerini grubunuzun hesap planında, formatında ve para biriminde hazırlarız.' },
+            { q: 'Defter tutma ile denetim arasındaki fark nedir?', a: 'Defter tutma, işlemlerinizi yıl boyunca kaydeder ve mutabakatını yapar. Denetim ise mali tablolarınızın lisanslı bir denetçi tarafından bağımsız olarak incelenmesi ve görüş verilmesidir.' },
+            { q: 'Suudi Arabistan’da e-fatura konusunda destek veriyor musunuz?', a: 'Evet. Uyumlu fatura yazılımı ve şirketinize uygulanan entegrasyon adımları dahil, ZATCA’nın e-fatura (Fatoora) şartlarını karşılamanıza yardımcı oluruz.' }
         ],
         related: ['zakat-tax', 'payroll-hr', 'process-ipo-readiness']
     },
@@ -727,9 +757,9 @@ export default {
         title: 'Zekât, KDV ve kurumlar vergisi',
         short: 'Zekât, KDV ve kurumlar gelir vergisi, doğru ve zamanında beyan edilir.',
         meta: {
-            title: 'Suudi Arabistan’da zekât, KDV ve kurumlar vergisi uyumu',
+            title: 'Suudi Arabistan’da zekât, KDV ve kurumlar vergisi',
             description:
-                'Suudi Arabistan’da zekât, kurumlar gelir vergisi, KDV, stopaj ve e-fatura uyumu — BizPath tarafından lisanslı vergi ve denetim iş ortaklarıyla koordine edilir.'
+                'Suudi Arabistan’da zekât, kurumlar gelir vergisi, KDV, stopaj ve e-fatura uyumu; lisanslı vergi ve denetim iş ortaklarıyla koordineli.'
         },
         hero: {
             title: 'Vergi beyanları, özenle *yürütülür*.',
@@ -766,7 +796,9 @@ export default {
         faqs: [
             { q: 'Şirketim zekât mı yoksa kurumlar vergisi mi öder?', a: 'Ortaklık yapısına bağlıdır. Genel olarak Suudi ve KİK’li pay sahiplerine ait kısım zekâta, diğer yabancı pay sahiplerine ait kısım kurumlar gelir vergisine tabidir. Karma ortaklı şirketler her ikisini de ödeyebilir.' },
             { q: 'Bir şirketin KDV’ye ne zaman kaydolması gerekir?', a: 'Vergiye tabi teslimler bir eşiği aştığında kayıt zorunlu hale gelir; eşiğin altında gönüllü kayıt mümkündür. Ne zaman kayıt yaptırmanız gerektiğini belirlemenize yardımcı olur ve başvuruyu şirketiniz veya atanmış vergi temsilcinizle koordine ederiz.' },
-            { q: 'Fatoora nedir?', a: 'ZATCA’nın e-fatura programıdır. İşletmeler belirli bir formatta elektronik fatura düzenler ve sonraki aşamalarda faturalama sistemlerini ZATCA’ya bağlar. Aşamalar şirketlere dalgalar hâlinde uygulanır.' }
+            { q: 'Fatoora nedir?', a: 'ZATCA’nın e-fatura programıdır. İşletmeler belirli bir formatta elektronik fatura düzenler ve sonraki aşamalarda faturalama sistemlerini ZATCA’ya bağlar. Aşamalar şirketlere dalgalar hâlinde uygulanır.' },
+            { q: 'Suudi Arabistan’da stopaj vergisi nedir?', a: 'Suudi Arabistan’dan yerleşik olmayanlara yapılan kâr payı, gayri maddi hak bedeli ve hizmet ücreti gibi bazı ödemelerden alınan vergidir. Suudi ödeyici bunu keser ve süresi içinde ZATCA’ya öder.' },
+            { q: 'Beyanname geç verilirse ne olur?', a: 'ZATCA geç kayıt, geç beyan ve geç ödeme için ceza uygulayabilir. Bir uyum takvimi ve düzenli tutulan kayıtlar bunlardan kaçınmanıza yardımcı olur.' }
         ],
         related: ['accounting', 'payroll-hr', 'corporate-structuring']
     },
@@ -775,9 +807,9 @@ export default {
         title: 'İş başvurusu desteği',
         short: 'Suudi Arabistan’da iş başvurusu, düzgün hazırlanmış. Yakında.',
         meta: {
-            title: 'Suudi Arabistan’daki pozisyonlar için iş başvurusu desteği (yakında)',
+            title: 'Suudi iş başvurusu desteği (yakında)',
             description:
-                'BizPath’ten yakında: Suudi Arabistan’da işe başvuran profesyonellere destek — Suudi işverenler için özgeçmiş, diploma tasdiki, mesleki kayıt ve işe alındıktan sonra taşınma.'
+                'Yakında: Suudi Arabistan’da işe başvuran profesyonellere özgeçmiş, diploma tasdiki, mesleki kayıt ve işe alındıktan sonra taşınma desteği.'
         },
         hero: {
             title: 'Bir sonraki pozisyonunuz, *Krallık’ta*.',
@@ -814,7 +846,9 @@ export default {
         faqs: [
             { q: 'Bu hizmet ne zaman kullanılabilir olacak?', a: 'Şu anda hazırlıyoruz. İlginizi kaydedin; hizmet açılır açılmaz neyin dahil olduğu ve ücretler hakkında bilgiyle sizinle iletişime geçelim.' },
             { q: 'Adaylara iş buluyor musunuz?', a: 'Odağımız güçlü başvurular ve belgelerinizle kayıtlarınızın hazır olmasını sağlamak olacak. Mülakat veya teklif garanti etmiyoruz; işverenler kendi işe alım kararlarını verir.' },
-            { q: 'Çalışma vizesi alabilmem için önce iş teklifine ihtiyacım var mı?', a: 'Genel olarak evet. Suudi çalışma vizelerine genellikle işveren sponsor olur; bu nedenle vize süreci bir teklifi kabul ettiğinizde başlar. Gerekecek belgeleri önceden hazırlamanıza yardımcı olabiliriz.' }
+            { q: 'Çalışma vizesi alabilmem için önce iş teklifine ihtiyacım var mı?', a: 'Genel olarak evet. Suudi çalışma vizelerine genellikle işveren sponsor olur; bu nedenle vize süreci bir teklifi kabul ettiğinizde başlar. Gerekecek belgeleri önceden hazırlamanıza yardımcı olabiliriz.' },
+            { q: 'Suudi Arabistan’daki işler için hangi belgeleri hazırlamalıyım?', a: 'Güncel bir özgeçmiş, diploma ve mesleki sertifikalarınız, deneyim belgeleriniz ve düzenlenmiş meslekler için Suudi Mühendisler Konseyi veya Suudi Sağlık Uzmanlıkları Komisyonu gibi ilgili Suudi kuruluşa kayıt.' },
+            { q: 'İlgimi nasıl bildirebilirim?', a: 'Görüşme formunu kullanın ve iş başvurusu desteğini seçin. Hizmet açıldığında sizinle iletişime geçeceğiz.' }
         ],
         related: ['work-visas', 'document-attestation', 'legal-translation']
     }

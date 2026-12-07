@@ -7,9 +7,9 @@ export default {
         title: 'Market-entry consulting',
         short: 'A clear-eyed plan for entering a new market — before you commit capital.',
         meta: {
-            title: 'Market-entry consulting',
+            title: 'Market-entry consulting & expansion planning',
             description:
-                'Market-entry planning for Saudi Arabia, the US, the UK, Türkiye, Pakistan and the BVI: entry route, structure, costs, timeline and approvals — mapped by BizPath before you commit.'
+                'A written market-entry plan for Saudi Arabia, the US, the UK, Türkiye, Pakistan or the BVI: entry route, structure, costs, timeline and approvals.'
         },
         hero: {
             title: 'Know the route *before* you set out.',
@@ -46,7 +46,9 @@ export default {
         faqs: [
             { q: 'Is a consultation enough, or do we need a full entry plan?', a: 'For a simple setup, a consultation often answers the key questions. A written plan is worth it when the activity is regulated, several entities or jurisdictions are involved, or a board needs to approve the budget.' },
             { q: 'Do you research demand and competitors?', a: 'Our focus is the legal, regulatory and operational route into a market. For commercial research, we work alongside your own team or a specialist research firm.' },
-            { q: 'Can you carry out the plan once it is approved?', a: 'Yes. Most clients ask us to carry out the plan we prepare, so the team that mapped the route takes you through it.' }
+            { q: 'Can you carry out the plan once it is approved?', a: 'Yes. Most clients ask us to carry out the plan we prepare, so the team that mapped the route takes you through it.' },
+            { q: 'What does a market-entry plan include?', a: 'The realistic entry routes, a check of your activity and ownership, a cost and timeline model, the operating requirements for banking, tax and hiring, the main risks, and a written step-by-step plan.' },
+            { q: 'Which markets do you advise on?', a: 'Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan and the British Virgin Islands, including how they work together in a group structure.' }
         ],
         related: ['company-formation', 'licences-registrations', 'saudi-partners']
     },
@@ -55,9 +57,9 @@ export default {
         title: 'Saudi partner search and structuring',
         short: 'The right local partner, found carefully and structured properly.',
         meta: {
-            title: 'Saudi partner search and partnership structuring',
+            title: 'Saudi partner search & partnership structuring',
             description:
-                'When a Saudi partner makes sense — for a restricted activity, market access or a joint venture — BizPath helps you assess, vet, structure and document the partnership.'
+                'Find, vet and structure the right Saudi partner for a restricted activity, market access or a joint venture, with clear and lawful partnership agreements.'
         },
         hero: {
             title: 'A local partner, *on the right terms*.',
@@ -94,7 +96,9 @@ export default {
         faqs: [
             { q: 'Do I need a Saudi partner to set up in the Kingdom?', a: 'In many activities, no. Where the activity is open to foreign investment, a foreign investor can own the company outright after MISA investor registration. Some activities still require Saudi participation, so we check yours before recommending a route.' },
             { q: 'What is tasattur?', a: 'It is the practice of a Saudi national holding a business on paper for a foreigner who actually owns or runs it. It is prohibited and heavily penalised. A properly structured partnership or a licensed foreign-owned company is the lawful route.' },
-            { q: 'Can a Saudi partner hold a minority stake?', a: 'Yes, where the activity allows it. The ownership split, control rights and profit share are commercial terms you agree, within the rules that apply to your activity.' }
+            { q: 'Can a Saudi partner hold a minority stake?', a: 'Yes, where the activity allows it. The ownership split, control rights and profit share are commercial terms you agree, within the rules that apply to your activity.' },
+            { q: 'How do you vet a potential Saudi partner?', a: 'We review the candidate’s commercial registration, ownership, track record, financial standing and reputation, and look for conflicts of interest. Formal legal due diligence is carried out with licensed counsel.' },
+            { q: 'What should a partnership agreement in Saudi Arabia cover?', a: 'Ownership and capital contributions, management and control, decisions that need both parties’ consent, profit distribution, deadlock, share transfers and exit. Qualified counsel should review it before signing.' }
         ],
         related: ['market-entry-consulting', 'corporate-structuring', 'legal-support']
     },
@@ -103,9 +107,9 @@ export default {
         title: 'Free zones and special economic zones',
         short: 'The right zone for your model — and the incentives that come with it.',
         meta: {
-            title: 'Saudi free zones and special economic zones',
+            title: 'Saudi special economic zones & free zones',
             description:
-                'Compare Saudi Arabia’s special economic zones and incentive programmes. BizPath assesses eligibility, prepares applications and sets up your zone entity.'
+                'Compare Saudi Arabia’s special economic zones and incentive programmes. BizPath checks eligibility, prepares applications and sets up your zone entity.'
         },
         hero: {
             title: 'Set up where the *incentives* are.',
@@ -142,7 +146,9 @@ export default {
         faqs: [
             { q: 'Are Saudi special economic zones the same as UAE-style free zones?', a: 'Not exactly. Saudi zones are built around specific sectors, with their own regulations and incentives. Whether a zone beats a standard setup depends on your activity and where your customers are.' },
             { q: 'Can a zone company sell into the rest of Saudi Arabia?', a: 'Generally yes, subject to the zone’s rules, which may treat sales into the wider market differently for customs or tax purposes. We check how this would work for your model.' },
-            { q: 'Is a zone always cheaper?', a: 'Not necessarily. Incentives can be valuable, but they come with conditions and sometimes higher setup requirements. We compare the full picture with you.' }
+            { q: 'Is a zone always cheaper?', a: 'Not necessarily. Incentives can be valuable, but they come with conditions and sometimes higher setup requirements. We compare the full picture with you.' },
+            { q: 'Which special economic zones are there in Saudi Arabia?', a: 'Saudi Arabia launched special economic zones in 2023, including zones in King Abdullah Economic City, Ras Al-Khair and Jazan and a Cloud Computing zone, alongside logistics zones, economic cities and industrial areas. Each has its own target sectors and incentives.' },
+            { q: 'Who can set up in a special economic zone?', a: 'Each zone authority sets its eligible activities and conditions, which may cover investment, employment and activity limits. We review your business model against the zone’s criteria before you apply.' }
         ],
         related: ['company-formation', 'market-entry-consulting', 'licences-registrations']
     },
@@ -151,9 +157,9 @@ export default {
         title: 'Business incubators and soft landing',
         short: 'A lighter first step into the Kingdom for early-stage companies.',
         meta: {
-            title: 'Business incubators and soft-landing programmes in Saudi Arabia',
+            title: 'Saudi business incubators & soft-landing',
             description:
-                'Early-stage entry into Saudi Arabia through incubators, accelerators and soft-landing programmes — BizPath helps you find the right programme, apply and set up.'
+                'Enter Saudi Arabia through an incubator, accelerator or soft-landing programme. We help you choose, apply and set up the company, licences and visas.'
         },
         hero: {
             title: 'A *soft landing* in Saudi Arabia.',
@@ -190,7 +196,9 @@ export default {
         faqs: [
             { q: 'Do incubators in Saudi Arabia take equity?', a: 'Some do and some do not. Government-backed programmes often offer support without taking equity, while accelerators may invest in exchange for a stake. We help you compare the terms.' },
             { q: 'Do I still need a company and a licence?', a: 'Usually, yes — at least once you start trading or hiring. Some programmes help with licensing; we coordinate the setup so it fits the programme’s timeline.' },
-            { q: 'Is a simplified joint stock company a good fit for a startup?', a: 'Often. It was designed with flexibility in mind and can suit companies planning to bring in investors. We compare it with an LLC for your situation.' }
+            { q: 'Is a simplified joint stock company a good fit for a startup?', a: 'Often. It was designed with flexibility in mind and can suit companies planning to bring in investors. We compare it with an LLC for your situation.' },
+            { q: 'How do I choose the right incubator or accelerator?', a: 'Match the programme to your stage, your sector and what you need most, whether funding, pilots with buyers, workspace or introductions. Then compare the terms, including any equity, and the programme’s track record.' },
+            { q: 'Can incubators help with visas and licensing?', a: 'Some programmes offer licensing support or soft-landing packages, but you will usually still need a company, licences and visas. We line these up so your place in the programme turns into a working presence.' }
         ],
         related: ['company-formation', 'premium-residency', 'corporate-structuring']
     },
@@ -199,9 +207,9 @@ export default {
         title: 'GRO and PRO services',
         short: 'Government transactions coordinated — on every platform, every time.',
         meta: {
-            title: 'GRO and PRO services in Saudi Arabia',
+            title: 'GRO & PRO services in Saudi Arabia',
             description:
-                'Government relations (GRO) and PRO services in Saudi Arabia: Qiwa, Muqeem, GOSI, ZATCA, Balady, Chamber of Commerce transactions and renewals, coordinated by BizPath and delivered through licensed local partners.'
+                'Government transactions on Qiwa, Muqeem, GOSI, ZATCA, Balady and the Chamber of Commerce, with renewals and expiry tracking through licensed partners.'
         },
         hero: {
             title: 'Government transactions, *off your desk*.',
@@ -238,7 +246,9 @@ export default {
         faqs: [
             { q: 'What is the difference between GRO and PRO?', a: 'In the Gulf the terms are used almost interchangeably. Both describe the person or team that handles a company’s transactions with government authorities.' },
             { q: 'Do we need to share our government account passwords?', a: 'No. You keep control of your accounts and can grant the licensed provider delegated access where the platform allows it.' },
-            { q: 'Can you handle transactions for employees’ families?', a: 'Where the regulations allow, yes — for example dependants’ residency transactions linked to an employee’s file.' }
+            { q: 'Can you handle transactions for employees’ families?', a: 'Where the regulations allow, yes — for example dependants’ residency transactions linked to an employee’s file.' },
+            { q: 'Which government platforms do you work with?', a: 'Qiwa, Muqeem, GOSI, ZATCA, Balady, Mudad, the Ministry of Commerce and the Chamber of Commerce, among others, through licensed government-services partners acting under your authorisation.' },
+            { q: 'Can you take over from our current GRO provider?', a: 'Yes. We review the status of your accounts, expiry dates and pending transactions, arrange the handover and update the authorisations, so nothing is missed in the transition.' }
         ],
         related: ['work-visas', 'payroll-hr', 'licences-registrations']
     },
@@ -247,9 +257,9 @@ export default {
         title: 'Document attestation and apostille',
         short: 'Foreign documents prepared so authorities and banks will accept them.',
         meta: {
-            title: 'Document attestation and apostille',
+            title: 'Document attestation & apostille services',
             description:
-                'Notarisation, apostille and attestation of corporate and personal documents for use in Saudi Arabia, the US, the UK, Türkiye, Pakistan and the BVI — managed end to end by BizPath.'
+                'Notarisation, apostille and embassy attestation of corporate and personal documents for Saudi Arabia, the US, the UK, Türkiye, Pakistan and the BVI.'
         },
         hero: {
             title: 'Documents *accepted* the first time.',
@@ -286,7 +296,9 @@ export default {
         faqs: [
             { q: 'What is an apostille?', a: 'A certificate issued by a designated authority in the country where a document originates. Between countries that belong to the Apostille Convention, it replaces the longer chain of embassy attestations.' },
             { q: 'Which documents usually need certifying for a Saudi company?', a: 'Typically the shareholder’s certificate of incorporation, articles of association, the board resolution approving the investment and any powers of attorney — and, for individuals, passports and sometimes qualifications.' },
-            { q: 'Can you handle documents issued in several countries?', a: 'Yes. Groups often have documents from more than one country. We run each route in parallel so the documents arrive together.' }
+            { q: 'Can you handle documents issued in several countries?', a: 'Yes. Groups often have documents from more than one country. We run each route in parallel so the documents arrive together.' },
+            { q: 'How long does attestation take?', a: 'It depends on the issuing country, whether an apostille or a chain of attestations is needed and courier times. Apostilles are usually quicker. We give you an estimate once we know which documents and countries are involved.' },
+            { q: 'Do I need to send original documents?', a: 'Often, yes. Many authorities certify original documents or notarised copies. We tell you exactly what is needed for each document and how to send it securely.' }
         ],
         related: ['legal-translation', 'company-formation', 'work-visas']
     },
@@ -295,9 +307,9 @@ export default {
         title: 'Certified legal translation',
         short: 'Accurate Arabic and English translations, certified for official use.',
         meta: {
-            title: 'Certified legal translation (Arabic–English)',
+            title: 'Certified legal translation: Arabic–English',
             description:
-                'Certified translation of corporate, legal and personal documents between Arabic and English for Saudi authorities, banks and contracts — coordinated by BizPath.'
+                'Certified Arabic–English translation of corporate, legal and personal documents for Saudi authorities, banks and contracts, with consistent terminology.'
         },
         hero: {
             title: 'Every word *accounted for*.',
@@ -334,7 +346,9 @@ export default {
         faqs: [
             { q: 'Do Saudi authorities accept documents in English?', a: 'Some platforms accept English for certain documents, but many filings need an Arabic translation, often certified. We confirm the requirement for each document.' },
             { q: 'What is a certified translation?', a: 'A translation produced and stamped by an accredited translation office, confirming it is a true translation of the original. Authorities may also require the original itself to be certified.' },
-            { q: 'Which language prevails in a bilingual contract?', a: 'The contract should say so. Before Saudi courts and authorities the Arabic version is usually relied on, so its accuracy matters.' }
+            { q: 'Which language prevails in a bilingual contract?', a: 'The contract should say so. Before Saudi courts and authorities the Arabic version is usually relied on, so its accuracy matters.' },
+            { q: 'Which documents usually need a certified Arabic translation?', a: 'Commonly articles of association, certificates of incorporation, board resolutions, powers of attorney, financial statements and personal documents such as degrees and marriage certificates.' },
+            { q: 'How do you keep names and terms consistent across documents?', a: 'We keep a glossary for your file, with names, entity details and key legal terms, and check every translation against your passports and registrations. Inconsistent spellings are a common cause of rejections.' }
         ],
         related: ['document-attestation', 'company-formation', 'legal-support']
     },
@@ -343,9 +357,9 @@ export default {
         title: 'Vendor registration and prequalification',
         short: 'Registered and prequalified with the Kingdom’s largest buyers.',
         meta: {
-            title: 'Vendor registration and prequalification in Saudi Arabia',
+            title: 'Saudi vendor registration & prequalification',
             description:
-                'Vendor registration and prequalification with major Saudi buyers — national companies, giga-projects and government procurement on Etimad — supported by BizPath.'
+                'Register and prequalify as a supplier with major Saudi buyers, from national companies and giga-projects to government procurement on Etimad.'
         },
         hero: {
             title: 'On the vendor list. *Ready* to bid.',
@@ -382,7 +396,9 @@ export default {
         faqs: [
             { q: 'Do I need a Saudi company to register as a vendor?', a: 'For many buyers and categories, yes — or at least it improves your chances considerably. Some buyers register foreign suppliers for certain categories. We check the position for your targets.' },
             { q: 'What is local content, and why does it matter?', a: 'Saudi buyers increasingly favour suppliers that create value in the Kingdom — through local staff, spending, manufacturing or training. Programmes measure this, and it can affect how bids are scored.' },
-            { q: 'How long does prequalification take?', a: 'It varies by buyer and category, from a few weeks to several months for complex categories. We give you a realistic estimate for your targets.' }
+            { q: 'How long does prequalification take?', a: 'It varies by buyer and category, from a few weeks to several months for complex categories. We give you a realistic estimate for your targets.' },
+            { q: 'Which Saudi buyers can you help us register with?', a: 'National companies such as Aramco and SABIC, giga-projects and government entities buying through Etimad, among others. We help you choose the buyers and categories that fit your offering.' },
+            { q: 'What documents are usually needed for vendor registration?', a: 'Typically your commercial registration, zakat, VAT, GOSI and Saudization certificates, financial statements, relevant ISO certificates, experience references and your local-content position.' }
         ],
         related: ['iso-certification', 'company-formation', 'gro-pro-services']
     },
@@ -391,9 +407,9 @@ export default {
         title: 'ISO certification readiness',
         short: 'From gap analysis to certificate — for the ISO standards buyers ask for.',
         meta: {
-            title: 'ISO certification readiness (ISO 9001, 14001, 45001, 27001)',
+            title: 'ISO certification readiness: 9001, 27001 & more',
             description:
-                'ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001 and more: gap analysis, documentation, implementation and audit preparation, with certification by accredited bodies.'
+                'Prepare for ISO 9001, 14001, 45001 and ISO/IEC 27001 certification: gap analysis, documentation, training and an internal audit before certification.'
         },
         hero: {
             title: 'Certified systems that *actually* run.',
@@ -430,7 +446,9 @@ export default {
         faqs: [
             { q: 'Which ISO standard do we need?', a: 'Start with what your customers and tenders ask for. ISO 9001 is the most common; ISO 14001, ISO 45001 and ISO/IEC 27001 are often required in industrial, construction and technology work.' },
             { q: 'Can we certify to several standards at once?', a: 'Yes. An integrated management system can cover several standards with shared processes and a combined audit, which saves time and cost.' },
-            { q: 'Does certification need renewing?', a: 'Certificates are typically valid for three years, with surveillance audits in between. We can support you through those as well.' }
+            { q: 'Does certification need renewing?', a: 'Certificates are typically valid for three years, with surveillance audits in between. We can support you through those as well.' },
+            { q: 'How long does ISO certification take?', a: 'Often a few months. It depends on the standard, the size of your organisation and how much of the system is already in place. We give you a realistic plan after the gap analysis.' },
+            { q: 'Do Saudi buyers require ISO certification?', a: 'Many large buyers and prequalification processes ask for ISO 9001 and, depending on the category, other standards such as ISO 45001 or ISO/IEC 27001. We check what your target buyers expect.' }
         ],
         related: ['vendor-registration', 'process-ipo-readiness', 'gro-pro-services']
     },
@@ -439,9 +457,9 @@ export default {
         title: 'Office and property search',
         short: 'Find, lease or buy the right premises in the Kingdom.',
         meta: {
-            title: 'Office and commercial property search in Saudi Arabia',
+            title: 'Office and property search in Saudi Arabia',
             description:
-                'Office, warehouse and commercial property search in Saudi Arabia: requirements, shortlisting, lease review and Ejar registration — with licensed brokers where required.'
+                'Find offices, warehouses and commercial premises in Saudi Arabia: requirements brief, shortlist, lease review and Ejar registration with licensed brokers.'
         },
         hero: {
             title: 'The right premises, *found* for you.',
@@ -478,7 +496,9 @@ export default {
         faqs: [
             { q: 'Do I need an office to register a company in Saudi Arabia?', a: 'You need a registered address and, for most activities, premises suited to what you do. Requirements differ by activity; some businesses can start in a serviced or shared office.' },
             { q: 'What is Ejar?', a: 'Ejar is the national platform for registering lease contracts. Commercial leases are typically documented there, and a registered lease is often needed for licensing and other government transactions.' },
-            { q: 'Can a foreign-owned company buy property in Saudi Arabia?', a: 'In many cases, yes, for its business purposes and subject to approvals and location rules. We confirm what applies to your situation before you commit.' }
+            { q: 'Can a foreign-owned company buy property in Saudi Arabia?', a: 'In many cases, yes, for its business purposes and subject to approvals and location rules. We confirm what applies to your situation before you commit.' },
+            { q: 'What should I check before signing a commercial lease in Saudi Arabia?', a: 'That the permitted use matches your activity and municipal licensing, the lease can be registered on Ejar, the term and renewal terms suit your plans, and the premises can meet fit-out and civil defence requirements.' },
+            { q: 'Do you help with warehouses and industrial premises?', a: 'Yes. We search for warehouses, industrial units and logistics space, and check zoning, specifications and the licences your activity needs.' }
         ],
         related: ['company-formation', 'gro-pro-services', 'licences-registrations']
     },
@@ -487,9 +507,9 @@ export default {
         title: 'Work visas and residency (iqama)',
         short: 'Work visas, permits and iqamas for your team, without the friction.',
         meta: {
-            title: 'Saudi work visas, work permits and iqama',
+            title: 'Saudi work visas, work permits & iqama',
             description:
-                'Saudi work visas, work permits and residency (iqama) for employees, owners and managers: applications coordinated by BizPath and submitted through employer accounts or licensed providers.'
+                'Work visas, work permits and iqama for employees, owners and managers in Saudi Arabia, filed through employer accounts or licensed providers.'
         },
         hero: {
             title: 'Your team in the Kingdom, *properly* documented.',
@@ -526,7 +546,9 @@ export default {
         faqs: [
             { q: 'How many work visas can a new company get?', a: 'It depends on the company’s activity, size, Saudization quotas under the Nitaqat programme and the allocation rules in force. New companies often start with a small allocation that grows with the business. We help you plan realistically.' },
             { q: 'Can the owner of the company get residency?', a: 'Foreign investors and managers can usually obtain residency through the company. Premium Residency is another route for eligible individuals.' },
-            { q: 'What happens when an employee leaves?', a: 'Depending on the case, the employee transfers to a new employer or leaves the Kingdom on a final exit visa. We coordinate the transaction through the employer’s accounts or a licensed provider and keep the company’s records aligned.' }
+            { q: 'What happens when an employee leaves?', a: 'Depending on the case, the employee transfers to a new employer or leaves the Kingdom on a final exit visa. We coordinate the transaction through the employer’s accounts or a licensed provider and keep the company’s records aligned.' },
+            { q: 'What is the difference between a work visa, a work permit and an iqama?', a: 'The work visa lets the employee enter the Kingdom for employment. The work permit, issued through Qiwa, authorises them to work for the employer. The iqama is the residency permit and ID they hold while living in Saudi Arabia.' },
+            { q: 'Can employees bring their families to Saudi Arabia?', a: 'Many can, subject to conditions such as profession and income. We coordinate family visas and dependants’ iqamas alongside the employee’s own file.' }
         ],
         related: ['gro-pro-services', 'premium-residency', 'payroll-hr']
     },
@@ -535,9 +557,9 @@ export default {
         title: 'Saudi visit visas',
         short: 'Business and tourist visit visas for the Kingdom, arranged correctly.',
         meta: {
-            title: 'Saudi business and tourist visit visas',
+            title: 'Saudi business & tourist visit visas',
             description:
-                'Business visit visas, invitations and eVisas for Saudi Arabia — BizPath helps investors, partners and clients choose the right visa and prepare a complete application.'
+                'Choose the right Saudi visit visa, from tourist eVisas to business visit visas with company invitations, and prepare a complete application.'
         },
         hero: {
             title: 'Visit the Kingdom *with the right visa*.',
@@ -574,7 +596,9 @@ export default {
         faqs: [
             { q: 'Can I attend business meetings on a tourist eVisa?', a: 'Tourist visas are intended for tourism and related activities. For business trips a business visit visa is usually more appropriate. We help you choose the right category for your trip.' },
             { q: 'Can a visitor work in Saudi Arabia?', a: 'No. Visit visas do not allow employment. Anyone who will work for a Saudi company needs a work visa, a work permit and residency.' },
-            { q: 'Do you arrange visas for groups?', a: 'Yes. We coordinate applications for delegations, project teams and other visitors travelling together.' }
+            { q: 'Do you arrange visas for groups?', a: 'Yes. We coordinate applications for delegations, project teams and other visitors travelling together.' },
+            { q: 'How long can I stay on a Saudi visit visa?', a: 'It depends on the visa type. Some visas allow multiple entries over their validity, with a limit on the length of each stay. Always check the validity and permitted stay shown on your visa before you travel.' },
+            { q: 'What documents are needed for a Saudi business visit visa?', a: 'Usually a passport with at least six months’ validity, a photo and an invitation from the Saudi company you are visiting, plus any documents required for your nationality.' }
         ],
         related: ['work-visas', 'market-entry-consulting', 'gro-pro-services']
     },
@@ -585,7 +609,7 @@ export default {
         meta: {
             title: 'Saudi Premium Residency applications',
             description:
-                'Saudi Premium Residency for investors, entrepreneurs, talent and property owners: eligibility and file preparation coordinated by BizPath; applications submitted in the applicant’s name.'
+                'Saudi Premium Residency for investors, entrepreneurs, talent and property owners: eligibility review, category choice and a complete application file.'
         },
         hero: {
             title: 'Live and invest in the Kingdom, *on your own terms*.',
@@ -622,7 +646,9 @@ export default {
         faqs: [
             { q: 'What does Premium Residency allow me to do?', a: 'Depending on the category, benefits can include living in the Kingdom without an employer sponsor, owning property, doing business and sponsoring family members. We explain the benefits of each category for your situation.' },
             { q: 'Is Premium Residency better than residency through my company?', a: 'They serve different needs. Company-linked residency follows your role in the company; Premium Residency is personal and independent of it. Many clients compare both, and we help you weigh them.' },
-            { q: 'How long does an application take?', a: 'Processing times vary by category and by how complete the file is. A well-prepared application avoids most delays.' }
+            { q: 'How long does an application take?', a: 'Processing times vary by category and by how complete the file is. A well-prepared application avoids most delays.' },
+            { q: 'Which Premium Residency categories are available?', a: 'Categories include special talent, gifted individuals, investors, entrepreneurs and real estate owners, as well as limited-duration and unlimited-duration residency. Each has its own criteria and fees.' },
+            { q: 'Can I sponsor my family under Premium Residency?', a: 'Yes. Premium Residency allows holders to sponsor family members, subject to the programme’s rules. We include them in your application plan.' }
         ],
         related: ['work-visas', 'company-formation', 'real-estate']
     },
@@ -631,9 +657,9 @@ export default {
         title: 'Payroll and HR compliance',
         short: 'Compliant payroll, GOSI and WPS — every month, on time.',
         meta: {
-            title: 'Payroll and HR compliance in Saudi Arabia',
+            title: 'Payroll & HR compliance in Saudi Arabia',
             description:
-                'Saudi payroll and HR compliance: monthly payroll, GOSI contributions, the Wage Protection System via Mudad, contracts on Qiwa, end-of-service benefits and Saudization tracking.'
+                'Monthly payroll, GOSI contributions, the Wage Protection System via Mudad, Qiwa contracts, end-of-service benefits and Saudization tracking.'
         },
         hero: {
             title: 'Payroll that’s right, *every month*.',
@@ -670,7 +696,9 @@ export default {
         faqs: [
             { q: 'What is the Wage Protection System?', a: 'A system that requires employers to pay salaries through banks and report the payments, so the authorities can confirm employees are paid in full and on time. Non-compliance can restrict a company’s government services.' },
             { q: 'Do expatriate employees pay GOSI?', a: 'Contributions differ for Saudi and non-Saudi employees. For expatriates the employer pays an occupational hazards contribution; Saudi employees are also covered by pensions and unemployment insurance. The company or its payroll partner applies the current rates.' },
-            { q: 'Can you handle end-of-service settlements?', a: 'Yes. We coordinate with your payroll team or a licensed payroll partner to calculate end-of-service benefits and final settlements.' }
+            { q: 'Can you handle end-of-service settlements?', a: 'Yes. We coordinate with your payroll team or a licensed payroll partner to calculate end-of-service benefits and final settlements.' },
+            { q: 'What happens if salaries are not paid through the Wage Protection System?', a: 'Non-compliance can lead to penalties and the suspension of some government services, such as new work visas. Running payroll through Mudad each month keeps your company in good standing.' },
+            { q: 'How is the end-of-service benefit calculated?', a: 'Under the Saudi Labour Law it is based on the employee’s last wage and years of service: generally half a month’s wage for each of the first five years and a full month’s wage for each year after that, with reductions in some resignation cases.' }
         ],
         related: ['gro-pro-services', 'work-visas', 'accounting']
     },
@@ -679,9 +707,9 @@ export default {
         title: 'Accounting and bookkeeping',
         short: 'Books kept to local standards, month after month.',
         meta: {
-            title: 'Accounting and bookkeeping',
+            title: 'Accounting & bookkeeping services',
             description:
-                'Bookkeeping, monthly management accounts, e-invoicing and year-end support for companies in Saudi Arabia, the US, the UK, Türkiye, Pakistan and the BVI — from BizPath.'
+                'Monthly bookkeeping, reconciliations, management accounts, e-invoicing and year-end support for companies in Saudi Arabia, the US, the UK and beyond.'
         },
         hero: {
             title: 'Clean books. *Clear* numbers.',
@@ -718,7 +746,9 @@ export default {
         faqs: [
             { q: 'Does my Saudi company need audited financial statements?', a: 'Most companies registered in Saudi Arabia must prepare annual financial statements, and many need them audited by a licensed auditor. Audited statements are also typically needed for zakat and tax filing. We confirm the requirement for your company.' },
             { q: 'Which accounting software do you use?', a: 'We work with leading cloud accounting platforms and can usually work in yours. For Saudi companies, the system must also support e-invoicing requirements.' },
-            { q: 'Can you report to our head office in their format?', a: 'Yes. We coordinate with your accountant to deliver monthly reports in your group’s format and currency.' }
+            { q: 'Can you report to our head office in their format?', a: 'Yes. We coordinate with your accountant to deliver monthly reports in your group’s format and currency.' },
+            { q: 'What is the difference between bookkeeping and an audit?', a: 'Bookkeeping records and reconciles your transactions throughout the year. An audit is an independent review of your financial statements by a licensed auditor, who gives an opinion on them.' },
+            { q: 'Do you support e-invoicing in Saudi Arabia?', a: 'Yes. We help you meet ZATCA’s e-invoicing (Fatoora) requirements, including compliant invoicing software and the integration steps that apply to your company.' }
         ],
         related: ['zakat-tax', 'payroll-hr', 'process-ipo-readiness']
     },
@@ -727,9 +757,9 @@ export default {
         title: 'Zakat, VAT and corporate tax',
         short: 'Zakat, VAT and corporate income tax, filed correctly and on time.',
         meta: {
-            title: 'Zakat, VAT and corporate tax compliance in Saudi Arabia',
+            title: 'Zakat, VAT & corporate tax in Saudi Arabia',
             description:
-                'Zakat, corporate income tax, VAT, withholding tax and e-invoicing compliance in Saudi Arabia — coordinated by BizPath through licensed tax and audit partners.'
+                'Zakat, corporate income tax, VAT, withholding tax and e-invoicing compliance in Saudi Arabia, coordinated with licensed tax and audit partners.'
         },
         hero: {
             title: 'Tax filings, *handled* with care.',
@@ -766,7 +796,9 @@ export default {
         faqs: [
             { q: 'Does my company pay zakat or corporate tax?', a: 'It depends on ownership. Broadly, the share owned by Saudi and GCC shareholders is subject to zakat, and the share owned by other foreign shareholders to corporate income tax. Companies with mixed ownership may pay both.' },
             { q: 'When does a company need to register for VAT?', a: 'Registration becomes mandatory once taxable supplies pass a threshold, and voluntary registration is possible below it. We help you assess when to register and coordinate the application with your company or its appointed tax agent.' },
-            { q: 'What is Fatoora?', a: 'ZATCA’s e-invoicing programme. Businesses issue electronic invoices in a set format and, in later phases, connect their invoicing systems to ZATCA. Phases are rolled out to companies in waves.' }
+            { q: 'What is Fatoora?', a: 'ZATCA’s e-invoicing programme. Businesses issue electronic invoices in a set format and, in later phases, connect their invoicing systems to ZATCA. Phases are rolled out to companies in waves.' },
+            { q: 'What is withholding tax in Saudi Arabia?', a: 'A tax on certain payments made from Saudi Arabia to non-residents, such as dividends, royalties and fees for services. The Saudi payer deducts it and pays it to ZATCA within the deadline.' },
+            { q: 'What happens if a return is filed late?', a: 'ZATCA can impose penalties for late registration, late filing and late payment. A compliance calendar and timely records help you avoid them.' }
         ],
         related: ['accounting', 'payroll-hr', 'corporate-structuring']
     },
@@ -775,9 +807,9 @@ export default {
         title: 'Job application support',
         short: 'Applying for work in Saudi Arabia, prepared properly. Launching soon.',
         meta: {
-            title: 'Job application support for roles in Saudi Arabia (coming soon)',
+            title: 'Saudi job application support (coming soon)',
             description:
-                'Coming soon from BizPath: help for professionals applying for jobs in Saudi Arabia — CVs for Saudi employers, qualification attestation, professional registration and the move once hired.'
+                'Coming soon: help for professionals applying for jobs in Saudi Arabia, from CVs and qualification attestation to professional registration and relocation.'
         },
         hero: {
             title: 'Your next role, *in the Kingdom*.',
@@ -814,7 +846,9 @@ export default {
         faqs: [
             { q: 'When will this service be available?', a: 'We are preparing it now. Register your interest and we will contact you as soon as it opens, with details of what is included and the fees.' },
             { q: 'Do you find jobs for candidates?', a: 'Our focus will be on strong applications and on making sure your documents and registrations are ready. We do not guarantee interviews or offers; employers make their own hiring decisions.' },
-            { q: 'Do I need a job offer before I can get a work visa?', a: 'Generally, yes. Saudi work visas are usually sponsored by the employer, so the visa process starts once you accept an offer. We can help you prepare the documents it will need in advance.' }
+            { q: 'Do I need a job offer before I can get a work visa?', a: 'Generally, yes. Saudi work visas are usually sponsored by the employer, so the visa process starts once you accept an offer. We can help you prepare the documents it will need in advance.' },
+            { q: 'Which documents should I prepare for jobs in Saudi Arabia?', a: 'An up-to-date CV, your degree and professional certificates, experience letters and, for regulated professions, registration with the relevant Saudi body, such as the Saudi Council of Engineers or the Saudi Commission for Health Specialties.' },
+            { q: 'How do I register my interest?', a: 'Use the consultation form and choose job application support. We will contact you when the service opens.' }
         ],
         related: ['work-visas', 'document-attestation', 'legal-translation']
     }

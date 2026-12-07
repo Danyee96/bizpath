@@ -2,26 +2,29 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { useSite } from '../i18n';
-import { breadcrumbLd, useSeo } from '../seo';
+import { immigrationDestinationFaqs } from '../content/page-faqs';
+import { breadcrumbLd, faqLd, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpButton from '../components/BpButton.vue';
 import BpPageHero from '../components/BpPageHero.vue';
+import BpPageFaq from '../components/BpPageFaq.vue';
 
 const route = useRoute();
-const { c, lp } = useSite();
+const { c, lp, locale } = useSite();
 const copy = computed(() => c.value.immigration);
 const destination = computed(() => copy.value.countries[route.params.destination]);
 const title = computed(() => destination.value?.title ?? copy.value.title);
 const lead = computed(() => destination.value?.description ?? copy.value.lead);
 const path = computed(() => destination.value ? `immigration/${route.params.destination}` : 'immigration');
 const contact = computed(() => ({ path: lp('contact'), query: { immigration: route.params.destination || 'general' } }));
+const faqs = computed(() => destination.value ? immigrationDestinationFaqs(locale.value, destination.value) : c.value.pageFaqs.immigration);
 const crumbs = computed(() => [
     { name: c.value.ui.home, path: '' },
     { name: copy.value.title, path: 'immigration' },
     ...(destination.value ? [{ name: destination.value.name, path: path.value }] : [])
 ]);
 
-useSeo(() => ({ title: title.value, description: lead.value, path: path.value, jsonLd: [breadcrumbLd(crumbs.value)] }));
+useSeo(() => ({ title: title.value, description: lead.value, path: path.value, jsonLd: [breadcrumbLd(crumbs.value), faqLd(faqs.value)] }));
 </script>
 
 <template>
@@ -71,6 +74,7 @@ useSeo(() => ({ title: title.value, description: lead.value, path: path.value, j
                 <BpButton :to="contact">{{ copy.contact }}</BpButton>
             </div>
         </section>
+        <BpPageFaq :items="faqs" :eyebrow="c.ui.commonQuestions" :title="c.home.faq.title" :tone="destination ? 'sand' : 'light'" />
     </div>
 </template>
 

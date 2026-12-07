@@ -9,9 +9,9 @@ import { NEWS_PUBLICATION_DATES, withPublicationDates } from './publication-date
 const content = {
     page: {
         meta: {
-            title: 'Haberler',
+            title: 'Şirketler için mevzuat ve iş dünyası haberleri',
             description:
-                'Suudi Arabistan, Amerika Birleşik Devletleri, Birleşik Krallık, Türkiye, Pakistan ve Britanya Virjin Adaları’ndaki şirketler için mevzuat ve piyasa haberleri — ne değişti, ne zaman ve işiniz için ne anlama geliyor.'
+                'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan ve BVI’daki şirketler için mevzuat ve piyasa haberleri: ne değişti, ne zaman, sizin için anlamı.'
         },
         hero: {
             eyebrow: 'Haberler',

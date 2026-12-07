@@ -5,10 +5,11 @@ import { computed, nextTick, reactive, ref, useId } from 'vue';
 import { useSite } from '../i18n';
 import { useLazyContent } from '../lazyContent';
 import { SAUDI_ELIGIBILITY_SLUG } from '../slugs';
-import { breadcrumbLd, useSeo } from '../seo';
+import { breadcrumbLd, faqLd, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpButton from '../components/BpButton.vue';
 import BpPageHero from '../components/BpPageHero.vue';
+import BpPageFaq from '../components/BpPageFaq.vue';
 
 const { c, lp, isRtl } = useSite();
 const saudi = useLazyContent('saudi');
@@ -35,7 +36,7 @@ const crumbs = computed(() => [
     { name: c.value.nav.eligibility, path }
 ]);
 
-useSeo(() => (e.value ? { title: e.value.meta.title, description: e.value.meta.description, path, jsonLd: [breadcrumbLd(crumbs.value)] } : null));
+useSeo(() => (e.value ? { title: e.value.meta.title, description: e.value.meta.description, path, jsonLd: [breadcrumbLd(crumbs.value), faqLd(c.value.pageFaqs.eligibility)] } : null));
 
 // Focus moves to the new question (or the result) once the swap transition has finished.
 const go = (to) => (step.value = to);
@@ -132,6 +133,7 @@ function restart() {
                 </div>
             </div>
         </section>
+        <BpPageFaq :items="c.pageFaqs.eligibility" :eyebrow="c.ui.commonQuestions" :title="c.home.faq.title" />
     </div>
 </template>
 

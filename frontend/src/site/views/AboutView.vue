@@ -2,10 +2,11 @@
 import { computed } from 'vue';
 import { accent, useSite } from '../i18n';
 import { CONTACT } from '../config';
-import { breadcrumbLd, useSeo } from '../seo';
+import { breadcrumbLd, faqLd, useSeo } from '../seo';
 import BpButton from '../components/BpButton.vue';
 import BpMark from '../components/BpMark.vue';
 import BpPageHero from '../components/BpPageHero.vue';
+import BpPageFaq from '../components/BpPageFaq.vue';
 import BpSectionHead from '../components/BpSectionHead.vue';
 import HomePrinciples from '../sections/home/HomePrinciples.vue';
 
@@ -28,7 +29,7 @@ useSeo(() => ({
     title: p.value.meta.title,
     description: p.value.meta.description,
     path: '/about',
-    jsonLd: [breadcrumbLd(crumbs.value), { '@type': 'AboutPage', name: p.value.meta.title }]
+    jsonLd: [breadcrumbLd(crumbs.value), { '@type': 'AboutPage', name: p.value.meta.title }, faqLd(c.value.pageFaqs.about)]
 }));
 </script>
 
@@ -86,6 +87,8 @@ useSeo(() => ({
                 </div>
             </div>
         </section>
+
+        <BpPageFaq :items="c.pageFaqs.about" :eyebrow="c.ui.commonQuestions" :title="c.home.faq.title" />
 
     </div>
 </template>

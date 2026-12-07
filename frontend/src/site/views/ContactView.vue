@@ -6,8 +6,9 @@ import { useRoute } from 'vue-router';
 import { useSite } from '../i18n';
 import { CONTACT, whatsappUrl } from '../config';
 import { formatHours } from '../contactDetails';
-import { breadcrumbLd, useSeo } from '../seo';
+import { breadcrumbLd, faqLd, useSeo } from '../seo';
 import BpInquiryForm from '../components/BpInquiryForm.vue';
+import BpPageFaq from '../components/BpPageFaq.vue';
 import BpPageHero from '../components/BpPageHero.vue';
 
 const route = useRoute();
@@ -34,7 +35,7 @@ useSeo(() => ({
     description: p.value.meta.description,
     path: '/contact',
     type: 'website',
-    jsonLd: [breadcrumbLd(crumbs.value), { '@type': 'ContactPage', name: p.value.meta.title }]
+    jsonLd: [breadcrumbLd(crumbs.value), { '@type': 'ContactPage', name: p.value.meta.title }, faqLd(c.value.pageFaqs.contact)]
 }));
 </script>
 
@@ -107,6 +108,7 @@ useSeo(() => ({
                 </aside>
             </div>
         </section>
+        <BpPageFaq :items="c.pageFaqs.contact" :eyebrow="c.ui.commonQuestions" :title="c.home.faq.title" />
     </div>
 </template>
 

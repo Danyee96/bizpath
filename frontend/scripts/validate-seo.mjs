@@ -99,7 +99,7 @@ const routes = new Set(pages.map(({ route }) => route));
                 if (!source.includes('property="article:section"')) failures.push(`${route}: article:section meta missing`);
             }
             const faq = graph.find((node) => node['@type'] === 'FAQPage');
-            if ((path === 'faq' || !path) && !faq?.mainEntity.length) failures.push(`${route}: localized FAQ schema is missing`);
+            if (!faq?.mainEntity?.length) failures.push(`${route}: localized FAQ schema is missing`);
             for (const answer of faq?.mainEntity || []) {
                 if (!body.includes(`<h3>${html(answer.name)}</h3>`) || !body.includes(`<p>${html(answer.acceptedAnswer.text)}</p>`)) {
                     failures.push(`${route}: FAQ answer is missing from static HTML`);

@@ -571,8 +571,8 @@ export default {
 
     eligibility: {
         meta: {
-            title: 'MISA licence eligibility check',
-            description: 'Six quick questions for a first view of whether you are well placed to apply for a Saudi investment (MISA) licence — free, with no account or contact details needed.'
+            title: 'MISA eligibility check: Saudi investor licence',
+            description: 'Six quick questions give you a first view of whether you are ready to apply for a Saudi MISA investment licence. Free, with no account or contact details.'
         },
         hero: {
             eyebrow: 'Eligibility check',

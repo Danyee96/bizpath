@@ -16,9 +16,9 @@ import { withSaudiGuideSources } from './saudi-guide-sources.js';
 const content = {
     page: {
         meta: {
-            title: 'Article library',
+            title: 'Business setup guides & articles',
             description:
-                'Browse BizPath guides and news on company formation, licensing, finance, and operations across our international markets.'
+                'Practical guides on company formation, licensing, banking, tax, hiring and compliance in Saudi Arabia, the US, the UK, Türkiye, Pakistan and the BVI.'
         },
         hero: {
             eyebrow: 'Articles',

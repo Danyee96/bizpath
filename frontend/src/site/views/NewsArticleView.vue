@@ -2,13 +2,15 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { SITE_URL } from '../config';
+import { articleFaqs } from '../articles';
 import { useSite } from '../i18n';
 import { isDesktop, motionReady, scrollToElement, ScrollTrigger, smoother } from '../motion';
 import { formatDay, useNews } from '../news';
-import { breadcrumbLd, countryLd, pageUrl, useSeo } from '../seo';
+import { breadcrumbLd, countryLd, faqLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpNewsCover from '../components/BpNewsCover.vue';
 import BpPageHero from '../components/BpPageHero.vue';
+import BpPageFaq from '../components/BpPageFaq.vue';
 import BpServiceCards from '../components/BpServiceCards.vue';
 import NotFoundView from './NotFoundView.vue';
 
@@ -20,6 +22,7 @@ const { c, lp, locale } = useSite();
 const { lib, stories } = useNews();
 const p = computed(() => lib.value?.page);
 const story = computed(() => stories.value.find((s) => s.slug === route.params.slug) || null);
+const faqs = computed(() => articleFaqs(story.value, locale.value, 'news'));
 
 const sectionId = (i) => `section-${i + 1}`;
 const sourceId = (n) => `source-${n}`;
@@ -153,7 +156,8 @@ useSeo(() =>
                       citation: story.value.sources.map((s) => s.url),
                       author: { '@id': `${SITE_URL}/#organization` },
                       publisher: { '@id': `${SITE_URL}/#organization` }
-                  }
+                  },
+                  faqLd(faqs.value)
               ]
           }
         : null
@@ -291,6 +295,8 @@ useSeo(() =>
                 </div>
             </div>
         </section>
+
+        <BpPageFaq :items="faqs" :eyebrow="c.ui.commonQuestions" :title="c.home.faq.title" />
 
         <section v-if="story.services?.length" class="bp-section--tight bp-sand">
             <div class="bp-container">

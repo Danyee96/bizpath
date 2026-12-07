@@ -6,15 +6,16 @@ import servicesMore from './services-more.tr.js';
 import { immigrationCopy } from './immigration.js';
 import { growthCopy } from './growth.js';
 import { complianceCopy } from './compliance.js';
+import { pageFaqCopy } from './page-faqs.js';
 
 const services = {
     'company-formation': {
         title: 'Uluslararası şirket kuruluşu',
         short: 'Doğru yapı, doğru yerde — ilk günden itibaren düzgün kurulmuş.',
         meta: {
-            title: 'Uluslararası şirket kuruluşu',
+            title: 'Uluslararası şirket kuruluşu hizmetleri',
             description:
-                'Suudi Arabistan, Amerika Birleşik Devletleri, Birleşik Krallık, Türkiye, Pakistan veya Britanya Virjin Adaları’nda şirket kurun. BizPath ülke seçiminde size yol gösterir, belgeleri, başvuruları ve teslim sürecini koordine eder.'
+                'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan veya BVI’da şirket kurun. Ülke ve yapıları karşılaştırır, başvuruları teslime kadar yönetiriz.'
         },
         hero: {
             title: 'Şirketiniz, ait olduğu yerde *kuruluyor*.',
@@ -52,7 +53,9 @@ const services = {
             { q: 'Şirketimi kurmak için seyahat etmem gerekir mi?', a: 'Çoğu zaman hayır. Pek çok adım uzaktan tamamlanabilir; ancak bazı tescil ve banka hesabı açılış süreçleri yüz yüze ziyaret veya görüntülü doğrulama gerektirir. Bunu sizin ülkeniz için en başta netleştiririz.' },
             { q: 'Yabancı uyruklu olarak şirketin %100’üne sahip olabilir miyim?', a: 'Pek çok ülke ve faaliyette evet. Bazı faaliyetler yabancı sahipliğini sınırlar veya ek onay gerektirir. Bir yapı önermeden önce faaliyetinizi özel olarak kontrol ederiz.' },
             { q: 'Hangi belgelere ihtiyacım olacak?', a: 'Genellikle her pay sahibi ve yönetici için pasaport kopyası ve adres belgesi ile işin kısa bir tanımı. Tüzel kişi pay sahiplerinin de kendi şirket belgeleri gerekir; bunlar bazen onaylı veya apostilli olmalıdır.' },
-            { q: 'Kuruluş ne kadar sürer?', a: 'Ülkeye, faaliyete ve belgelerin hazır olmasına göre değişir. Dosyanızı inceledikten sonra size gerçekçi bir takvim verir ve her aşamada sizi bilgilendiririz.' }
+            { q: 'Kuruluş ne kadar sürer?', a: 'Ülkeye, faaliyete ve belgelerin hazır olmasına göre değişir. Dosyanızı inceledikten sonra size gerçekçi bir takvim verir ve her aşamada sizi bilgilendiririz.' },
+            { q: 'Bağlı şirket mi yoksa şube mi kurmalıyım?', a: 'Bağlı şirket ayrı bir tüzel kişidir; bu nedenle yükümlülükleri genellikle kendi içinde kalır. Şube ise mevcut şirketinizin bir uzantısıdır ve şirketiniz onun yükümlülüklerinden sorumlu olmaya devam eder. Vergi, tescil ve bankacılık açısından farklılık gösterirler; planlarınıza göre karşılaştırırız.' },
+            { q: 'Şirketim tescil edildikten sonra ne olur?', a: 'Genellikle vergi kayıtları, faaliyetinizin gerektirdiği lisanslar, banka hesabı ve ilk yıllık yükümlülükler. Teslimde şirket kayıtlarınızı ve uyum takviminizi alırsınız; sonraki adımları da koordine edebiliriz.' }
         ],
         related: ['licences-registrations', 'banking-payments', 'corporate-structuring']
     },
@@ -63,7 +66,7 @@ const services = {
         meta: {
             title: 'İşletme lisansları, kayıtlar ve vergi numaraları',
             description:
-                'BizPath altı ülkede ticari izinleri, yatırımcı kaydını, vergi ve işveren kayıtlarını koordine eder. Başvuruları yetkili temsilciler veya lisanslı yerel sağlayıcılar sunar.'
+                'Şirketinizin faaliyete geçmesi için gereken lisanslar, yatırımcı ve sicil kayıtları, vergi numaraları ve işveren hesapları; BizPath ile planlanır ve izlenir.'
         },
         hero: {
             title: 'Lisanslı, kayıtlı ve faaliyete *hazır*.',
@@ -100,7 +103,9 @@ const services = {
         faqs: [
             { q: 'Şirketimin hangi vergi kayıtlarına ihtiyacı olacak?', a: 'Ülkeye, faaliyetinize ve cironuza bağlıdır. Çoğu şirketin kurumlar vergisi kaydına ihtiyacı vardır; birçoğunun da belirli bir eşiğe ulaştığında veya belirli mal ve hizmetleri sattığında KDV ya da satış vergisi kaydı gerekir. Bunu sizinle birlikte belirleriz.' },
             { q: 'Zaten var olan bir şirkete lisans ekleyebilir misiniz?', a: 'Evet. Mevcut şirketlerin faaliyet eklemesine, lisanslarını güncellemesine veya kuruluşta atlanan kayıtları tamamlamasına düzenli olarak yardımcı oluyoruz.' },
-            { q: 'Yenilemeleri de yürütüyor musunuz?', a: 'Evet. Yenileme tarihlerini ve yıllık yükümlülükleri takip edebilir, başvuruları sizin adınıza hazırlayabiliriz.' }
+            { q: 'Yenilemeleri de yürütüyor musunuz?', a: 'Evet. Yenileme tarihlerini ve yıllık yükümlülükleri takip edebilir, başvuruları sizin adınıza hazırlayabiliriz.' },
+            { q: 'Şirket tescili ile işletme lisansı arasındaki fark nedir?', a: 'Tescil, şirketi bir tüzel kişi olarak oluşturur. Lisanslar ve izinler belirli faaliyetlere izin verir; vergi kayıtları ise fatura kesmenizi ve vergi ödemenizi sağlar. Çoğu şirketin faaliyete geçmeden önce üçüne de ihtiyacı vardır.' },
+            { q: 'Bir lisansın veya kaydın süresi dolarsa ne olur?', a: 'Süresi dolmuş bir lisans cezalara, kamu hizmetlerinin durdurulmasına ve bankalarla müşterilerin soru sormasına yol açabilir. Son kullanma tarihlerini ve yıllık yükümlülükleri izleriz; böylece yenilemeler her son tarihten çok önce hazırlanır.' }
         ],
         related: ['company-formation', 'banking-payments', 'legal-support']
     },
@@ -109,9 +114,9 @@ const services = {
         title: 'Kurumsal bankacılık ve ödemeler',
         short: 'İlk günden ödeme almanızı sağlayan banka hesapları ve ödeme altyapısı.',
         meta: {
-            title: 'Kurumsal banka hesapları ve ödeme altyapısı',
+            title: 'Kurumsal banka hesabı açılış desteği',
             description:
-                'BizPath kurumsal banka başvurunuzu hazırlar, hesap açılışını destekler ve yeni şirketiniz için ödeme altyapıları ile çoklu döviz araçlarının kurulmasına yardımcı olur.'
+                'Güçlü bir kurumsal banka başvurusu hazırlayın, uygun banka ve ödeme kuruluşlarını bulun, ödeme altyapısı ve çoklu döviz araçlarını kurun.'
         },
         hero: {
             title: 'Banka hesapları ve ödemeler, *eksiksiz* hazırlanmış.',
@@ -148,7 +153,9 @@ const services = {
         faqs: [
             { q: 'Hesabımın açılacağını garanti edebilir misiniz?', a: 'Hayır — ve bunu garanti eden herkese karşı dikkatli olmalısınız. Hesap kararları her bankaya aittir. Eksiksiz ve doğru bir başvuru hazırlayarak ve profilinize uygun sağlayıcılara başvurarak şansınızı en üst düzeye çıkarırız.' },
             { q: 'Ülkeyi ziyaret etmeden hesap açabilir miyim?', a: 'Bazen. Bazı bankalar ve ödeme kuruluşları uzaktan hesap açılışı sunar; bazıları ise yüz yüze ziyaret ister. Ülkeniz ve profiliniz için mevcut seçenekleri açıklarız.' },
-            { q: 'Çevrim içi ödeme altyapılarında yardımcı oluyor musunuz?', a: 'Evet. Pazarlarınıza ve iş modelinize uygun kartla ödeme, çevrim içi ödeme sayfası ve üye iş yeri hesaplarını seçmenize ve kurmanıza yardımcı oluruz.' }
+            { q: 'Çevrim içi ödeme altyapılarında yardımcı oluyor musunuz?', a: 'Evet. Pazarlarınıza ve iş modelinize uygun kartla ödeme, çevrim içi ödeme sayfası ve üye iş yeri hesaplarını seçmenize ve kurmanıza yardımcı oluruz.' },
+            { q: 'Bankalar kurumsal hesap açarken hangi belgeleri ister?', a: 'Genellikle şirketin tescil belgeleri, ortaklık şeması, sahiplerin, yöneticilerin ve imza yetkililerinin kimlik ve adres belgeleri, işin tanımı, fonların kaynağı ve beklenen işlemler. Bazı bankalar sözleşme veya fatura da ister.' },
+            { q: 'Banka yerine bir ödeme kuruluşu kullanabilir miyim?', a: 'Çoğu zaman evet. Lisanslı ödeme ve elektronik para kuruluşlarında hesap açmak daha hızlı olabilir ve çoklu döviz özellikleri sunarlar; ancak her bankacılık hizmetini sunmayabilirler. Birçok işletme bir ödeme kuruluşunu geleneksel banka hesabıyla birlikte kullanır.' }
         ],
         related: ['company-formation', 'licences-registrations', 'corporate-structuring']
     },
@@ -157,9 +164,9 @@ const services = {
         title: 'Şirket yapılandırma ve pay sahipleri sözleşmeleri',
         short: 'Kurucuları, ortakları ve yatırımcıları koruyan yapılar ve sözleşmeler.',
         meta: {
-            title: 'Şirket yapılandırma ve pay sahipleri sözleşmeleri',
+            title: 'Şirket yapılandırma ve pay sahipleri sözleşmesi',
             description:
-                'Hedeflerinize göre tasarlanmış holding yapıları, pay grupları, ortak girişimler ve pay sahipleri sözleşmeleri. BizPath altı ülkede şirket yapılandırır.'
+                'Kurucuları, ortakları ve yatırımcıları koruyan holding yapıları, pay grupları, ortak girişimler ve pay sahipleri sözleşmeleri; altı ülkede.'
         },
         hero: {
             title: 'Kurduğunuzu *koruyan* yapılar.',
@@ -196,7 +203,9 @@ const services = {
         faqs: [
             { q: 'Pay sahipleri sözleşmesine ne zaman ihtiyacım olur?', a: 'Şirketin birden fazla pay sahibi olduğu anda. Kararların nasıl alınacağını, birisi ayrılmak isterse ne olacağını ve uyuşmazlıkların nasıl çözüleceğini — bu sorular acil hale gelmeden önce — belirler.' },
             { q: 'Neden bir holding şirketine ihtiyacım olsun?', a: 'Holding şirketi sahipliği operasyondan ayırabilir, yatırımcı almayı basitleştirebilir ve birden fazla işletmeye sahip olmayı ya da yeni pazarlara açılmayı kolaylaştırabilir. Mantıklı olup olmadığı planlarınıza bağlıdır.' },
-            { q: 'Vergi danışmanlığı veriyor musunuz?', a: 'Bir yapının vergisel etkileri olduğunda, ilgili ülkelerdeki nitelikli vergi danışmanlarıyla çalışır ve onların görüşlerini tasarladığımız yapıyla koordine ederiz.' }
+            { q: 'Vergi danışmanlığı veriyor musunuz?', a: 'Bir yapının vergisel etkileri olduğunda, ilgili ülkelerdeki nitelikli vergi danışmanlarıyla çalışır ve onların görüşlerini tasarladığımız yapıyla koordine ederiz.' },
+            { q: 'Adi paylar ile imtiyazlı paylar arasındaki fark nedir?', a: 'Adi paylar genellikle oy hakkı ve kârdan pay verir. İmtiyazlı paylar ise kâr payında veya satış ya da tasfiye durumunda öncelik tanır ve çoğunlukla yatırımcılar için kullanılır. Doğru karışım, kontrolü ve değeri nasıl paylaşmak istediğinize bağlıdır.' },
+            { q: 'Mevcut bir grubu yeniden yapılandırabilir misiniz?', a: 'Evet. Nitelikli avukatlar ve vergi danışmanlarıyla birlikte yeni holding şirketleri, pay devirleri, şubenin bağlı şirkete dönüştürülmesi ve grup yapılarının sadeleştirilmesi konularında destek veririz.' }
         ],
         related: ['legal-support', 'company-formation', 'process-ipo-readiness']
     },
@@ -205,9 +214,9 @@ const services = {
         title: 'İş süreçleri geliştirme ve halka arza hazırlık',
         short: 'Büyümeye — ya da borsaya kote olmaya — hazırlayan sistemler, yönetişim ve raporlama.',
         meta: {
-            title: 'İş süreçleri geliştirme ve halka arza hazırlık',
+            title: 'Süreç geliştirme ve halka arza hazırlık',
             description:
-                'Şirketinizi büyümeye, sermaye bulmaya veya halka arza hazırlayan süreç tasarımı, yönetişim çerçeveleri, iç politikalar ve halka arz hazırlık değerlendirmeleri.'
+                'Şirketinizi büyümeye, sermaye bulmaya veya borsaya kote olmaya hazırlayan süreç tasarımı, yönetişim, iç kontroller ve halka arz hazırlık değerlendirmeleri.'
         },
         hero: {
             title: '*Büyümeye* hazır. Halka arza hazır.',
@@ -244,7 +253,9 @@ const services = {
         faqs: [
             { q: 'Halka arz hazırlığını ne kadar erken düşünmeliyiz?', a: 'Çoğu şirketin düşündüğünden daha erken. Yönetişim, raporlama ve kontrollerin yerleşmesi zaman alır ve yatırımcılar geçmiş performansa bakar. Çalışmaya halka arzdan çok önce başlamak süreci kolaylaştırır.' },
             { q: 'Mevcut danışmanlarımızla çalışıyor musunuz?', a: 'Evet. Muhasebecileriniz, denetçileriniz ve hukuk müşavirlerinizle birlikte çalışır, iş akışlarını aralarında hiçbir şey boşta kalmayacak şekilde koordine ederiz.' },
-            { q: 'Halka arz planımız yok. Bu yine de bizi ilgilendirir mi?', a: 'Evet. Aynı disiplin şirketi yönetmeyi kolaylaştırır, yatırım almayı kolaylaştırır ve satışta değerini artırır.' }
+            { q: 'Halka arz planımız yok. Bu yine de bizi ilgilendirir mi?', a: 'Evet. Aynı disiplin şirketi yönetmeyi kolaylaştırır, yatırım almayı kolaylaştırır ve satışta değerini artırır.' },
+            { q: 'Halka arz hazırlık değerlendirmesi neleri kapsar?', a: 'Hedef borsanın şartlarına göre yönetişim ve yönetim kurulu, finansal raporlama ve denetim geçmişi, iç kontroller, hukuki düzen, politikalar ve veri odası hazırlığı. Bir eksiklik listesi ve bunları kapatma planı alırsınız.' },
+            { q: 'Hangi borsalara hazırlanmamıza yardımcı olabilirsiniz?', a: 'Planı hedef borsanızın kurallarına göre, örneğin Suudi Borsası’nın Ana Pazarı veya Nomu Paralel Pazarı, oluşturur ve o borsanın gerektirdiği lisanslı danışmanlarla birlikte çalışırız.' }
         ],
         related: ['corporate-structuring', 'legal-support', 'licences-registrations']
     },
@@ -253,9 +264,9 @@ const services = {
         title: 'Hukuki durum tespiti ve kurumsal hukuki destek',
         short: 'Her aşamada açık gözle yapılan durum tespiti ve güvenilir hukuki destek.',
         meta: {
-            title: 'Hukuki durum tespiti ve kurumsal hukuki destek',
+            title: 'Hukuki durum tespiti ve şirket sekreterliği',
             description:
-                'Altı ülkede nitelikli yerel avukatlarla koordineli olarak hukuki durum tespiti (due diligence), şirket sekreterliği desteği, sözleşme incelemesi ve işlem desteği.'
+                'Altı ülkede nitelikli yerel avukatlarla birlikte hukuki durum tespiti, şirket sekreterliği desteği, sözleşme incelemesi ve işlem desteği.'
         },
         hero: {
             title: 'Neyi imzaladığınızı bilin. İmzalamadan *önce*.',
@@ -292,7 +303,9 @@ const services = {
         faqs: [
             { q: 'Bir hukuk bürosu musunuz?', a: 'BizPath ABD merkezli bir kurumsal danışmanlık şirketidir. Sözleşme taslaklarını, hukuki görüşleri ve lisans gerektiren diğer hukuki işleri lisanslı yerel avukatlar yürütür. BizPath kapsamı belirler ve çalışmayı koordine eder.' },
             { q: 'Durum tespiti raporu neleri kapsar?', a: 'Genellikle şirketin hukuki durumu ve ortaklık yapısı, önemli sözleşmeler, lisans ve izinler, uyum, uyuşmazlıklar ve diğer yükümlülükler — işlemin büyüklüğüne ve niteliğine göre kapsamlandırılır.' },
-            { q: 'Şirket sekreterimiz olarak görev yapabilir misiniz?', a: 'Şirket sekreterliği desteği verebiliriz: tutanaklar, defterler, kararlar ve yasal bildirimler. Resmi atama şartları ülkeye göre değişir; seçenekleri size açıklarız.' }
+            { q: 'Şirket sekreterimiz olarak görev yapabilir misiniz?', a: 'Şirket sekreterliği desteği verebiliriz: tutanaklar, defterler, kararlar ve yasal bildirimler. Resmi atama şartları ülkeye göre değişir; seçenekleri size açıklarız.' },
+            { q: 'Durum tespiti ne zaman yapılmalı?', a: 'Bir satın alma, yatırım, ortak girişim veya büyük bir sözleşme için bağlayıcı bir anlaşma imzalamadan önce. Erken yapılan durum tespiti size yeniden müzakere etmek, güvence istemek veya vazgeçmek için zaman tanır.' },
+            { q: 'Şirket sekreterliği desteği neleri kapsar?', a: 'Yasal defterlerin, tutanakların ve kararların güncel tutulması; yönetici, ortak veya sermaye değişiklikleri için bildirimlerin hazırlanması ve yıllık bildirimlerle son tarihlerin takibi.' }
         ],
         related: ['corporate-structuring', 'process-ipo-readiness', 'company-formation']
     }
@@ -319,9 +332,9 @@ const jurisdictions = {
         city: 'Riyad',
         chosenFor: 'Körfez’in kalbinde hızla dönüşen ve Vizyon 2030 kapsamında yabancı yatırıma açılan bir pazar.',
         meta: {
-            title: 'Suudi Arabistan’da şirket kuruluşu',
+            title: 'Suudi Arabistan’da şirket kuruluşu ve iş kurma',
             description:
-                'BizPath, MISA yatırımcı kaydı, ticaret sicili, vergi kaydı ve bankacılık desteği dahil Suudi Arabistan’da şirket kuruluşunu lisanslı yerel iş ortaklarıyla koordine eder.'
+                'BizPath ile Suudi Arabistan’da şirket kurun: MISA yatırımcı kaydı, ticaret sicili, ZATCA, GOSI ve bankacılık, lisanslı yerel iş ortaklarıyla koordineli.'
         },
         hero: {
             title: '*Suudi Arabistan*’da inşa edin.',
@@ -369,7 +382,8 @@ const jurisdictions = {
             { q: 'Kuruluş için Suudi Arabistan’da bulunmam gerekir mi?', a: 'Pek çok adım sizin adınıza yürütülebilir; ancak banka hesabı açılışı veya bazı kayıtlar gibi bazı adımlar ziyaret gerektirebilir. Süreci seyahati en aza indirecek şekilde planlarız.' },
             { q: 'Ticaret sicil kaydından sonra ne olur?', a: 'Ticaret sicili kaydının ardından, faaliyet için gereken kayıtları şirketin yetkili temsilcileri veya lisanslı yerel iş ortakları tamamlar. Bunlar Ulusal Adres, ZATCA, GOSI, Qiwa, Muqeem, Balady ve Ticaret Odası kayıtlarını içerebilir. Banka hesabı başvurularını da koordine ederiz.' },
             { q: 'Kârlar Suudi Arabistan dışına transfer edilebilir mi?', a: 'Genel olarak evet. Suudi Arabistan kâr veya sermayenin yurt dışına transferini kısıtlamaz. Yerleşik olmayan pay sahiplerine yapılan ödemeler stopaja tabi olabilir ve bankalar şirketin bildirimlerinin ve kayıtlarının düzenli olmasını bekler. Yapınıza neyin uygulandığını açıklarız.' },
-            { q: 'Bölgesel Genel Merkez programı nedir?', a: 'Bölgesel operasyonlarını Suudi Arabistan’dan yürüten çok uluslu şirketler için bir programdır. Kendine özgü uygunluk kriterleri ve yükümlülükleri vardır; bunları size adım adım anlatabiliriz.' }
+            { q: 'Bölgesel Genel Merkez programı nedir?', a: 'Bölgesel operasyonlarını Suudi Arabistan’dan yürüten çok uluslu şirketler için bir programdır. Kendine özgü uygunluk kriterleri ve yükümlülükleri vardır; bunları size adım adım anlatabiliriz.' },
+            { q: 'Suudileştirme (Nitaqat) şartları nelerdir?', a: 'Suudi işverenlerin, sektörlerine ve büyüklüklerine göre belirlenen oranda Suudi vatandaşı istihdam etmesi gerekir. Şirketin Nitaqat statüsü, alabileceği çalışma vizesi sayısını ve kullanabileceği kamu hizmetlerini etkiler; bu nedenle işe alımı en baştan planlamak faydalıdır.' }
         ]
     },
 
@@ -378,9 +392,9 @@ const jurisdictions = {
         city: 'Sheridan, Wyoming',
         chosenFor: 'Esnek şirket türleri ve küresel müşterilere, platformlara ve sermayeye erişimiyle dünyanın en büyük ekonomisi.',
         meta: {
-            title: 'Amerika Birleşik Devletleri’nde şirket kuruluşu',
+            title: 'Yabancılar için ABD’de LLC ve şirket kuruluşu',
             description:
-                'BizPath ile ABD’de LLC veya corporation kurun: dünyanın her yerindeki girişimciler ve şirketler için eyalet seçimi, başvuru, kayıtlı temsilci, EIN, bankacılık ve uyum desteği.'
+                'Dünyanın her yerinden ABD’de LLC veya C corporation kurun: eyalet seçimi, kayıtlı temsilci, EIN, banka hesabı desteği ve yabancı sahipler için yıllık uyum.'
         },
         hero: {
             title: '*Amerika Birleşik Devletleri*’nde başlayın.',
@@ -415,7 +429,9 @@ const jurisdictions = {
         faqs: [
             { q: 'LLC mi yoksa corporation mı kurmalıyım?', a: 'LLC, sahibi tarafından yönetilen işletmeler için çoğu zaman daha basittir. Girişim sermayesi toplamayı, hisse opsiyonu vermeyi veya halka arz olmayı planlıyorsanız genellikle C corporation tercih edilir. Durumunuz için vergisel ve pratik sonuçları açıklarız.' },
             { q: 'Hangi eyaleti seçmeliyim?', a: 'Nerede faaliyet göstereceğinize, nasıl finansman sağlamayı planladığınıza ve yıllık harçlar için bütçenize bağlıdır. Wyoming ve Delaware popülerdir ancak farklı ihtiyaçlara uygundur. Planlarınızı anladıktan sonra bir eyalet öneririz.' },
-            { q: 'ABD’de yerleşik olmayan biri ABD şirketine sahip olabilir mi?', a: 'Evet. LLC veya corporation sahibi olmak için ABD vatandaşlığı veya ikameti şartı yoktur; ancak yerleşik olmayanlar bankacılık ve vergi raporlama gereklilikleri için plan yapmalıdır.' }
+            { q: 'ABD’de yerleşik olmayan biri ABD şirketine sahip olabilir mi?', a: 'Evet. LLC veya corporation sahibi olmak için ABD vatandaşlığı veya ikameti şartı yoktur; ancak yerleşik olmayanlar bankacılık ve vergi raporlama gereklilikleri için plan yapmalıdır.' },
+            { q: 'Yabancı bir sahip, Sosyal Güvenlik Numarası olmadan EIN alabilir mi?', a: 'Evet. Yabancılara ait ABD şirketleri, SSN veya ITIN olmadan Form SS-4 ile IRS’ten İşveren Kimlik Numarası (EIN) alabilir. İşlem, ABD’li başvuru sahiplerine açık çevrimiçi başvurudan daha uzun sürebilir.' },
+            { q: 'Bir ABD şirketinin yıllık yükümlülükleri nelerdir?', a: 'Çoğu eyalet yıllık rapor, franchise vergisi veya her ikisini ister ve her şirketin kayıtlı bir temsilcisi olmalıdır. Ayrıca federal vergi beyannameleri verilir; yabancıya ait tek üyeli LLC’ler için Form 5472 gibi, yabancılara ait birçok şirket için bilgi beyannameleri de buna dahildir.' }
         ]
     },
 
@@ -424,9 +440,9 @@ const jurisdictions = {
         city: 'Londra',
         chosenFor: 'Güvenilir bir hukuk sistemi, verimli şirket kuruluşu ve uluslararası iş için saygın bir üs.',
         meta: {
-            title: 'Birleşik Krallık’ta şirket kuruluşu',
+            title: 'Yabancılar için İngiltere’de şirket kuruluşu',
             description:
-                'BizPath ile Birleşik Krallık’ta limited şirket kurun: Companies House tescili, kayıtlı adres, HMRC kayıtları, bankacılık ve sürekli uyum.'
+                'BizPath ile Birleşik Krallık’ta limited şirket kurun: Companies House tescili, kayıtlı adres, HMRC kayıtları, banka desteği ve sürekli uyum.'
         },
         hero: {
             title: '*Birleşik Krallık*’ta kurulun.',
@@ -461,7 +477,9 @@ const jurisdictions = {
         faqs: [
             { q: 'Yerleşik olmayan biri Birleşik Krallık’ta şirket kurabilir mi?', a: 'Evet. Yöneticilerin ve pay sahiplerinin Birleşik Krallık’ta yaşaması gerekmez; ancak şirketin Birleşik Krallık’ta kayıtlı bir adresi olmalı ve yöneticileri kimlik doğrulama şartlarını karşılamalıdır.' },
             { q: 'Bir Birleşik Krallık şirketinin düzenli bildirimleri nelerdir?', a: 'En azından Companies House’a yıllık finansal tablolar ve teyit beyanı, HMRC’ye de Kurumlar Vergisi beyannamesi. Diğer bildirimler KDV kaydına ve personel çalıştırıp çalıştırmadığınıza bağlıdır.' },
-            { q: 'Yerleşik olmayan biri olarak Birleşik Krallık’ta banka hesabı açmak zor mu?', a: 'Daha uzun sürebilir ve bazı bankalar Birleşik Krallık’ta yerleşik yönetici ister. Lisanslı ödeme ve elektronik para kuruluşları bir alternatif olabilir. Uygun bir seçenek bulmanıza yardımcı oluruz.' }
+            { q: 'Yerleşik olmayan biri olarak Birleşik Krallık’ta banka hesabı açmak zor mu?', a: 'Daha uzun sürebilir ve bazı bankalar Birleşik Krallık’ta yerleşik yönetici ister. Lisanslı ödeme ve elektronik para kuruluşları bir alternatif olabilir. Uygun bir seçenek bulmanıza yardımcı oluruz.' },
+            { q: 'Birleşik Krallık’ta şirket tescili ne kadar sürer?', a: 'Companies House, eksiksiz çevrimiçi başvuruları genellikle yaklaşık bir gün içinde tescil eder. Yöneticilerin ve önemli kontrol sahibi kişilerin kimlik doğrulaması ile banka hesabı açılışı daha uzun sürebilir; bu yüzden bunlara erken hazırlanmak faydalıdır.' },
+            { q: 'Birleşik Krallık’ta limited şirket için asgari sermaye var mı?', a: 'Hayır. Özel limited şirketler için asgari sermaye şartı yoktur ve birçoğu sembolik bir tutarla başlar. Yine de bankalar ve iş ortakları şirketin faaliyetine uygun şekilde finanse edilmesini bekleyebilir.' }
         ]
     },
 
@@ -470,9 +488,9 @@ const jurisdictions = {
         city: 'İstanbul',
         chosenFor: 'Avrupa ile Asya arasında köprü kuran, AB ile gümrük birliği bulunan ve güçlü bir sanayi tabanına sahip büyük ve çeşitlendirilmiş bir ekonomi.',
         meta: {
-            title: 'Türkiye’de şirket kuruluşu',
+            title: 'Yabancılar için Türkiye’de şirket kuruluşu',
             description:
-                'BizPath ile Türkiye’de şirket kurun: limited veya anonim şirket, ticaret sicili tescili, vergi numarası, bankacılık ve yabancı yatırımcılar için sürekli uyum.'
+                'Yabancı yatırımcı olarak Türkiye’de limited veya anonim şirket kurun: ticaret sicili, vergi numarası, yeminli tercüme, banka hesabı ve sürekli uyum.'
         },
         hero: {
             title: '*Türkiye*’ye açılın.',
@@ -511,7 +529,9 @@ const jurisdictions = {
         faqs: [
             { q: 'Bir yabancı Türk şirketinin %100’üne sahip olabilir mi?', a: 'Çoğu sektörde evet. Doğrudan Yabancı Yatırımlar Kanunu yabancı yatırımcılara Türk yatırımcılarla aynı hakları tanır ve bir şirket tek bir yabancı ortağa sahip olabilir. Yayıncılık, havacılık ve bazı gayrimenkul konuları gibi sektörlerin özel kuralları vardır.' },
             { q: 'Kuruluş için Türkiye’ye gelmem gerekir mi?', a: 'Her zaman değil. Tescil genellikle bir Türk konsolosluğunda imzalanan veya yurt dışında apostillenen bir vekâletname ile yürütülebilir. Banka hesabı açılışı ve bazı noter işlemleri yine de ziyaret gerektirebilir.' },
-            { q: 'Limited şirket mi anonim şirket mi?', a: 'Limited şirket daha basittir ve sahibi tarafından yönetilen çoğu işletmeye uygundur. Anonim şirket daha büyük projelere, dış yatırımcılara veya ileride halka arza uygundur ve bazı düzenlemeye tabi faaliyetler bunu şart koşar. Planlarınıza göre ikisini karşılaştırırız.' }
+            { q: 'Limited şirket mi anonim şirket mi?', a: 'Limited şirket daha basittir ve sahibi tarafından yönetilen çoğu işletmeye uygundur. Anonim şirket daha büyük projelere, dış yatırımcılara veya ileride halka arza uygundur ve bazı düzenlemeye tabi faaliyetler bunu şart koşar. Planlarınıza göre ikisini karşılaştırırız.' },
+            { q: 'Türkiye’de şirket tescili için hangi belgeler gerekir?', a: 'Genellikle ortakların ve yöneticilerin pasaportları ve Türk vergi numaraları, esas sözleşme ve imza beyannameleri. Yabancı tüzel kişi ortakların şirket belgelerinin de apostilli veya tasdikli olması, yeminli tercüman tarafından Türkçeye çevrilmesi ve çoğunlukla noter onayı alması gerekir.' },
+            { q: 'Bir Türk şirketinin yabancı müdürü olabilir mi?', a: 'Evet. Müdürlerin Türk vatandaşı veya Türkiye’de yerleşik olması gerekmez; ancak Türk vergi numarasına ve Türkiye’de çalışacaklarsa çalışma iznine ihtiyaçları vardır.' }
         ]
     },
 
@@ -520,9 +540,9 @@ const jurisdictions = {
         city: 'İslamabad',
         chosenFor: 'Derin yetenek havuzuna ve büyüyen bir teknoloji ve hizmet sektörüne sahip, büyük ve genç bir pazar.',
         meta: {
-            title: 'Pakistan’da şirket kuruluşu',
+            title: 'Yabancılar için Pakistan’da şirket tescili',
             description:
-                'BizPath ile Pakistan’da şirket tescil ettirin: SECP kuruluşu, NTN ve vergi kaydı, şube ve irtibat ofisleri, bankacılık ve kurumsal uyum.'
+                'BizPath ile Pakistan’da şirket tescil ettirin: SECP kuruluşu, NTN ve vergi kaydı, şube ve irtibat ofisi onayları, bankacılık ve kurumsal uyum.'
         },
         hero: {
             title: '*Pakistan*’da büyüyün.',
@@ -558,7 +578,9 @@ const jurisdictions = {
         faqs: [
             { q: 'Yabancı uyruklu biri Pakistan’da şirket sahibi olabilir mi?', a: 'Çoğu sektörde evet. Yabancı pay sahipleri ve yöneticiler güvenlik soruşturmasına ihtiyaç duyabilir ve bazı sektörlerin özel kuralları vardır. Faaliyetiniz için gereklilikleri teyit ederiz.' },
             { q: 'Şube ile bağlı şirket arasındaki fark nedir?', a: 'Bağlı şirket, işletmenize ait ayrı bir Pakistan şirketidir. Şube veya irtibat ofisi ise yabancı şirketinizin bir uzantısıdır ve Yatırım Kurulu onayı gerektirir. Her birinin farklı vergi, sorumluluk ve faaliyet sonuçları vardır.' },
-            { q: 'Hangi vergi kayıtları gereklidir?', a: 'Çoğu şirketin FBR’den bir Ulusal Vergi Numarasına ihtiyacı vardır. Faaliyetinize ve konumunuza bağlı olarak federal veya eyalet düzeyinde satış vergisi kaydı da gerekebilir.' }
+            { q: 'Hangi vergi kayıtları gereklidir?', a: 'Çoğu şirketin FBR’den bir Ulusal Vergi Numarasına ihtiyacı vardır. Faaliyetinize ve konumunuza bağlı olarak federal veya eyalet düzeyinde satış vergisi kaydı da gerekebilir.' },
+            { q: 'Pakistan’da şirket nasıl tescil edilir?', a: 'Tescil SECP üzerinden çevrimiçi yapılır: isim rezervasyonu, kuruluş belgelerinin sunulması ve kuruluş belgesinin düzenlenmesi. Ardından şirket FBR’den Ulusal Vergi Numarası alır ve banka hesabı açar. Yabancı ortaklar ve yöneticiler güvenlik soruşturmasına tabi olabilir.' },
+            { q: 'Kârlar Pakistan’dan yurt dışına transfer edilebilir mi?', a: 'Genel olarak evet. Kâr payları ve kârlar, ilgili vergiler ödendikten sonra Pakistan Devlet Bankası döviz düzenlemeleri çerçevesinde bankacılık sistemi üzerinden yurt dışına gönderilebilir. Yabancı yatırımı giriş anında doğru kaydetmek, ileride transferi kolaylaştırır.' }
         ]
     },
 
@@ -567,9 +589,9 @@ const jurisdictions = {
         city: 'Road Town',
         chosenFor: 'Holding şirketleri, ortak girişimler ve yatırım yapıları için köklü bir uluslararası iş merkezi.',
         meta: {
-            title: 'Britanya Virjin Adaları’nda şirket kuruluşu',
+            title: 'BVI şirket kuruluşu: Business Company',
             description:
-                'BizPath ile holding, ortak girişim ve yatırım yapıları için bir BVI Business Company kurun — lisanslı kayıtlı temsilci, ekonomik öz (economic substance) rehberliği ve bankacılık desteğiyle.'
+                'Holding, ortak girişim veya yatırım yapıları için BVI Business Company kurun: lisanslı kayıtlı temsilci, ekonomik öz rehberliği ve bankacılık desteği.'
         },
         hero: {
             title: '*BVI* üzerinden yapılandırın.',
@@ -603,7 +625,9 @@ const jurisdictions = {
         faqs: [
             { q: 'Bir BVI şirketi genellikle ne için kullanılır?', a: 'Esnek şirketler hukuku ve vergi açısından nötr statüsü nedeniyle çoğunlukla holding şirketi, ortak girişim aracı veya bir yatırım yapısının parçası olarak.' },
             { q: 'Ekonomik öz şartları nelerdir?', a: 'Belirli “ilgili faaliyetleri” yürüten BVI şirketleri, BVI’da yeterli öz — yönetim, çalışanlar veya işyeri gibi — gösterdiklerini kanıtlamalıdır. Uygulanıp uygulanmayacağı şirketinizin ne yaptığına bağlıdır.' },
-            { q: 'Bir BVI şirketi müşterilerle ticaret yapmaya uygun mu?', a: 'Olabilir; ancak pek çok işletme BVI şirketini, ticaret yaptıkları pazarlardaki faaliyet şirketlerinin üzerinde bir holding aracı olarak kullanır. Planlarınıza hangi yapının uyduğuna karar vermenize yardımcı oluruz.' }
+            { q: 'Bir BVI şirketi müşterilerle ticaret yapmaya uygun mu?', a: 'Olabilir; ancak pek çok işletme BVI şirketini, ticaret yaptıkları pazarlardaki faaliyet şirketlerinin üzerinde bir holding aracı olarak kullanır. Planlarınıza hangi yapının uyduğuna karar vermenize yardımcı oluruz.' },
+            { q: 'Bir BVI şirketinin kaç yöneticisi ve ortağı olmalı?', a: 'En az bir yönetici ve bir ortak; bunlar aynı kişi olabilir. Herhangi bir uyrukta gerçek veya tüzel kişi olabilirler ve BVI’da yaşamaları gerekmez.' },
+            { q: 'BVI şirketleri vergi öder mi?', a: 'BVI, BVI Business Company’lerden kurumlar gelir vergisi almaz; bu şirketler bunun yerine yıllık devlet harcı öder. Ancak sahipler yaşadıkları veya faaliyet gösterdikleri ülkelerde vergilendirilebilir; bu yüzden yapınız için vergi danışmanlığı alın.' }
         ]
     }
 };
@@ -612,6 +636,7 @@ export default {
     immigration: immigrationCopy('tr'),
     growth: growthCopy('tr'),
     compliance: complianceCopy('tr'),
+    pageFaqs: pageFaqCopy('tr'),
     meta: {
         tagline: 'Küresel işe giden yolunuz',
         description:
@@ -802,9 +827,9 @@ export default {
             }
         },
         meta: {
-            title: 'Uluslararası şirket kuruluşu ve kurumsal hizmetler',
+            title: 'Yurt dışında şirket kuruluşu ve iş kurma',
             description:
-                'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan ve BVI’da şirket kuruluşu, mevzuata uyum ve uluslararası taşınma için tek ekip.',
+                'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan veya BVI’da şirketinizi kurun: kuruluş, lisans, banka, vize ve uyum için tek ekip.',
         },
         hero: {
             eyebrow: 'Uluslararası iş ve göçmenlik',
@@ -1052,9 +1077,9 @@ export default {
         marketFilter: 'Pazara göre hizmetler',
         allMarkets: 'Tüm pazarlar',
         meta: {
-            title: 'Hizmetler',
+            title: 'Şirket kuruluşu ve kurumsal hizmetler',
             description:
-                'Yurt dışına açılan şirketler için kuruluş, ruhsat, banka hesabı başvuru desteği, göçmenlik koordinasyonu, muhasebe ve şirket uyumu.'
+                '22 iş hizmetini keşfedin: şirket kuruluşu, lisanslar, banka hesabı desteği, vizeler, GRO/PRO, muhasebe, zekât ve vergi ile şirket yapılandırma.'
         },
         hero: {
             eyebrow: 'Hizmetler',
@@ -1075,9 +1100,9 @@ export default {
     jurisdictions,
     jurisdictionsPage: {
         meta: {
-            title: 'Ülkeler',
+            title: 'Şirket kuruluşu için ülkeleri karşılaştırın',
             description:
-                'Suudi Arabistan, Amerika Birleşik Devletleri, Birleşik Krallık, Türkiye, Pakistan ve Britanya Virjin Adaları’nda şirket kuruluşu ve kurumsal hizmetler. Seçenekleri BizPath ile karşılaştırın.'
+                'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan ve BVI’da şirket kuruluşunu karşılaştırın: yapılar, sicil kurumları, sahiplik kuralları.'
         },
         hero: {
             eyebrow: 'Ülkeler',
@@ -1114,9 +1139,9 @@ export default {
 
     about: {
         meta: {
-            title: 'BizPath hakkında',
+            title: 'Hakkımızda: şirket kuruluşu danışmanlığı',
             description:
-                'BizPath; girişimcilerin, şirketlerin ve yatırımcıların uluslararası alanda iş kurmasına ve büyümesine tek bir özel ekiple yardımcı olur.'
+                'BizPath; girişimcilerin, şirketlerin ve yatırımcıların altı ülkede kurulmasına ve büyümesine tek bir ekiple yardımcı olan ABD merkezli bir danışmanlıktır.'
         },
         hero: {
             eyebrow: 'BizPath hakkında',
@@ -1159,9 +1184,9 @@ export default {
 
     why: {
         meta: {
-            title: 'Neden BizPath',
+            title: 'Şirket kuruluşunda neden BizPath?',
             description:
-                'Şirket kuruluşu, devam eden operasyonlar ve uluslararası büyüme için tek muhatap, lisanslı yerel sağlayıcılar ve yazılı iş kapsamı.'
+                'Sorumluluk alan tek ekip, işe başlamadan yazılı kapsam, lisanslı yerel iş ortakları ve kuruluştan sonra da süren destek. BizPath ile çalışmayı keşfedin.'
         },
         hero: {
             eyebrow: 'Neden BizPath',
@@ -1180,9 +1205,9 @@ export default {
 
     contact: {
         meta: {
-            title: 'İletişim ve ücretsiz görüşme',
+            title: 'İletişim: ücretsiz şirket kuruluşu görüşmesi',
             description:
-                'Şirket kuruluşu, lisanslar, bankacılık veya şirket yapılandırma hakkında BizPath ile ücretsiz görüşme yapın. Arayın veya WhatsApp’tan yazın: +1 (229) 536-0928.'
+                'Şirket kuruluşu, lisanslar, bankacılık, vizeler veya yapılandırma için ücretsiz ve bağlayıcı olmayan görüşme alın. Arayın veya WhatsApp: +1 (229) 536-0928.'
         },
         hero: {
             eyebrow: 'İletişim',
@@ -1282,9 +1307,9 @@ export default {
 
     faqPage: {
         meta: {
-            title: 'Sıkça sorulan sorular',
+            title: 'Şirket kuruluşu SSS: sahiplik, banka, ücretler',
             description:
-                'Uluslararası şirket kuruluşu, yabancı sahipliği, banka hesapları, ücretler, süreler ve BizPath ile çalışma hakkında yanıtlar.'
+                'Uluslararası şirket kuruluşu hakkında net yanıtlar: yabancı sahipliği, belgeler, süreler, banka hesapları, Suudi kuruluşu, ücretler ve BizPath ile çalışma.'
         },
         hero: {
             eyebrow: 'SSS',

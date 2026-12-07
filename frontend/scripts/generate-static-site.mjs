@@ -12,6 +12,8 @@ import tr from '../src/site/content/tr.js';
 import resourcesTr from '../src/site/content/resources.tr.js';
 import newsTr from '../src/site/content/news.tr.js';
 import saudiTr from '../src/site/content/saudi.tr.js';
+import { articleFaqs } from '../src/site/articles.js';
+import { immigrationDestinationFaqs } from '../src/site/content/page-faqs.js';
 import { BRAND, OG_IMAGE, TWITTER_HANDLE, homeFaqs, marketHomeCopy, pageJurisdictions } from '../src/site/config.js';
 import { SPEAKABLE, faqLd, localizedCountryLd, organizationLd, websiteLd } from '../src/site/schema.js';
 import { LOCALE_META, MARKETS, SAUDI_ELIGIBILITY_SLUG, SITE_LOCALES, SITE_PATHS, alternatesFor, marketHomePath, sitePath } from '../src/site/slugs.js';
@@ -141,6 +143,25 @@ function pageFor(lang, path) {
     if (lastmod && (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod) || !Number.isFinite(Date.parse(lastmod)) || new Date(lastmod).toISOString().slice(0, 10) !== lastmod)) {
         throw new Error(`Invalid content date for /${lang}/${path}: ${lastmod}`);
     }
+    const sharedFaqKey = {
+        services: 'services',
+        jurisdictions: 'jurisdictions',
+        authorities: 'authorities',
+        resources: 'resources',
+        news: 'news',
+        'why-bizpath': 'why',
+        about: 'about',
+        contact: 'contact'
+    }[path];
+    const faqs = path === 'faq' ? source.groups.flatMap((group) => group.items)
+        : !path ? homeFaqs(c)
+        : article ? articleFaqs(source, lang, article === 'NewsArticle' ? 'news' : 'resource')
+        : parts[0] === 'immigration' && parts[1] ? immigrationDestinationFaqs(lang, source)
+        : path === 'immigration' ? c.pageFaqs.immigration
+        : parts[2] === SAUDI_ELIGIBILITY_SLUG ? c.pageFaqs.eligibility
+        : parts[0] === 'legal' ? c.pageFaqs.legal[parts[1]]
+        : sharedFaqKey ? c.pageFaqs[sharedFaqKey]
+        : source.faqs || [];
     return {
         lang, path, href: sitePath(lang, path), source,
         title: meta.title || source.title,
@@ -149,7 +170,7 @@ function pageFor(lang, path) {
         lead: source.hero?.lead || source.intro || source.description || meta.description,
         article,
         lastmod,
-        faqs: path === 'faq' ? source.groups.flatMap((group) => group.items) : !path ? homeFaqs(c) : source.faqs || [],
+        faqs,
         jurisdictions: article === 'NewsArticle' ? [source.jurisdiction] : pageJurisdictions(path)
     };
 }

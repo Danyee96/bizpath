@@ -6,8 +6,9 @@ import { useLazyContent } from '../lazyContent';
 import { useNews } from '../news';
 import { RESOURCE_SLUGS } from '../slugs';
 import { formatArticleDate, readingMinutes } from '../articles';
-import { breadcrumbLd, pageUrl, useSeo } from '../seo';
+import { breadcrumbLd, faqLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
+import BpPageFaq from '../components/BpPageFaq.vue';
 import BpPageHero from '../components/BpPageHero.vue';
 
 const route = useRoute();
@@ -81,7 +82,8 @@ useSeo(() =>
                   {
                       '@type': 'ItemList',
                       itemListElement: articles.value.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.title, url: pageUrl(a.path) }))
-                  }
+                  },
+                  faqLd(c.value.pageFaqs.resources)
               ]
           }
         : null
@@ -151,6 +153,8 @@ useSeo(() =>
                 </div>
             </div>
         </section>
+
+        <BpPageFaq :items="c.pageFaqs.resources" :eyebrow="c.ui.commonQuestions" :title="c.home.faq.title" />
 
     </div>
 </template>

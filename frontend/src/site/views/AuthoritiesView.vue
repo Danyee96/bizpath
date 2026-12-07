@@ -1,8 +1,9 @@
 <script setup>
 import { computed } from 'vue';
 import { useSite } from '../i18n';
-import { breadcrumbLd, useSeo } from '../seo';
+import { breadcrumbLd, faqLd, useSeo } from '../seo';
 import BpPageHero from '../components/BpPageHero.vue';
+import BpPageFaq from '../components/BpPageFaq.vue';
 import AuthoritiesDirectory from '../sections/AuthoritiesDirectory.vue';
 
 const path = '/authorities';
@@ -24,7 +25,7 @@ useSeo(() => ({
     title: page.value.eyebrow,
     description: page.value.lead,
     path,
-    jsonLd: [breadcrumbLd(crumbs.value)]
+    jsonLd: [breadcrumbLd(crumbs.value), faqLd(c.value.pageFaqs.authorities)]
 }));
 </script>
 
@@ -32,6 +33,7 @@ useSeo(() => ({
     <div>
         <BpPageHero class="authorities-hero" :title="page.eyebrow" :crumbs="crumbs" :image="office" compact />
         <AuthoritiesDirectory />
+        <BpPageFaq :items="c.pageFaqs.authorities" :eyebrow="c.ui.commonQuestions" :title="c.home.faq.title" />
     </div>
 </template>
 

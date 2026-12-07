@@ -2,13 +2,15 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { useSite } from '../i18n';
-import { breadcrumbLd, useSeo } from '../seo';
+import { breadcrumbLd, faqLd, useSeo } from '../seo';
 import BpPageHero from '../components/BpPageHero.vue';
+import BpPageFaq from '../components/BpPageFaq.vue';
 
 const route = useRoute();
 const { c, lp } = useSite();
 const key = computed(() => route.params.doc);
 const doc = computed(() => c.value.legal.docs[key.value]);
+const faqs = computed(() => c.value.pageFaqs.legal[key.value]);
 const anchor = (i) => `section-${i + 1}`;
 const crumbs = computed(() => [
     { name: c.value.ui.home, path: '' },
@@ -20,7 +22,7 @@ useSeo(() => ({
     title: doc.value.title,
     description: doc.value.description,
     path: `/legal/${key.value}`,
-    jsonLd: [breadcrumbLd(crumbs.value)]
+    jsonLd: [breadcrumbLd(crumbs.value), faqLd(faqs.value)]
 }));
 </script>
 
@@ -55,6 +57,7 @@ useSeo(() => ({
                 </article>
             </div>
         </section>
+        <BpPageFaq :items="faqs" :eyebrow="c.ui.commonQuestions" :title="c.home.faq.title" />
     </div>
 </template>
 

@@ -16,9 +16,9 @@ import { withSaudiGuideSources } from './saudi-guide-sources.js';
 const content = {
     page: {
         meta: {
-            title: 'Makale kütüphanesi',
+            title: 'Şirket kuruluşu rehberleri ve makaleler',
             description:
-                'BizPath’in uluslararası pazarlarda şirket kuruluşu, ruhsat, finans ve işletme konularındaki rehberlerine ve haberlere göz atın.'
+                'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan ve BVI’da şirket kuruluşu, lisans, bankacılık, vergi, işe alım ve uyum için pratik rehberler.'
         },
         hero: {
             eyebrow: 'Makaleler',

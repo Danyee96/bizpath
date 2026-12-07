@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useSite } from '../i18n';
 import { JURISDICTIONS, SERVICE_GROUPS, SERVICES, serviceNumber, servicesInGroup } from '../config';
-import { breadcrumbLd, pageUrl, useSeo } from '../seo';
+import { breadcrumbLd, faqLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpButton from '../components/BpButton.vue';
 import BpDeliveryModel from '../components/BpDeliveryModel.vue';
@@ -11,6 +11,7 @@ import BpGlyph from '../components/BpGlyph.vue';
 import BpGrowthStages from '../components/BpGrowthStages.vue';
 import BpMarketSelect from '../components/BpMarketSelect.vue';
 import BpPageHero from '../components/BpPageHero.vue';
+import BpPageFaq from '../components/BpPageFaq.vue';
 import BpSectionHead from '../components/BpSectionHead.vue';
 
 const { c, lp } = useSite();
@@ -45,7 +46,8 @@ useSeo(() => ({
         {
             '@type': 'ItemList',
             itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: c.value.services[s.slug].title, url: pageUrl(`/services/${s.slug}`) }))
-        }
+        },
+        faqLd(c.value.pageFaqs.services)
     ]
 }));
 </script>
@@ -105,6 +107,8 @@ useSeo(() => ({
                 </ol>
             </div>
         </section>
+
+        <BpPageFaq :items="c.pageFaqs.services" :eyebrow="c.ui.commonQuestions" :title="c.home.faq.title" />
 
     </div>
 </template>

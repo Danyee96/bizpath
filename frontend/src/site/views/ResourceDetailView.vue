@@ -5,13 +5,14 @@ import { useSite } from '../i18n';
 import { SITE_URL } from '../config';
 import { useLazyContent } from '../lazyContent';
 import { RESOURCE_SLUGS } from '../slugs';
-import { formatArticleDate, readingMinutes } from '../articles';
+import { articleFaqs, formatArticleDate, readingMinutes } from '../articles';
 import { PLAYBOOK_SLUGS } from '../content/playbook-catalog';
 import { relatedResources } from '../content/related-resources';
-import { breadcrumbLd, pageUrl, useSeo } from '../seo';
+import { breadcrumbLd, faqLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpArticleBody from '../components/BpArticleBody.vue';
 import BpPageHero from '../components/BpPageHero.vue';
+import BpPageFaq from '../components/BpPageFaq.vue';
 import BpServiceCards from '../components/BpServiceCards.vue';
 import NotFoundView from './NotFoundView.vue';
 
@@ -24,6 +25,7 @@ const a = computed(() => (RESOURCE_SLUGS.includes(slug.value) ? lib.value?.artic
 const minutes = computed(() => (a.value ? readingMinutes(a.value, locale.value) : 0));
 const date = computed(() => (a.value ? formatArticleDate(a.value.reviewed || a.value.updated, locale.value) : ''));
 const primaryService = computed(() => PLAYBOOK_SLUGS.includes(slug.value) ? a.value?.services[0] : null);
+const faqs = computed(() => articleFaqs(a.value, locale.value, 'resource'));
 
 const more = computed(() => (a.value ? relatedResources(slug.value, lib.value.articles) : []));
 
@@ -60,7 +62,8 @@ useSeo(() =>
                       citation: a.value.sources?.map((source) => source.url),
                       author: { '@id': `${SITE_URL}/#organization` },
                       publisher: { '@id': `${SITE_URL}/#organization` }
-                  }
+                  },
+                  faqLd(faqs.value)
               ]
           }
         : null
@@ -113,6 +116,8 @@ useSeo(() =>
                 </BpArticleBody>
             </div>
         </section>
+
+        <BpPageFaq :items="faqs" :eyebrow="c.ui.commonQuestions" :title="c.home.faq.title" />
 
         <section v-if="!primaryService" class="bp-section--tight bp-sand">
             <div class="bp-container">

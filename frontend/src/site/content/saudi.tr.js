@@ -571,8 +571,8 @@ export default {
 
     eligibility: {
         meta: {
-            title: 'MISA lisansı uygunluk kontrolü',
-            description: 'Suudi yatırım (MISA) lisansına başvurmak için iyi konumda olup olmadığınıza ilk bakış için altı kısa soru — ücretsiz, hesap veya iletişim bilgisi gerekmez.'
+            title: 'MISA uygunluk kontrolü: Suudi yatırım lisansı',
+            description: 'Altı kısa soruyla Suudi MISA yatırım lisansına başvurmaya hazır olup olmadığınızı ilk elden görün. Ücretsiz; hesap veya iletişim bilgisi gerekmez.'
         },
         hero: {
             eyebrow: 'Uygunluk kontrolü',

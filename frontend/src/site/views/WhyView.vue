@@ -1,9 +1,10 @@
 <script setup>
 import { computed } from 'vue';
 import { useSite } from '../i18n';
-import { breadcrumbLd, useSeo } from '../seo';
+import { breadcrumbLd, faqLd, useSeo } from '../seo';
 import BpButton from '../components/BpButton.vue';
 import BpPageHero from '../components/BpPageHero.vue';
+import BpPageFaq from '../components/BpPageFaq.vue';
 
 const { c, lp } = useSite();
 const p = computed(() => c.value.why);
@@ -16,7 +17,7 @@ useSeo(() => ({
     title: p.value.meta.title,
     description: p.value.meta.description,
     path: '/why-bizpath',
-    jsonLd: [breadcrumbLd(crumbs.value)]
+    jsonLd: [breadcrumbLd(crumbs.value), faqLd(c.value.pageFaqs.why)]
 }));
 </script>
 
@@ -47,6 +48,8 @@ useSeo(() => ({
                 </ul>
             </div>
         </section>
+
+        <BpPageFaq :items="c.pageFaqs.why" :eyebrow="c.ui.commonQuestions" :title="c.home.faq.title" />
 
     </div>
 </template>

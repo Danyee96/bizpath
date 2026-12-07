@@ -2,11 +2,12 @@
 import { computed, defineAsyncComponent } from 'vue';
 import { useSite } from '../i18n';
 import { JURISDICTIONS } from '../config';
-import { breadcrumbLd, useSeo } from '../seo';
+import { breadcrumbLd, faqLd, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpButton from '../components/BpButton.vue';
 import BpClock from '../components/BpClock.vue';
 import BpPageHero from '../components/BpPageHero.vue';
+import BpPageFaq from '../components/BpPageFaq.vue';
 import BpSectionHead from '../components/BpSectionHead.vue';
 
 const BpGlobe = defineAsyncComponent(() => import('../components/BpGlobe.vue'));
@@ -22,7 +23,7 @@ useSeo(() => ({
     title: p.value.meta.title,
     description: p.value.meta.description,
     path: '/jurisdictions',
-    jsonLd: [breadcrumbLd(crumbs.value)]
+    jsonLd: [breadcrumbLd(crumbs.value), faqLd(c.value.pageFaqs.jurisdictions)]
 }));
 </script>
 
@@ -99,6 +100,8 @@ useSeo(() => ({
                 </div>
             </div>
         </section>
+
+        <BpPageFaq :items="c.pageFaqs.jurisdictions" :eyebrow="c.ui.commonQuestions" :title="c.home.faq.title" />
 
     </div>
 </template>

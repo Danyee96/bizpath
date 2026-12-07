@@ -58,18 +58,22 @@ function bodyFor(lang, path, page, c, lib) {
             + section(c.home.guides.title, paragraph(c.home.guides.lead) + entries(Object.values(c.home.guides.items)))
             + growth() + homeFaq();
     }
-    if (path === 'services') return deliveryModel() + growth() + section(c.nav.allServices, services(SERVICE_SLUGS));
-    if (path === 'why-bizpath') return section(c.growth.reasonsTitle, entries(c.growth.reasons));
+    if (path === 'services') return deliveryModel() + growth() + section(c.nav.allServices, services(SERVICE_SLUGS)) + faq();
+    if (path === 'why-bizpath') return section(c.growth.reasonsTitle, entries(c.growth.reasons)) + faq();
     if (group === 'immigration') {
         const copy = c.immigration;
         return (slug ? section(copy.guidance, paragraph(p.details)) + section(copy.official, sourceList(p.sources)) : '')
             + section(copy.destinations, list(Object.entries(copy.countries).map(([key, country]) => link(`immigration/${key}`, country.name) + paragraph(country.description))))
-            + section(copy.roleTitle, paragraph(copy.role) + `<p>${anchor(`${sitePath(lang, 'contact')}?immigration=${slug || 'general'}`, copy.contact)}</p>`);
+            + section(copy.roleTitle, paragraph(copy.role) + `<p>${anchor(`${sitePath(lang, 'contact')}?immigration=${slug || 'general'}`, copy.contact)}</p>`)
+            + faq();
     }
-    if (path === 'jurisdictions') return section(c.nav.allJurisdictions, regions(JURISDICTION_SLUGS));
+    if (path === 'jurisdictions') return section(c.nav.allJurisdictions, regions(JURISDICTION_SLUGS)) + faq();
+    if (path === 'authorities') return section(c.authoritiesPage.eyebrow,
+        list(c.authoritiesPage.items.map(({ name, role }) => `<strong>${html(name)}</strong> — ${html(role)}`))) + faq();
     if (path === 'resources') {
         return section(c.nav.allResources, list(RESOURCE_SLUGS.map((key) => link(`resources/${key}`, lib.resources.articles[key].title))))
-            + section(c.nav.news, list(NEWS_SLUGS.map((key) => link(`news/${key}`, lib.news.articles[key].title))));
+            + section(c.nav.news, list(NEWS_SLUGS.map((key) => link(`news/${key}`, lib.news.articles[key].title))))
+            + faq();
     }
     if (path === 'news') {
         const count = new Intl.NumberFormat(lang).format(RESOURCE_SLUGS.length + NEWS_SLUGS.length);
@@ -79,7 +83,7 @@ function bodyFor(lang, path, page, c, lib) {
             + section(lib.news.page.allNews, list(stories.map(([key, story]) =>
                 `<time datetime="${story.date}">${html(formatDate.format(new Date(story.date)))}</time> · ${html(c.jurisdictions[story.jurisdiction].name)}
                 <h3>${link(`news/${key}`, story.title)}</h3>${paragraph(story.description)}`
-            )));
+            ))) + faq();
     }
     if (path === 'faq') return p.groups.map((item) => section(item.title, answers(item.items))).join('\n');
 
@@ -111,7 +115,8 @@ function bodyFor(lang, path, page, c, lib) {
     if (guide === SAUDI_ELIGIBILITY_SLUG) {
         return section(c.nav.eligibility, list(p.questions.map(({ q, help }) => `<strong>${html(q)}</strong>${paragraph(help)}`), 'ol'))
             + paragraph(p.disclaimer)
-            + `<p>${link(saudiPath, c.jurisdictions['saudi-arabia'].name)}</p>`;
+            + `<p>${link(saudiPath, c.jurisdictions['saudi-arabia'].name)}</p>`
+            + faq();
     }
     if (page.article) {
         const summary = p.keyPoints?.length ? section(lib.resources.page.keyPoints, list(p.keyPoints.map(html))) : '';
@@ -131,9 +136,11 @@ function bodyFor(lang, path, page, c, lib) {
         const { address } = CONTACT;
         return section(p.story.title, paragraphs(p.story.paragraphs))
             + section(p.company.title, paragraph(LEGAL_ENTITY) + paragraph(p.company.text)
-                + `<address>${html(`${address.street}, ${address.locality}, ${address.region} ${address.postalCode}, ${address.country}`)}</address>`);
+                + `<address>${html(`${address.street}, ${address.locality}, ${address.region} ${address.postalCode}, ${address.country}`)}</address>`)
+            + faq();
     }
-    if (group === 'legal') return articleBody(p.sections);
+    if (path === 'contact') return section(p.side.title, paragraph(p.side.text) + list(p.side.next.map(html), 'ol')) + faq();
+    if (group === 'legal') return articleBody(p.sections) + faq();
     return '';
 }
 

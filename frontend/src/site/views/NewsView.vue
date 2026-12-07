@@ -4,12 +4,13 @@ import { useRoute, useRouter } from 'vue-router';
 import { JURISDICTIONS } from '../config';
 import { useSite } from '../i18n';
 import { useNews } from '../news';
-import { breadcrumbLd, pageUrl, useSeo } from '../seo';
+import { breadcrumbLd, faqLd, pageUrl, useSeo } from '../seo';
 import { NEWS_SLUGS, RESOURCE_SLUGS } from '../slugs';
 import BpArrow from '../components/BpArrow.vue';
 import BpButton from '../components/BpButton.vue';
 import BpNewsCover from '../components/BpNewsCover.vue';
 import BpPageHero from '../components/BpPageHero.vue';
+import BpPageFaq from '../components/BpPageFaq.vue';
 
 const PAGE_SIZE = 9;
 
@@ -84,7 +85,8 @@ useSeo(() =>
                   {
                       '@type': 'ItemList',
                       itemListElement: stories.value.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.title, url: pageUrl(`/news/${s.slug}`) }))
-                  }
+                  },
+                  faqLd(c.value.pageFaqs.news)
               ]
           }
         : null
@@ -174,6 +176,7 @@ useSeo(() =>
                 </div>
             </div>
         </section>
+        <BpPageFaq :items="c.pageFaqs.news" :eyebrow="c.ui.commonQuestions" :title="c.home.faq.title" />
     </div>
 </template>
 

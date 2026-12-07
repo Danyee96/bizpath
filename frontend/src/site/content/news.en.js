@@ -9,9 +9,9 @@ import { NEWS_PUBLICATION_DATES, withPublicationDates } from './publication-date
 const content = {
     page: {
         meta: {
-            title: 'News',
+            title: 'Regulatory and business news for companies',
             description:
-                'Regulatory and market news for companies in Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan and the British Virgin Islands — what changed, when, and what it means for your business.'
+                'Regulatory and market news for companies in Saudi Arabia, the US, the UK, Türkiye, Pakistan and the BVI: what changed, when and what it means for you.'
         },
         hero: {
             eyebrow: 'News',

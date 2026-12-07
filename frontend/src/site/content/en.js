@@ -6,15 +6,16 @@ import servicesMore from './services-more.en.js';
 import { immigrationCopy } from './immigration.js';
 import { growthCopy } from './growth.js';
 import { complianceCopy } from './compliance.js';
+import { pageFaqCopy } from './page-faqs.js';
 
 const services = {
     'company-formation': {
         title: 'International company formation',
         short: 'The right entity, in the right place — set up properly from day one.',
         meta: {
-            title: 'International company formation',
+            title: 'International company formation services',
             description:
-                'Set up a company in Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan or the British Virgin Islands. BizPath advises on jurisdiction choice and coordinates documentation, filings and handover.'
+                'Set up a company in Saudi Arabia, the US, the UK, Türkiye, Pakistan or the BVI. We compare jurisdictions and structures, then coordinate filings to handover.'
         },
         hero: {
             title: 'Your company, *established* where it belongs.',
@@ -52,7 +53,9 @@ const services = {
             { q: 'Do I need to travel to set up my company?', a: 'Often not. Many steps can be completed remotely, but some registrations and bank onboarding processes require an in-person visit or a video verification. We confirm this for your jurisdiction at the start.' },
             { q: 'Can I own 100% of the company as a foreign national?', a: 'In many jurisdictions and activities, yes. Some activities restrict foreign ownership or require additional approvals. We check your specific activity before recommending a structure.' },
             { q: 'What documents will I need?', a: 'Typically passport copies and proof of address for each shareholder and director, plus a short description of the business. Corporate shareholders also need their own corporate documents, sometimes certified or apostilled.' },
-            { q: 'How long does formation take?', a: 'It varies by jurisdiction, activity and document readiness. After reviewing your case we give you a realistic timeline and keep you updated at every stage.' }
+            { q: 'How long does formation take?', a: 'It varies by jurisdiction, activity and document readiness. After reviewing your case we give you a realistic timeline and keep you updated at every stage.' },
+            { q: 'Should I set up a subsidiary or a branch?', a: 'A subsidiary is a separate company, so its liabilities generally stay within it. A branch is an extension of your existing company, which remains responsible for its obligations. They differ in tax treatment, registration and banking, and we compare them for your plans.' },
+            { q: 'What happens after my company is registered?', a: 'Usually tax registrations, any licences your activity needs, a bank account and the first annual obligations. At handover you receive your corporate records and a compliance calendar, and we can coordinate the next steps.' }
         ],
         related: ['licences-registrations', 'banking-payments', 'corporate-structuring']
     },
@@ -61,9 +64,9 @@ const services = {
         title: 'Licences, registrations and tax numbers',
         short: 'Every licence, registration and tax number your business needs to trade lawfully.',
         meta: {
-            title: 'Business licences, registrations and tax numbers',
+            title: 'Business licences, registrations & tax numbers',
             description:
-                'BizPath coordinates commercial permits, investor registration, and tax and employer registrations across six jurisdictions. Authorised representatives or licensed local providers submit applications.'
+                'Get the licences, investor and commercial registrations, tax numbers and employer accounts your company needs to trade, mapped and tracked by BizPath.'
         },
         hero: {
             title: 'Licensed, registered and *ready* to trade.',
@@ -100,7 +103,9 @@ const services = {
         faqs: [
             { q: 'Which tax registrations will my company need?', a: 'It depends on the jurisdiction, your activity and your turnover. Most companies need a corporate tax registration; many also need VAT or sales tax registration once they reach a threshold or sell certain goods or services. We map this with you.' },
             { q: 'Can you add licences to a company that already exists?', a: 'Yes. We regularly help existing companies add activities, update licences or complete registrations that were missed at formation.' },
-            { q: 'Do you handle renewals?', a: 'Yes. We can track renewal dates and annual obligations and coordinate filings with your authorised representatives or a licensed local provider.' }
+            { q: 'Do you handle renewals?', a: 'Yes. We can track renewal dates and annual obligations and coordinate filings with your authorised representatives or a licensed local provider.' },
+            { q: 'What is the difference between company registration and a business licence?', a: 'Registration creates the company as a legal entity. Licences and permits authorise specific activities, and tax registrations let you invoice and pay tax. Most companies need all three before they can trade.' },
+            { q: 'What happens if a licence or registration lapses?', a: 'A lapsed licence can lead to fines, blocked government services and questions from banks and customers. We track expiry dates and annual obligations so renewals are prepared well before each deadline.' }
         ],
         related: ['company-formation', 'banking-payments', 'legal-support']
     },
@@ -109,9 +114,9 @@ const services = {
         title: 'Business banking and payments',
         short: 'Bank accounts and payment setup that let you get paid from day one.',
         meta: {
-            title: 'Business bank accounts and payment setup',
+            title: 'Business bank account opening support',
             description:
-                'BizPath prepares your business banking application, supports account opening and helps set up payment gateways and multi-currency tools for your new company.'
+                'Prepare a strong business bank account application, find suitable banks and payment providers, and set up payment gateways and multi-currency tools.'
         },
         hero: {
             title: 'Bank accounts and payments, *properly* prepared.',
@@ -148,7 +153,9 @@ const services = {
         faqs: [
             { q: 'Can you guarantee that my account will be opened?', a: 'No — and you should be cautious of anyone who does. Account decisions rest with each bank. We maximise your chances by preparing a complete, accurate application and approaching providers that suit your profile.' },
             { q: 'Can I open an account without visiting the country?', a: 'Sometimes. Some banks and payment providers offer remote onboarding; others require an in-person visit. We explain the options available for your jurisdiction and profile.' },
-            { q: 'Do you help with online payment gateways?', a: 'Yes. We help you choose and set up card payments, online checkout and merchant accounts appropriate to your markets and business model.' }
+            { q: 'Do you help with online payment gateways?', a: 'Yes. We help you choose and set up card payments, online checkout and merchant accounts appropriate to your markets and business model.' },
+            { q: 'What documents do banks ask for when opening a business account?', a: 'Usually the company’s registration documents, an ownership chart, identification and proof of address for owners, directors and signatories, a description of the business, the source of funds and the expected transactions. Some banks also ask for contracts or invoices.' },
+            { q: 'Can I use a payment provider instead of a bank?', a: 'Often, yes. Regulated payment and e-money providers can be quicker to open and offer multi-currency features, but they may not offer every banking service. Many businesses use a provider alongside a traditional bank account.' }
         ],
         related: ['company-formation', 'licences-registrations', 'corporate-structuring']
     },
@@ -157,9 +164,9 @@ const services = {
         title: 'Corporate structuring and shareholder agreements',
         short: 'Structures and agreements that protect founders, partners and investors.',
         meta: {
-            title: 'Corporate structuring and shareholder agreements',
+            title: 'Corporate structuring & shareholder agreements',
             description:
-                'Holding structures, share classes, joint ventures and shareholder agreements designed around your goals. BizPath structures companies across six jurisdictions.'
+                'Holding structures, share classes, joint ventures and shareholder agreements that protect founders, partners and investors across six jurisdictions.'
         },
         hero: {
             title: 'Structures that *protect* what you build.',
@@ -196,7 +203,9 @@ const services = {
         faqs: [
             { q: 'When do I need a shareholder agreement?', a: 'As soon as a company has more than one shareholder. It sets out how decisions are made, what happens if someone wants to leave, and how disputes are resolved — before those questions become urgent.' },
             { q: 'Why would I need a holding company?', a: 'A holding company can separate ownership from operations, simplify bringing in investors and make it easier to hold several businesses or expand into new markets. Whether it makes sense depends on your plans.' },
-            { q: 'Do you provide tax advice?', a: 'Where a structure has tax implications, we work with qualified tax advisers in the relevant jurisdictions and coordinate their input with the structure we design.' }
+            { q: 'Do you provide tax advice?', a: 'Where a structure has tax implications, we work with qualified tax advisers in the relevant jurisdictions and coordinate their input with the structure we design.' },
+            { q: 'What is the difference between ordinary and preference shares?', a: 'Ordinary shares usually carry voting rights and a share of profits. Preference shares give priority on dividends or on a sale or liquidation and are often used for investors. The right mix depends on how you want to share control and value.' },
+            { q: 'Can you restructure an existing group?', a: 'Yes. We help with new holding companies, share transfers, converting a branch into a subsidiary and simplifying group structures, working with qualified counsel and tax advisers.' }
         ],
         related: ['legal-support', 'company-formation', 'process-ipo-readiness']
     },
@@ -205,9 +214,9 @@ const services = {
         title: 'Business process development and IPO readiness',
         short: 'Systems, governance and reporting that get you ready to scale — or to list.',
         meta: {
-            title: 'Business process development and IPO readiness',
+            title: 'Business process development & IPO readiness',
             description:
-                'Process design, governance frameworks, internal policies and IPO readiness assessments that prepare your company to scale, raise capital or list.'
+                'Process design, governance, internal controls and IPO readiness assessments that prepare your company to scale, raise capital or list on an exchange.'
         },
         hero: {
             title: 'Ready to *scale*. Ready to list.',
@@ -244,7 +253,9 @@ const services = {
         faqs: [
             { q: 'How early should we think about IPO readiness?', a: 'Earlier than most companies do. Governance, reporting and controls take time to embed, and investors look for a track record. Starting the work well ahead of a listing makes the process smoother.' },
             { q: 'Do you work with our existing advisers?', a: 'Yes. We work alongside your accountants, auditors and legal counsel and coordinate the workstreams so nothing falls between them.' },
-            { q: 'We are not planning to list. Is this still relevant?', a: 'Yes. The same discipline makes a company easier to run, easier to invest in and more valuable on a sale.' }
+            { q: 'We are not planning to list. Is this still relevant?', a: 'Yes. The same discipline makes a company easier to run, easier to invest in and more valuable on a sale.' },
+            { q: 'What does an IPO readiness assessment cover?', a: 'Governance and the board, financial reporting and audit history, internal controls, legal housekeeping, policies and data room readiness, measured against the requirements of your target exchange. You receive a gap list and a plan to close it.' },
+            { q: 'Which stock exchanges can you help us prepare for?', a: 'We build the plan around the rules of your target exchange, for example the Saudi Exchange’s Main Market or its Nomu Parallel Market, and work alongside the licensed advisers that exchange requires.' }
         ],
         related: ['corporate-structuring', 'legal-support', 'licences-registrations']
     },
@@ -253,9 +264,9 @@ const services = {
         title: 'Legal due diligence and corporate legal support',
         short: 'Clear-eyed diligence and dependable legal support for every stage.',
         meta: {
-            title: 'Legal due diligence and corporate legal support',
+            title: 'Legal due diligence & company secretarial support',
             description:
-                'Legal due diligence, corporate secretarial support, contract review and transaction support, coordinated with qualified local counsel across six jurisdictions.'
+                'Legal due diligence, corporate secretarial support, contract review and transaction support, delivered with qualified local counsel in six jurisdictions.'
         },
         hero: {
             title: 'Know what you are signing. *Before* you sign.',
@@ -292,7 +303,9 @@ const services = {
         faqs: [
             { q: 'Are you a law firm?', a: 'No. BizPath is a US corporate consultancy. Contract drafting, legal opinions and other reserved legal work are delivered by qualified lawyers licensed in the relevant country; we scope the work and coordinate counsel.' },
             { q: 'What does a due diligence report cover?', a: 'Typically corporate status and ownership, material contracts, licences and permits, compliance, disputes and other liabilities — scoped to the size and nature of the transaction.' },
-            { q: 'Can you act as our company secretary?', a: 'We can provide corporate secretarial support: minutes, registers, resolutions and statutory filings. Formal appointment requirements vary by jurisdiction, and we will explain the options.' }
+            { q: 'Can you act as our company secretary?', a: 'We can provide corporate secretarial support: minutes, registers, resolutions and statutory filings. Formal appointment requirements vary by jurisdiction, and we will explain the options.' },
+            { q: 'When should we carry out due diligence?', a: 'Before you sign a binding agreement for an acquisition, an investment, a joint venture or a major contract. Early diligence gives you time to renegotiate, ask for protections or walk away.' },
+            { q: 'What does corporate secretarial support include?', a: 'Keeping statutory registers, minutes and resolutions up to date, preparing filings for changes to directors, shareholders or share capital, and tracking annual returns and deadlines.' }
         ],
         related: ['corporate-structuring', 'process-ipo-readiness', 'company-formation']
     }
@@ -319,9 +332,9 @@ const jurisdictions = {
         city: 'Riyadh',
         chosenFor: 'A fast-transforming market at the heart of the Gulf, opening to foreign investment under Vision 2030.',
         meta: {
-            title: 'Company formation in Saudi Arabia',
+            title: 'Saudi Arabia company formation & business setup',
             description:
-                'BizPath coordinates Saudi company setup, including MISA investor registration, commercial and tax registration, banking and ongoing support through licensed local partners.'
+                'Set up a company in Saudi Arabia with BizPath: MISA investor registration, commercial registration, ZATCA, GOSI and banking, with licensed local partners.'
         },
         hero: {
             title: 'Build in *Saudi Arabia*.',
@@ -369,7 +382,8 @@ const jurisdictions = {
             { q: 'Do I need to be in Saudi Arabia to set up?', a: 'Many steps can be handled on your behalf, but some — such as bank onboarding or certain registrations — may require a visit. We plan the process so any travel is kept to a minimum.' },
             { q: 'What happens after commercial registration?', a: 'After commercial registration, the company’s authorised representatives or licensed local partners complete the registrations it needs to operate. These may include National Address, ZATCA, GOSI, Qiwa, Muqeem, Balady and the Chamber of Commerce. We also coordinate bank account applications.' },
             { q: 'Can profits be transferred out of Saudi Arabia?', a: 'Generally, yes. Saudi Arabia does not restrict transferring profits or capital abroad. Payments to non-resident shareholders can be subject to withholding tax, and banks will expect the company’s filings and records to be in order. We explain what applies to your structure.' },
-            { q: 'What is the Regional Headquarters programme?', a: 'A programme for multinational companies that run their regional operations from Saudi Arabia. It has its own eligibility criteria and obligations, which we can walk you through.' }
+            { q: 'What is the Regional Headquarters programme?', a: 'A programme for multinational companies that run their regional operations from Saudi Arabia. It has its own eligibility criteria and obligations, which we can walk you through.' },
+            { q: 'What are Saudization (Nitaqat) requirements?', a: 'Saudi employers must employ a proportion of Saudi nationals that depends on their sector and size. A company’s Nitaqat status affects how many work visas it can obtain and which government services it can use, so it is worth planning your hiring from the start.' }
         ]
     },
 
@@ -378,9 +392,9 @@ const jurisdictions = {
         city: 'Sheridan, Wyoming',
         chosenFor: 'The world’s largest economy, with flexible entities and access to global customers, platforms and capital.',
         meta: {
-            title: 'Company formation in the United States',
+            title: 'US LLC & corporation formation for non-residents',
             description:
-                'Form a US LLC or corporation with BizPath: state selection, filing, registered agent, EIN, banking and compliance support for founders and companies worldwide.'
+                'Form a US LLC or C corporation from anywhere: state selection, registered agent, EIN, bank account support and annual compliance for foreign owners.'
         },
         hero: {
             title: 'Launch in the *United States*.',
@@ -415,7 +429,9 @@ const jurisdictions = {
         faqs: [
             { q: 'Should I form an LLC or a corporation?', a: 'An LLC is often simpler for owner-operated businesses. A C corporation is usually preferred if you plan to raise venture capital, issue stock options or list. We explain the tax and practical implications for your situation.' },
             { q: 'Which state should I choose?', a: 'It depends on where you will operate, how you plan to raise money and your budget for annual fees. Wyoming and Delaware are popular, but they suit different needs. We recommend a state after understanding your plans.' },
-            { q: 'Can a non-US resident own a US company?', a: 'Yes. There is no US citizenship or residency requirement to own an LLC or corporation, although non-residents should plan for banking and tax-reporting requirements.' }
+            { q: 'Can a non-US resident own a US company?', a: 'Yes. There is no US citizenship or residency requirement to own an LLC or corporation, although non-residents should plan for banking and tax-reporting requirements.' },
+            { q: 'Can a foreign owner get an EIN without a Social Security Number?', a: 'Yes. Foreign-owned US companies can obtain an Employer Identification Number from the IRS without an SSN or ITIN by applying on Form SS-4. Processing can take longer than the online application available to US applicants.' },
+            { q: 'What annual obligations does a US company have?', a: 'Most states require an annual report, a franchise tax or both, and every company must keep a registered agent. Federal tax returns are also due, including information returns for many foreign-owned companies, such as Form 5472 for foreign-owned single-member LLCs.' }
         ]
     },
 
@@ -424,9 +440,9 @@ const jurisdictions = {
         city: 'London',
         chosenFor: 'A trusted legal system, efficient incorporation and a respected base for international business.',
         meta: {
-            title: 'Company formation in the United Kingdom',
+            title: 'UK company formation for non-residents',
             description:
-                'Incorporate a UK limited company with BizPath: Companies House registration, registered office, HMRC registrations, banking and ongoing compliance.'
+                'Register a UK limited company with BizPath: Companies House incorporation, registered office, HMRC registrations, banking support and ongoing compliance.'
         },
         hero: {
             title: 'Establish in the *United Kingdom*.',
@@ -461,7 +477,9 @@ const jurisdictions = {
         faqs: [
             { q: 'Can a non-resident set up a UK company?', a: 'Yes. Directors and shareholders do not need to live in the UK, but the company needs a UK registered office address and its officers must meet identity verification requirements.' },
             { q: 'What ongoing filings does a UK company have?', a: 'At a minimum, annual accounts and a confirmation statement with Companies House, and a Corporation Tax return with HMRC. Other filings depend on VAT registration and whether you employ staff.' },
-            { q: 'Is it difficult to open a UK bank account as a non-resident?', a: 'It can take longer, and some banks require UK-resident directors. Regulated payment and e-money providers can be an alternative. We help you find a suitable option.' }
+            { q: 'Is it difficult to open a UK bank account as a non-resident?', a: 'It can take longer, and some banks require UK-resident directors. Regulated payment and e-money providers can be an alternative. We help you find a suitable option.' },
+            { q: 'How long does it take to register a UK company?', a: 'Companies House usually registers complete online applications within about a day. Identity verification for directors and people with significant control, and opening a bank account, can take longer, so it is worth preparing them early.' },
+            { q: 'Is there a minimum share capital for a UK limited company?', a: 'No. A private limited company has no minimum share capital, and many start with a nominal amount. Banks and partners may still expect the company to be adequately funded for its activity.' }
         ]
     },
 
@@ -470,9 +488,9 @@ const jurisdictions = {
         city: 'Istanbul',
         chosenFor: 'A large, diversified economy bridging Europe and Asia, with a customs union with the EU and a strong manufacturing base.',
         meta: {
-            title: 'Company formation in Türkiye',
+            title: 'Company formation in Türkiye (Turkey)',
             description:
-                'Set up a company in Türkiye with BizPath: limited or joint stock company, trade registry registration, tax number, banking and ongoing compliance for foreign investors.'
+                'Set up a limited or joint stock company in Türkiye as a foreign investor: trade registry, tax number, sworn translations, banking and ongoing compliance.'
         },
         hero: {
             title: 'Expand into *Türkiye*.',
@@ -511,7 +529,9 @@ const jurisdictions = {
         faqs: [
             { q: 'Can a foreigner own 100% of a Turkish company?', a: 'In most sectors, yes. The Foreign Direct Investment Law gives foreign investors the same rights as Turkish investors, and a company can have a single foreign shareholder. Some sectors, such as broadcasting, aviation and certain property matters, have specific rules.' },
             { q: 'Do I need to travel to Türkiye to set up?', a: 'Not always. Registration can usually be handled through a power of attorney signed at a Turkish consulate or apostilled abroad. Bank account opening and some notarial steps may still require a visit.' },
-            { q: 'Limited company or joint stock company?', a: 'A limited company is simpler and suits most owner-run businesses. A joint stock company suits larger projects, outside investors or a future listing, and some regulated activities require it. We compare them for your plans.' }
+            { q: 'Limited company or joint stock company?', a: 'A limited company is simpler and suits most owner-run businesses. A joint stock company suits larger projects, outside investors or a future listing, and some regulated activities require it. We compare them for your plans.' },
+            { q: 'What documents are needed to register a company in Türkiye?', a: 'Typically passports and Turkish tax numbers for shareholders and managers, the articles of association and signature declarations. Foreign corporate shareholders also need their corporate documents apostilled or legalised, translated into Turkish by a sworn translator and usually notarised.' },
+            { q: 'Can a Turkish company have a foreign manager?', a: 'Yes. Managers do not need to be Turkish citizens or residents, but they need a Turkish tax number, and a work permit if they will work in Türkiye.' }
         ]
     },
 
@@ -520,9 +540,9 @@ const jurisdictions = {
         city: 'Islamabad',
         chosenFor: 'A large, young market with deep talent and a growing technology and services sector.',
         meta: {
-            title: 'Company formation in Pakistan',
+            title: 'Company registration in Pakistan for foreigners',
             description:
-                'Register a company in Pakistan with BizPath: SECP incorporation, NTN and tax registration, branch and liaison offices, banking and corporate compliance.'
+                'Register a company in Pakistan with BizPath: SECP incorporation, NTN and tax registration, branch or liaison office approvals, banking and compliance.'
         },
         hero: {
             title: 'Grow in *Pakistan*.',
@@ -558,7 +578,9 @@ const jurisdictions = {
         faqs: [
             { q: 'Can a foreign national own a company in Pakistan?', a: 'In most sectors, yes. Foreign shareholders and directors may need security clearance, and some sectors have specific rules. We confirm the requirements for your activity.' },
             { q: 'What is the difference between a branch and a subsidiary?', a: 'A subsidiary is a separate Pakistani company owned by your business. A branch or liaison office is an extension of your foreign company and requires Board of Investment approval. Each has different tax, liability and activity implications.' },
-            { q: 'What tax registrations are needed?', a: 'Most companies need a National Tax Number from the FBR. Depending on your activity and location, you may also need sales tax registration at federal or provincial level.' }
+            { q: 'What tax registrations are needed?', a: 'Most companies need a National Tax Number from the FBR. Depending on your activity and location, you may also need sales tax registration at federal or provincial level.' },
+            { q: 'How is a company registered in Pakistan?', a: 'Registration runs online through the SECP: name reservation, submission of the incorporation documents and issue of the certificate of incorporation. The company then registers for a National Tax Number with the FBR and opens a bank account. Foreign shareholders and directors may need security clearance.' },
+            { q: 'Can profits be repatriated from Pakistan?', a: 'Generally yes. Dividends and profits can be sent abroad through the banking system under State Bank of Pakistan foreign exchange regulations, after applicable taxes. Recording the foreign investment properly when it comes in makes repatriation smoother later.' }
         ]
     },
 
@@ -567,9 +589,9 @@ const jurisdictions = {
         city: 'Road Town',
         chosenFor: 'An established international business centre for holding companies, joint ventures and investment structures.',
         meta: {
-            title: 'Company formation in the British Virgin Islands',
+            title: 'BVI company formation: Business Company setup',
             description:
-                'Form a BVI Business Company with BizPath for holding, joint venture and investment structures — with a licensed registered agent, economic substance guidance and banking support.'
+                'Form a BVI Business Company for holding, joint venture or investment structures, with a licensed registered agent, substance guidance and banking support.'
         },
         hero: {
             title: 'Structure through the *BVI*.',
@@ -603,7 +625,9 @@ const jurisdictions = {
         faqs: [
             { q: 'What is a BVI company typically used for?', a: 'Most often as a holding company, a joint-venture vehicle or part of an investment structure, because of its flexible corporate law and tax-neutral status.' },
             { q: 'What are economic substance requirements?', a: 'BVI companies carrying on certain “relevant activities” must show adequate substance — such as management, employees or premises — in the BVI. Whether they apply depends on what your company does.' },
-            { q: 'Is a BVI company suitable for trading with customers?', a: 'It can be, but many businesses use a BVI company as a holding vehicle above operating companies in the markets where they trade. We help you decide which structure fits your plans.' }
+            { q: 'Is a BVI company suitable for trading with customers?', a: 'It can be, but many businesses use a BVI company as a holding vehicle above operating companies in the markets where they trade. We help you decide which structure fits your plans.' },
+            { q: 'How many directors and shareholders does a BVI company need?', a: 'At least one director and one shareholder, who can be the same person. They can be individuals or companies of any nationality, and they do not need to live in the BVI.' },
+            { q: 'Do BVI companies pay tax?', a: 'The BVI does not levy corporate income tax on BVI Business Companies, which pay annual government fees instead. Owners may still be taxed in the countries where they live or operate, so take tax advice on your structure.' }
         ]
     }
 };
@@ -612,6 +636,7 @@ export default {
     immigration: immigrationCopy('en'),
     growth: growthCopy('en'),
     compliance: complianceCopy('en'),
+    pageFaqs: pageFaqCopy('en'),
     meta: {
         tagline: 'Your path to global business',
         description:
@@ -795,9 +820,9 @@ export default {
             countryNames: { 'united-states': 'the United States', 'united-kingdom': 'the United Kingdom', 'british-virgin-islands': 'the British Virgin Islands' }
         },
         meta: {
-            title: 'International company formation & corporate services',
+            title: 'Business setup & company formation abroad',
             description:
-                'Set up and grow a business in Saudi Arabia, the US, the UK, Türkiye, Pakistan or the BVI, with one team for company formation, compliance and global mobility.'
+                'Set up your company in Saudi Arabia, the US, the UK, Türkiye, Pakistan or the BVI, with one team for formation, licences, banking, visas and compliance.'
         },
         hero: {
             eyebrow: 'International business and immigration',
@@ -1045,9 +1070,9 @@ export default {
         marketFilter: 'Show services for',
         allMarkets: 'All markets',
         meta: {
-            title: 'Services',
+            title: 'Business setup & corporate services',
             description:
-                'Company formation, licensing, bank application support, immigration coordination, accounting and corporate compliance for businesses expanding overseas.'
+                'Explore 22 business services: company formation, licences, bank account support, visas, GRO/PRO, accounting, zakat and tax, and corporate structuring.'
         },
         hero: {
             eyebrow: 'Services',
@@ -1068,9 +1093,9 @@ export default {
     jurisdictions,
     jurisdictionsPage: {
         meta: {
-            title: 'Jurisdictions',
+            title: 'Compare countries for company formation',
             description:
-                'Company formation and corporate services in Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan and the British Virgin Islands. Compare the options with BizPath.'
+                'Compare company formation in Saudi Arabia, the US, the UK, Türkiye, Pakistan and the BVI: structures, registries, ownership rules and what each suits.'
         },
         hero: {
             eyebrow: 'Jurisdictions',
@@ -1107,9 +1132,9 @@ export default {
 
     about: {
         meta: {
-            title: 'About BizPath',
+            title: 'About us: business setup consultancy',
             description:
-                'BizPath helps entrepreneurs, companies and investors establish and grow businesses internationally, with one dedicated team.'
+                'BizPath is a US business setup consultancy that helps founders, companies and investors establish and grow in six jurisdictions, with one dedicated team.'
         },
         hero: {
             eyebrow: 'About BizPath',
@@ -1152,9 +1177,9 @@ export default {
 
     why: {
         meta: {
-            title: 'Why BizPath',
+            title: 'Why choose BizPath for business setup',
             description:
-                'One point of contact, licensed local providers and a written scope for company formation, ongoing operations and international expansion.'
+                'One accountable team, a written scope before work starts, licensed local partners and support long after setup. See what working with BizPath is like.'
         },
         hero: {
             eyebrow: 'Why BizPath',
@@ -1173,9 +1198,9 @@ export default {
 
     contact: {
         meta: {
-            title: 'Contact & free consultation',
+            title: 'Contact us: free business setup consultation',
             description:
-                'Get a free consultation with BizPath about company formation, licences, banking or corporate structuring. Call or WhatsApp +1 (229) 536-0928.'
+                'Book a free, no-obligation consultation on company formation, licences, banking, visas or structuring. Call or WhatsApp +1 (229) 536-0928.'
         },
         hero: {
             eyebrow: 'Contact',
@@ -1275,9 +1300,9 @@ export default {
 
     faqPage: {
         meta: {
-            title: 'Frequently asked questions',
+            title: 'Company formation FAQs: ownership, banking, fees',
             description:
-                'Answers about international company formation, foreign ownership, bank accounts, fees, timelines and working with BizPath.'
+                'Straight answers on international company formation: foreign ownership, documents, timelines, bank accounts, Saudi setup, fees and working with BizPath.'
         },
         hero: {
             eyebrow: 'FAQ',
