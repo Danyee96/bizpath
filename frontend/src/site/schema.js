@@ -1,9 +1,10 @@
 import { BRAND, CONTACT, JURISDICTIONS, LEGAL_ENTITY, OG_IMAGE, SERVICES, SOCIAL_LINKS, jurisdictionBySlug } from './config.js';
 import { openingHoursSchema } from './contactDetails.js';
 import { LOCALE_META, SITE_LOCALES } from './slugs.js';
+import { IMMIGRATION_DESTINATIONS } from './content/immigration.js';
 
 export function localizedCountryLd(slug, copy) {
-    return { '@type': 'Country', name: copy.jurisdictions[slug].name, identifier: jurisdictionBySlug(slug).iso };
+    return { '@type': 'Country', name: copy.jurisdictions[slug]?.name ?? copy.immigration.countries[slug].name, identifier: jurisdictionBySlug(slug)?.iso ?? IMMIGRATION_DESTINATIONS[slug].iso };
 }
 
 export function organizationLd(origin, copy) {

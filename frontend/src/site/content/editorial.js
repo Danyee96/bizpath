@@ -23,8 +23,8 @@ const news = {
         urls: ['https://mof.gov.sa/en/w/saudi-ministry-of-finance-announces-final-budget-statement-for-fy2027-with-expenditures-estimated-at-sar-1-392-billion-and-revenues-at-sar-1-202-billion', 'https://spa.gov.sa/en/N2735111']
     },
     'saudi-domestic-minimum-top-up-tax-2027': {
-        jurisdiction: 'saudi-arabia', topic: 'tax', date: '2026-12-03', services: ['accounting', 'corporate-structuring'],
-        urls: ['https://zatca.gov.sa/en/MediaCenter/News/Pages/Domestic-Minimum-Top-Up-Tax-on-MNEs.aspx']
+        jurisdiction: 'saudi-arabia', topic: 'tax', date: '2026-12-03', reviewed: '2026-12-07', services: ['accounting', 'corporate-structuring'],
+        urls: ['https://zatca.gov.sa/en/MediaCenter/News/Pages/Domestic-Minimum-Top-Up-Tax-on-MNEs.aspx', 'https://istitlaa.scbc.gov.sa/en/Finance/ZATCA/Domesticmtaxlaw/Pages/default.aspx']
     },
     'saudi-project-management-saudisation-2027': {
         jurisdiction: 'saudi-arabia', topic: 'compliance', date: '2026-12-03', services: ['payroll-hr', 'gro-pro-services'],
@@ -51,7 +51,7 @@ const news = {
         urls: ['https://www.hrsd.gov.sa/sites/default/files/2026-11/qrar-wzary-a-tmad-tnzym-ahtsab-alajwr-fy-brnamj-thfyz-almnshat--ly-altwtyn-ntaqat.pdf']
     },
     'saudi-finance-professions-localisation-2027': {
-        jurisdiction: 'saudi-arabia', topic: 'compliance', date: '2026-12-03', services: ['payroll-hr', 'gro-pro-services'],
+        jurisdiction: 'saudi-arabia', topic: 'compliance', date: '2026-12-03', reviewed: '2026-12-07', services: ['payroll-hr', 'gro-pro-services'],
         urls: ['https://www.hrsd.gov.sa/media-center/news/%D8%AA%D9%88%D8%B7%D9%8A%D9%86-%D8%A7%D9%84%D9%85%D9%87%D9%86-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5', 'https://www.hrsd.gov.sa/sites/default/files/2026-11/aldlyl-alajrayy-ltwtyn-almhn-almalyt.pdf']
     },
     'eu-cbam-first-declaration-turkiye-2027': {
@@ -112,7 +112,7 @@ const resources = {
         ]
     },
     'saudi-arabia-business-changes-2027': {
-        jurisdictions: ['saudi-arabia'], category: 'compliance', type: 'guide', updated: '2026-12-03', services: ['accounting', 'payroll-hr', 'gro-pro-services'],
+        jurisdictions: ['saudi-arabia'], category: 'compliance', type: 'guide', updated: '2026-12-03', reviewed: '2026-12-07', services: ['accounting', 'payroll-hr', 'gro-pro-services'],
         urls: [
             'https://zatca.gov.sa/en/MediaCenter/News/Pages/Domestic-Minimum-Top-Up-Tax-on-MNEs.aspx',
             'https://www.hrsd.gov.sa/sites/default/files/2026-06/tra00856_en-b-d-altrjmt.pdf#page=5',
@@ -120,7 +120,8 @@ const resources = {
             'https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/regulation-and-procedures/%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D8%A5%D8%AC%D8%B1%D8%A7%D8%A6%D9%8A-%D9%84%D8%AA%D9%88%D8%B7%D9%8A%D9%86-%D9%85%D9%87%D9%86-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9',
             'https://www.hrsd.gov.sa/sites/default/files/2026-11/qrar-wzary-a-tmad-tnzym-ahtsab-alajwr-fy-brnamj-thfyz-almnshat--ly-altwtyn-ntaqat.pdf#page=2',
             'https://www.hrsd.gov.sa/media-center/news/%D8%AA%D9%88%D8%B7%D9%8A%D9%86-%D8%A7%D9%84%D9%85%D9%87%D9%86-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5',
-            'https://www.hrsd.gov.sa/sites/default/files/2026-03/aldlyl-alajry-y-lqrar-twtyn-mhn-almhasbyt_-almwjwd-balmwq-.pdf#page=7'
+            'https://www.hrsd.gov.sa/sites/default/files/2026-03/aldlyl-alajry-y-lqrar-twtyn-mhn-almhasbyt_-almwjwd-balmwq-.pdf#page=7',
+            'https://istitlaa.scbc.gov.sa/en/Finance/ZATCA/Domesticmtaxlaw/Pages/default.aspx'
         ]
     },
     'saudi-etimad-first-tender-2027': {
@@ -163,7 +164,7 @@ const resources = {
     },
     'uk-confirmation-statement-checklist': {
         jurisdictions: ['united-kingdom'], category: 'compliance', type: 'guide', services: ['accounting', 'legal-support', 'company-formation'],
-        urls: ['https://www.gov.uk/running-a-limited-company/confirmation-statement', 'https://www.gov.uk/guidance/when-you-need-to-verify-your-identity-for-companies-house']
+        urls: ['https://www.gov.uk/running-a-limited-company/confirmation-statement', 'https://www.gov.uk/guidance/verifying-your-identity-for-companies-house']
     },
     'pakistan-ezfile-company-formation-checklist': {
         jurisdictions: ['pakistan'], category: 'setup', type: 'guide', services: ['company-formation', 'market-entry-consulting', 'accounting'],
@@ -175,7 +176,15 @@ const resources = {
     }
 };
 
-export const EDITORIAL_NEWS_SLUGS = Object.keys(news);
+const retiredNews = new Set([
+    'saudi-asian-cup-rescheduled-2027',
+    'us-irs-2026-individual-filing-season',
+    'bvi-fsc-prudential-return-reminder',
+    'turkiye-january-2026-trade-figures'
+]);
+const publishedNews = Object.fromEntries(Object.entries(news).filter(([slug]) => !retiredNews.has(slug)));
+export const EDITORIAL_NEWS_DATE_ORDER = Object.keys(news);
+export const EDITORIAL_NEWS_SLUGS = Object.keys(publishedNews);
 export const EDITORIAL_RESOURCE_SLUGS = Object.keys(resources);
 export const editorialResourceMarkets = (slug, all) => {
     if (Object.hasOwn(resources, slug)) return resources[slug].jurisdictions || all;
@@ -197,5 +206,5 @@ function localize(catalog, entries, defaults = {}) {
     }));
 }
 
-export const localNews = (entries) => localize(news, entries);
+export const localNews = (entries) => localize(publishedNews, entries);
 export const localResources = (entries) => localize(resources, entries, { updated: '2026-02-09' });

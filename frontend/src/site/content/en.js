@@ -3,6 +3,9 @@
 // confirmed with the client before work starts (see the disclaimer page).
 
 import servicesMore from './services-more.en.js';
+import { immigrationCopy } from './immigration.js';
+import { growthCopy } from './growth.js';
+import { complianceCopy } from './compliance.js';
 
 const services = {
     'company-formation': {
@@ -606,11 +609,14 @@ const jurisdictions = {
 };
 
 export default {
+    immigration: immigrationCopy('en'),
+    growth: growthCopy('en'),
+    compliance: complianceCopy('en'),
     meta: {
         tagline: 'Your path to global business',
         description:
             'BizPath is a US business-setup and corporate consultancy. We plan and coordinate company formation, licensing, banking and corporate support across six jurisdictions through licensed local partners.',
-        ogImageAlt: 'BizPath logo over Riyadh’s financial district at dusk'
+        ogImageAlt: 'BizPath logo'
     },
 
     ui: {
@@ -712,7 +718,7 @@ export default {
             // Licences
             'services-licence': { title: 'Services licence', text: 'Consulting, technology and other services.' },
             'trading-licence': { title: 'Trading licence', text: 'Import, distribution, retail and e-commerce.' },
-            'misa-licence': { title: 'MISA investment licence', text: 'Where every foreign investor starts.' },
+            'misa-licence': { title: 'MISA investor registration', text: 'The first step for foreign investors.' },
             'manufacturing-licence': { title: 'Manufacturing licence', text: 'Factories, production lines and industrial sites.' },
             'agricultural-licence': { title: 'Agricultural licence', text: 'Farming, livestock, aquaculture and agri-tech.' },
             'commercial-registration': { title: 'Commercial registration', text: 'The company’s legal identity, and what it unlocks.' },
@@ -722,7 +728,7 @@ export default {
             'expo-2030': { title: 'Expo 2030 Riyadh', text: 'What the world expo means for business.' },
             'world-cup-2034': { title: 'FIFA World Cup 2034', text: 'Projects and supply chains ahead of 2034.' },
             'foreign-ownership': { title: 'Foreign ownership', text: 'Where full foreign ownership is possible.' },
-            'setup-costs': { title: 'Setup costs', text: 'What to budget for a MISA licence and setup.' },
+            'setup-costs': { title: 'Setup costs', text: 'What to budget for MISA registration and setup.' },
             saudization: { title: 'Saudization and Nitaqat', text: 'Local hiring quotas, before you hire.' },
             tax: { title: 'Zakat, tax and VAT', text: 'How companies are taxed in the Kingdom.' },
             'free-zones': { title: 'Special economic zones', text: 'Zones with tax, customs and hiring incentives.' },
@@ -782,7 +788,7 @@ export default {
         // one-line summary (nav.menuItems). The rest of the home page is shared with /en/.
         market: {
             metaTitle: 'Business setup & corporate services in {country}',
-            metaDescription: '{intro} BizPath sets up, licenses and banks your company in {country} — one dedicated team, from first idea to fully operational.',
+            metaDescription: 'BizPath helps form and license your company in {country} and coordinates business banking applications through licensed providers.',
             eyebrow: 'Business formation in {country}',
             title: 'The clear path to a business in *{country}*.',
             // {country} mid-sentence, where the name needs "the".
@@ -791,12 +797,12 @@ export default {
         meta: {
             title: 'International company formation & corporate services',
             description:
-                'Company formation, licences, business banking and corporate structuring in Saudi Arabia, the US, the UK, Türkiye, Pakistan and the BVI. One dedicated team, from first idea to fully operational.'
+                'Set up and grow a business in Saudi Arabia, the US, the UK, Türkiye, Pakistan or the BVI, with one team for company formation, compliance and global mobility.'
         },
         hero: {
-            eyebrow: 'International business formation',
-            title: 'The clear path to a *global* business.',
-            lead: 'One team for company formation, licensing, banking and corporate structuring across six markets.',
+            eyebrow: 'International business and immigration',
+            title: 'Set up, connect and *grow* internationally.',
+            lead: 'One team for company formation, market entry and ongoing operations. Plan cross-border moves for founders, families and teams with BizPath.',
             // Alt text for each hero photograph.
             sceneAlts: {
                 'saudi-arabia': 'The Kingdom Centre tower and the Riyadh skyline at dusk',
@@ -1041,7 +1047,7 @@ export default {
         meta: {
             title: 'Services',
             description:
-                'Company formation, licensing, banking, government relations, visas and residency, accounting, zakat and tax, structuring and legal support — 22 services from BizPath in four disciplines.'
+                'Company formation, licensing, bank application support, immigration coordination, accounting and corporate compliance for businesses expanding overseas.'
         },
         hero: {
             eyebrow: 'Services',
@@ -1148,7 +1154,7 @@ export default {
         meta: {
             title: 'Why BizPath',
             description:
-                'Why entrepreneurs, companies and investors choose BizPath: one dedicated team, 22 services and six jurisdictions — from first idea to fully operational.'
+                'One point of contact, licensed local providers and a written scope for company formation, ongoing operations and international expansion.'
         },
         hero: {
             eyebrow: 'Why BizPath',
@@ -1160,7 +1166,6 @@ export default {
             text: 'Expanding abroad means new laws, new licences, new banks and new paperwork. BizPath turns all of it into one clear path — and walks it with you, from first idea to fully operational.',
             facts: [
                 { value: '1', label: 'dedicated team for your whole journey' },
-                { value: '22', label: 'services under one roof' },
                 { value: '6', label: 'jurisdictions across three continents' }
             ]
         }

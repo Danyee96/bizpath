@@ -11,6 +11,7 @@ import compliance from './playbook/compliance.en.js';
 import people from './playbook/people.en.js';
 import sales from './playbook/sales.en.js';
 import { RESOURCE_PUBLICATION_DATES, withPublicationDates } from './publication-dates.js';
+import { withSaudiGuideSources } from './saudi-guide-sources.js';
 
 const content = {
     page: {
@@ -66,7 +67,7 @@ const content = {
             updated: '2026-11-30',
             featured: true,
             keyPoints: [
-                'Many activities allow full foreign ownership with an investment licence from the Ministry of Investment.',
+                'Many activities allow full foreign ownership. Foreign investors register with the Ministry of Investment (MISA) before beginning investment activities.',
                 'A short list of activities remains closed to foreign investment, and some carry extra conditions.',
                 'Arrangements that hide real foreign ownership behind a Saudi name are prohibited.',
                 'Ownership affects tax: foreign-owned shares are generally subject to income tax rather than zakat.'
@@ -75,8 +76,8 @@ const content = {
                 {
                     h: 'How foreign ownership works',
                     p: [
-                        'For a long time, foreign investors in Saudi Arabia commonly needed a Saudi partner. Successive reforms — accelerated under Vision 2030 — have opened most of the economy to full foreign ownership. Today, the starting point for a foreign investor is an investment licence from the Ministry of Investment (MISA), which records the investor and the activities the Saudi entity will carry out.',
-                        'With that licence, a foreign company or individual can own 100% of a Saudi limited liability company, a joint stock company or a simplified joint stock company, or open a branch of a foreign company, across a wide range of activities.'
+                        'Foreign investors start by registering their investment with the Ministry of Investment (MISA) under the Investment Law. The registration records the investor and the planned activities. Separate approvals may apply to regulated activities.',
+                        'For permitted activities, a foreign company or individual can own 100% of a Saudi limited liability company, a joint stock company or a simplified joint stock company, or open a branch of a foreign company, across a wide range of activities.'
                     ]
                 },
                 {
@@ -110,14 +111,14 @@ const content = {
         },
 
         'misa-licence-costs': {
-            title: 'MISA licence costs: what to budget for when setting up in Saudi Arabia',
-            description: 'The investment licence fee is only one line in a setup budget. The government, operating and professional costs to plan for — and why figures should always be confirmed at the time.',
+            title: 'MISA registration costs: what to budget for when setting up in Saudi Arabia',
+            description: 'Plan for MISA investor registration, commercial registration and other government, operating and professional costs when setting up in Saudi Arabia.',
             category: 'licensing',
             type: 'brief',
             updated: '2026-11-30',
             keyPoints: [
-                'Government fees for the investment licence have changed over time, including periods of waivers.',
-                'The licence is one of several government costs: registration, memberships, municipal licences and visas add up.',
+                'Confirm the current MISA investor registration fee for your activity and structure before budgeting.',
+                'Budget separately for commercial registration, memberships, municipal licences and visas.',
                 'Recurring costs — the expatriate levy, iqama renewals, GOSI and rent — often outweigh one-off fees.',
                 'Always confirm current fees before you commit; we set them out in every proposal.'
             ],
@@ -125,7 +126,7 @@ const content = {
                 {
                     h: 'Why there is no single number',
                     p: [
-                        'Ask what a MISA licence costs and you will find several different answers. That is partly because government fees have been revised over the years — sometimes with temporary waivers for new investors — and partly because the licence is only one of many costs involved in setting up and running a Saudi company.',
+                        'Use MISA’s current Investor Guide for the relevant registration service. Confirm the actual fees for your activity and structure before you commit.',
                         'A realistic budget separates one-off setup costs from recurring operating costs, and government fees from professional fees.'
                     ]
                 },
@@ -133,7 +134,7 @@ const content = {
                     h: 'One-off setup costs',
                     p: ['Typical items include:'],
                     list: [
-                        'Investment licence fees and any first-year subscription',
+                        'MISA investor registration fees',
                         'Commercial registration and publication of the articles of association',
                         'Chamber of Commerce membership',
                         'Certification and translation of the investor’s documents',
@@ -163,13 +164,13 @@ const content = {
 
         'commercial-registration-saudi-arabia': {
             title: 'Commercial registration in Saudi Arabia: what it is and what it unlocks',
-            description: 'The commercial registration is a company’s legal identity in the Kingdom. How it follows the investment licence, what it unlocks and how to keep it in good order.',
+            description: 'The commercial registration is a company’s legal identity in the Kingdom. How it follows MISA investor registration, what it unlocks and how to keep it current.',
             category: 'licensing',
             type: 'guide',
             updated: '2026-11-30',
             keyPoints: [
                 'Commercial registration with the Ministry of Commerce gives the company its legal identity in the Kingdom.',
-                'For foreign investors, it follows the investment licence and builds on it.',
+                'For foreign investors, it normally follows MISA investor registration.',
                 'Banking, tax registration, labour services and visas all depend on it.',
                 'Recent reforms changed how the register works, so annual obligations should be checked against current rules.'
             ],
@@ -180,7 +181,7 @@ const content = {
                 },
                 {
                     h: 'Where it fits in the setup',
-                    p: ['For a foreign-owned company, the sequence usually runs: investment licence from the Ministry of Investment, then commercial registration and publication of the articles of association, then Chamber of Commerce membership. Much of this now happens through integrated platforms such as the Saudi Business Center, but each step still depends on the one before.']
+                    p: ['For a foreign-owned company, the sequence usually runs: investor registration with the Ministry of Investment, then commercial registration and publication of the articles of association, then Chamber of Commerce membership. Much of this now happens through integrated platforms such as the Saudi Business Center, but each step still depends on the one before.']
                 },
                 {
                     h: 'What it unlocks',
@@ -227,7 +228,7 @@ const content = {
                     p: ['Requirements vary between banks, but expect to provide:'],
                     list: [
                         'The commercial registration and articles of association',
-                        'The investment licence, for foreign-owned companies',
+                        'Evidence of MISA investor registration, where applicable',
                         'Proof of the National Address',
                         'A resolution or authorisation naming the account signatories',
                         'Identity documents for the signatories — banks often expect at least one to be resident in the Kingdom',
@@ -947,4 +948,4 @@ const content = {
     }
 };
 
-export default withPublicationDates(content, 'updated', RESOURCE_PUBLICATION_DATES);
+export default withSaudiGuideSources(withPublicationDates(content, 'updated', RESOURCE_PUBLICATION_DATES), 'en');

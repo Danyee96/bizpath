@@ -227,10 +227,11 @@ const content = {
             jurisdiction: 'saudi-arabia',
             topic: 'investment',
             date: '2026-11-13',
-            title: 'Yabancı yatırımcılara verilen Suudi lisansları %110 arttı, Krallık’ta 780 bölgesel genel merkez',
+            reviewed: '2026-12-07',
+            title: 'Suudi Arabistan’da yabancı yatırım büyürken bölgesel merkez sayısı 780’e ulaştı',
             description:
-                'Yatırım Bakanı Fahad Al-Saif, yabancı yatırımcılara verilen lisansların bir önceki yıla göre iki katından fazla arttığını ve 780 uluslararası şirketin artık Suudi Arabistan’da bölgesel genel merkez işlettiğini söyledi.',
-            cover: { figure: '%110', label: 'Yabancı yatırımcı lisanslarında yıllık artış' },
+                'Yatırım Bakanı Fahad Al-Saif, 780 uluslararası şirketin Suudi Arabistan’da bölgesel genel merkez kurduğunu söyledi.',
+            cover: { figure: '780', label: 'Suudi Arabistan’da kurulan bölgesel genel merkez' },
             services: ['company-formation', 'licences-registrations', 'market-entry-consulting'],
             sections: [
                 {
@@ -250,7 +251,7 @@ const content = {
                     eyebrow: 'Arka plan',
                     h: 'Eşit muamele üzerine kurulu bir kanun',
                     p: [
-                        'Şubat 2025’te yürürlüğe giren Yatırım Kanunu, yabancı yatırımcılara Suudi yatırımcılarla aynı muameleyi garanti eder ve yatırımları tazminatsız kamulaştırmaya karşı korur. Yatırım Bakanlığı (MISA) her yabancı yatırımcı için başlangıç noktası olmaya devam ediyor ve yatırımcı rehberi güncel adımları ortaya koyuyor.',
+                        'Güncellenen Yatırım Kanunu uyarınca yabancı yatırımcılar, faaliyetlerine başlamadan önce Yatırım Bakanlığı’na (MISA) kaydolur. Bakanın açıklamasına ilişkin haberde %110’luk artış lisans sayısı için veriliyor. Güncel kayıt süreci MISA yatırımcı kılavuzunda açıklanıyor.',
                         'Bölgesel genel merkez programı, uluslararası gruplara Orta Doğu operasyonlarını Suudi Arabistan’dan yürütmeleri için teşvikler sunuyor ve giderek kamu ihalelerini kazanmakla ilişkilendiriliyor.'
                     ],
                     cite: [2, 3]

@@ -32,6 +32,13 @@ useSeo(() => ({
             <div class="bp-container">
                 <p v-reveal class="bp-eyebrow">{{ p.statement.eyebrow }}</p>
                 <p v-scrub-words class="hs-text">{{ p.statement.text }}</p>
+                <h2 class="bp-h3 hs-reasons">{{ c.growth.reasonsTitle }}</h2>
+                <ul class="hs-reason-list" role="list">
+                    <li v-for="reason in c.growth.reasons" :key="reason.title">
+                        <h3 class="bp-h4">{{ reason.title }}</h3>
+                        <p class="bp-body">{{ reason.text }}</p>
+                    </li>
+                </ul>
                 <ul v-reveal.children="{ stagger: 0.12 }" class="hs-facts">
                     <li v-for="f in p.statement.facts" :key="f.label">
                         <span class="hs-num">{{ f.value }}</span>
@@ -45,6 +52,13 @@ useSeo(() => ({
 </template>
 
 <style scoped>
+.hs-reasons { margin-block: 48px 24px; }
+.hs-reason-list { display: grid; gap: 24px; }
+.hs-reason-list p { margin-block-start: 8px; }
+@media (min-width: 680px) {
+    .hs-reason-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .hs-text {
     margin-top: 36px;
     max-width: 24em;

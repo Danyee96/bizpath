@@ -1,5 +1,6 @@
 import { EDITORIAL_NEWS_SLUGS, EDITORIAL_RESOURCE_SLUGS } from './content/editorial.js';
 import { PLAYBOOK_SLUGS } from './content/playbook-catalog.js';
+import { IMMIGRATION_SLUGS } from './content/immigration.js';
 
 // Page slugs for the public website. Plain data (no browser APIs) so the build can import it to
 // generate sitemap.xml — keep in sync with ./router.js.
@@ -167,6 +168,8 @@ export const SITE_PATHS = [
     '',
     'services',
     ...SERVICE_SLUGS.map((s) => `services/${s}`),
+    'immigration',
+    ...IMMIGRATION_SLUGS.map((slug) => `immigration/${slug}`),
     'jurisdictions',
     ...JURISDICTION_SLUGS.map((s) => `jurisdictions/${s}`),
     ...SAUDI_GUIDE_SLUGS.map((s) => `jurisdictions/saudi-arabia/${s}`),

@@ -1,4 +1,4 @@
-import { EDITORIAL_NEWS_SLUGS, EDITORIAL_RESOURCE_SLUGS } from './editorial.js';
+import { EDITORIAL_NEWS_DATE_ORDER, EDITORIAL_RESOURCE_SLUGS } from './editorial.js';
 import { PLAYBOOK_SLUGS } from './playbook-catalog.js';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -51,7 +51,7 @@ function dailyDates(slugs, newest, excluded = new Set()) {
     }));
 }
 
-const NEWS_DATE_ORDER = [...EDITORIAL_NEWS_SLUGS, ...ORIGINAL_NEWS_SLUGS];
+const NEWS_DATE_ORDER = [...EDITORIAL_NEWS_DATE_ORDER, ...ORIGINAL_NEWS_SLUGS];
 const RESOURCE_DATE_ORDER = [...EDITORIAL_RESOURCE_SLUGS, ...RESOURCE_ARTICLE_SLUGS, ...PLAYBOOK_SLUGS];
 const NEWS_DATES = [
     // The first twelve stories previously shared 3 December. Keep them recent while making each

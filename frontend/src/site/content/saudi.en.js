@@ -16,15 +16,15 @@ export default {
 
     guides: {
         'misa-licence': {
-            title: 'MISA investment licence',
-            short: 'The Ministry of Investment licence that lets a foreign investor set up and operate in the Kingdom.',
+            title: 'MISA investor registration',
+            short: 'The Ministry of Investment registration that foreign investors complete before investment activities.',
             meta: {
-                title: 'MISA investment licence: a guide for foreign investors',
-                description: 'What the MISA investment licence is, who needs one, the documents involved and what comes after it — a plain-language guide from BizPath.'
+                title: 'MISA investor registration: a guide for foreign investors',
+                description: 'What the MISA investor registration is, who needs one, the documents involved and what comes after it — a plain-language guide from BizPath.'
             },
             hero: {
-                title: 'The *MISA* investment licence.',
-                lead: 'For most foreign investors, the investment licence from the Ministry of Investment is the first formal step into Saudi Arabia. Here is what it is and how it fits into the wider setup.'
+                title: 'Investor registration with *MISA*.',
+                lead: 'Foreign investors register with the Ministry of Investment before starting investment activities. Here is how registration fits into the wider setup.'
             },
             facts: [
                 { label: 'Issued by', value: 'Ministry of Investment (MISA)' },
@@ -34,17 +34,17 @@ export default {
             ],
             sections: [
                 {
-                    h: 'What the licence is',
+                    h: 'What investor registration records',
                     p: [
-                        'The investment licence — usually called the MISA licence — is the Ministry of Investment’s approval for a foreign investor to carry out specific activities in the Kingdom. It records who the investor is, which activities the Saudi entity will carry out and the legal form it will take.',
+                        'MISA registration records the foreign investor and the activities planned in Saudi Arabia. The investor then obtains commercial registration and any separate licences required by the competent authorities.',
                         'It is the gateway document: commercial registration, the articles of association and the registrations that follow all build on it. Getting the activities and structure right at this stage avoids amendments later.'
                     ]
                 },
                 {
                     h: 'Who needs one',
                     p: [
-                        'A licence is generally needed whenever a foreign company or individual will own all or part of a Saudi company, or open a branch of a foreign company. Investors from other GCC countries may be treated differently for many activities.',
-                        'Licences are issued by activity category — for example services, industrial, trading, contracting or professional activities — and some categories carry additional conditions, approvals or capital requirements.'
+                        'Registration generally applies when a foreign company or individual will own all or part of a Saudi company or open a branch of a foreign company. Investors from other GCC countries may be treated differently for many activities.',
+                        'Requirements depend on the activity category — for example services, industrial, trading, contracting or professional activities — and some categories carry additional conditions, approvals or capital requirements.'
                     ]
                 },
                 {
@@ -63,15 +63,15 @@ export default {
                 {
                     h: 'What comes next',
                     p: [
-                        'With the licence issued, the company is registered with the Ministry of Commerce, its articles are published and it joins the Chamber of Commerce. It then registers its National Address and sets up its accounts with ZATCA, GOSI, Qiwa and Muqeem, before opening a bank account and applying for visas for its first employees.',
+                        'After MISA confirms registration, the company is registered with the Ministry of Commerce, its articles are published and it joins the Chamber of Commerce. It then registers its National Address and sets up its accounts with ZATCA, GOSI, Qiwa and Muqeem, before opening a bank account and applying for visas for its first employees.',
                         'Each step depends on the one before, which is why we plan the full sequence from the start.'
                     ]
                 }
             ],
             faqs: [
-                { q: 'How long does a MISA licence take?', a: 'Once the documents are complete, certified and translated, the licence itself can be issued relatively quickly. Most of the time goes into preparing the investor’s documents, so that is where we start.' },
-                { q: 'How much does a MISA licence cost?', a: 'Government fees have changed over time, including periods when some fees were waived, and they are only part of the cost of setting up. We set out the current fees and the other costs in your proposal.' },
-                { q: 'Can an individual investor get a licence?', a: 'Often, yes, depending on the activity. Some activities and licence types expect a corporate investor or additional evidence of experience or funds.' }
+                { q: 'How long does MISA registration take?', a: 'Once the documents are complete, certified and translated, MISA can review the registration. Most of the time goes into preparing the investor’s documents, so that is where we start.' },
+                { q: 'How much does MISA registration cost?', a: 'Government fees have changed over time, including periods when some fees were waived, and they are only part of the cost of setting up. We set out the current fees and the other costs in your proposal.' },
+                { q: 'Can an individual investor register?', a: 'Often, yes, depending on the activity. Some activities expect a corporate investor or additional evidence of experience or funds.' }
             ],
             services: ['company-formation', 'licences-registrations', 'document-attestation']
         },

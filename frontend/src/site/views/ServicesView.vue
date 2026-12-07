@@ -8,6 +8,7 @@ import BpArrow from '../components/BpArrow.vue';
 import BpButton from '../components/BpButton.vue';
 import BpDeliveryModel from '../components/BpDeliveryModel.vue';
 import BpGlyph from '../components/BpGlyph.vue';
+import BpGrowthStages from '../components/BpGrowthStages.vue';
 import BpMarketSelect from '../components/BpMarketSelect.vue';
 import BpPageHero from '../components/BpPageHero.vue';
 import BpSectionHead from '../components/BpSectionHead.vue';
@@ -61,6 +62,7 @@ useSeo(() => ({
 
         <section class="bp-section sv">
             <div class="bp-container">
+                <BpGrowthStages />
                 <BpMarketSelect v-model="market" class="sv-market" />
                 <nav class="sv-jump" :aria-label="p.hero.eyebrow">
                     <RouterLink v-for="g in groups" :key="g.key" :to="{ hash: `#${g.key}` }" class="bp-chip">

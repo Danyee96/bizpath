@@ -8,6 +8,7 @@ import { SERVICES, jurisdictionBySlug } from '../../config';
 import { useSite } from '../../i18n';
 import BpArrow from '../../components/BpArrow.vue';
 import BpGlyph from '../../components/BpGlyph.vue';
+import BpGrowthStages from '../../components/BpGrowthStages.vue';
 import BpMarketSelect from '../../components/BpMarketSelect.vue';
 import BpSectionHead from '../../components/BpSectionHead.vue';
 
@@ -71,6 +72,8 @@ const photo = computed(() => {
                 <BpSectionHead title-id="home-services-title" :eyebrow="market ? c.jurisdictions[market].name : copy.eyebrow" :title="copy.title" :lead="copy.lead" />
                 <BpMarketSelect v-model="selectedMarket" class="hsv-market" />
             </header>
+
+            <BpGrowthStages />
 
             <ul v-reveal.children="{ y: 24, stagger: 0.06 }" class="hsv-grid" role="list">
                 <!-- Start here: company formation -->

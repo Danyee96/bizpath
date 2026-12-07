@@ -247,6 +247,8 @@ onBeforeUnmount(() => {
                             </svg>
                         </button>
                     </li>
+                    <li><RouterLink :to="lp('immigration')" class="bp-nav__link" active-class="is-active">{{ c.immigration.label }}</RouterLink></li>
+                    <li><RouterLink :to="lp('news')" class="bp-nav__link" active-class="is-active">{{ c.nav.news }}</RouterLink></li>
                 </ul>
             </nav>
 
@@ -545,7 +547,7 @@ onBeforeUnmount(() => {
     }
 }
 
-/* Four menus plus the actions need about 1150px; below that the burger menu carries them. */
+/* Keep the full navigation and consultation action together on desktop. */
 @media (min-width: 1200px) {
     .bp-nav {
         display: block;

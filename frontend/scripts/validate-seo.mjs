@@ -59,7 +59,7 @@ const routes = new Set(pages.map(({ route }) => route));
         const json = match(source, /<script type="application\/ld\+json" data-bp-seo="jsonld">(.*?)<\/script>/s);
         const body = match(source, /<main class="bp-prerender"[^>]*>(.*?)<\/main>/s);
         if (!body) failures.push(`${route}: visible static content missing`);
-        const links = [...body.matchAll(/<a [^>]*href="(\/[^"]+)"/g)].map(([, link]) => link);
+        const links = [...body.matchAll(/<a [^>]*href="(\/[^"]+)"/g)].map(([, link]) => link.split(/[?#]/, 1)[0]);
         linksByRoute.set(route, links);
         for (const link of links) {
             if (!routes.has(link)) failures.push(`${route}: invalid static link ${link}`);

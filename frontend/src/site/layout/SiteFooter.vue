@@ -38,6 +38,7 @@ const wa = computed(() => whatsappUrl(c.value.ui.whatsappMessage));
                             <RouterLink :to="{ path: lp('services'), hash: `#${g}` }">{{ c.serviceGroups[g].title }}</RouterLink>
                         </li>
                         <li><RouterLink :to="lp('services')">{{ c.nav.allServices }}</RouterLink></li>
+                        <li><RouterLink :to="lp('immigration')">{{ c.immigration.label }}</RouterLink></li>
                     </ul>
                 </div>
                 <div>

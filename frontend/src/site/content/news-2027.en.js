@@ -44,13 +44,13 @@ export default {
         ]
     },
     'saudi-finance-professions-localisation-2027': {
-        title: 'Saudi Arabia sets 50% localisation for 17 finance professions in 2027',
+        title: 'Saudi Arabia requires 50% Saudisation in 17 finance professions from 23 May 2027',
         description: 'From 23 May 2027, Saudi private-sector establishments with at least two workers in the targeted finance occupations face a 50% localisation requirement.',
         cover: { figure: '50%', label: 'Localisation rate for targeted finance occupations' },
         sourceLabels: ['Saudi Ministry of Human Resources and Social Development — finance professions announcement', 'Saudi Ministry of Human Resources and Social Development — implementation guide'],
         sections: [
             { h: 'Who is covered from 23 May 2027?', p: ['The Ministry of Human Resources and Social Development announced a 50% localisation rate across 17 specified finance occupations. The decision applies to private-sector establishments employing two or more people in the targeted occupations. The ministry’s examples include financial analysis, investment, treasury and financial planning roles.'], cite: [1] },
-            { h: 'Start with the occupation codes', p: ['Use the ministry’s implementation guide to map the establishment’s registered occupation codes to the targeted list. The rule applies to the specified finance occupations. Review the applicable calculation for those occupations alongside the establishment’s broader Saudisation position.'], cite: [2] },
+            { h: 'Use the six-month preparation period', p: ['Covered establishments have six months from the announcement to prepare. Use the ministry’s implementation guide to match your registered occupation codes to the targeted list and review how the requirement applies alongside your broader Saudisation obligations.'], cite: [1, 2] },
             { h: 'What HR and finance can check together', p: ['Review job titles, occupation codes, work locations and planned hires. Forecast the targeted headcount as of the effective date and identify recruitment or retention decisions with long lead times. Keep the occupation list and the version of the ministry guidance used for the calculation in your records.'] }
         ]
     },

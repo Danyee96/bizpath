@@ -50,6 +50,8 @@ cat > "$web/.htaccess" <<'APACHE'
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.bizpath\.org$ [NC]
+RewriteRule ^ https://bizpath.org%{REQUEST_URI} [R=301,L]
 RewriteRule ^(?:api(?:/.*)?|up)$ gateway.php [END]
 RewriteRule "(^|/)\." - [F]
 # Country home pages live at /<lang>/<market>/: /en/sa/, /ar/uk/, /tr/us/, /en/tr/, /en/pk/, /en/bvi/...

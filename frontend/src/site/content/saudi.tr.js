@@ -16,15 +16,15 @@ export default {
 
     guides: {
         'misa-licence': {
-            title: 'MISA yatırım lisansı',
-            short: 'Yabancı bir yatırımcının Krallık’ta kurulmasını ve faaliyet göstermesini sağlayan Yatırım Bakanlığı lisansı.',
+            title: 'MISA yatırımcı kaydı',
+            short: 'Yabancı yatırımcının faaliyetlerine başlamadan önce tamamladığı Yatırım Bakanlığı kaydı.',
             meta: {
-                title: 'MISA yatırım lisansı: yabancı yatırımcılar için rehber',
-                description: 'MISA yatırım lisansının ne olduğu, kimin ihtiyaç duyduğu, ilgili belgeler ve sonrasında neler geldiği — BizPath’ten sade dilli bir rehber.'
+                title: 'MISA yatırımcı kaydı: yabancı yatırımcılar için rehber',
+                description: 'MISA yatırımcı kaydının ne olduğu, kimin ihtiyaç duyduğu, ilgili belgeler ve sonrasında neler geldiği — BizPath’ten sade dilli bir rehber.'
             },
             hero: {
-                title: '*MISA* yatırım lisansı.',
-                lead: 'Çoğu yabancı yatırımcı için Yatırım Bakanlığı’ndan alınan yatırım lisansı, Suudi Arabistan’a atılan ilk resmi adımdır. İşte ne olduğu ve daha geniş kuruluş sürecine nasıl oturduğu.'
+                title: '*MISA* yatırımcı kaydı.',
+                lead: 'Yabancı yatırımcılar, faaliyetlerine başlamadan önce Yatırım Bakanlığı’na kaydolur. Bu kayıt, Suudi Arabistan’daki kuruluş sürecinin ilk adımıdır.'
             },
             facts: [
                 { label: 'Veren kurum', value: 'Yatırım Bakanlığı (MISA)' },
@@ -34,17 +34,17 @@ export default {
             ],
             sections: [
                 {
-                    h: 'Lisans nedir',
+                    h: 'Yatırımcı kaydı nedir?',
                     p: [
-                        'Yatırım lisansı — genellikle MISA lisansı olarak anılır — Yatırım Bakanlığı’nın yabancı bir yatırımcının Krallık’ta belirli faaliyetleri yürütmesine verdiği onaydır. Yatırımcının kim olduğunu, Suudi şirketinin hangi faaliyetleri yürüteceğini ve hangi hukuki biçimde olacağını kaydeder.',
+                        'MISA kaydı, yabancı yatırımcıyı ve Suudi Arabistan’da planlanan faaliyetleri kayda geçirir. Yatırımcı ardından ticaret siciline tescil olur ve ilgili kurumların istediği ayrı izinleri alır.',
                         'Bir kapı belgesidir: ticaret sicil kaydı, esas sözleşme ve ardından gelen kayıtların hepsi onun üzerine kurulur. Faaliyetleri ve yapıyı bu aşamada doğru belirlemek sonradan değişiklik yapmayı önler.'
                     ]
                 },
                 {
                     h: 'Kimin ihtiyacı var',
                     p: [
-                        'Yabancı bir şirket veya birey bir Suudi şirketinin tamamına veya bir kısmına sahip olacaksa ya da yabancı bir şirketin şubesini açacaksa genellikle lisans gerekir. Diğer KİK ülkelerinden yatırımcılar pek çok faaliyette farklı değerlendirilebilir.',
-                        'Lisanslar faaliyet kategorisine göre verilir — örneğin hizmet, sanayi, ticaret, müteahhitlik veya mesleki faaliyetler — ve bazı kategoriler ek koşullar, onaylar veya sermaye şartları taşır.'
+                        'Yabancı bir şirket veya birey bir Suudi şirketinin tamamına veya bir kısmına sahip olacaksa ya da yabancı bir şirketin şubesini açacaksa genellikle kayıt gerekir. Diğer KİK ülkelerinden yatırımcılar pek çok faaliyette farklı değerlendirilebilir.',
+                        'Gereklilikler faaliyet kategorisine göre değişir — örneğin hizmet, sanayi, ticaret, müteahhitlik veya mesleki faaliyetler — ve bazı kategoriler ek koşullar, onaylar veya sermaye şartları taşır.'
                     ]
                 },
                 {
@@ -63,15 +63,15 @@ export default {
                 {
                     h: 'Sonra ne gelir',
                     p: [
-                        'Lisans çıktıktan sonra şirket Ticaret Bakanlığı’na tescil edilir, esas sözleşmesi ilan edilir ve Ticaret Odası’na katılır. Ardından Ulusal Adresini kaydettirir ve ZATCA, GOSI, Qiwa ve Muqeem’de hesaplarını açar; sonra banka hesabı açar ve ilk çalışanları için vize başvurusu yapar.',
+                        'MISA kaydı onaylandıktan sonra şirket Ticaret Bakanlığı’na tescil edilir, esas sözleşmesi ilan edilir ve Ticaret Odası’na katılır. Ardından Ulusal Adresini kaydettirir ve ZATCA, GOSI, Qiwa ve Muqeem’de hesaplarını açar; sonra banka hesabı açar ve ilk çalışanları için vize başvurusu yapar.',
                         'Her adım bir öncekine bağlıdır; bu yüzden tüm sırayı en baştan planlarız.'
                     ]
                 }
             ],
             faqs: [
-                { q: 'MISA lisansı ne kadar sürer?', a: 'Belgeler eksiksiz, onaylı ve tercüme edilmiş olduğunda lisansın kendisi nispeten hızlı çıkabilir. Zamanın çoğu yatırımcının belgelerini hazırlamaya gider; bu yüzden işe oradan başlarız.' },
-                { q: 'MISA lisansının maliyeti nedir?', a: 'Kamu harçları, bazı harçların kaldırıldığı dönemler dahil zaman içinde değişti ve kuruluş maliyetinin yalnızca bir parçasıdır. Güncel harçları ve diğer maliyetleri teklifinizde belirtiriz.' },
-                { q: 'Bireysel bir yatırımcı lisans alabilir mi?', a: 'Faaliyete bağlı olarak çoğu zaman evet. Bazı faaliyetler ve lisans türleri tüzel kişi bir yatırımcı ya da ek deneyim veya fon kanıtı bekler.' }
+                { q: 'MISA kaydı ne kadar sürer?', a: 'Belgeler eksiksiz, onaylı ve tercüme edilmiş olduğunda bakanlık başvuruyu değerlendirebilir. Zamanın çoğu yatırımcının belgelerini hazırlamaya gider; bu yüzden işe oradan başlarız.' },
+                { q: 'MISA kaydının maliyeti nedir?', a: 'Kamu harçları, bazı harçların kaldırıldığı dönemler dahil zaman içinde değişti ve kuruluş maliyetinin yalnızca bir parçasıdır. Güncel harçları ve diğer maliyetleri teklifinizde belirtiriz.' },
+                { q: 'Bireysel bir yatırımcı kayıt yaptırabilir mi?', a: 'Faaliyete bağlı olarak çoğu zaman evet. Bazı faaliyetler tüzel kişi bir yatırımcı ya da ek deneyim veya fon kanıtı bekler.' }
             ],
             services: ['company-formation', 'licences-registrations', 'document-attestation']
         },

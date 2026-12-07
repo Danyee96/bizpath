@@ -4,6 +4,7 @@ import { loadLazyContent } from './lazyContent';
 import { withPrimeVue } from './primevue';
 import { preferredSiteLocale, rememberMarket, rememberedMarket, siteHomePath, syncRegionOnDocument } from './siteUrl';
 import { activeMarket } from './i18n';
+import { IMMIGRATION_SLUGS } from './content/immigration';
 import { MARKET_ALIASES, MARKET_CODES, SAUDI_ELIGIBILITY_SLUG, SITE_LOCALES, marketHomePath, sitePath } from './slugs';
 
 const L = `:lang(${SITE_LOCALES.join('|')})`;
@@ -48,6 +49,8 @@ const routes = [
     { path: `/${L}`, name: 'home', component: () => import('./views/HomeView.vue') },
     { path: `/${L}/services`, name: 'services', component: () => import('./views/ServicesView.vue') },
     { path: `/${L}/services/:slug`, name: 'service', component: () => import('./views/ServiceDetailView.vue') },
+    { path: `/${L}/immigration`, name: 'immigration', component: () => import('./views/ImmigrationView.vue') },
+    { path: `/${L}/immigration/:destination(${IMMIGRATION_SLUGS.join('|')})`, name: 'immigration-destination', component: () => import('./views/ImmigrationView.vue') },
     { path: `/${L}/jurisdictions`, name: 'jurisdictions', component: () => import('./views/JurisdictionsView.vue') },
     {
         path: `/${L}/jurisdictions/:slug`,

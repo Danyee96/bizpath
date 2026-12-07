@@ -44,13 +44,13 @@ export default {
         ]
     },
     'saudi-finance-professions-localisation-2027': {
-        title: 'Suudi Arabistan 2027’de 17 finans mesleğine %50 Suudileştirme şartı getiriyor',
+        title: 'Suudi Arabistan’da 17 finans mesleğinde %50 şartı 23 Mayıs 2027’de başlıyor',
         description: '23 Mayıs 2027’de, hedeflenen finans mesleklerinde en az iki kişinin çalıştığı özel sektör işyerleri için %50 Suudi çalışan şartı başlayacak.',
         cover: { figure: '%50', label: 'Belirlenen finans mesleklerindeki Suudi çalışan oranı' },
         sourceLabels: ['Suudi Arabistan İnsan Kaynakları ve Sosyal Kalkınma Bakanlığı — finans meslekleri kararı', 'Suudi Arabistan İnsan Kaynakları ve Sosyal Kalkınma Bakanlığı — uygulama kılavuzu'],
         sections: [
             { h: '23 Mayıs 2027’den itibaren kimler kapsamda?', p: ['İnsan Kaynakları ve Sosyal Kalkınma Bakanlığı, belirlenen 17 finans mesleğinde Suudi çalışan oranının %50 olacağını duyurdu. Karar, bu mesleklerde iki veya daha fazla kişi çalıştıran özel sektör işyerlerini kapsıyor. Bakanlığın verdiği örnekler arasında finansal analiz, yatırım, hazine ve finansal planlama görevleri bulunuyor.'], cite: [1] },
-            { h: 'Meslek kodları nereden kontrol edilir?', p: ['İşyerinde kayıtlı meslek kodlarını bakanlığın uygulama kılavuzundaki listeyle karşılaştırın. Hedeflenen meslekler için geçerli hesaplama yöntemini, işyerinin genel Suudileştirme durumu ile birlikte değerlendirin.'], cite: [2] },
+            { h: 'Altı aylık hazırlık süresi', p: ['Kapsamdaki işyerlerine duyuru tarihinden itibaren altı ay hazırlık süresi tanındı. Kayıtlı meslek kodlarını bakanlığın kılavuzundaki listeyle karşılaştırın ve hesaplama yöntemini diğer Suudileştirme yükümlülüklerinizle birlikte değerlendirin.'], cite: [1, 2] },
             { h: 'İnsan kaynakları ve finans ekipleri neyi gözden geçirmeli?', p: ['Unvanları, kayıtlı meslek kodlarını, çalışma yerlerini ve planlanan işe alımları inceleyin. Yürürlük tarihinde kapsamdaki çalışan sayısını tahmin edin ve zaman gerektirecek işe alım veya çalışanı elde tutma kararlarını belirleyin. Hesapta kullandığınız meslek listesini ve kılavuz sürümünü saklayın.'] }
         ]
     },

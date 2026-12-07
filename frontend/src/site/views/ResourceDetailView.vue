@@ -6,6 +6,8 @@ import { SITE_URL } from '../config';
 import { useLazyContent } from '../lazyContent';
 import { RESOURCE_SLUGS } from '../slugs';
 import { formatArticleDate, readingMinutes } from '../articles';
+import { PLAYBOOK_SLUGS } from '../content/playbook-catalog';
+import { relatedGuideSlug } from '../content/saudi-guide-sources';
 import { breadcrumbLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpArticleBody from '../components/BpArticleBody.vue';
@@ -20,13 +22,19 @@ const p = computed(() => lib.value?.page);
 const slug = computed(() => route.params.slug);
 const a = computed(() => (RESOURCE_SLUGS.includes(slug.value) ? lib.value?.articles[slug.value] : null));
 const minutes = computed(() => (a.value ? readingMinutes(a.value, locale.value) : 0));
-const date = computed(() => (a.value ? formatArticleDate(a.value.updated, locale.value) : ''));
+const date = computed(() => (a.value ? formatArticleDate(a.value.reviewed || a.value.updated, locale.value) : ''));
+const primaryService = computed(() => PLAYBOOK_SLUGS.includes(slug.value) ? a.value?.services[0] : null);
 
 // Three more articles: same topic first, then the rest in library order.
 const more = computed(() => {
     if (!a.value) return [];
-    const others = RESOURCE_SLUGS.filter((s) => s !== slug.value).map((s) => ({ slug: s, ...lib.value.articles[s] }));
-    return [...others.filter((o) => o.category === a.value.category), ...others.filter((o) => o.category !== a.value.category)].slice(0, 3);
+    const related = relatedGuideSlug[slug.value];
+    const others = RESOURCE_SLUGS.filter((s) => s !== slug.value && s !== related).map((s) => ({ slug: s, ...lib.value.articles[s] }));
+    return [
+        ...(related ? [{ slug: related, ...lib.value.articles[related] }] : []),
+        ...others.filter((o) => o.category === a.value.category),
+        ...others.filter((o) => o.category !== a.value.category)
+    ].slice(0, 3);
 });
 
 const path = computed(() => `/resources/${slug.value}`);
@@ -46,6 +54,8 @@ useSeo(() =>
               path: path.value,
               type: 'article',
               image: ogImage.value,
+              datePublished: a.value.updated,
+              dateModified: a.value.reviewed || a.value.updated,
               jsonLd: [
                   breadcrumbLd(crumbs.value),
                   {
@@ -53,7 +63,7 @@ useSeo(() =>
                       headline: a.value.title,
                       description: a.value.description,
                       datePublished: a.value.updated,
-                      dateModified: a.value.updated,
+                      dateModified: a.value.reviewed || a.value.updated,
                       inLanguage: locale.value,
                       url: pageUrl(path.value),
                       image: `${SITE_URL}${ogImage.value}`,
@@ -73,7 +83,7 @@ useSeo(() =>
         <BpPageHero :eyebrow="`${lib.categories[a.category]} · ${lib.types[a.type]}`" :title="a.title" :lead="a.description" :crumbs="crumbs" compact>
             <template #actions>
                 <p class="rd-meta">
-                    {{ p.updated }} {{ date }} · {{ minutes }} {{ p.minRead }}
+                    {{ a.reviewed ? c.growth.reviewed : p.updated }} <time :datetime="a.reviewed || a.updated">{{ date }}</time> · {{ minutes }} {{ p.minRead }}
                 </p>
             </template>
         </BpPageHero>
@@ -106,12 +116,15 @@ useSeo(() =>
                             {{ c.ui.disclaimerShort }}
                             <RouterLink :to="lp('legal/disclaimer')" class="bp-link">{{ c.ui.readDisclaimer }}</RouterLink>
                         </p>
+                        <p v-if="primaryService" class="rd-service">
+                            {{ p.related }} · <RouterLink :to="lp(`services/${primaryService}`)" class="bp-link">{{ c.services[primaryService].title }}</RouterLink>
+                        </p>
                     </template>
                 </BpArticleBody>
             </div>
         </section>
 
-        <section class="bp-section--tight bp-sand">
+        <section v-if="!primaryService" class="bp-section--tight bp-sand">
             <div class="bp-container">
                 <p v-reveal class="bp-eyebrow">{{ p.related }}</p>
                 <BpServiceCards :slugs="a.services" />
@@ -137,6 +150,8 @@ useSeo(() =>
 </template>
 
 <style scoped>
+.rd-service { margin-block-start: 20px; }
+
 .rd-banner {
     display: block;
     width: 100%;

@@ -112,6 +112,7 @@ function pageFor(lang, path) {
     if (!path) source = c.home;
     else if (path === 'services') source = c.servicesPage;
     else if (parts[0] === 'services' && parts[1]) source = c.services[parts[1]];
+    else if (parts[0] === 'immigration') source = parts[1] ? c.immigration.countries[parts[1]] : { title: c.immigration.title, description: c.immigration.lead };
     else if (path === 'jurisdictions') source = c.jurisdictionsPage;
     else if (parts[0] === 'jurisdictions' && parts[1] && parts.length === 2) source = c.jurisdictions[parts[1]];
     else if (parts[0] === 'jurisdictions' && parts[2] === SAUDI_ELIGIBILITY_SLUG) source = lib.saudi.eligibility;
@@ -136,7 +137,7 @@ function pageFor(lang, path) {
     const article = parts[0] === 'news' && parts[1] ? 'NewsArticle'
         : (parts[0] === 'resources' && parts[1]) || (parts[0] === 'jurisdictions' && lib.saudi.guides[parts[2]]) ? 'Article'
         : null;
-    const lastmod = article === 'NewsArticle' ? source.date : article ? source.updated : undefined;
+    const lastmod = article ? source.reviewed || source.date || source.updated : undefined;
     if (lastmod && (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod) || !Number.isFinite(Date.parse(lastmod)) || new Date(lastmod).toISOString().slice(0, 10) !== lastmod)) {
         throw new Error(`Invalid content date for /${lang}/${path}: ${lastmod}`);
     }
@@ -158,6 +159,7 @@ function breadcrumb(lang, path, page) {
     const parts = path.split('/');
     const entries = [[c.ui.home, sitePath(lang)]];
     if (parts.length > 1 && c.nav[parts[0]]) entries.push([c.nav[parts[0]], sitePath(lang, parts[0])]);
+    if (parts[0] === 'immigration' && parts[1]) entries.push([c.immigration.title, sitePath(lang, 'immigration')]);
     if (parts.length === 3 && parts[0] === 'jurisdictions') {
         entries.push([c.jurisdictions[parts[1]].name, sitePath(lang, parts.slice(0, 2).join('/'))]);
     }
@@ -189,7 +191,7 @@ function structuredData({ lang, path, ...page }, url) {
         speakable: SPEAKABLE,
         spatialCoverage: jurisdictions,
         ...(page.lastmod && { dateModified: page.lastmod }),
-        ...(page.lastmod && { datePublished: page.source?.date || page.lastmod })
+        ...(page.lastmod && { datePublished: page.source.date || page.source.updated || page.lastmod })
     };
     if (path === 'faq' || (!path && page.faqs?.length)) webPageNode.mainEntity = { '@type': 'FAQPage' };
     const graph = [organizationLd(origin, copy), websiteLd(origin), webPageNode];
@@ -203,7 +205,7 @@ function structuredData({ lang, path, ...page }, url) {
             url,
             mainEntityOfPage: { '@id': webPageId },
             inLanguage: lang,
-            datePublished: page.source.date || page.lastmod,
+            datePublished: page.source.date || page.source.updated || page.lastmod,
             dateModified: page.lastmod,
             author: publisher,
             publisher,
@@ -287,7 +289,7 @@ function render(page) {
     <meta name="twitter:description" content="${html(metaDesc)}" data-bp-seo="name:twitter:description" />
     <meta name="twitter:image" content="${image}" data-bp-seo="name:twitter:image" />
     <meta name="twitter:image:alt" content="${html(imageAlt)}" data-bp-seo="name:twitter:image:alt" />${page.article ? `${page.lastmod ? `
-    <meta property="article:published_time" content="${page.source?.date || page.lastmod}" data-bp-seo="property:article:published_time" />
+    <meta property="article:published_time" content="${page.source.date || page.source.updated || page.lastmod}" data-bp-seo="property:article:published_time" />
     <meta property="article:modified_time" content="${page.lastmod}" data-bp-seo="property:article:modified_time" />` : ''}
     <meta property="article:author" content="${html(`${origin}/#organization`)}" data-bp-seo="property:article:author" />
     <meta property="article:section" content="${page.article === 'NewsArticle' ? 'News' : 'Resources'}" data-bp-seo="property:article:section" />` : ''}

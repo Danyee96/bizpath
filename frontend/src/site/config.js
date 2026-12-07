@@ -2,6 +2,7 @@
 // Also imported by the Node build scripts (static pages), so keep it free of browser APIs.
 import { JURISDICTION_SLUGS, SERVICE_SLUGS } from './slugs.js';
 import { editorialResourceMarkets } from './content/editorial.js';
+import { IMMIGRATION_SLUGS } from './content/immigration.js';
 
 export const BRAND = 'BizPath';
 export const LEGAL_ENTITY = 'RGV Technologies LLC';
@@ -90,7 +91,7 @@ const SERVICE_META = {
     'visit-visas': { glyph: 'plane', group: 'people', regions: KSA },
     'premium-residency': { glyph: 'residency', group: 'people', regions: KSA },
     'payroll-hr': { glyph: 'payroll', group: 'people', regions: KSA },
-    // soon: listed so visitors can register interest; not counted in the "22 services" copy.
+    // Listed so visitors can register interest before launch.
     'job-applications': { glyph: 'career', group: 'people', regions: KSA, soon: true },
     accounting: { glyph: 'ledger', group: 'finance', regions: ALL },
     'zakat-tax': { glyph: 'tax', group: 'finance', regions: KSA },
@@ -148,6 +149,7 @@ export const jurisdictionBySlug = (slug) => JURISDICTIONS.find((j) => j.slug ===
 export function pageJurisdictions(path = '') {
     const [section, slug] = String(path).split('/').filter(Boolean);
     if (section === 'services' && SERVICE_META[slug]) return SERVICE_META[slug].regions;
+    if (section === 'immigration') return slug ? [slug] : IMMIGRATION_SLUGS;
     if (section === 'jurisdictions' && JURISDICTION_SLUGS.includes(slug)) return [slug];
     if (section === 'resources' && slug) return editorialResourceMarkets(slug, JURISDICTION_SLUGS);
     return JURISDICTION_SLUGS;

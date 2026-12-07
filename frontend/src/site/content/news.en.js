@@ -227,10 +227,11 @@ const content = {
             jurisdiction: 'saudi-arabia',
             topic: 'investment',
             date: '2026-11-13',
-            title: 'Saudi licences for foreign investors up 110%, with 780 regional headquarters in the Kingdom',
+            reviewed: '2026-12-07',
+            title: 'Saudi Arabia reports 780 regional headquarters as foreign investment grows',
             description:
-                'Investment Minister Fahad Al-Saif says licences issued to foreign investors more than doubled year on year and that 780 international companies now run regional headquarters in Saudi Arabia.',
-            cover: { figure: '110%', label: 'Year-on-year rise in licences for foreign investors' },
+                'Investment Minister Fahad Al-Saif says 780 international companies have established regional headquarters in Saudi Arabia.',
+            cover: { figure: '780', label: 'Regional headquarters established in Saudi Arabia' },
             services: ['company-formation', 'licences-registrations', 'market-entry-consulting'],
             sections: [
                 {
@@ -250,7 +251,7 @@ const content = {
                     eyebrow: 'The background',
                     h: 'A law built around equal treatment',
                     p: [
-                        'The Investment Law that took effect in February 2025 guarantees foreign investors the same treatment as Saudi investors and protects investments against expropriation without compensation. The Ministry of Investment (MISA) remains the starting point for any foreign investor, and its investor guide sets out the current steps.',
+                        'Under the updated Investment Law, foreign investors register with the Ministry of Investment (MISA) before beginning investment activities. The published account of the minister’s remarks describes the 110% figure as a rise in licences. MISA’s investor guide explains the current registration process.',
                         'The regional headquarters programme gives international groups incentives to run their Middle East operations from Saudi Arabia, and is increasingly linked to winning government contracts.'
                     ],
                     cite: [2, 3]
@@ -266,7 +267,7 @@ const content = {
                     eyebrow: 'How we help',
                     h: 'Where BizPath fits',
                     p: [
-                        'We confirm whether your activity is open to full foreign ownership, register you with MISA, form the company and open the bank account — and, if your group is weighing a regional headquarters, compare the programme’s requirements with a standard subsidiary.'
+                        'We help check ownership requirements, coordinate investor registration and company formation, and support bank applications through licensed providers. For international groups, we can compare the regional headquarters programme with a standard subsidiary.'
                     ]
                 }
             ],

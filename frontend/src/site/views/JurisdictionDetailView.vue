@@ -22,6 +22,7 @@ const meta = computed(() => jurisdictionBySlug(slug.value));
 const j = computed(() => c.value.jurisdictions[slug.value]);
 const others = computed(() => JURISDICTIONS.filter((x) => x.slug !== slug.value));
 const services = computed(() => servicesIn(slug.value));
+const compliance = computed(() => c.value.compliance.markets[slug.value]);
 
 const coords = computed(() => {
     if (!meta.value) return '';
@@ -144,6 +145,25 @@ useSeo(() =>
 
         <SaudiGuides v-if="slug === 'saudi-arabia'" class="bp-sand" />
 
+        <section v-if="c.immigration.countries[slug]" class="bp-section--tight bp-sand">
+            <div class="bp-container">
+                <BpSectionHead :title="c.immigration.countries[slug].title" :lead="c.immigration.countries[slug].description" />
+                <BpButton :to="lp(`immigration/${slug}`)">{{ c.immigration.label }}</BpButton>
+            </div>
+        </section>
+
+        <section v-if="compliance" class="bp-section--tight">
+            <div class="bp-container">
+                <BpSectionHead :title="c.compliance.title" :lead="compliance.text" />
+                <ul class="jd-compliance-links">
+                    <li v-for="link in compliance.links" :key="link.href">
+                        <a v-if="link.href.startsWith('https://')" :href="link.href" class="bp-link">{{ link.label }}</a>
+                        <RouterLink v-else :to="lp(link.href)" class="bp-link">{{ link.label }}</RouterLink>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
         <!-- Authorities + considerations -->
         <section class="bp-section bp-dark bp-grain">
             <div class="bp-container jd-know">
@@ -198,6 +218,7 @@ useSeo(() =>
 </template>
 
 <style scoped>
+.jd-compliance-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
 .jd-facts {
     display: grid;
     gap: 20px;

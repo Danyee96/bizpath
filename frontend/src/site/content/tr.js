@@ -3,6 +3,9 @@
 // başlamadan önce müşteriyle teyit edilir (bkz. sorumluluk reddi sayfası).
 
 import servicesMore from './services-more.tr.js';
+import { immigrationCopy } from './immigration.js';
+import { growthCopy } from './growth.js';
+import { complianceCopy } from './compliance.js';
 
 const services = {
     'company-formation': {
@@ -606,11 +609,14 @@ const jurisdictions = {
 };
 
 export default {
+    immigration: immigrationCopy('tr'),
+    growth: growthCopy('tr'),
+    compliance: complianceCopy('tr'),
     meta: {
         tagline: 'Küresel işe giden yolunuz',
         description:
             'BizPath, ABD merkezli bir şirket kuruluşu ve kurumsal danışmanlıktır. Altı ülkede şirket kuruluşunu, lisanslamayı, bankacılığı ve kurumsal desteği lisanslı yerel iş ortaklarıyla planlar ve koordine ederiz.',
-        ogImageAlt: 'Akşam vakti Riyad finans bölgesinin üzerinde BizPath logosu'
+        ogImageAlt: 'BizPath logosu'
     },
 
     ui: {
@@ -712,7 +718,7 @@ export default {
             // Lisanslar
             'services-licence': { title: 'Hizmet lisansı', text: 'Danışmanlık, teknoloji ve diğer hizmetler.' },
             'trading-licence': { title: 'Ticaret lisansı', text: 'İthalat, dağıtım, perakende ve e-ticaret.' },
-            'misa-licence': { title: 'MISA yatırım lisansı', text: 'Her yabancı yatırımcının başladığı yer.' },
+            'misa-licence': { title: 'MISA yatırımcı kaydı', text: 'Yabancı yatırımcıların ilk adımı.' },
             'manufacturing-licence': { title: 'İmalat lisansı', text: 'Fabrikalar, üretim hatları ve sanayi tesisleri.' },
             'agricultural-licence': { title: 'Tarım lisansı', text: 'Tarım, hayvancılık, su ürünleri ve tarım teknolojisi.' },
             'commercial-registration': { title: 'Ticaret sicil kaydı', text: 'Şirketin hukuki kimliği ve sağladıkları.' },
@@ -722,7 +728,7 @@ export default {
             'expo-2030': { title: 'Expo 2030 Riyad', text: 'Dünya fuarının iş dünyası için anlamı.' },
             'world-cup-2034': { title: 'FIFA Dünya Kupası 2034', text: '2034 öncesi projeler ve tedarik zincirleri.' },
             'foreign-ownership': { title: 'Yabancı sahipliği', text: 'Tamamen yabancı sahipliğin mümkün olduğu alanlar.' },
-            'setup-costs': { title: 'Kuruluş maliyetleri', text: 'MISA lisansı ve kuruluş için bütçe.' },
+            'setup-costs': { title: 'Kuruluş maliyetleri', text: 'MISA yatırımcı kaydı ve kuruluş için bütçe.' },
             saudization: { title: 'Suudileştirme ve Nitaqat', text: 'İşe almadan önce yerel istihdam kotaları.' },
             tax: { title: 'Zekât, vergi ve KDV', text: 'Krallık’ta şirketler nasıl vergilendirilir.' },
             'free-zones': { title: 'Özel ekonomik bölgeler', text: 'Vergi, gümrük ve istihdam teşvikleri sunan bölgeler.' },
@@ -782,7 +788,7 @@ export default {
         // {intro} ülkenin tek satırlık özetidir (nav.menuItems). Sayfanın geri kalanı /tr/ ile ortaktır.
         market: {
             metaTitle: '{country} iş kurulumu ve kurumsal hizmetler',
-            metaDescription: '{intro} BizPath, {country} şirketinizi kurar, lisanslarını alır ve banka hesabını açar — ilk fikirden tam faaliyete kadar tek bir özel ekiple.',
+            metaDescription: 'BizPath, {country} pazarında şirket kuruluşu ve ruhsat işlemlerini destekler, banka hesabı başvurularını lisanslı sağlayıcılarla koordine eder.',
             eyebrow: '{country} iş kuruluşu',
             title: '*{country}* işinize giden net yol.',
             // Türkçede ülke adı cümle içinde bulunma hâli ekiyle kullanılır.
@@ -798,12 +804,12 @@ export default {
         meta: {
             title: 'Uluslararası şirket kuruluşu ve kurumsal hizmetler',
             description:
-                'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan ve BVI’da şirket kuruluşu, lisanslar, kurumsal bankacılık ve şirket yapılandırma. İlk fikirden tam faaliyete kadar tek bir özel ekip.'
+                'Suudi Arabistan, ABD, Birleşik Krallık, Türkiye, Pakistan ve BVI’da şirket kuruluşu, mevzuata uyum ve uluslararası taşınma için tek ekip.',
         },
         hero: {
-            eyebrow: 'Uluslararası iş kuruluşu',
-            title: '*Küresel* bir işe giden net yol.',
-            lead: 'Altı pazarda şirket kuruluşu, lisanslama, bankacılık ve yapılandırma için tek ekip.',
+            eyebrow: 'Uluslararası iş ve göçmenlik',
+            title: 'Şirketinizi kurun ve *uluslararası* pazarlarda büyüyün.',
+            lead: 'Şirket kuruluşu, pazara giriş ve operasyonlar için tek ekip. Kurucuların, ailelerin ve ekiplerin yurt dışına taşınmasını planlayın.',
             // Her kahraman fotoğrafı için alternatif metin.
             sceneAlts: {
                 'saudi-arabia': 'Akşam vakti Kingdom Centre kulesi ve Riyad silueti',
@@ -1048,7 +1054,7 @@ export default {
         meta: {
             title: 'Hizmetler',
             description:
-                'Şirket kuruluşu, lisanslama, bankacılık, kamu ilişkileri, vize ve ikamet, muhasebe, zekât ve vergi, yapılandırma ve hukuki destek — BizPath’ten dört disiplinde 22 hizmet.'
+                'Yurt dışına açılan şirketler için kuruluş, ruhsat, banka hesabı başvuru desteği, göçmenlik koordinasyonu, muhasebe ve şirket uyumu.'
         },
         hero: {
             eyebrow: 'Hizmetler',
@@ -1155,7 +1161,7 @@ export default {
         meta: {
             title: 'Neden BizPath',
             description:
-                'Girişimciler, şirketler ve yatırımcılar neden BizPath’i seçiyor: tek bir özel ekip, 22 hizmet ve altı ülke — ilk fikirden tam faaliyete kadar.'
+                'Şirket kuruluşu, devam eden operasyonlar ve uluslararası büyüme için tek muhatap, lisanslı yerel sağlayıcılar ve yazılı iş kapsamı.'
         },
         hero: {
             eyebrow: 'Neden BizPath',
@@ -1167,7 +1173,6 @@ export default {
             text: 'Yurt dışına açılmak yeni yasalar, yeni lisanslar, yeni bankalar ve yeni evraklar demektir. BizPath tüm bunları tek bir net yola dönüştürür — ve ilk fikirden tam faaliyete kadar o yolu sizinle birlikte yürür.',
             facts: [
                 { value: '1', label: 'tüm yolculuğunuz için özel ekip' },
-                { value: '22', label: 'tek çatı altında hizmet' },
                 { value: '6', label: 'üç kıtada ülke' }
             ]
         }

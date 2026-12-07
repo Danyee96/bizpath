@@ -119,6 +119,16 @@ function leave(el, done) {
                         </ul>
                     </li>
                     <li data-stagger>
+                        <RouterLink :to="lp('immigration')" class="bp-mmenu__link">
+                            {{ c.immigration.label }} <BpArrow :size="20" />
+                        </RouterLink>
+                    </li>
+                    <li data-stagger>
+                        <RouterLink :to="lp('news')" class="bp-mmenu__link">
+                            {{ c.nav.news }} <BpArrow :size="20" />
+                        </RouterLink>
+                    </li>
+                    <li data-stagger>
                         <RouterLink :to="lp('resources')" class="bp-mmenu__link">
                             {{ c.nav.resources }} <BpArrow :size="20" />
                         </RouterLink>
@@ -141,7 +151,7 @@ function leave(el, done) {
 .bp-mmenu {
     position: fixed;
     inset: 0;
-    z-index: 80;
+    z-index: 90;
     display: flex;
     flex-direction: column;
     overflow-y: auto;

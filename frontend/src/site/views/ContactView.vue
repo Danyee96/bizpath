@@ -45,7 +45,12 @@ useSeo(() => ({
         <section class="cv">
             <div class="bp-container cv-grid">
                 <div v-reveal="{ y: 32 }" class="cv-form">
-                    <BpInquiryForm :service="String(route.query.service || '')" :jurisdiction="String(route.query.jurisdiction || '')" />
+                    <BpInquiryForm
+                        :key="route.query.immigration || 'consultation'"
+                        :service="String(route.query.service || '')"
+                        :jurisdiction="String(route.query.jurisdiction || '')"
+                        :immigration="String(route.query.immigration || '')"
+                    />
                 </div>
 
                 <aside class="cv-side" :aria-label="p.side.title">

@@ -12,11 +12,18 @@ import { trackEvent } from '../analytics';
 
 const props = defineProps({
     service: { type: String, default: '' },
-    jurisdiction: { type: String, default: '' }
+    jurisdiction: { type: String, default: '' },
+    immigration: { type: String, default: '' }
 });
 
 const { c, lp, isRtl } = useSite();
 const f = computed(() => c.value.contact.form);
+const immigrationContext = computed(() => {
+    const destination = Object.hasOwn(c.value.immigration.countries, props.immigration) && c.value.immigration.countries[props.immigration];
+    if (destination) return destination.title;
+    return props.immigration === 'general' ? c.value.immigration.title : '';
+});
+const messageLimit = computed(() => immigrationContext.value ? 4000 - immigrationContext.value.length - 2 : 4000);
 const uid = useId();
 const root = ref(null);
 const startedAt = Date.now();
@@ -85,6 +92,7 @@ const servicesLegend = computed(() => {
 /** What the visitor chose in step 1, as one line for the step 2 summary. */
 const selectionSummary = computed(() =>
     [
+        immigrationContext.value,
         form.services.map((s) => c.value.services[s]?.title).filter(Boolean).join(', '),
         form.jurisdictions.map((j) => (j === 'not-sure' ? f.value.notSure : c.value.jurisdictions[j]?.name)).join(', ')
     ]
@@ -158,7 +166,13 @@ async function submit() {
         const res = await fetch(`${API_BASE}/inquiries`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ ...form, locale: locale.value, page: window.location.pathname, elapsed_ms: Date.now() - startedAt })
+            body: JSON.stringify({
+                ...form,
+                message: [immigrationContext.value, form.message.trim()].filter(Boolean).join('\n\n'),
+                locale: locale.value,
+                page: window.location.pathname,
+                elapsed_ms: Date.now() - startedAt
+            })
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
@@ -191,6 +205,7 @@ async function submit() {
 /* ---------- Step 3: book a time ---------- */
 const bookingNotes = computed(() =>
     [
+        immigrationContext.value,
         form.services.length && `${f.value.servicesLabel} ${form.services.map((s) => c.value.services[s]?.title).filter(Boolean).join(', ')}`,
         form.jurisdictions.length &&
             `${f.value.jurisdictionsLabel} ${form.jurisdictions.map((j) => (j === 'not-sure' ? f.value.notSure : c.value.jurisdictions[j]?.name)).join(', ')}`,
@@ -290,10 +305,10 @@ const aria = (k) => ({ 'aria-invalid': err(k) ? 'true' : 'false', 'aria-describe
                 <form v-if="step === 1" class="bf-step" novalidate @submit.prevent="goTo(2)">
                     <div class="bf-step__head">
                         <h3 tabindex="-1" data-step-title class="bp-h4">{{ f.step1Title }}</h3>
-                        <p class="bf-intro">{{ f.step1Intro }}</p>
+                        <p class="bf-intro">{{ immigrationContext || f.step1Intro }}</p>
                     </div>
 
-                    <fieldset class="bf-group">
+                    <fieldset v-if="!immigrationContext" class="bf-group">
                         <legend class="bf-legend">{{ f.jurisdictionsLabel }}</legend>
                         <div class="bf-tiles">
                             <label v-for="j in JURISDICTIONS" :key="j.slug" class="bf-tile" :style="{ '--country': j.accent }">
@@ -313,7 +328,7 @@ const aria = (k) => ({ 'aria-invalid': err(k) ? 'true' : 'false', 'aria-describe
                         </div>
                     </fieldset>
 
-                    <fieldset class="bf-group">
+                    <fieldset v-if="!immigrationContext" class="bf-group">
                         <legend class="bf-legend" aria-live="polite">{{ servicesLegend }}</legend>
                         <div v-if="listInFull || !showAllServices" class="bf-chips">
                             <label v-for="s in listInFull ? availableServices : popularServices" :key="s.slug" class="bf-chip">
@@ -438,7 +453,7 @@ const aria = (k) => ({ 'aria-invalid': err(k) ? 'true' : 'false', 'aria-describe
 
                     <div class="bp-field">
                         <label class="bp-label" :for="`${uid}-message`">{{ f.message }} <small>({{ f.optional }})</small></label>
-                        <Textarea :id="`${uid}-message`" v-model="form.message" name="message" class="bp-input" dir="auto" rows="4" maxlength="4000" :placeholder="f.messagePlaceholder" />
+                        <Textarea :id="`${uid}-message`" v-model="form.message" name="message" class="bp-input" dir="auto" rows="4" :maxlength="messageLimit" :placeholder="immigrationContext ? c.immigration.enquiry : f.messagePlaceholder" />
                     </div>
 
                     <div class="bf-hp" aria-hidden="true">

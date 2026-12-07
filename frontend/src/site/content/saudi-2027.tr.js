@@ -34,12 +34,13 @@ export const saudiNews = {
         ]
     },
     'saudi-domestic-minimum-top-up-tax-2027': {
-        title: 'Suudi Arabistan’da yerel asgari tamamlayıcı vergi 1 Ocak 2027’de başlıyor',
-        description: 'ZATCA’nın yeni vergisi, koşulları sağlayan çok uluslu grupların işletmelerini kapsıyor. 750 milyon avroluk gelir eşiği ve %15 asgari oran nasıl uygulanıyor?',
-        cover: { figure: '1 Oca', label: 'Suudi Arabistan’da yerel asgari tamamlayıcı verginin başlangıcı' },
-        sourceLabels: ['ZATCA — yerel asgari tamamlayıcı vergi duyurusu'],
+        title: 'Suudi Arabistan asgari tamamlayıcı vergi için 1 Ocak 2027’yi öneriyor',
+        description: 'ZATCA’nın taslağı, kapsama giren çok uluslu gruplar için %15 asgari efektif vergi oranı öngörüyor. Görüş süresi 19 Aralık 2026’da sona eriyor.',
+        cover: { figure: '%15', label: 'Önerilen asgari efektif vergi oranı' },
+        sourceLabels: ['ZATCA — yerel asgari tamamlayıcı vergi duyurusu', 'Istitlaa — yerel asgari vergi kanunu taslağı'],
         sections: [
-            { h: 'Hangi çok uluslu gruplar kapsama giriyor?', p: ['ZATCA, yerel asgari tamamlayıcı verginin (DMTT) 1 Ocak 2027’de başlayacağını açıkladı. Gelir testi çok uluslu grup düzeyinde uygulanıyor. Nihai ana işletmenin konsolide yıllık geliri, önceki dört mali yılın en az ikisinde 750 milyon avroya veya Suudi riyali karşılığına ulaşmış olmalı.'], cite: [1] },
+            { h: 'Tasarı hangi aşamada?', p: ['ZATCA, taslağı 19 Kasım 2026’da kamuoyunun görüşüne açtı. Görüşler 19 Aralık 2026’ya kadar iletilebilir. Taslak, 1 Ocak 2027 ve sonrasında başlayan mali yıllar için uygulama öngörüyor. Nihai düzenleme değişebilir.'], cite: [2] },
+            { h: 'Hangi çok uluslu gruplar kapsama girebilir?', p: ['Gelir testi çok uluslu grup düzeyinde uygulanır. Nihai ana işletmenin konsolide yıllık geliri, önceki dört mali yılın en az ikisinde 750 milyon avroya veya Suudi riyali karşılığına ulaşmış olmalı.'], cite: [1, 2] },
             { h: '%15’lik asgari oran neyi ölçüyor?', p: ['%15, İkinci Sütun kuralları kapsamındaki asgari efektif kâr vergisi oranıdır. Gelir eşiği hangi grupların kapsama girdiğini belirler. Daha sonra yürürlükteki kurallara göre hesaplanan efektif vergi oranı, Suudi Arabistan’da tamamlayıcı vergi doğup doğmadığını belirlemek için kullanılır.'], cite: [1] },
             { h: 'Yerel finans ekibi ne hazırlayabilir?', p: ['Grup vergi ekibine Suudi Arabistan’daki işletmelerin listesini ve raporlama dönemlerini iletin. Konsolide gelir testini kimin kontrol edeceğini belirleyin. Yerel kâr ve kapsamdaki vergi verilerini grup raporlarıyla karşılaştırın ve ilgili dönem için ZATCA’nın talimatlarını takip edin.'] }
         ]
@@ -72,14 +73,14 @@ export const saudiGuides = {
     'saudi-arabia-business-changes-2027': {
         title: 'Suudi Arabistan’da 2027 iş dünyası değişiklikleri: yedi tarih',
         description: 'Suudi Arabistan’ın 2027 iş takvimi: asgari tamamlayıcı vergi, FATOORA’nın 25. dalgası, Nitaqat ücret dilimleri ve mesleklere göre Suudileştirme.',
-        sourceLabels: ['ZATCA — yerel asgari tamamlayıcı vergi', 'İnsan Kaynakları ve Sosyal Kalkınma Bakanlığı — turizmde Suudileştirme aşamaları', 'ZATCA — FATOORA 25. dalga duyurusu', 'İnsan Kaynakları ve Sosyal Kalkınma Bakanlığı — proje yönetimi meslekleri', 'İnsan Kaynakları ve Sosyal Kalkınma Bakanlığı — Nitaqat ücret dilimleri', 'İnsan Kaynakları ve Sosyal Kalkınma Bakanlığı — finans meslekleri', 'İnsan Kaynakları ve Sosyal Kalkınma Bakanlığı — muhasebe meslekleri takvimi'],
+        sourceLabels: ['ZATCA — yerel asgari tamamlayıcı vergi', 'İnsan Kaynakları ve Sosyal Kalkınma Bakanlığı — turizmde Suudileştirme aşamaları', 'ZATCA — FATOORA 25. dalga duyurusu', 'İnsan Kaynakları ve Sosyal Kalkınma Bakanlığı — proje yönetimi meslekleri', 'İnsan Kaynakları ve Sosyal Kalkınma Bakanlığı — Nitaqat ücret dilimleri', 'İnsan Kaynakları ve Sosyal Kalkınma Bakanlığı — finans meslekleri', 'İnsan Kaynakları ve Sosyal Kalkınma Bakanlığı — muhasebe meslekleri takvimi', 'Istitlaa — yerel asgari vergi kanunu taslağı'],
         keyPoints: [
             'Ocak ve şubattaki vergi tarihlerini grup yapınıza ve ZATCA bildiriminize göre kontrol edin.',
             'Her mesleki Suudileştirme kararı için kayıtlı meslekleri ve işyerinin kapsama girip girmediğini inceleyin.',
             '25 Nisan’dan önce, ilgili bakanlık platformlarında kayıtlı ücretleri kullanarak Nitaqat hesabını güncelleyin.'
         ],
         sections: [
-            { h: '1 Ocak — yerel asgari tamamlayıcı vergi', p: ['Suudi Arabistan, koşulları karşılayan çok uluslu grupların işletmeleri için yerel asgari tamamlayıcı vergiyi uygulamaya alıyor. Nihai ana işletmenin yıllık konsolide geliri, önceki dört mali yılın en az ikisinde 750 milyon avroya veya riyal karşılığına ulaşmış olmalı. %15 eşiği, İkinci Sütun kuralları kapsamında kâr üzerindeki efektif vergi oranına ilişkin. Hangi işletme ve dönemlerin kapsama girdiğini grup vergi ekibiyle kontrol edin.'], cite: [1] },
+            { h: '1 Ocak — önerilen yerel asgari tamamlayıcı vergi', p: ['Taslak, kapsama giren çok uluslu gruplar için 1 Ocak 2027 ve sonrasında başlayan mali yıllarda uygulanacak. Taslakta 750 milyon avroluk konsolide gelir eşiği ve %15 asgari efektif vergi oranı öngörülüyor. Nihai düzenlemeyi ve etkilenecek şirketlerle dönemleri grup vergi ekibiyle kontrol edin.'], cite: [1, 8] },
             { h: '3 Ocak — turizmde aşçılar için %30 Suudi çalışan şartı', p: ['Turizm kararının ikinci aşaması, kılavuzun dördüncü tablosundaki aşçı mesleğine %30 oranını uyguluyor. Karar, en az bir çalışanı bulunan özel sektör turizm işyerlerini kapsıyor. Personel planını değiştirmeden önce işyerinin faaliyetini ve kayıtlı mesleği kontrol edin.'], cite: [2] },
             { h: '1 Şubat — FATOORA 25. dalga entegrasyon son günü', p: ['ZATCA’nın belirlediği bu tarih, 2022, 2023, 2024 veya 2025 yıllarından herhangi birinde KDV’ye tabi geliri 187.500 Suudi riyalini aşan ve 25. dalgada hedeflenen mükellefler için geçerli. Bildiriminizi kontrol edin, fatura düzenleyen tüm sistemleri belirleyin ve entegrasyonu test etmek için zaman ayırın.'], cite: [3] },
             { h: '14 Şubat — proje yönetimi mesleklerinde %70 Suudileştirme', p: ['Güncellenen karar belirli proje yönetimi mesleklerini kapsıyor. Bunlar arasında proje yöneticileri, proje yönetimi mühendisleri ve uzmanları var. Kayıtlı meslek kodlarını bakanlık kılavuzuyla karşılaştırın ve hangi işyeri ile çalışanların hesaba girdiğini belirleyin.'], cite: [4] },

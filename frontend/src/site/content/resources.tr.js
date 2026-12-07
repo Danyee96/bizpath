@@ -11,6 +11,7 @@ import compliance from './playbook/compliance.tr.js';
 import people from './playbook/people.tr.js';
 import sales from './playbook/sales.tr.js';
 import { RESOURCE_PUBLICATION_DATES, withPublicationDates } from './publication-dates.js';
+import { withSaudiGuideSources } from './saudi-guide-sources.js';
 
 const content = {
     page: {
@@ -66,7 +67,7 @@ const content = {
             updated: '2026-11-30',
             featured: true,
             keyPoints: [
-                'Pek çok faaliyet, Yatırım Bakanlığı’ndan alınan bir yatırım lisansıyla tamamen yabancı sahipliğe izin verir.',
+                'Pek çok faaliyet tamamen yabancı sahipliğe açıktır. Yabancı yatırımcılar, yatırım faaliyetlerine başlamadan önce Yatırım Bakanlığı’na (MISA) kaydolur.',
                 'Kısa bir faaliyet listesi yabancı yatırıma kapalı kalır ve bazıları ek koşullar taşır.',
                 'Gerçek yabancı sahipliğini bir Suudi adının arkasına gizleyen düzenlemeler yasaktır.',
                 'Sahiplik vergiyi etkiler: yabancılara ait paylar genellikle zekât yerine gelir vergisine tabidir.'
@@ -75,8 +76,8 @@ const content = {
                 {
                     h: 'Yabancı sahipliği nasıl işler',
                     p: [
-                        'Uzun süre boyunca Suudi Arabistan’daki yabancı yatırımcıların genellikle Suudi bir ortağa ihtiyacı vardı. Vizyon 2030 ile hızlanan art arda reformlar ekonominin büyük kısmını tamamen yabancı sahipliğe açtı. Bugün yabancı bir yatırımcı için başlangıç noktası, yatırımcıyı ve Suudi şirketinin yürüteceği faaliyetleri kaydeden Yatırım Bakanlığı’ndan (MISA) alınan bir yatırım lisansıdır.',
-                        'Bu lisansla yabancı bir şirket veya birey, geniş bir faaliyet yelpazesinde bir Suudi limited şirketinin, anonim şirketin veya basit anonim şirketin %100’üne sahip olabilir ya da yabancı bir şirketin şubesini açabilir.'
+                        'Yabancı yatırımcılar, Yatırım Kanunu uyarınca yatırımlarını Yatırım Bakanlığı’na (MISA) kaydederek başlar. Kayıtta yatırımcı ve planlanan faaliyetler belirtilir. Düzenlemeye tabi faaliyetler için ayrı izinler gerekebilir.',
+                        'İzin verilen faaliyetlerde yabancı bir şirket veya birey, geniş bir faaliyet yelpazesinde bir Suudi limited şirketinin, anonim şirketin veya basit anonim şirketin %100’üne sahip olabilir ya da yabancı bir şirketin şubesini açabilir.'
                     ]
                 },
                 {
@@ -110,14 +111,14 @@ const content = {
         },
 
         'misa-licence-costs': {
-            title: 'MISA lisans maliyetleri: Suudi Arabistan’da kurulurken neler için bütçe ayırmalı',
-            description: 'Yatırım lisansı ücreti, kuruluş bütçesinde yalnızca tek bir kalemdir. Planlanması gereken kamu, işletme ve profesyonel maliyetler — ve rakamların neden her zaman o tarihte teyit edilmesi gerektiği.',
+            title: 'MISA kayıt maliyetleri: Suudi Arabistan’da şirket kuruluşu için bütçe',
+            description: 'Suudi Arabistan’da şirket kurarken MISA yatırımcı kaydı, ticaret sicili ve diğer kamu, işletme ve danışmanlık giderleri için bütçe ayırın.',
             category: 'licensing',
             type: 'brief',
             updated: '2026-11-30',
             keyPoints: [
-                'Yatırım lisansı için kamu harçları, muafiyet dönemleri dahil zaman içinde değişti.',
-                'Lisans, birkaç kamu maliyetinden yalnızca biridir: tescil, üyelikler, belediye ruhsatları ve vizeler de eklenir.',
+                'Bütçe hazırlamadan önce faaliyet ve şirket yapınıza uygulanacak güncel MISA kayıt ücretini doğrulayın.',
+                'Ticaret sicili, üyelikler, belediye ruhsatları ve vizeler için ayrı kalemler ayırın.',
                 'Tekrarlayan maliyetler — yabancı çalışan harcı, iqama yenilemeleri, GOSI ve kira — çoğu zaman tek seferlik ücretlerden ağır basar.',
                 'Taahhüt vermeden önce güncel ücretleri her zaman teyit edin; bunları her teklifte açıkça belirtiriz.'
             ],
@@ -125,7 +126,7 @@ const content = {
                 {
                     h: 'Neden tek bir rakam yok',
                     p: [
-                        'Bir MISA lisansının ne kadar tuttuğunu sorduğunuzda birkaç farklı yanıt alırsınız. Bunun bir nedeni kamu harçlarının yıllar içinde — bazen yeni yatırımcılar için geçici muafiyetlerle — revize edilmesi, diğer nedeni ise lisansın bir Suudi şirketini kurmak ve işletmekle ilgili pek çok maliyetten yalnızca biri olmasıdır.',
+                        'İlgili kayıt işlemi için MISA’nın güncel yatırımcı kılavuzuna başvurun. Karar vermeden önce faaliyet ve şirket yapınıza uygulanacak ücretleri doğrulayın.',
                         'Gerçekçi bir bütçe, tek seferlik kuruluş maliyetlerini tekrarlayan işletme maliyetlerinden, kamu harçlarını da profesyonel ücretlerden ayırır.'
                     ]
                 },
@@ -133,7 +134,7 @@ const content = {
                     h: 'Tek seferlik kuruluş maliyetleri',
                     p: ['Tipik kalemler şunlardır:'],
                     list: [
-                        'Yatırım lisansı harçları ve varsa ilk yıl aboneliği',
+                        'MISA yatırımcı kayıt ücretleri',
                         'Ticaret sicil kaydı ve esas sözleşmenin ilanı',
                         'Ticaret Odası üyeliği',
                         'Yatırımcı belgelerinin onayı ve tercümesi',
@@ -163,13 +164,13 @@ const content = {
 
         'commercial-registration-saudi-arabia': {
             title: 'Suudi Arabistan’da ticaret sicil kaydı: nedir ve neleri mümkün kılar',
-            description: 'Ticaret sicil kaydı, bir şirketin Krallık’taki hukuki kimliğidir. Yatırım lisansını nasıl izlediği, neleri mümkün kıldığı ve nasıl düzenli tutulacağı.',
+            description: 'Ticaret sicil kaydı, bir şirketin Krallık’taki hukuki kimliğidir. MISA yatırımcı kaydından sonra nasıl alındığını, neleri mümkün kıldığını ve nasıl güncel tutulacağını inceleyin.',
             category: 'licensing',
             type: 'guide',
             updated: '2026-11-30',
             keyPoints: [
                 'Ticaret Bakanlığı nezdindeki ticaret sicil kaydı, şirkete Krallık’taki hukuki kimliğini verir.',
-                'Yabancı yatırımcılar için yatırım lisansını izler ve onun üzerine kurulur.',
+                'Yabancı yatırımcılar için genellikle MISA yatırımcı kaydını izler.',
                 'Bankacılık, vergi kaydı, çalışma hizmetleri ve vizelerin hepsi buna bağlıdır.',
                 'Son reformlar sicilin işleyişini değiştirdi; bu nedenle yıllık yükümlülükler güncel kurallara göre kontrol edilmelidir.'
             ],
@@ -180,7 +181,7 @@ const content = {
                 },
                 {
                     h: 'Kuruluş sürecindeki yeri',
-                    p: ['Yabancı sermayeli bir şirket için sıra genellikle şöyledir: Yatırım Bakanlığı’ndan yatırım lisansı, ardından ticaret sicil kaydı ve esas sözleşmenin ilanı, ardından Ticaret Odası üyeliği. Bunların çoğu artık Suudi İş Merkezi gibi entegre platformlar üzerinden yapılır; ancak her adım hâlâ bir öncekine bağlıdır.']
+                    p: ['Yabancı sermayeli bir şirket için sıra genellikle şöyledir: Yatırım Bakanlığı’na yatırımcı kaydı, ardından ticaret sicil kaydı ve esas sözleşmenin ilanı, ardından Ticaret Odası üyeliği. Bunların çoğu artık Suudi İş Merkezi gibi entegre platformlar üzerinden yapılır; ancak her adım hâlâ bir öncekine bağlıdır.']
                 },
                 {
                     h: 'Neleri mümkün kılar',
@@ -512,4 +513,4 @@ const content = {
     }
 };
 
-export default withPublicationDates(content, 'updated', RESOURCE_PUBLICATION_DATES);
+export default withSaudiGuideSources(withPublicationDates(content, 'updated', RESOURCE_PUBLICATION_DATES), 'tr');

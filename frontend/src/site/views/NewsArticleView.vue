@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router';
 import { SITE_URL } from '../config';
 import { useSite } from '../i18n';
 import { isDesktop, motionReady, scrollToElement, ScrollTrigger, smoother } from '../motion';
-import { useNews } from '../news';
+import { formatDay, useNews } from '../news';
 import { breadcrumbLd, countryLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpNewsCover from '../components/BpNewsCover.vue';
@@ -134,6 +134,8 @@ useSeo(() =>
               type: 'article',
               image: ogImage.value,
               jurisdictions: [story.value.jurisdiction],
+              datePublished: story.value.date,
+              dateModified: story.value.reviewed || story.value.date,
               jsonLd: [
                   breadcrumbLd(crumbs.value),
                   {
@@ -141,7 +143,7 @@ useSeo(() =>
                       headline: story.value.title,
                       description: story.value.description,
                       datePublished: story.value.date,
-                      dateModified: story.value.date,
+                      dateModified: story.value.reviewed || story.value.date,
                       inLanguage: locale.value,
                       url: pageUrl(path.value),
                       mainEntityOfPage: pageUrl(path.value),
@@ -168,6 +170,7 @@ useSeo(() =>
                     <RouterLink :to="{ path: lp('news'), query: { topic: story.topic } }" class="bp-chip">{{ story.topicLabel }}</RouterLink>
                     <time :datetime="story.date">{{ story.day }}</time>
                     <span>{{ story.minutes }} {{ p.minRead }}</span>
+                    <span v-if="story.reviewed">{{ c.growth.reviewed }} <time :datetime="story.reviewed">{{ formatDay(story.reviewed, locale) }}</time></span>
                 </p>
             </template>
         </BpPageHero>

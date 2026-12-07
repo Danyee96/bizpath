@@ -189,13 +189,12 @@ test('localized FAQ answers and article sources remain visible without JavaScrip
 test('new localized news and guides are reachable from their listings and expose official sources', timeout, async (t) => {
     const page = await openPage(t);
     for (const lang of SITE_LOCALES) {
-        const news = `/${lang}/news/turkiye-january-2026-trade-figures/`;
+        const news = `/${lang}/news/eu-cbam-first-declaration-turkiye-2027/`;
         await page.goto(`${origin}/${lang}/news/?in=turkiye`);
         await page.locator(`.nv-grid a[href="${news}"]`).click();
         await waitForUrl(page, news);
-        const tradeSource = page.locator('#main #sources a[href^="https://ticaret.gov.tr/"]');
-        await tradeSource.waitFor();
-        assert.equal(await page.locator('#main time').first().getAttribute('datetime'), NEWS_PUBLICATION_DATES['turkiye-january-2026-trade-figures']);
+        await page.locator('#main #sources a[href^="https://taxation-customs.ec.europa.eu/"]').first().waitFor();
+        assert.equal(await page.locator('#main time').first().getAttribute('datetime'), NEWS_PUBLICATION_DATES['eu-cbam-first-declaration-turkiye-2027']);
 
         const guide = `/${lang}/resources/us-ein-for-founders-outside-the-us/`;
         await page.goto(`${origin}/${lang}/resources/`);
@@ -707,6 +706,39 @@ async function fillInquiry(page) {
     await form.locator('[name="consent"]').press('Space');
     return form.locator('button[type="submit"]');
 }
+
+test('immigration navigation and consultation carry the selected country through to the enquiry', timeout, async (t) => {
+    const page = await openPage(t);
+    const payloads = [];
+    await page.route('**/api/inquiries', (route) => {
+        payloads.push(route.request().postDataJSON());
+        return route.fulfill({ status: 201, json: { reference: 'BP-IMMIGRATION' } });
+    });
+    await page.route('https://app.cal.com/embed/embed.js', (route) => route.abort());
+    await home(page);
+    await page.locator('.bp-consent__decline').click();
+    await page.locator('.bp-nav a[href="/en/immigration/"]').click();
+    await waitForUrl(page, '/en/immigration/');
+    assert.equal(await page.locator('#main .im-destinations a').count(), 5);
+    await page.locator('#main .im-destinations a[href="/en/immigration/canada/"]').click();
+    await waitForUrl(page, '/en/immigration/canada/');
+    await page.locator('#main a[href="https://www.canada.ca/en/services/immigration-citizenship.html"]').waitFor();
+    await page.locator('#main a[href="/en/contact/?immigration=canada"]').first().click();
+    await waitForUrl(page, '/en/contact/?immigration=canada');
+    await page.locator('.bf-step .bf-intro').filter({ hasText: 'Canada immigration' }).waitFor();
+    await page.locator('.bf-step button[type="submit"]').click();
+    const form = page.locator('.bf-step');
+    await form.locator('[name="name"]').fill('Landing Test');
+    await form.locator('[name="email"]').fill('landing@example.test');
+    await form.locator('[name="phone"]').fill('+1 202 555 0194');
+    await chooseOption(form.locator('[name="country"]'), 'United Kingdom');
+    await form.locator('[name="message"]').fill('Planning a work assignment.');
+    await form.locator('[name="consent"]').press('Space');
+    await form.locator('button[type="submit"]').click();
+    await page.locator('.bc-fallback a').waitFor();
+    assert.equal(payloads[0].message, 'Canada immigration\n\nPlanning a work assignment.');
+    assert.deepEqual(payloads[0].jurisdictions, []);
+});
 
 test('consultation validates input, retries a failed save and offers a prefilled booking fallback', timeout, async (t) => {
     const page = await openPage(t, mobile);

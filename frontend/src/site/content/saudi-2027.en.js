@@ -34,12 +34,13 @@ export const saudiNews = {
         ]
     },
     'saudi-domestic-minimum-top-up-tax-2027': {
-        title: 'Saudi Arabia’s domestic minimum top-up tax starts on 1 January 2027',
-        description: 'ZATCA’s 2027 domestic minimum top-up tax targets entities in qualifying multinational groups. See how the €750 million revenue test and 15% minimum work.',
-        cover: { figure: '1 Jan', label: 'Start of the Saudi domestic minimum top-up tax' },
-        sourceLabels: ['ZATCA — domestic minimum top-up tax announcement'],
+        title: 'Saudi Arabia proposes a domestic minimum top-up tax from 1 January 2027',
+        description: 'ZATCA’s draft proposes a 15% minimum effective tax rate for qualifying multinational groups. Public consultation closes on 19 December 2026.',
+        cover: { figure: '15%', label: 'Proposed minimum effective tax rate' },
+        sourceLabels: ['ZATCA — domestic minimum top-up tax announcement', 'Istitlaa — draft Domestic Minimum Tax Law'],
         sections: [
-            { h: 'Which multinational groups are in scope?', p: ['ZATCA announced a 1 January 2027 start for the Domestic Minimum Top-up Tax (DMTT). Its revenue test applies at the multinational group level. The ultimate parent’s consolidated annual revenue must reach at least €750 million, or the Saudi riyal equivalent, in at least two of the four prior fiscal years. A Saudi entity’s own sales figure is insufficient for this check.'], cite: [1] },
+            { h: 'What is the status of the proposal?', p: ['ZATCA published the draft law for public consultation on 19 November 2026, with comments open until 19 December 2026. The draft would apply to fiscal years beginning on or after 1 January 2027. The final law may differ.'], cite: [2] },
+            { h: 'Which multinational groups would be in scope?', p: ['The draft applies a revenue test at the multinational group level. The ultimate parent’s consolidated annual revenue must reach at least €750 million, or the Saudi riyal equivalent, in at least two of the four prior fiscal years.'], cite: [1, 2] },
             { h: 'What does the 15% minimum measure?', p: ['The 15% figure is a minimum effective tax rate on profits under the applicable Pillar Two rules. The revenue threshold determines which groups are in scope. The top-up calculation then uses the effective tax rate under those rules to determine whether the group owes additional tax in Saudi Arabia.'], cite: [1] },
             { h: 'What can the local finance team prepare?', p: ['Share the list of Saudi entities and their reporting periods with group tax. Agree who will check the consolidated revenue test, reconcile local profit and covered-tax data to the group reporting package, and monitor ZATCA instructions for the applicable period.'] }
         ]
@@ -72,14 +73,14 @@ export const saudiGuides = {
     'saudi-arabia-business-changes-2027': {
         title: 'Saudi Arabia business changes in 2027: seven dates to check',
         description: 'A 2027 Saudi business calendar covering ZATCA’s minimum top-up tax, FATOORA Wave 25, Nitaqat wage bands and four profession-specific Saudisation dates.',
-        sourceLabels: ['ZATCA — domestic minimum top-up tax', 'HRSD — tourism localisation stages', 'ZATCA — FATOORA Wave 25 announcement', 'HRSD — project management localisation', 'HRSD — Nitaqat wage-counting bands', 'HRSD — finance professions localisation', 'HRSD — accounting professions localisation schedule'],
+        sourceLabels: ['ZATCA — domestic minimum top-up tax', 'HRSD — tourism localisation stages', 'ZATCA — FATOORA Wave 25 announcement', 'HRSD — project management localisation', 'HRSD — Nitaqat wage-counting bands', 'HRSD — finance professions localisation', 'HRSD — accounting professions localisation schedule', 'Istitlaa — draft Domestic Minimum Tax Law'],
         keyPoints: [
             'Check the January and February tax dates against your group’s structure and your ZATCA notice.',
             'Use the registered occupation and establishment scope to check each profession-specific Saudisation decision.',
             'Recalculate Nitaqat wage-based headcount before 25 April using the wage recorded on the relevant ministry platforms.'
         ],
         sections: [
-            { h: '1 January — domestic minimum top-up tax', p: ['Saudi Arabia introduces its domestic minimum top-up tax for entities in qualifying multinational groups. The ultimate parent’s consolidated revenue must be at least €750 million, or the riyal equivalent, in at least two of the four prior fiscal years. The 15% threshold concerns the effective tax rate on profits under Pillar Two. Ask group tax to confirm which Saudi entities and reporting periods are in scope.'], cite: [1] },
+            { h: '1 January — proposed domestic minimum top-up tax', p: ['Saudi Arabia’s draft domestic minimum tax would apply to qualifying multinational groups for fiscal years beginning on or after 1 January 2027. The draft proposes a €750 million consolidated revenue threshold and a 15% minimum effective tax rate. Confirm the final law and ask group tax which Saudi entities and reporting periods would be affected.'], cite: [1, 8] },
             { h: '3 January — 30% Saudisation for chefs in tourism', p: ['The second tourism localisation phase applies a 30% rate to the chef occupation listed in Table 4 of the ministry’s guide. The decision covers private-sector tourism establishments with one or more workers. Check the establishment’s activity and the registered occupation before changing the staffing plan.'], cite: [2] },
             { h: '1 February — FATOORA Wave 25 integration deadline', p: ['ZATCA set this deadline for taxpayers targeted in Wave 25, whose VAT-taxable revenue exceeded SAR 187,500 in any of 2022, 2023, 2024 or 2025. Check your notification, identify every system that issues invoices and allow time to test the live integration.'], cite: [3] },
             { h: '14 February — 70% Saudisation for covered project management roles', p: ['The updated decision covers specified project management roles, including project managers, project management engineers and project management specialists. Compare registered occupation codes with the ministry guide and check which establishment and workers enter the calculation.'], cite: [4] },
