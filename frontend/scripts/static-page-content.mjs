@@ -1,6 +1,6 @@
 import { BRAND, CONTACT, LEGAL_ENTITY, servicesIn } from '../src/site/config.js';
 import { PLAYBOOK_SLUGS } from '../src/site/content/playbook-catalog.js';
-import { relatedGuideSlug } from '../src/site/content/saudi-guide-sources.js';
+import { relatedResources } from '../src/site/content/related-resources.js';
 import { JURISDICTION_SLUGS, LOCALE_META, MARKETS, NEWS_SLUGS, RESOURCE_SLUGS, SAUDI_ELIGIBILITY_SLUG, SAUDI_GUIDE_SLUGS, SERVICE_SLUGS, alternatesFor, marketHomePath, sitePath } from '../src/site/slugs.js';
 
 export const plain = (value = '') => String(value).replace(/\*(.+?)\*/g, '$1');
@@ -121,11 +121,11 @@ function bodyFor(lang, path, page, c, lib) {
         const dateLabel = p.reviewed ? `${html(c.growth.reviewed)} ` : group === 'resources' ? `${html(lib.resources.page.updated)} ` : '';
         const date = page.lastmod ? `<p>${dateLabel}<time datetime="${page.lastmod}">${html(new Intl.DateTimeFormat(LOCALE_META[lang].intl, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(page.lastmod)))}</time></p>` : '';
         const primary = group === 'resources' && PLAYBOOK_SLUGS.includes(slug) ? p.services[0] : null;
-        const related = group === 'resources' && relatedGuideSlug[slug];
+        const related = group === 'resources' ? relatedResources(slug, lib.resources.articles) : [];
         return `<article>${date}${summary}${glance}${articleBody(p.sections)}${sources}${faq()}${disclaimer()}
             ${primary ? `<p>${html(lib.resources.page.related)} · ${link(`services/${primary}`, c.services[primary].title)}</p>` : ''}</article>`
             + (primary ? '' : section(c.ui.relatedServices, services(p.services)))
-            + (related ? section(lib.resources.page.more, `<p>${link(`resources/${related}`, lib.resources.articles[related].title)}</p>`) : '');
+            + section(lib.resources.page.more, list(related.map((item) => link(`resources/${item.slug}`, item.title))));
     }
     if (path === 'about') {
         const { address } = CONTACT;

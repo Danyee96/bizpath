@@ -186,6 +186,28 @@ test('localized FAQ answers and article sources remain visible without JavaScrip
     }
 });
 
+test('legacy contact links resolve to the canonical contact page with referral parameters intact', timeout, async (t) => {
+    const page = await openPage(t);
+    await page.goto(`${origin}/contacts/?campaign=test`);
+    await waitForUrl(page, '/en/contact/?campaign=test');
+    await page.locator('#main h1').waitFor();
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://bizpath.org/en/contact/');
+});
+
+test('related guide links are canonical and available before and after the app loads', timeout, async (t) => {
+    const page = await openPage(t);
+    const pairs = [
+        ['/en/resources/market-entry-go-no-go-memo/', '/en/resources/market-entry-budget-scenarios/'],
+        ['/ar/resources/assign-local-team-cover/', '/ar/resources/prepare-a-business-travel-brief/'],
+        ['/tr/resources/hand-over-payroll-inputs/', '/tr/resources/record-role-and-pay-changes/']
+    ];
+    for (const [from, to] of pairs) {
+        const response = await page.goto(origin + from);
+        assert.match(await response.text(), new RegExp(`href="${to}"`));
+        await page.locator(`.rd-more a[href="${to}"]`).waitFor();
+    }
+});
+
 test('new localized news and guides are reachable from their listings and expose official sources', timeout, async (t) => {
     const page = await openPage(t);
     for (const lang of SITE_LOCALES) {

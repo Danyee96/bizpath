@@ -68,6 +68,7 @@ RewriteRule ^(?:bvi|vg)/(en|ar|tr)/?$ /$1/bvi/ [R=301,L]
 RewriteRule ^(en|ar|tr)/(?:sa|ksa|us|uk|gb|tr|pk|bvi|vg)/(.+)$ /$1/$2 [R=301,L]
 # Earlier unprefixed URLs (/services, /about...) that Google still holds 301 to the English page
 # built for the same path, so they stop serving the app shell as a duplicate of the home page.
+RewriteRule ^contacts/?$ /en/contact/ [R=301,L]
 RewriteCond %{DOCUMENT_ROOT}/en/$1/index.html -f
 RewriteRule ^((?!(?:en|ar|tr|api)(?:/|$))[a-z0-9][a-z0-9/-]*?)/?$ /en/$1/ [R=301,L]
 # Every public page is built as /<lang>/<path>/index.html for en, ar and tr (the slashless
@@ -143,6 +144,21 @@ curl --fail --silent --show-error --retry 3 --max-time 15 -o /dev/null "$origin/
 curl --fail --silent --show-error --retry 3 --max-time 15 -o /dev/null "$origin/ar/contact/"
 curl --fail --silent --show-error --retry 3 --max-time 15 -o /dev/null "$origin/ar/sa/"
 curl --fail --silent --show-error --retry 3 --max-time 15 -o /dev/null "$origin/tr/"
+
+# Check the canonical targets and old paths together before finalizing the release.
+for legacy_path in about services contacts en/about; do
+    case "$legacy_path" in
+        contacts) target=/en/contact/ ;;
+        en/about) target=/en/about/ ;;
+        *) target="/en/$legacy_path/" ;;
+    esac
+    redirect=$(curl --silent --show-error --retry 3 --max-time 15 \
+        -o /dev/null -w '%{http_code} %{redirect_url}' "$origin/$legacy_path")
+    if [[ "$redirect" != "301 $origin$target" ]]; then
+        printf 'Unexpected redirect for /%s: %s\n' "$legacy_path" "$redirect" >&2
+        exit 1
+    fi
+done
 http_status=$(curl --silent --show-error --max-time 15 -H 'Accept: application/json' \
     -o /dev/null -w '%{http_code}' "$origin/api/auth/me?release=$release")
 test "$http_status" = 401

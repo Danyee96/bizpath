@@ -7,7 +7,7 @@ import { useLazyContent } from '../lazyContent';
 import { RESOURCE_SLUGS } from '../slugs';
 import { formatArticleDate, readingMinutes } from '../articles';
 import { PLAYBOOK_SLUGS } from '../content/playbook-catalog';
-import { relatedGuideSlug } from '../content/saudi-guide-sources';
+import { relatedResources } from '../content/related-resources';
 import { breadcrumbLd, pageUrl, useSeo } from '../seo';
 import BpArrow from '../components/BpArrow.vue';
 import BpArticleBody from '../components/BpArticleBody.vue';
@@ -25,17 +25,7 @@ const minutes = computed(() => (a.value ? readingMinutes(a.value, locale.value) 
 const date = computed(() => (a.value ? formatArticleDate(a.value.reviewed || a.value.updated, locale.value) : ''));
 const primaryService = computed(() => PLAYBOOK_SLUGS.includes(slug.value) ? a.value?.services[0] : null);
 
-// Three more articles: same topic first, then the rest in library order.
-const more = computed(() => {
-    if (!a.value) return [];
-    const related = relatedGuideSlug[slug.value];
-    const others = RESOURCE_SLUGS.filter((s) => s !== slug.value && s !== related).map((s) => ({ slug: s, ...lib.value.articles[s] }));
-    return [
-        ...(related ? [{ slug: related, ...lib.value.articles[related] }] : []),
-        ...others.filter((o) => o.category === a.value.category),
-        ...others.filter((o) => o.category !== a.value.category)
-    ].slice(0, 3);
-});
+const more = computed(() => (a.value ? relatedResources(slug.value, lib.value.articles) : []));
 
 const path = computed(() => `/resources/${slug.value}`);
 const crumbs = computed(() => [

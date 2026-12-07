@@ -168,10 +168,22 @@ for (const lang of SITE_LOCALES) {
 
 const robots = await readFile(resolve(dist, 'robots.txt'), 'utf8');
 if (!robots.includes(`Sitemap: ${origin}/sitemap.xml`)) failures.push('robots.txt: sitemap directive missing');
+// Public URLs, including pre-localization redirects, must remain crawlable so bots can
+// reach the canonical content and see where old links now point.
+const publicCrawlPaths = [...routes, '/about', '/services', '/contacts', ...filenames.map((file) => `/${file}`), '/sitemap.xml'];
 for (const userAgent of ['*', ...AI_CRAWLERS]) {
     const group = robots.split('\n\n').find((block) => block.startsWith(`User-agent: ${userAgent}\n`))?.split('\n') || [];
     if (!group.includes('Allow: /') || !group.includes('Disallow: /auth/') || !group.includes('Disallow: /api/') || group.includes('Disallow: /')) {
         failures.push(`robots.txt: incorrect public or private crawl rules for ${userAgent}`);
+    }
+    for (const line of group.filter((rule) => rule.startsWith('Disallow: /'))) {
+        const pattern = line.slice('Disallow: '.length);
+        const anchored = pattern.endsWith('$');
+        const parts = (anchored ? pattern.slice(0, -1) : pattern).split('*');
+        const literal = parts.map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*');
+        const regex = new RegExp(`^${literal}${anchored ? '$' : ''}`);
+        const blocked = publicCrawlPaths.find((route) => regex.test(route));
+        if (blocked) failures.push(`robots.txt: ${userAgent} has a disallow rule matching public path ${blocked}`);
     }
 }
 for (const file of ['llms.txt', 'llms-full.txt']) {

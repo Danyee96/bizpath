@@ -11,13 +11,6 @@ const sources = {
     ]
 };
 
-export const relatedGuideSlug = {
-    'commercial-registration-saudi-arabia': 'saudi-commercial-registration-confirmation-2027',
-    'saudi-commercial-registration-confirmation-2027': 'commercial-registration-saudi-arabia',
-    'corporate-bank-account-saudi-arabia': 'cross-border-business-bank-account-checklist',
-    'cross-border-business-bank-account-checklist': 'corporate-bank-account-saudi-arabia'
-};
-
 const reviews = {
     en: {
         'foreign-ownership-saudi-arabia': [['MISA · Updated Investment Law']],

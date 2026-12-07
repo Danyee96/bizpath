@@ -20,6 +20,11 @@
          */
         (function () {
             var d = document, h = d.documentElement, p = location.pathname;
+            if (/^\/contacts\/?$/.test(p)) {
+                h.setAttribute('data-redirect', '');
+                location.replace('/en/contact/' + location.search + location.hash);
+                return;
+            }
             function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
             var tokenKey = '%VITE_AUTH_TOKEN_KEY%', userKey = '%VITE_USER_DATA_KEY%';
             if (tokenKey.charAt(0) === '%') tokenKey = 'auth_token';
