@@ -96,12 +96,12 @@ export default localResources({
     'uk-confirmation-statement-checklist': {
         title: 'UK confirmation statement checklist for company directors',
         description: 'Check your review period, company register and identity verification requirements before filing a Companies House confirmation statement.',
-        sourceLabels: ['GOV.UK — confirmation statement guidance', 'Companies House — when to verify your identity'],
+        sourceLabels: ['GOV.UK — confirmation statement guidance', 'Companies House — when to verify your identity', 'Companies House — April 2028 accounts filing changes'],
         keyPoints: ['Check your company’s own filing deadline on the Companies House register.', 'Review the company record before confirming it, even if it is dormant.', 'Keep separate reminders for accounts, tax returns and any identity verification steps.'],
         sections: [
             { h: 'What does a confirmation statement do?', p: ['It confirms that the information Companies House holds about your company is correct. Companies House requires a review and filing at least once every 12 months, including for dormant companies. Check the dates on the company register because filing early can start a new review period.'] },
             { h: 'Which records should you verify?', p: ['Compare the registered office, directors, share capital, shareholders, people with significant control and activity classification with your internal records. Identify which changes require a separate filing before you confirm the record. Check the current identity verification requirements for each person and route any personal codes through a secure channel.'] },
-            { h: 'What should you keep after filing?', p: ['Save the accepted confirmation statement and receipt. Record the next deadline and give your accountant or company secretary access to the documents they need. The statement has a different purpose from annual accounts and tax returns, so give each filing its own calendar entry.'] }
+            { h: 'What should you keep after filing?', p: ['Save the accepted confirmation statement and receipt. Record the next deadline and give your accountant or company secretary access to the documents they need. The statement has a different purpose from annual accounts and tax returns, so give each filing its own calendar entry.', 'The planned requirement to use commercial software from 1 April 2028 applies to filing annual accounts. Follow the separate Companies House guidance when submitting your confirmation statement.'], cite: [1, 3] }
         ]
     },
     'pakistan-ezfile-company-formation-checklist': {
@@ -118,12 +118,13 @@ export default localResources({
     'bvi-company-registry-records-checklist': {
         title: 'BVI company records: what to request for due diligence',
         description: 'Decide whether a BVI registry search, certificate of good standing or specific certified document will answer your transaction or onboarding question.',
-        sourceLabels: ['BVI FSC — registry searches and available company records'],
+        sourceLabels: ['BVI FSC — registry searches and available company records', 'BVI FSC — amended annual financial return orders', 'BVI FSC — guidance on completing the revised returns'],
         keyPoints: ['Start with the company name and registered number to identify the right entity.', 'Use a registry search for core status details and ask the recipient whether it needs a certificate or certified copy.', 'Confirm document age and authentication requirements before ordering.'],
         sections: [
             { h: 'What does a registry search tell you?', p: ['The BVI Financial Services Commission lists information available through registry searches, including the company number, status, registered agent and registered office. A search can help resolve a name or status discrepancy before a transaction. Decide which fact you need to verify before choosing what to order.'] },
             { h: 'When might a certificate or copy be needed?', p: ['A bank, buyer or adviser may need a certificate of good standing or a certified copy of a specific filing. Ask for the exact document, required age and accepted certification format. A status certificate alone is unlikely to answer who has authority to sign a contract, so confirm what additional evidence is acceptable.'] },
-            { h: 'Create a repeatable due diligence file', p: ['Record the date, issuing authority and recipient for every document. Match the company number across the registry report, contracts and internal records. If an item conflicts with your records, ask the registered agent what could explain it before relying on the file. Limit access to sensitive ownership or identity material.'] }
+            { h: 'Create a repeatable due diligence file', p: ['Record the date, issuing authority and recipient for every document. Match the company number across the registry report, contracts and internal records. If an item conflicts with your records, ask the registered agent what could explain it before relying on the file. Limit access to sensitive ownership or identity material.'] },
+            { h: 'What if the requester needs financial filing evidence?', p: ['Ask the company and its registered agent what evidence it can provide. Entities in scope submit annual financial returns to their registered agents. The revised forms apply to returns due from 2027, so check which form applies to the financial period you are reviewing.'], cite: [2, 3] }
         ]
     }
 });

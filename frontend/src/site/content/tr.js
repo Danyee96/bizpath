@@ -711,7 +711,7 @@ export default {
         // Mega menü ve mobil menü (layout/navMenus.js).
         formationIntro: 'Suudi Arabistan, Amerika Birleşik Devletleri, Birleşik Krallık, Türkiye, Pakistan veya Britanya Virjin Adaları’nda planlarınıza uyan yapıyla kurulun.',
         licencesIntro: 'Suudi Arabistan’da iş yapmak için ticari, sınai ve özel lisanslar.',
-        whySaudiIntro: 'Vizyon 2030 kapsamında yabancı yatırımcılara açılan, büyük ve hızla büyüyen bir pazar.',
+        whySaudiIntro: 'Vizyon 2030 kapsamında petrol dışı sektörlerde yatırım fırsatları sunan büyük bir Körfez pazarı.',
         formationService: 'Kuruluş hizmetimiz',
         licencesService: 'Lisanslama hizmetimiz',
         menuLabels: {
@@ -1114,7 +1114,7 @@ export default {
             title: '*Seçenekleri* karşılaştırın.',
             columns: ['Ülke', 'Yaygın kullanılan yapılar', 'Başlıca sicil veya kurum', 'Genellikle tercih nedeni'],
             rows: {
-                'saudi-arabia': ['LLC, şube, bölgesel genel merkez', 'Yatırım Bakanlığı ve Ticaret Bakanlığı', 'Hızla büyüyen bir Körfez pazarına erişim'],
+                'saudi-arabia': ['LLC, şube, bölgesel genel merkez', 'Yatırım Bakanlığı ve Ticaret Bakanlığı', 'Büyük bir Körfez pazarına ve petrol dışı sektörlerdeki fırsatlara erişim'],
                 'united-states': ['LLC, C corporation', 'Seçilen eyaletin Secretary of State’i; IRS', 'ABD’li müşteriler, platformlar ve yatırımcılar'],
                 'united-kingdom': ['Özel limited şirket, LLP', 'Companies House; HMRC', 'Güvenilirlik ve hukuki öngörülebilirlik'],
                 turkiye: ['Limited şirket, anonim şirket, şube', 'Ticaret Bakanlığı (MERSİS); ticaret sicili; GİB', 'Avrupa’ya, Orta Doğu’ya ve Orta Asya’ya köprü'],

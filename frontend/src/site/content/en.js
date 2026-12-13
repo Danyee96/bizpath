@@ -711,7 +711,7 @@ export default {
         // Mega menu and mobile menu (layout/navMenus.js).
         formationIntro: 'Set up in Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan or the British Virgin Islands, in the structure that fits your plans.',
         licencesIntro: 'Commercial, industrial and specialised licences for doing business in Saudi Arabia.',
-        whySaudiIntro: 'A large, fast-growing market that is opening to foreign investors under Vision 2030.',
+        whySaudiIntro: 'A large Gulf market with investment opportunities in non-oil sectors under Vision 2030.',
         formationService: 'Our formation service',
         licencesService: 'Our licensing service',
         menuLabels: {
@@ -1107,7 +1107,7 @@ export default {
             title: 'Compare the *options*.',
             columns: ['Jurisdiction', 'Commonly used structures', 'Main registry or authority', 'Often chosen for'],
             rows: {
-                'saudi-arabia': ['LLC, branch, regional HQ', 'Ministry of Investment and Ministry of Commerce', 'Access to a fast-growing Gulf market'],
+                'saudi-arabia': ['LLC, branch, regional HQ', 'Ministry of Investment and Ministry of Commerce', 'Access to a large Gulf market and opportunities in non-oil sectors'],
                 'united-states': ['LLC, C corporation', 'Secretary of State of the chosen state; IRS', 'US customers, platforms and investors'],
                 'united-kingdom': ['Private limited company, LLP', 'Companies House; HMRC', 'Credibility and legal certainty'],
                 turkiye: ['Limited company, joint stock company, branch', 'Ministry of Trade (MERSİS); trade registry; GİB', 'A bridge to Europe, the Middle East and Central Asia'],

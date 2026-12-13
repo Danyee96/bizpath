@@ -96,12 +96,12 @@ export default localResources({
     'uk-confirmation-statement-checklist': {
         title: 'Birleşik Krallık şirketleri için teyit bildirimi kontrol listesi',
         description: 'Companies House teyit bildiriminden önce şirket kaydını, inceleme dönemini ve kimlik doğrulama gerekliliklerini gözden geçirin.',
-        sourceLabels: ['GOV.UK — şirket teyit bildirimi rehberi', 'Companies House — kimlik doğrulama zamanları'],
+        sourceLabels: ['GOV.UK — şirket teyit bildirimi rehberi', 'Companies House — kimlik doğrulama zamanları', 'Companies House — Nisan 2028 hesap bildirimi değişiklikleri (İngilizce)'],
         keyPoints: ['Şirketinize ait son teslim tarihini Companies House sicilinden kontrol edin.', 'Şirket faal olmasa da kayıt bilgilerini inceleyin.', 'Yıllık hesaplar, vergi beyannameleri ve kimlik doğrulama için ayrı hatırlatıcı kullanın.'],
         sections: [
             { h: 'Teyit bildiriminin amacı nedir?', p: ['Bildirim, Companies House’un şirketiniz hakkında tuttuğu bilgilerin doğruluğunu teyit eder. Faal olmayan şirketler de dahil olmak üzere en az 12 ayda bir inceleme yapılması ve bildirim verilmesi gerekir. Erken gönderim yeni bir inceleme dönemi başlatabileceğinden sicildeki şirket tarihlerini kontrol edin.'] },
             { h: 'Hangi bilgiler karşılaştırılmalı?', p: ['Kayıtlı adresi, yöneticileri, sermayeyi, pay sahiplerini, önemli kontrole sahip kişileri ve faaliyet sınıfını kendi kayıtlarınızla karşılaştırın. Teyitten önce hangi değişikliklerin ayrı bildirilmesi gerektiğini öğrenin. Her kişi için güncel kimlik doğrulama talimatlarını inceleyin ve kişisel kodları güvenli kanaldan paylaşın.'] },
-            { h: 'Gönderimden sonra neyi saklamalısınız?', p: ['Kabul edilen bildirimi ve makbuzu saklayın, bir sonraki tarihi takvime alın. Mali müşavirin veya şirket sekreterinin ihtiyaç duyduğu belgelere erişmesini sağlayın. Teyit bildiriminin amacı yıllık hesaplardan ve vergi beyanlarından farklıdır. Her biri için ayrı kayıt açın.'] }
+            { h: 'Gönderimden sonra neyi saklamalısınız?', p: ['Kabul edilen bildirimi ve makbuzu saklayın, bir sonraki tarihi takvime alın. Mali müşavirin veya şirket sekreterinin ihtiyaç duyduğu belgelere erişmesini sağlayın. Teyit bildiriminin amacı yıllık hesaplardan ve vergi beyanlarından farklıdır. Her biri için ayrı kayıt açın.', '1 Nisan 2028’den itibaren ticari yazılım kullanma planı yıllık hesapların sunulması içindir. Teyit bildirimi için Companies House’un ilgili rehberini izleyin.'], cite: [1, 3] }
         ]
     },
     'pakistan-ezfile-company-formation-checklist': {
@@ -118,12 +118,13 @@ export default localResources({
     'bvi-company-registry-records-checklist': {
         title: 'Britanya Virjin Adaları şirketlerinde inceleme için hangi sicil belgeleri gerekir?',
         description: 'İşlem veya banka incelemesi için sicil sorgusu, geçerli durum belgesi ya da belirli bir belgenin onaylı sureti arasında seçim yapın.',
-        sourceLabels: ['BVI FSC — sicil araması ve edinilebilen şirket belgeleri'],
+        sourceLabels: ['BVI FSC — sicil araması ve edinilebilen şirket belgeleri', 'BVI FSC — yıllık finansal bildirim düzenlemeleri (İngilizce)', 'BVI FSC — güncellenen formların doldurulmasına ilişkin rehber (İngilizce)'],
         keyPoints: ['Doğru tüzel kişiyi belirlemek için unvan ve sicil numarasıyla başlayın.', 'Temel durum bilgileri için sicil aramasını kullanın. Alıcıya belge ya da onaylı suret gerekip gerekmediğini sorun.', 'Siparişten önce belgenin güncellik ve tasdik koşullarını öğrenin.'],
         sections: [
             { h: 'Sicil sorgusu hangi bilgileri verir?', p: ['Finansal Hizmetler Komisyonu, sicil aramasında şirket numarası, şirketin durumu, kayıtlı temsilci ve kayıtlı ofis gibi bilgilerin edinilebileceğini belirtiyor. Sorgu, işlem öncesinde unvan veya durum farkını incelemeye yarar. Belge siparişinden önce hangi bilgiyi doğrulamak istediğinizi belirleyin.'] },
             { h: 'Ne zaman sertifika veya suret istenebilir?', p: ['Banka, alıcı veya danışman şirketin geçerli durum belgesini ya da belirli bir sicil belgesinin onaylı suretini isteyebilir. Tam belge adını, ne kadar güncel olması gerektiğini ve kabul edilen tasdik biçimini sorun. Durum belgesi tek başına kimin sözleşme imzalayabileceğini göstermeyebilir. Gerekli ek kanıtı teyit edin.'] },
-            { h: 'Şirket inceleme dosyası nasıl düzenlenir?', p: ['Her belgenin tarihini, düzenleyen makamı ve alıcısını kaydedin. Sicil raporunda, sözleşmelerde ve iç kayıtlarda şirket numarasını eşleştirin. Bir tutarsızlık varsa dosyaya dayanarak işlem yapmadan önce kayıtlı temsilciye nedenini sorun. Hassas kimlik ve ortaklık belgelerine erişimi sınırlandırın.'] }
+            { h: 'Şirket inceleme dosyası nasıl düzenlenir?', p: ['Her belgenin tarihini, düzenleyen makamı ve alıcısını kaydedin. Sicil raporunda, sözleşmelerde ve iç kayıtlarda şirket numarasını eşleştirin. Bir tutarsızlık varsa dosyaya dayanarak işlem yapmadan önce kayıtlı temsilciye nedenini sorun. Hassas kimlik ve ortaklık belgelerine erişimi sınırlandırın.'] },
+            { h: 'Finansal bildirimin yapıldığına dair belge istenirse ne yapılmalı?', p: ['Şirkete ve kayıtlı temsilcisine hangi kanıtı sunabileceklerini sorun. Kapsama giren kuruluşlar yıllık finansal bildirimlerini kayıtlı temsilcilerine verir. Güncellenen formlar 2027 ve sonrasında verilmesi gereken bildirimler için geçerlidir. İncelediğiniz mali dönem için hangi formun kullanıldığını doğrulayın.'], cite: [2, 3] }
         ]
     }
 });

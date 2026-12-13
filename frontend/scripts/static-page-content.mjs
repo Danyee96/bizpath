@@ -45,18 +45,27 @@ function bodyFor(lang, path, page, c, lib) {
     const deliveryModel = () => section(c.delivery.model.eyebrow,
         `<h3>${html(c.delivery.model.title)}</h3>` + paragraph(c.delivery.model.text));
     const growth = () => section(c.growth.title, list(c.growth.stages.map(({ title, text, path }) => link(path, title) + paragraph(text))));
+    const newestNews = () => NEWS_SLUGS.map((key) => [key, lib.news.articles[key]])
+        .sort(([, a], [, b]) => b.date.localeCompare(a.date));
 
     if (!path) {
+        const stories = newestNews();
+        const marketFirst = page.market
+            ? [...stories.filter(([, story]) => story.jurisdiction === page.market), ...stories.filter(([, story]) => story.jurisdiction !== page.market)]
+            : stories;
+        const news = section(lib.news.page.home.title,
+            list(marketFirst.slice(0, 4).map(([key, story]) => link(`news/${key}`, story.title)))
+            + `<p>${link('news', lib.news.page.home.all)}</p>`);
         if (page.market) {
             const market = c.jurisdictions[page.market];
             return section(`${c.ui.why} ${market.name}`, paragraph(market.chosenFor) + `<p>${link(`jurisdictions/${page.market}`, market.meta.title)}</p>`)
                 + section(c.ui.structuresTitle, list(market.structures.map(({ name }) => html(name))))
                 + section(c.ui.whatWeHandle, services(servicesIn(page.market).filter((service) => !service.soon).slice(0, 5).map((service) => service.slug)))
-                + growth() + homeFaq();
+                + growth() + news + homeFaq();
         }
         return section(c.home.jurisdictions.title, list(MARKETS.map((market) => anchor(marketHomePath(market.code, lang), c.jurisdictions[market.jurisdiction].name))))
             + section(c.home.guides.title, paragraph(c.home.guides.lead) + entries(Object.values(c.home.guides.items)))
-            + growth() + homeFaq();
+            + growth() + news + homeFaq();
     }
     if (path === 'services') return deliveryModel() + growth() + section(c.nav.allServices, services(SERVICE_SLUGS)) + faq();
     if (path === 'why-bizpath') return section(c.growth.reasonsTitle, entries(c.growth.reasons)) + faq();
@@ -78,9 +87,8 @@ function bodyFor(lang, path, page, c, lib) {
     if (path === 'news') {
         const count = new Intl.NumberFormat(lang).format(RESOURCE_SLUGS.length + NEWS_SLUGS.length);
         const formatDate = new Intl.DateTimeFormat(LOCALE_META[lang].intl, { dateStyle: 'medium', timeZone: 'UTC' });
-        const stories = NEWS_SLUGS.map((key) => [key, lib.news.articles[key]]).sort(([, a], [, b]) => b.date.localeCompare(a.date));
         return `<p>${link('resources', c.nav.browseArticles.replace('{count}', count))}</p>`
-            + section(lib.news.page.allNews, list(stories.map(([key, story]) =>
+            + section(lib.news.page.allNews, list(newestNews().map(([key, story]) =>
                 `<time datetime="${story.date}">${html(formatDate.format(new Date(story.date)))}</time> · ${html(c.jurisdictions[story.jurisdiction].name)}
                 <h3>${link(`news/${key}`, story.title)}</h3>${paragraph(story.description)}`
             ))) + faq();

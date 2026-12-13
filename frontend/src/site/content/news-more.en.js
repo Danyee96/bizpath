@@ -1,8 +1,10 @@
 import { localNews } from './editorial.js';
 import { saudiNews } from './saudi-2027.en.js';
 import outlook2027 from './news-2027.en.js';
+import december2026 from './news-december-2026.en.js';
 
 export default localNews({
+    ...december2026,
     ...saudiNews,
     ...outlook2027,
     'turkiye-january-2026-trade-figures': {

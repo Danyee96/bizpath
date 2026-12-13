@@ -1,5 +1,36 @@
 import { PLAYBOOK_SLUGS } from './playbook-catalog.js';
 
+const decemberNews = {
+    'saudi-property-registration-december-2026': {
+        jurisdiction: 'saudi-arabia', topic: 'property', services: ['legal-support', 'document-attestation'],
+        urls: ['https://rega.gov.sa/media-center/الأخبار-والإعلانات/بدء-أعمال-السجل-العقاري-لـ-2-509-قطعة-عقارية/', 'https://rer.sa/en/']
+    },
+    'saudi-non-oil-growth-q3-2026': {
+        jurisdiction: 'saudi-arabia', topic: 'investment', services: ['market-entry-consulting'],
+        urls: ['https://www.spa.gov.sa/en/N2746141', 'https://edgeconsultancykw.com/saudi-gdp-national-accounts-q3-2026/', 'https://www.spa.gov.sa/en/N2746095']
+    },
+    'uk-companies-house-accounts-filing-2028': {
+        jurisdiction: 'united-kingdom', topic: 'compliance', services: ['accounting', 'legal-support'],
+        urls: ['https://www.gov.uk/government/publications/filing-your-companies-house-accounts', 'https://www.gov.uk/government/news/companies-house-update-to-accounts-filing-from-april-2028']
+    },
+    'turkiye-november-2026-trade-figures': {
+        jurisdiction: 'turkiye', topic: 'investment', services: ['market-entry-consulting', 'banking-payments'],
+        urls: ['https://koop.ticaret.gov.tr/haberler/2026-yili-kasim-ayi-dis-ticaret-verileri', 'https://koop.ticaret.gov.tr/haberler/2026-yili-kasim-ayi-faaliyet-illerine-gore-ihracat-verileri-09-12-2026']
+    },
+    'us-irs-2027-payroll-withholding-tables': {
+        jurisdiction: 'united-states', topic: 'tax', services: ['payroll-hr', 'accounting'],
+        urls: ['https://www.irs.gov/pub/irs-prior/p15t--2027.pdf', 'https://www.irs.gov/forms-instructions-and-publications?find=pub+&items_per_page=25&order=picklist_revision_date_iso&page=0&sort=desc']
+    },
+    'pakistan-november-2026-company-registrations': {
+        jurisdiction: 'pakistan', topic: 'registration', services: ['company-formation', 'market-entry-consulting'],
+        urls: ['https://www.secp.gov.pk/wp-content/uploads/2026/12/December-1st-.pdf', 'https://www.secp.gov.pk/wp-content/uploads/2026/12/December-3-.pdf']
+    },
+    'bvi-annual-financial-returns-2027': {
+        jurisdiction: 'british-virgin-islands', topic: 'compliance', services: ['accounting', 'legal-support'],
+        urls: ['https://www.bvifsc.vg/news/industry-updates/industry-circular-29-2026-amendments-bvi-business-companies-financial-return', 'https://www.bvifsc.vg/news/industry-updates/industry-circular-31-2026-guidance-completing-annual-financial-returns']
+    }
+};
+
 // Shared facts and references for the editorial additions. Each locale supplies its own copy.
 const news = {
     'saudi-tourism-chef-saudisation-2027': {
@@ -163,16 +194,16 @@ const resources = {
         category: 'compliance', type: 'guide', services: ['company-formation', 'accounting', 'licences-registrations']
     },
     'uk-confirmation-statement-checklist': {
-        jurisdictions: ['united-kingdom'], category: 'compliance', type: 'guide', services: ['accounting', 'legal-support', 'company-formation'],
-        urls: ['https://www.gov.uk/running-a-limited-company/confirmation-statement', 'https://www.gov.uk/guidance/verifying-your-identity-for-companies-house']
+        jurisdictions: ['united-kingdom'], category: 'compliance', type: 'guide', reviewed: '2026-12-13', services: ['accounting', 'legal-support', 'company-formation'],
+        urls: ['https://www.gov.uk/running-a-limited-company/confirmation-statement', 'https://www.gov.uk/guidance/verifying-your-identity-for-companies-house', 'https://www.gov.uk/government/news/companies-house-update-to-accounts-filing-from-april-2028']
     },
     'pakistan-ezfile-company-formation-checklist': {
         jurisdictions: ['pakistan'], category: 'setup', type: 'guide', services: ['company-formation', 'market-entry-consulting', 'accounting'],
         urls: ['https://www.secp.gov.pk/company-formation/registration-of-company/']
     },
     'bvi-company-registry-records-checklist': {
-        jurisdictions: ['british-virgin-islands'], category: 'compliance', type: 'guide', services: ['document-attestation', 'corporate-structuring', 'legal-support'],
-        urls: ['https://www.bvifsc.vg/searches-bvi-registered-entities']
+        jurisdictions: ['british-virgin-islands'], category: 'compliance', type: 'guide', reviewed: '2026-12-13', services: ['document-attestation', 'corporate-structuring', 'legal-support'],
+        urls: ['https://www.bvifsc.vg/searches-bvi-registered-entities', 'https://www.bvifsc.vg/news/industry-updates/industry-circular-29-2026-amendments-bvi-business-companies-financial-return', 'https://www.bvifsc.vg/news/industry-updates/industry-circular-31-2026-guidance-completing-annual-financial-returns']
     }
 };
 
@@ -182,7 +213,8 @@ const retiredNews = new Set([
     'bvi-fsc-prudential-return-reminder',
     'turkiye-january-2026-trade-figures'
 ]);
-const publishedNews = Object.fromEntries(Object.entries(news).filter(([slug]) => !retiredNews.has(slug)));
+const publishedNews = { ...decemberNews, ...Object.fromEntries(Object.entries(news).filter(([slug]) => !retiredNews.has(slug))) };
+export const DECEMBER_NEWS_PUBLICATION_DATES = Object.fromEntries(Object.keys(decemberNews).map((slug) => [slug, '2026-12-13']));
 export const EDITORIAL_NEWS_DATE_ORDER = Object.keys(news);
 export const EDITORIAL_NEWS_SLUGS = Object.keys(publishedNews);
 export const EDITORIAL_RESOURCE_SLUGS = Object.keys(resources);

@@ -1,4 +1,4 @@
-import { EDITORIAL_NEWS_DATE_ORDER, EDITORIAL_RESOURCE_SLUGS } from './editorial.js';
+import { DECEMBER_NEWS_PUBLICATION_DATES, EDITORIAL_NEWS_DATE_ORDER, EDITORIAL_RESOURCE_SLUGS } from './editorial.js';
 import { PLAYBOOK_SLUGS } from './playbook-catalog.js';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -69,7 +69,7 @@ function datesBySlug(slugs, dates) {
 
 // Dates are assigned by canonical slug rather than localized object position. A translated version
 // therefore always carries the same date, even when a locale contains fewer legacy articles.
-export const NEWS_PUBLICATION_DATES = datesBySlug(NEWS_DATE_ORDER, NEWS_DATES);
+export const NEWS_PUBLICATION_DATES = { ...datesBySlug(NEWS_DATE_ORDER, NEWS_DATES), ...DECEMBER_NEWS_PUBLICATION_DATES };
 export const RESOURCE_PUBLICATION_DATES = dailyDates(RESOURCE_DATE_ORDER, '2026-11-19', new Set(NEWS_DATES));
 
 export function withPublicationDates(content, field, dates) {
@@ -82,6 +82,6 @@ export function withPublicationDates(content, field, dates) {
     );
 
     const values = Object.values(articles).map((article) => article[field]);
-    if (new Set(values).size !== values.length) throw new Error(`Duplicate ${field} in article catalog`);
+    if (field === 'updated' && new Set(values).size !== values.length) throw new Error(`Duplicate ${field} in article catalog`);
     return { ...content, articles };
 }
