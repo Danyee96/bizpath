@@ -836,6 +836,7 @@ export default {
             eyebrow: 'Uluslararası iş ve göçmenlik',
             title: 'Şirketinizi kurun ve *uluslararası* pazarlarda büyüyün.',
             lead: 'Şirket kuruluşu, pazara giriş ve operasyonlar için tek ekip. Kurucuların, ailelerin ve ekiplerin yurt dışına taşınmasını planlayın.',
+            explore: 'İş seçeneklerini keşfedin',
             // Her kahraman fotoğrafı için alternatif metin.
             sceneAlts: {
                 'saudi-arabia': 'Akşam vakti Kingdom Centre kulesi ve Riyad silueti',
@@ -958,31 +959,36 @@ export default {
             ]
         },
         audiences: {
-            eyebrow: 'Kimlere yardım ediyoruz',
-            title: '*Sizin* büyüme biçiminize göre tasarlandı.',
-            pathLabel: 'Tipik bir yol',
-            cta: 'Planlarınızı konuşalım',
+            title: 'İşiniz için *sıradaki adım* ne?',
+            lead: 'Bugünkü ihtiyacınıza uygun seçeneği belirleyin. Seçtiğiniz pazardaki sonraki adımları planlamanıza yardımcı olalım.',
+            pathLabel: 'Bu adıma uygun hizmetler',
+            cta: 'Bu seçeneği konuşalım',
+            helpText: 'Nereden başlayacağınıza henüz karar vermediniz mi?',
+            helpCta: 'Seçeneklerinizi konuşalım',
             tabs: [
                 {
-                    key: 'entrepreneurs',
-                    label: 'Girişimciler',
-                    title: 'İlk uluslararası şirketiniz, kolaylaştırıldı.',
-                    text: 'Ülke seçiminize yardımcı olur, başvuruları, lisansları ve bankacılık desteğini temsilcileriniz veya lisanslı yerel iş ortaklarıyla koordine ederiz. Siz de ilk müşterilerinize odaklanabilirsiniz.',
+                    key: 'formation',
+                    label: 'Şirket kurun',
+                    summary: 'Yeni bir iş kuran girişimciler için.',
+                    title: 'Şirket kuruluşunuzu planlayın.',
+                    text: 'Ülke ve hukuki yapı seçimine destek oluyor, gerekli belgeleri belirliyor, tescil, lisans ve banka hesabı başvurularını ilgili hizmet sağlayıcılarla koordine ediyoruz.',
                     services: ['company-formation', 'licences-registrations', 'banking-payments']
                 },
                 {
-                    key: 'companies',
-                    label: 'Büyüyen şirketler',
-                    title: 'Yeni bir pazar, sürtünmesiz.',
-                    text: 'Bağlı şirket, şube veya bölge ofisi mi açıyorsunuz? Şirketi kurar, grup yapınızla uyumlu hale getirir ve düzgün işlemesini sağlayacak süreçleri oluştururuz.',
-                    services: ['company-formation', 'corporate-structuring', 'process-ipo-readiness']
+                    key: 'expansion',
+                    label: 'Yeni bir pazara girin',
+                    summary: 'Yurt dışına açılan şirketler ve yatırımcılar için.',
+                    title: 'Yeni pazarınıza nasıl gireceğinizi belirleyin.',
+                    text: 'Şube, bağlı şirket ve diğer yerel yapıları karşılaştırmanıza ve yeni yapının mevcut faaliyetlerinizle nasıl uyum sağlayacağını planlamanıza yardımcı oluyoruz.',
+                    services: ['market-entry-consulting', 'company-formation', 'corporate-structuring']
                 },
                 {
-                    key: 'investors',
-                    label: 'Yatırımcılar',
-                    title: 'Yatırımınızı koruyan yapılar.',
-                    text: 'Holding araçları ve ortak girişimlerden hedef şirketin hukuki durum tespitine kadar, netlikle ve doğru korumalarla yatırım yapmanıza yardımcı oluruz.',
-                    services: ['corporate-structuring', 'legal-support', 'company-formation']
+                    key: 'operations',
+                    label: 'İşinizi yönetin ve büyütün',
+                    summary: 'Faaliyete geçmiş işletmeler için.',
+                    title: 'Kuruluştan sonra destek alın.',
+                    text: 'Muhasebe, düzenli bildirimler ve şirket kayıtlarınızı organize etmenize yardımcı oluyor, uzman desteği gerektiğinde lisanslı yerel iş ortaklarıyla koordinasyon sağlıyoruz.',
+                    services: ['accounting', 'legal-support', 'process-ipo-readiness']
                 }
             ]
         },

@@ -53,6 +53,18 @@ function bodyFor(lang, path, page, c, lib) {
         .sort(([, a], [, b]) => b.date.localeCompare(a.date));
 
     if (!path) {
+        const paths = c.home.audiences;
+        const marketServices = page.market ? new Set(servicesIn(page.market).map(({ slug }) => slug)) : null;
+        const pathService = (key) => anchor(
+            sitePath(lang, `services/${key}`) + (marketServices?.has(key) ? `?jurisdiction=${page.market}` : ''),
+            c.services[key].title
+        );
+        const contact = sitePath(lang, 'contact') + (page.market ? `?jurisdiction=${page.market}` : '');
+        const businessPaths = section(paths.title,
+            paragraph(paths.lead)
+            + list(paths.tabs.map(({ label, summary, text, services: relevant }) =>
+                `<h3>${html(label)}</h3>${paragraph(summary)}${paragraph(text)}${list(relevant.map(pathService))}`))
+            + paragraph(paths.helpText) + `<p>${anchor(contact, paths.helpCta)}</p>`, ' id="business-paths"');
         const stories = newestNews();
         const marketFirst = page.market
             ? [...stories.filter(([, story]) => story.jurisdiction === page.market), ...stories.filter(([, story]) => story.jurisdiction !== page.market)]
@@ -62,12 +74,12 @@ function bodyFor(lang, path, page, c, lib) {
             + `<p>${link('news', lib.news.page.home.all)}</p>`);
         if (page.market) {
             const market = c.jurisdictions[page.market];
-            return section(`${c.ui.why} ${market.name}`, paragraph(market.chosenFor) + `<p>${link(`jurisdictions/${page.market}`, market.meta.title)}</p>`)
+            return businessPaths + section(`${c.ui.why} ${market.name}`, paragraph(market.chosenFor) + `<p>${link(`jurisdictions/${page.market}`, market.meta.title)}</p>`)
                 + section(c.ui.structuresTitle, list(market.structures.map(({ name }) => html(name))))
                 + section(c.ui.whatWeHandle, services(servicesIn(page.market).filter((service) => !service.soon).slice(0, 5).map((service) => service.slug)))
                 + immigrationHome() + growth() + news + homeFaq();
         }
-        return section(c.home.jurisdictions.title, list(MARKETS.map((market) => anchor(marketHomePath(market.code, lang), c.jurisdictions[market.jurisdiction].name))))
+        return businessPaths + section(c.home.jurisdictions.title, list(MARKETS.map((market) => anchor(marketHomePath(market.code, lang), c.jurisdictions[market.jurisdiction].name))))
             + immigrationHome()
             + section(c.home.guides.title, paragraph(c.home.guides.lead) + entries(Object.values(c.home.guides.items)))
             + growth() + news + homeFaq();

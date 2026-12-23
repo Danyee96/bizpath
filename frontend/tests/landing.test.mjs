@@ -569,17 +569,28 @@ test('market choices fit on small screens and carry through services to the cons
 
 test('landing sections, keyboard tabs, process controls and contact links work on mobile', timeout, async (t) => {
     const page = await openPage(t, mobile);
-    await home(page);
+    await home(page, '/en/sa/?campaign=business-paths');
     await page.locator('.bp-consent__decline').click();
+    await page.locator('.hh-path').click();
+    await waitForUrl(page, '/en/sa/?campaign=business-paths#business-paths');
+    await page.waitForFunction(() => {
+        const { top } = document.querySelector('#business-paths').getBoundingClientRect();
+        return top >= 0 && top < innerHeight / 2;
+    });
     const tabs = page.locator('.ha-seg [role="tab"]');
     await tabs.first().press('ArrowRight');
     await expectFocused(tabs.nth(1));
     assert.equal(await tabs.nth(1).getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('.ha [role="tabpanel"]').getAttribute('aria-labelledby'), await tabs.nth(1).getAttribute('id'));
-    await page.getByRole('heading', { name: /a new market, without the friction/i }).waitFor();
+    await page.getByRole('heading', { name: 'Choose how to enter your next market.' }).waitFor();
+    const pathContact = new URL(await page.locator('.ha-cta a').getAttribute('href'), origin);
+    assert.equal(pathContact.pathname, '/en/contact/');
+    assert.equal(pathContact.searchParams.get('jurisdiction'), 'saudi-arabia');
+    assert.equal(pathContact.searchParams.get('service'), 'market-entry-consulting');
+    assert.equal(await page.locator('.ha-row').first().getAttribute('href'), '/en/services/market-entry-consulting/?jurisdiction=saudi-arabia');
     await tabs.nth(1).press('End');
     await expectFocused(tabs.last());
-    await page.getByRole('heading', { name: /structures that protect what you invest/i }).waitFor();
+    await page.getByRole('heading', { name: 'Get support after launch.' }).waitFor();
 
     const process = page.locator('.hp-track');
     await page.locator('.hp-paddle').last().click();

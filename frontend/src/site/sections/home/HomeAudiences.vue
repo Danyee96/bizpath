@@ -1,56 +1,43 @@
 <script setup>
-// Who we help, in the manner of Apple's product pages: a two-tone headline, a segmented control
-// whose white thumb slides to the chosen audience, and one large white tile below it. The tile
-// holds the audience's story on one side and a typical path through our services on the other,
-// as a list of rows with a chevron (each row opens that service).
-import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, useId, watch } from 'vue';
+import { computed, nextTick, ref, useId } from 'vue';
 import { useSite } from '../../i18n';
 import { SERVICES } from '../../config';
-import { gsap, reducedMotion } from '../../motion';
+import BpArrow from '../../components/BpArrow.vue';
 import BpButton from '../../components/BpButton.vue';
 import BpGlyph from '../../components/BpGlyph.vue';
-import BpStatementHead from '../../components/BpStatementHead.vue';
+import BpSectionHead from '../../components/BpSectionHead.vue';
 
-defineProps({ contactTarget: { type: Object, required: true } });
-const { c, lp } = useSite();
+const props = defineProps({
+    market: { type: String, default: null },
+    contactTarget: { type: Object, required: true }
+});
+const { c, isRtl, lp } = useSite();
 const copy = computed(() => c.value.home.audiences);
 const uid = useId();
 const active = ref(0);
 const tabs = ref([]);
-const track = ref(null);
 const tab = computed(() => copy.value.tabs[active.value]);
-const glyphOf = (slug) => SERVICES.find((s) => s.slug === slug)?.glyph;
-
-// The desktop thumb follows the natural width of the active segment.
-const thumb = reactive({ x: 0, w: 0, ready: false });
-function measure() {
-    const el = tabs.value[active.value];
-    if (!el) return;
-    thumb.x = el.offsetLeft;
-    thumb.w = el.offsetWidth;
-    thumb.ready = true;
-}
-watch(active, () => nextTick(measure));
-
-let ro;
-onMounted(() => {
-    // The observer reports once as soon as it observes, after layout, and again whenever a tab
-    // changes width (web fonts arriving, resizes), so nothing is measured while the page mounts.
-    ro = new ResizeObserver(measure);
-    [track.value, ...tabs.value].forEach((el) => el && ro.observe(el));
+const serviceBySlug = Object.fromEntries(SERVICES.map((service) => [service.slug, service]));
+const pathIcons = { formation: 'formation', expansion: 'compass', operations: 'ledger' };
+const serviceLink = (slug) => ({
+    path: lp(`services/${slug}`),
+    query: { jurisdiction: serviceBySlug[slug].regions.includes(props.market) ? props.market : undefined }
 });
-onBeforeUnmount(() => ro?.disconnect());
+const pathContact = computed(() => ({
+    ...props.contactTarget,
+    query: { ...props.contactTarget.query, service: tab.value.services[0] }
+}));
 
 function select(i, focus = false) {
     active.value = i;
     if (focus) nextTick(() => tabs.value[i]?.focus());
 }
 
-// Arrow keys move between segments (mirrored in RTL), Home/End jump to the ends.
+// Support both the three-column layout and the stacked mobile layout.
 function onKey(e, i) {
     const n = copy.value.tabs.length;
-    const rtl = document.documentElement.dir === 'rtl';
-    const next = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
+    const direction = isRtl.value ? -1 : 1;
+    const next = { ArrowRight: direction, ArrowLeft: -direction, ArrowDown: 1, ArrowUp: -1 }[e.key];
     if (next) {
         e.preventDefault();
         select((i + next + n) % n, true);
@@ -59,131 +46,147 @@ function onKey(e, i) {
         select(e.key === 'Home' ? 0 : n - 1, true);
     }
 }
-
-function enter(el, done) {
-    if (reducedMotion()) return done();
-    gsap.fromTo(el.querySelectorAll('[data-a]'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.05, ease: 'expo.out', onComplete: done });
-}
-function leave(el, done) {
-    if (reducedMotion()) return queueMicrotask(done);
-    gsap.to(el, { opacity: 0, duration: 0.2, ease: 'power2.out', onComplete: done });
-}
 </script>
 
 <template>
-    <section class="bp-section--tight ha" aria-labelledby="home-audiences-title">
+    <section id="business-paths" class="bp-section--tight bp-sand ha" aria-labelledby="home-audiences-title">
         <div class="bp-container">
-            <BpStatementHead title-id="home-audiences-title" :eyebrow="copy.eyebrow" :title="copy.title" />
+            <BpSectionHead title-id="home-audiences-title" :title="copy.title" :lead="copy.lead" />
 
-            <div v-reveal="0.12" class="ha-seg-wrap">
-                <div ref="track" class="ha-seg" role="tablist" :aria-label="copy.eyebrow">
-                    <span class="ha-seg__thumb" :class="{ 'is-ready': thumb.ready }" :style="{ '--x': `${thumb.x}px`, '--w': `${thumb.w}px` }" aria-hidden="true"></span>
-                    <button
-                        v-for="(t, i) in copy.tabs"
-                        :id="`${uid}-tab-${i}`"
-                        :key="t.key"
-                        :ref="(el) => (tabs[i] = el)"
-                        type="button"
-                        role="tab"
-                        class="ha-seg__btn"
-                        :class="{ 'is-active': i === active }"
-                        :aria-selected="i === active"
-                        :aria-controls="`${uid}-panel`"
-                        :tabindex="i === active ? 0 : -1"
-                        @click="select(i)"
-                        @keydown="onKey($event, i)"
-                    >
-                        {{ t.label }}
-                    </button>
+            <div class="ha-seg" role="tablist" aria-labelledby="home-audiences-title">
+                <button
+                    v-for="(t, i) in copy.tabs"
+                    :id="`${uid}-tab-${i}`"
+                    :key="t.key"
+                    :ref="(el) => (tabs[i] = el)"
+                    type="button"
+                    role="tab"
+                    class="ha-seg__btn"
+                    :class="{ 'is-active': i === active }"
+                    :aria-selected="i === active"
+                    :aria-controls="`${uid}-panel`"
+                    :tabindex="i === active ? 0 : -1"
+                    @click="select(i)"
+                    @keydown="onKey($event, i)"
+                >
+                    <span class="ha-seg__icon" aria-hidden="true"><BpGlyph :name="pathIcons[t.key]" :animate="false" /></span>
+                    <span class="ha-seg__copy">
+                        <span class="ha-seg__title">{{ t.label }}</span>
+                        <span class="ha-seg__summary">{{ t.summary }}</span>
+                    </span>
+                    <svg class="ha-seg__chev" viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
+                        <path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+
+            <div :id="`${uid}-panel`" role="tabpanel" :aria-labelledby="`${uid}-tab-${active}`" class="ha-tile" tabindex="0">
+                <div class="ha-grid">
+                    <div>
+                        <h3 class="ha-title">{{ tab.title }}</h3>
+                        <p class="ha-text">{{ tab.text }}</p>
+                        <div class="ha-cta"><BpButton :to="pathContact" variant="primary">{{ copy.cta }}</BpButton></div>
+                    </div>
+                    <div>
+                        <p class="ha-path__label">{{ copy.pathLabel }}</p>
+                        <ul class="ha-rows" role="list">
+                            <li v-for="slug in tab.services" :key="slug">
+                                <RouterLink :to="serviceLink(slug)" class="ha-row">
+                                    <span class="ha-row__art" aria-hidden="true"><BpGlyph :name="serviceBySlug[slug].glyph" :animate="false" /></span>
+                                    <span class="ha-row__title">{{ c.services[slug].title }}</span>
+                                    <svg class="ha-row__chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
+                                </RouterLink>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
-            <div :id="`${uid}-panel`" v-reveal="0.18" role="tabpanel" :aria-labelledby="`${uid}-tab-${active}`" class="ha-tile" tabindex="0">
-                <Transition mode="out-in" :css="false" @enter="enter" @leave="leave">
-                    <div :key="tab.key" class="ha-grid">
-                        <div class="ha-copy">
-                            <h3 data-a class="ha-title">{{ tab.title }}</h3>
-                            <p data-a class="ha-text">{{ tab.text }}</p>
-                            <div data-a class="ha-cta"><BpButton :to="contactTarget" variant="primary">{{ copy.cta }}</BpButton></div>
-                        </div>
-                        <div class="ha-path">
-                            <p data-a class="ha-path__label">{{ copy.pathLabel }}</p>
-                            <ul class="ha-rows">
-                                <li v-for="slug in tab.services" :key="slug" data-a>
-                                    <RouterLink :to="lp(`services/${slug}`)" class="ha-row">
-                                        <span class="ha-row__art" aria-hidden="true"><BpGlyph :name="glyphOf(slug)" :animate="false" /></span>
-                                        <span class="ha-row__title">{{ c.services[slug].title }}</span>
-                                        <svg class="ha-row__chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
-                                    </RouterLink>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </Transition>
+            <div class="ha-help">
+                <p>{{ copy.helpText }}</p>
+                <RouterLink :to="contactTarget" class="bp-link">{{ copy.helpCta }} <BpArrow :size="16" /></RouterLink>
             </div>
         </div>
     </section>
 </template>
 
 <style scoped>
-/* Segmented control ------------------------------------------------------- */
-.ha-seg-wrap {
-    margin-top: clamp(32px, 4vw, 48px);
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-
-.ha-seg-wrap::-webkit-scrollbar {
-    display: none;
-}
-
 .ha-seg {
-    position: relative;
-    display: inline-flex;
-    padding: 4px;
-    border-radius: 999px;
-    background: rgba(15, 21, 18, 0.07);
-}
-
-.ha-seg__thumb {
-    position: absolute;
-    top: 4px;
-    bottom: 4px;
-    left: 0;
-    width: var(--w);
-    border-radius: 999px;
-    background: #fff;
-    box-shadow:
-        0 1px 2px rgba(15, 21, 18, 0.08),
-        0 4px 12px -2px rgba(15, 21, 18, 0.1);
-    transform: translateX(var(--x));
-    opacity: 0;
-}
-
-.ha-seg__thumb.is-ready {
-    opacity: 1;
-    transition:
-        transform 0.45s var(--ease-out),
-        width 0.45s var(--ease-out);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(10px, 1.5vw, 20px);
+    margin-top: clamp(24px, 3.5vw, 44px);
 }
 
 .ha-seg__btn {
-    position: relative;
-    z-index: 1;
-    min-height: 44px;
-    padding-inline: clamp(12px, 2.2vw, 22px);
-    border-radius: 999px;
-    font-size: clamp(0.8125rem, 1.1vw, 0.94rem);
-    font-weight: 600;
-    white-space: nowrap;
-    color: var(--ink-3);
-    transition: color 0.3s var(--ease-out);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: clamp(16px, 2.1vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    text-align: start;
+    transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
 }
 
-.ha-seg__btn:hover,
+.ha-seg__btn:hover {
+    border-color: var(--em-600);
+}
+
 .ha-seg__btn.is-active {
-    color: var(--ink);
+    border-color: var(--em-900);
+    background: var(--em-900);
+    color: var(--on-dark);
+}
+
+.ha-seg__icon {
+    display: grid;
+    grid-column: 1 / -1;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    padding: 6px;
+    border-radius: 13px;
+    background: var(--paper-2);
+    color: var(--em-700);
+}
+
+.is-active .ha-seg__icon {
+    background: var(--line-dark);
+    color: var(--gold-300);
+}
+
+.ha-seg__copy {
+    display: grid;
+    gap: 5px;
+}
+
+.ha-seg__title {
+    font-size: clamp(1.04rem, 1.65vw, 1.4rem);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.ha-seg__summary {
+    color: var(--ink-3);
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.is-active .ha-seg__summary {
+    color: var(--on-dark-2);
+}
+
+.ha-seg__chev {
+    color: var(--em-600);
+}
+
+.is-active .ha-seg__chev {
+    color: var(--gold-300);
 }
 
 .ha-seg__btn:focus-visible {
@@ -193,8 +196,8 @@ function leave(el, done) {
 
 /* Tile -------------------------------------------------------------------- */
 .ha-tile {
-    margin-top: clamp(24px, 3vw, 36px);
-    padding: clamp(28px, 4.4vw, 64px);
+    margin-top: 14px;
+    padding: clamp(24px, 3.65vw, 52px);
     border: 1px solid var(--line);
     border-radius: 28px;
     background: #fff;
@@ -219,7 +222,7 @@ function leave(el, done) {
 }
 
 .ha-title {
-    max-width: 18ch;
+    max-width: 23ch;
     font-size: clamp(1.75rem, 2.9vw, 2.6rem);
     font-weight: 600;
     line-height: 1.08;
@@ -236,13 +239,13 @@ function leave(el, done) {
     text-wrap: pretty;
 }
 
-html[lang='ar'] .ha-title {
+:global(html[lang='ar']) .ha-title {
     letter-spacing: 0;
     line-height: 1.35;
     font-weight: 700;
 }
 
-html[lang='ar'] .ha-text {
+:global(html[lang='ar']) .ha-text {
     line-height: 1.8;
 }
 
@@ -250,7 +253,6 @@ html[lang='ar'] .ha-text {
     margin-top: 30px;
 }
 
-/* Typical path: rows with hairlines between them, as in an Apple list */
 .ha-path__label {
     margin-bottom: 6px;
     font-size: 0.94rem;
@@ -309,34 +311,37 @@ html[lang='ar'] .ha-text {
     transform: translateX(calc(3px * var(--dir))) scaleX(var(--dir));
 }
 
+.ha-help {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 5px 18px;
+    margin-top: 22px;
+    color: var(--ink-2);
+    font-size: 0.94rem;
+}
+
+.ha-help .bp-link {
+    min-height: 44px;
+}
+
 @media (max-width: 639px) {
-    .ha-seg-wrap {
-        margin-top: 24px;
-        overflow: visible;
-    }
-
     .ha-seg {
-        display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.12fr) minmax(0, 1fr);
-        gap: 2px;
-        border-radius: 18px;
-    }
-
-    .ha-seg__thumb {
-        display: none;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .ha-seg__btn {
-        padding: 8px 4px;
-        border-radius: 14px;
-        line-height: 1.2;
-        white-space: normal;
-        overflow-wrap: anywhere;
+        grid-template-columns: 40px minmax(0, 1fr) auto;
+        gap: 11px;
+        padding: 11px 14px;
+        border-radius: 16px;
     }
 
-    .ha-seg__btn.is-active {
-        background: #fff;
-        box-shadow: 0 1px 3px rgba(15, 21, 18, 0.12);
+    .ha-seg__icon {
+        grid-column: auto;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
     }
 
     .ha-tile {
@@ -371,12 +376,6 @@ html[lang='ar'] .ha-text {
         height: 40px;
         border-radius: 10px;
         padding: 4px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .ha-seg__thumb.is-ready {
-        transition: none;
     }
 }
 </style>

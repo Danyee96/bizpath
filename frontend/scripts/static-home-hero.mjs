@@ -94,6 +94,9 @@ export function renderStaticHero({ lang, c, market, logo }) {
                             <span data-bpb="current">${escape(v.current)}</span>
                             <a href="${v.next.href}" aria-label="${escape(v.next.label)}" data-bpb="next">${NEXT}</a>
                         </nav>
+                        <a class="bpb-path" href="#business-paths">${escape(c.home.hero.explore)}
+                            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v9m-4-4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -186,6 +189,9 @@ html[lang='ar'] .bpb-lead { max-width: 36rem; line-height: 1.8; letter-spacing: 
 .bpb-carousel a { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; }
 .bpb-carousel svg { transform: scaleX(var(--bpb-dir)); }
 .bpb-carousel span { padding-inline: 6px; font-size: 0.9rem; font-weight: 600; line-height: 1.3; text-align: center; }
+.bpb .bpb-path { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding-inline: 10px; color: #f6f3ec; font-size: 0.9rem; font-weight: 600; text-align: center; }
+.bpb-path svg { flex: none; color: #ddbe82; }
+.bpb .bpb-path:hover { color: #ddbe82; }
 @media (max-width: 579px) {
     .bpb-body { padding-top: 104px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
     .bpb h1, .bpb .bpb-title { max-width: 100%; font-size: clamp(2rem, 9.5vw, 2.75rem); }
@@ -193,7 +199,7 @@ html[lang='ar'] .bpb-lead { max-width: 36rem; line-height: 1.8; letter-spacing: 
     .bpb-lead { margin-top: 16px; }
     .bpb-actions { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; margin-top: 20px; gap: 10px; }
     .bpb .bpb-btn { height: auto; min-height: 48px; padding-block: 10px; white-space: normal; text-align: center; }
-    .bpb-carousel { justify-self: center; }
+    .bpb-carousel, .bpb-path { justify-self: center; }
 }
 @media (max-width: 1023px) {
     .bpb-shade { background: linear-gradient(180deg, rgba(2, 26, 20, 0.55) 0%, rgba(2, 26, 20, 0.2) 20%, rgba(2, 26, 20, 0.62) 42%, rgba(2, 26, 20, 0.88) 64%, rgba(2, 26, 20, 0.97) 100%); }

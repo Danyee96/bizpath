@@ -59,12 +59,12 @@ useSeo(() => {
 <template>
     <div class="bp-home">
         <HomeHero :market="market" :contact-target="contactTarget" />
+        <HomeAudiences :market="market" :contact-target="contactTarget" />
         <HomeAgencies :market="market" />
         <HomeServices :market="serviceMarket" @select-market="chosenMarket = $event || null" />
+        <HomeProcess />
         <HomeJurisdictions :market="market" :contact-target="contactTarget" />
         <HomeImmigration />
-        <HomeProcess />
-        <HomeAudiences :contact-target="contactTarget" />
         <HomePrinciples
             layout="bento"
             tone="light"

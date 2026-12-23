@@ -341,6 +341,12 @@ onBeforeUnmount(() => {
                                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
                             </RouterLink>
                         </nav>
+                        <RouterLink :to="{ path: route.path, query: route.query, hash: '#business-paths' }" class="hh-path">
+                            {{ hero.explore }}
+                            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 3v9m-4-4 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </RouterLink>
                     </div>
                 </div>
             </div>
@@ -744,6 +750,28 @@ html[lang='ar'] .hh-lead {
     text-align: center;
 }
 
+.hh-path {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 10px;
+    color: var(--on-dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.hh-path svg {
+    flex: none;
+    color: var(--gold-300);
+}
+
+.hh-path:hover {
+    color: var(--gold-300);
+}
+
 .hh-actions :deep(.bp-btn:focus-visible),
 .hh-carousel a:focus-visible {
     outline: 2px solid var(--button-brand-focus);
@@ -785,7 +813,8 @@ html[lang='ar'] .hh-lead {
         text-align: center;
     }
 
-    .hh-carousel {
+    .hh-carousel,
+    .hh-path {
         justify-self: center;
     }
 }

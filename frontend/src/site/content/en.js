@@ -829,6 +829,7 @@ export default {
             eyebrow: 'International business and immigration',
             title: 'Set up, connect and *grow* internationally.',
             lead: 'One team for company formation, market entry and ongoing operations. Plan cross-border moves for founders, families and teams with BizPath.',
+            explore: 'Explore business paths',
             // Alt text for each hero photograph.
             sceneAlts: {
                 'saudi-arabia': 'The Kingdom Centre tower and the Riyadh skyline at dusk',
@@ -951,31 +952,36 @@ export default {
             ]
         },
         audiences: {
-            eyebrow: 'Who we help',
-            title: 'Built around the way *you* grow.',
-            pathLabel: 'A typical path',
-            cta: 'Discuss your plans',
+            title: 'What’s your *next business move*?',
+            lead: 'Choose the option that fits your business today. We’ll help you plan the next steps in your chosen market.',
+            pathLabel: 'Services for this path',
+            cta: 'Discuss this path',
+            helpText: 'Still deciding where to start?',
+            helpCta: 'Talk through your options',
             tabs: [
                 {
-                    key: 'entrepreneurs',
-                    label: 'Founders',
-                    title: 'Your first international company, made simple.',
-                    text: 'You have the idea and the drive. We help you choose a jurisdiction and coordinate filings, licences and banking support so you can focus on your first customers.',
+                    key: 'formation',
+                    label: 'Form a company',
+                    summary: 'For founders setting up a new business.',
+                    title: 'Plan your company setup.',
+                    text: 'We help you choose a jurisdiction and legal structure, identify the documents you’ll need, and coordinate registration, licensing and bank account applications with the relevant providers.',
                     services: ['company-formation', 'licences-registrations', 'banking-payments']
                 },
                 {
-                    key: 'companies',
-                    label: 'Growing companies',
-                    title: 'A new market, without the friction.',
-                    text: 'Opening a subsidiary, branch or regional office? We set up the entity, align it with your group structure and build the processes that let it run properly.',
-                    services: ['company-formation', 'corporate-structuring', 'process-ipo-readiness']
+                    key: 'expansion',
+                    label: 'Enter a new market',
+                    summary: 'For companies and investors expanding abroad.',
+                    title: 'Choose how to enter your next market.',
+                    text: 'We help you compare a branch, subsidiary or other local structure and plan how it will fit with your existing operations.',
+                    services: ['market-entry-consulting', 'company-formation', 'corporate-structuring']
                 },
                 {
-                    key: 'investors',
-                    label: 'Investors',
-                    title: 'Structures that protect what you invest.',
-                    text: 'From holding vehicles and joint ventures to legal due diligence on a target, we help you invest with clarity and the right protections in place.',
-                    services: ['corporate-structuring', 'legal-support', 'company-formation']
+                    key: 'operations',
+                    label: 'Run and grow',
+                    summary: 'For businesses that are already operating.',
+                    title: 'Get support after launch.',
+                    text: 'We help organise your ongoing accounting, filings and corporate records, and coordinate with licensed local partners when you need specialist support.',
+                    services: ['accounting', 'legal-support', 'process-ipo-readiness']
                 }
             ]
         },
