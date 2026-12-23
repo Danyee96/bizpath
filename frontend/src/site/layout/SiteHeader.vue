@@ -111,7 +111,8 @@ function onSheetKeydown(e) {
     } else if (!e.shiftKey && i === links.length - 1) {
         e.preventDefault();
         const next = MENUS[MENUS.indexOf(panel.value) + 1];
-        const target = next ? triggers[next].value : null;
+        // Past the last menu, focus moves on to the plain link that follows its trigger (News).
+        const target = next ? triggers[next].value : triggers[panel.value].value?.closest('li')?.nextElementSibling?.querySelector('a');
         panel.value = null;
         target?.focus();
     }
@@ -247,7 +248,6 @@ onBeforeUnmount(() => {
                             </svg>
                         </button>
                     </li>
-                    <li><RouterLink :to="lp('immigration')" class="bp-nav__link" active-class="is-active">{{ c.immigration.label }}</RouterLink></li>
                     <li><RouterLink :to="lp('news')" class="bp-nav__link" active-class="is-active">{{ c.nav.news }}</RouterLink></li>
                 </ul>
             </nav>

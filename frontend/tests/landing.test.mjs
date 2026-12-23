@@ -739,11 +739,15 @@ test('immigration navigation and consultation carry the selected country through
     await page.route('https://app.cal.com/embed/embed.js', (route) => route.abort());
     await home(page);
     await page.locator('.bp-consent__decline').click();
-    await page.locator('.bp-nav a[href="/en/immigration/"]').click();
+    assert.equal(await page.locator('#main .him__tile').count(), 5);
+    await page.locator('.bp-nav [aria-controls="bp-panel-immigration"]').click();
+    await page.locator('#bp-panel-immigration a[href="/en/immigration/"]').click();
     await waitForUrl(page, '/en/immigration/');
-    assert.equal(await page.locator('#main .im-destinations a').count(), 5);
-    await page.locator('#main .im-destinations a[href="/en/immigration/canada/"]').click();
+    assert.equal(await page.locator('#main .im-cards a').count(), 5);
+    await page.locator('#main .im-cards a[href="/en/immigration/canada/"]').click();
     await waitForUrl(page, '/en/immigration/canada/');
+    assert.ok(await page.locator('#main .im-route').count() >= 6);
+    assert.equal(await page.locator('#main .im-sources a').count(), 6);
     await page.locator('#main a[href="https://www.canada.ca/en/services/immigration-citizenship.html"]').waitFor();
     await page.locator('#main a[href="/en/contact/?immigration=canada"]').first().click();
     await waitForUrl(page, '/en/contact/?immigration=canada');

@@ -13,6 +13,7 @@ import HomeFaq from '../sections/home/HomeFaq.vue';
 import HomeAudiences from '../sections/home/HomeAudiences.vue';
 import HomeGuides from '../sections/home/HomeGuides.vue';
 import HomeHero from '../sections/home/HomeHero.vue';
+import HomeImmigration from '../sections/home/HomeImmigration.vue';
 import HomeJurisdictions from '../sections/home/HomeJurisdictions.vue';
 import HomeNews from '../sections/home/HomeNews.vue';
 import HomePrinciples from '../sections/home/HomePrinciples.vue';
@@ -61,6 +62,7 @@ useSeo(() => {
         <HomeAgencies :market="market" />
         <HomeServices :market="serviceMarket" @select-market="chosenMarket = $event || null" />
         <HomeJurisdictions :market="market" :contact-target="contactTarget" />
+        <HomeImmigration />
         <HomeProcess />
         <HomeAudiences :contact-target="contactTarget" />
         <HomePrinciples

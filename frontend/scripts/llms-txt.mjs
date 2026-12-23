@@ -1,12 +1,14 @@
 // llms.txt and llms-full.txt (https://llmstxt.org): a plain Markdown map of the public site for AI
 // assistants and answer engines. llms.txt lists the pages that matter with one line each;
-// llms-full.txt carries the English reference content itself (countries, services, guides, FAQ),
+// llms-full.txt carries the English reference content itself (countries, services, immigration and other guides, FAQ),
 // so an assistant can answer from BizPath's own words and cite the page each answer came from.
 // Everything comes from the same content files as the pages, so it never drifts from the site.
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { BRAND, CONTACT, LEGAL_ENTITY, SOCIAL_LINKS, servicesIn } from '../src/site/config.js';
 import { JURISDICTION_SLUGS, LOCALE_META, MARKETS, RESOURCE_SLUGS, SAUDI_ELIGIBILITY_SLUG, SAUDI_GUIDE_SLUGS, SERVICE_SLUGS, SITE_LOCALES, marketHomePath, sitePath } from '../src/site/slugs.js';
+import { IMMIGRATION_SLUGS } from '../src/site/content/immigration.js';
+import { immigrationDestinationFaqs } from '../src/site/content/page-faqs.js';
 import { plain } from './static-page-content.mjs';
 
 const text = (value = '') => plain(value).replace(/\s+/g, ' ').trim();
@@ -45,6 +47,7 @@ export async function writeLlmsFiles(dist, origin, locales, libraries) {
         `## Countries\n\n${JURISDICTION_SLUGS.map((slug) => link(c.jurisdictions[slug].meta.title, `jurisdictions/${slug}`, c.jurisdictions[slug].meta.description)).join('\n')}`,
         `## Country home pages\n\n${MARKETS.map((m) => `- [${text(c.jurisdictions[m.jurisdiction].name)}](${origin}${marketHomePath(m.code, 'en')})`).join('\n')}`,
         `## Services\n\n${SERVICE_SLUGS.map((slug) => link(c.services[slug].title, `services/${slug}`, c.services[slug].short)).join('\n')}`,
+        `## Immigration guides\n\n${[link(c.immigration.meta.title, 'immigration', c.immigration.lead), ...IMMIGRATION_SLUGS.map((slug) => link(c.immigration.countries[slug].meta.title, `immigration/${slug}`, c.immigration.countries[slug].description))].join('\n')}`,
         `## Saudi Arabia licence guides\n\n${SAUDI_GUIDE_SLUGS.map((slug) => link(lib.saudi.guides[slug].title, `jurisdictions/saudi-arabia/${slug}`, lib.saudi.guides[slug].short)).join('\n')}\n${link(c.nav.eligibility, `jurisdictions/saudi-arabia/${SAUDI_ELIGIBILITY_SLUG}`)}`,
         `## Guides\n\n${RESOURCE_SLUGS.map((slug) => link(lib.resources.articles[slug].title, `resources/${slug}`, lib.resources.articles[slug].description)).join('\n')}`,
         `## Company\n\n${[link(c.faqPage.meta.title, 'faq', c.faqPage.meta.description), link(c.about.meta.title, 'about', c.about.meta.description), link(c.why.meta.title, 'why-bizpath', c.why.meta.description), link(c.contact.meta.title, 'contact', c.contact.meta.description)].join('\n')}`,
@@ -81,6 +84,22 @@ export async function writeLlmsFiles(dist, origin, locales, libraries) {
             s.faqs?.length && qa(s.faqs)
         );
     };
+    const immigration = (slug) => {
+        const d = c.immigration.countries[slug];
+        const g = lib.immigration.countries[slug];
+        const l = lib.immigration.labels;
+        return block(
+            `## ${text(d.meta.title)}`,
+            `Source: ${url(`immigration/${slug}`)}`,
+            ...g.overview.map(text),
+            bullets(g.facts.map(({ label, value }) => `${label}: ${value}`)),
+            `### ${text(l.routesTitle)}\n\n${bullets(g.routes.map(({ type, name, text: t }) => `${name} (${l.types[type]}): ${t}`))}`,
+            `### ${text(l.stepsTitle)}\n\n${g.steps.map(({ title, text: t }, i) => `${i + 1}. ${text(title)}: ${text(t)}`).join('\n')}`,
+            `### ${text(l.considerations)}\n\n${bullets(g.considerations)}`,
+            `### ${text(c.immigration.official)}\n\n${d.sources.map(({ label, url: u }) => `- ${text(label)}: ${u}`).join('\n')}`,
+            qa(immigrationDestinationFaqs('en', d))
+        );
+    };
     const article = (title, path, a) => block(
         `## ${text(title)}`,
         `Source: ${url(path)}${a.updated ? ` (published ${a.updated})` : ''}`,
@@ -100,6 +119,9 @@ export async function writeLlmsFiles(dist, origin, locales, libraries) {
         ...JURISDICTION_SLUGS.map(country),
         '# Services',
         ...SERVICE_SLUGS.map(service),
+        '# Immigration guides',
+        `${text(c.immigration.lead)} ${text(lib.immigration.hub.note)}`,
+        ...IMMIGRATION_SLUGS.map(immigration),
         '# Saudi Arabia licence guides',
         ...SAUDI_GUIDE_SLUGS.map((slug) => article(lib.saudi.guides[slug].title, `jurisdictions/saudi-arabia/${slug}`, lib.saudi.guides[slug])),
         '# Guides',

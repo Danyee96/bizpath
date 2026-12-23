@@ -1,5 +1,5 @@
-// The four top-level menus shared by SiteHeader (mega panels) and MobileMenu: Services, Company
-// formation, Licences and Why Saudi. Every menu is built from the same parts, so the panels share one
+// The top-level menus shared by SiteHeader (mega panels) and MobileMenu: Why Saudi, Company
+// formation, Licences, Services and Immigration. Every menu is built from the same parts, so the panels share one
 // layout: a lead list of primary destinations, up to two columns of supporting links, a feature tile
 // and a footer line. Services is the exception only in that its lead list (the four disciplines)
 // switches the columns beside it. Paths are relative to the language prefix; copy lives in c.nav.
@@ -8,8 +8,9 @@ import { useRoute } from 'vue-router';
 import { useSite } from '../i18n';
 import { JURISDICTIONS, SERVICES, SERVICE_GROUPS, servicesInGroup } from '../config';
 import { SAUDI_ELIGIBILITY_SLUG, SAUDI_LICENCE_SLUGS } from '../slugs';
+import { IMMIGRATION_SLUGS } from '../content/immigration';
 
-export const MENUS = ['why-saudi', 'formation', 'licences', 'services'];
+export const MENUS = ['why-saudi', 'formation', 'licences', 'services', 'immigration'];
 
 const SAUDI = 'jurisdictions/saudi-arabia';
 const ELIGIBILITY = `${SAUDI}/${SAUDI_ELIGIBILITY_SLUG}`;
@@ -59,17 +60,27 @@ const WHY_SAUDI_COLUMNS = [
     }
 ];
 
+/** Immigration: the hub's sections, and the services that support a move. */
+const IMMIGRATION_PLAN = [
+    { key: 'audiences', hash: '#audiences' },
+    { key: 'routes', hash: '#route-types' },
+    { key: 'process', hash: '#process' },
+    { key: 'advice', hash: '#advice' }
+];
+const IMMIGRATION_SERVICES = ['work-visas', 'premium-residency', 'visit-visas', 'document-attestation'];
+
 export function useMenus() {
     const route = useRoute();
     const { c, lp } = useSite();
 
-    const to = (link) => (link.hash ? { path: lp(link.path), hash: link.hash } : lp(link.path));
+    const to = (link) => (link.hash || link.query ? { path: lp(link.path), hash: link.hash, query: link.query } : lp(link.path));
 
     /** Every menu as { lead, columns, tile, intro, more }; Services also has `rail` (lead items with their own columns). */
     const menus = computed(() => {
         const copy = c.value;
         const n = copy.nav;
         const labels = n.menuLabels;
+        const im = copy.immigration;
         const item = (link) => ({ ...link, ...n.menuItems[link.key] });
         const service = (slug) => ({
             key: slug,
@@ -135,6 +146,19 @@ export function useMenus() {
                 tile: tiles.guides,
                 intro: n.whySaudiIntro,
                 more: [{ path: ELIGIBILITY, label: n.eligibility }]
+            },
+            immigration: {
+                lead: {
+                    label: im.menuLabels.destinations,
+                    links: IMMIGRATION_SLUGS.map((slug) => ({ key: slug, path: `immigration/${slug}`, title: im.countries[slug].name, text: im.countries[slug].menu }))
+                },
+                columns: [
+                    { label: im.menuLabels.plan, links: IMMIGRATION_PLAN.map((link) => ({ ...link, path: 'immigration', title: im.menuPlan[link.key] })) },
+                    { label: im.menuLabels.related, links: IMMIGRATION_SERVICES.map(service) }
+                ],
+                tile: { path: 'contact', query: { immigration: 'general' }, ...im.tile },
+                intro: im.menuIntro,
+                more: [{ path: 'immigration', label: im.allGuides }]
             }
         };
     });
@@ -151,6 +175,7 @@ export function useMenus() {
         const whySaudi = [...WHY_SAUDI_LEAD, ...WHY_SAUDI_COLUMNS.flatMap((col) => col.links)].filter((l) => l.path !== SAUDI && !l.path.startsWith('services/'));
         if (whySaudi.some((l) => at(l.path))) return 'why-saudi';
         if (p.startsWith(lp('services'))) return 'services';
+        if (p.startsWith(lp('immigration'))) return 'immigration';
         if (p.startsWith(lp('jurisdictions')) || p.startsWith(lp('authorities'))) return 'formation';
         return null;
     });

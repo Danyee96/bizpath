@@ -49,8 +49,13 @@ const routes = [
     { path: `/${L}`, name: 'home', component: () => import('./views/HomeView.vue') },
     { path: `/${L}/services`, name: 'services', component: () => import('./views/ServicesView.vue') },
     { path: `/${L}/services/:slug`, name: 'service', component: () => import('./views/ServiceDetailView.vue') },
-    { path: `/${L}/immigration`, name: 'immigration', component: () => import('./views/ImmigrationView.vue') },
-    { path: `/${L}/immigration/:destination(${IMMIGRATION_SLUGS.join('|')})`, name: 'immigration-destination', component: () => import('./views/ImmigrationView.vue') },
+    { path: `/${L}/immigration`, name: 'immigration', component: () => import('./views/ImmigrationView.vue'), meta: { content: ['immigration'] } },
+    {
+        path: `/${L}/immigration/:destination(${IMMIGRATION_SLUGS.join('|')})`,
+        name: 'immigration-destination',
+        component: () => import('./views/ImmigrationView.vue'),
+        meta: { content: ['immigration'] }
+    },
     { path: `/${L}/jurisdictions`, name: 'jurisdictions', component: () => import('./views/JurisdictionsView.vue') },
     {
         path: `/${L}/jurisdictions/:slug`,

@@ -707,6 +707,7 @@ export default {
         formation: 'Company formation',
         licences: 'Licences',
         'why-saudi': 'Why Saudi',
+        immigration: 'Immigration',
 
         // Mega menu and mobile menu (layout/navMenus.js).
         formationIntro: 'Set up in Saudi Arabia, the United States, the United Kingdom, Türkiye, Pakistan or the British Virgin Islands, in the structure that fits your plans.',

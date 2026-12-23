@@ -12,6 +12,9 @@ import tr from '../src/site/content/tr.js';
 import resourcesTr from '../src/site/content/resources.tr.js';
 import newsTr from '../src/site/content/news.tr.js';
 import saudiTr from '../src/site/content/saudi.tr.js';
+import immigrationEn from '../src/site/content/immigration.en.js';
+import immigrationAr from '../src/site/content/immigration.ar.js';
+import immigrationTr from '../src/site/content/immigration.tr.js';
 import { articleFaqs } from '../src/site/articles.js';
 import { immigrationDestinationFaqs } from '../src/site/content/page-faqs.js';
 import { BRAND, OG_IMAGE, TWITTER_HANDLE, homeFaqs, marketHomeCopy, pageJurisdictions } from '../src/site/config.js';
@@ -29,9 +32,9 @@ const manifest = JSON.parse(await readFile(resolve(dist, '.vite/manifest.json'),
 const origin = productionOrigin(root);
 const locales = { en, ar, tr };
 const libraries = {
-    en: { resources: resourcesEn, news: newsEn, saudi: saudiEn },
-    ar: { resources: resourcesAr, news: newsAr, saudi: saudiAr },
-    tr: { resources: resourcesTr, news: newsTr, saudi: saudiTr }
+    en: { resources: resourcesEn, news: newsEn, saudi: saudiEn, immigration: immigrationEn },
+    ar: { resources: resourcesAr, news: newsAr, saudi: saudiAr, immigration: immigrationAr },
+    tr: { resources: resourcesTr, news: newsTr, saudi: saudiTr, immigration: immigrationTr }
 };
 
 /**
@@ -114,7 +117,7 @@ function pageFor(lang, path) {
     if (!path) source = c.home;
     else if (path === 'services') source = c.servicesPage;
     else if (parts[0] === 'services' && parts[1]) source = c.services[parts[1]];
-    else if (parts[0] === 'immigration') source = parts[1] ? c.immigration.countries[parts[1]] : { title: c.immigration.title, description: c.immigration.lead };
+    else if (parts[0] === 'immigration') source = parts[1] ? c.immigration.countries[parts[1]] : { title: c.immigration.title, description: c.immigration.lead, meta: c.immigration.meta };
     else if (path === 'jurisdictions') source = c.jurisdictionsPage;
     else if (parts[0] === 'jurisdictions' && parts[1] && parts.length === 2) source = c.jurisdictions[parts[1]];
     else if (parts[0] === 'jurisdictions' && parts[2] === SAUDI_ELIGIBILITY_SLUG) source = lib.saudi.eligibility;

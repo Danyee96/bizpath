@@ -119,11 +119,6 @@ function leave(el, done) {
                         </ul>
                     </li>
                     <li data-stagger>
-                        <RouterLink :to="lp('immigration')" class="bp-mmenu__link">
-                            {{ c.immigration.label }} <BpArrow :size="20" />
-                        </RouterLink>
-                    </li>
-                    <li data-stagger>
                         <RouterLink :to="lp('news')" class="bp-mmenu__link">
                             {{ c.nav.news }} <BpArrow :size="20" />
                         </RouterLink>

@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { useSite } from '../i18n';
 import { CONTACT, JURISDICTIONS, SERVICE_GROUPS, whatsappUrl } from '../config';
 import { formatHours } from '../contactDetails';
+import { IMMIGRATION_SLUGS } from '../content/immigration';
 import { scrollToY } from '../motion';
 import BpAnalyticsConsent from '../components/BpAnalyticsConsent.vue';
 import BpButton from '../components/BpButton.vue';
@@ -38,7 +39,6 @@ const wa = computed(() => whatsappUrl(c.value.ui.whatsappMessage));
                             <RouterLink :to="{ path: lp('services'), hash: `#${g}` }">{{ c.serviceGroups[g].title }}</RouterLink>
                         </li>
                         <li><RouterLink :to="lp('services')">{{ c.nav.allServices }}</RouterLink></li>
-                        <li><RouterLink :to="lp('immigration')">{{ c.immigration.label }}</RouterLink></li>
                     </ul>
                 </div>
                 <div>
@@ -48,6 +48,15 @@ const wa = computed(() => whatsappUrl(c.value.ui.whatsappMessage));
                             <RouterLink :to="lp(`jurisdictions/${j.slug}`)">{{ c.jurisdictions[j.slug].name }}</RouterLink>
                         </li>
                         <li><RouterLink :to="lp('authorities')">{{ c.authoritiesPage.eyebrow }}</RouterLink></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="bp-footer__title">{{ c.immigration.label }}</h2>
+                    <ul>
+                        <li v-for="slug in IMMIGRATION_SLUGS" :key="slug">
+                            <RouterLink :to="lp(`immigration/${slug}`)">{{ c.immigration.countries[slug].name }}</RouterLink>
+                        </li>
+                        <li><RouterLink :to="lp('immigration')">{{ c.immigration.allGuides }}</RouterLink></li>
                     </ul>
                 </div>
                 <div>

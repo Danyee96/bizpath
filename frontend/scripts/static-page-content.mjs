@@ -1,4 +1,5 @@
 import { BRAND, CONTACT, LEGAL_ENTITY, servicesIn } from '../src/site/config.js';
+import { IMMIGRATION_SLUGS } from '../src/site/content/immigration.js';
 import { PLAYBOOK_SLUGS } from '../src/site/content/playbook-catalog.js';
 import { relatedResources } from '../src/site/content/related-resources.js';
 import { JURISDICTION_SLUGS, LOCALE_META, MARKETS, NEWS_SLUGS, RESOURCE_SLUGS, SAUDI_ELIGIBILITY_SLUG, SAUDI_GUIDE_SLUGS, SERVICE_SLUGS, alternatesFor, marketHomePath, sitePath } from '../src/site/slugs.js';
@@ -45,6 +46,9 @@ function bodyFor(lang, path, page, c, lib) {
     const deliveryModel = () => section(c.delivery.model.eyebrow,
         `<h3>${html(c.delivery.model.title)}</h3>` + paragraph(c.delivery.model.text));
     const growth = () => section(c.growth.title, list(c.growth.stages.map(({ title, text, path }) => link(path, title) + paragraph(text))));
+    const immigrationHome = () => section(plain(c.immigration.home.title), paragraph(c.immigration.home.lead)
+        + list(IMMIGRATION_SLUGS.map((key) => link(`immigration/${key}`, c.immigration.countries[key].meta.title)))
+        + `<p>${link('immigration', c.immigration.home.cta)}</p>`);
     const newestNews = () => NEWS_SLUGS.map((key) => [key, lib.news.articles[key]])
         .sort(([, a], [, b]) => b.date.localeCompare(a.date));
 
@@ -61,9 +65,10 @@ function bodyFor(lang, path, page, c, lib) {
             return section(`${c.ui.why} ${market.name}`, paragraph(market.chosenFor) + `<p>${link(`jurisdictions/${page.market}`, market.meta.title)}</p>`)
                 + section(c.ui.structuresTitle, list(market.structures.map(({ name }) => html(name))))
                 + section(c.ui.whatWeHandle, services(servicesIn(page.market).filter((service) => !service.soon).slice(0, 5).map((service) => service.slug)))
-                + growth() + news + homeFaq();
+                + immigrationHome() + growth() + news + homeFaq();
         }
         return section(c.home.jurisdictions.title, list(MARKETS.map((market) => anchor(marketHomePath(market.code, lang), c.jurisdictions[market.jurisdiction].name))))
+            + immigrationHome()
             + section(c.home.guides.title, paragraph(c.home.guides.lead) + entries(Object.values(c.home.guides.items)))
             + growth() + news + homeFaq();
     }
@@ -71,10 +76,33 @@ function bodyFor(lang, path, page, c, lib) {
     if (path === 'why-bizpath') return section(c.growth.reasonsTitle, entries(c.growth.reasons)) + faq();
     if (group === 'immigration') {
         const copy = c.immigration;
-        return (slug ? section(copy.guidance, paragraph(p.details)) + section(copy.official, sourceList(p.sources)) : '')
-            + section(copy.destinations, list(Object.entries(copy.countries).map(([key, country]) => link(`immigration/${key}`, country.name) + paragraph(country.description))))
-            + section(copy.roleTitle, paragraph(copy.role) + `<p>${anchor(`${sitePath(lang, 'contact')}?immigration=${slug || 'general'}`, copy.contact)}</p>`)
-            + faq();
+        const { labels, hub, countries } = lib.immigration;
+        const role = section(copy.roleTitle, paragraph(copy.role) + `<p>${anchor(`${sitePath(lang, 'contact')}?immigration=${slug || 'general'}`, copy.contact)}</p>`, ' id="advice"');
+        const destinations = (keys, title, attrs) => section(title, list(keys.map((key) => link(`immigration/${key}`, copy.countries[key].name) + paragraph(copy.countries[key].description))), attrs);
+        if (!slug) {
+            return destinations(IMMIGRATION_SLUGS, copy.destinations, ' id="destinations"')
+                + section(plain(hub.audiencesTitle), entries(hub.audiences), ' id="audiences"')
+                + section(plain(hub.routesTitle), paragraph(hub.routesLead) + entries(hub.routes.map(({ type, text }) => ({ title: labels.types[type], text }))), ' id="route-types"')
+                + section(plain(hub.stepsTitle), entries(hub.steps, 'ol'), ' id="process"')
+                + section(hub.noteTitle, paragraph(hub.note))
+                + role + faq();
+        }
+        const guide = countries[slug];
+        const related = (target) => {
+            const [kind, key] = target.split('/');
+            return link(target, kind === 'services' ? c.services[key].title : c.jurisdictions[key].meta?.title || c.jurisdictions[key].name);
+        };
+        return section(labels.overview, paragraphs(guide.overview) + `<h3>${html(labels.facts)}</h3>` + facts(guide.facts))
+            + section(copy.guidance, paragraph(p.details))
+            + section(labels.routesTitle, paragraph(labels.routesLead) + list(guide.routes.map((route) => `<h3>${html(route.name)}</h3>`
+                + paragraph(labels.types[route.type]) + paragraph(route.text) + list(route.points.map(html)))), ' id="routes"')
+            + section(labels.stepsTitle, entries(guide.steps, 'ol'), ' id="process"')
+            + section(labels.documents, list(guide.documents.map(html)) + paragraph(labels.documentsNote))
+            + section(labels.considerations, list(guide.considerations.map(html)))
+            + section(plain(guide.business.title), paragraph(guide.business.text) + list(guide.business.links.map(related)))
+            + section(copy.official, paragraph(labels.sourcesNote) + sourceList(p.sources), ' id="sources"')
+            + role + faq()
+            + destinations(IMMIGRATION_SLUGS.filter((key) => key !== slug), labels.others);
     }
     if (path === 'jurisdictions') return section(c.nav.allJurisdictions, regions(JURISDICTION_SLUGS)) + faq();
     if (path === 'authorities') return section(c.authoritiesPage.eyebrow,

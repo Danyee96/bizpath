@@ -1,4 +1,4 @@
-// Long-form copy (resource library, Saudi setup guides) lives in its own chunk per language, so it
+// Long-form copy (resource library, Saudi setup guides, immigration guides) lives in its own chunk per language, so it
 // is only downloaded on the pages that use it. Routes list what they need in `meta.content`; the
 // router waits for it before rendering (see ./router.js). Sections shown on other pages call
 // useLazyContent(), which loads the chunk on demand and renders once it arrives.
@@ -20,6 +20,11 @@ const LOADERS = {
         en: () => import('./content/news.en.js'),
         ar: () => import('./content/news.ar.js'),
         tr: () => import('./content/news.tr.js')
+    },
+    immigration: {
+        en: () => import('./content/immigration.en.js'),
+        ar: () => import('./content/immigration.ar.js'),
+        tr: () => import('./content/immigration.tr.js')
     }
 };
 

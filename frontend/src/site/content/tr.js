@@ -707,6 +707,7 @@ export default {
         formation: 'Şirket kuruluşu',
         licences: 'Lisanslar',
         'why-saudi': 'Neden Suudi Arabistan',
+        immigration: 'Göçmenlik',
 
         // Mega menü ve mobil menü (layout/navMenus.js).
         formationIntro: 'Suudi Arabistan, Amerika Birleşik Devletleri, Birleşik Krallık, Türkiye, Pakistan veya Britanya Virjin Adaları’nda planlarınıza uyan yapıyla kurulun.',
